@@ -210,6 +210,11 @@ else:
 APP_DIR = Path(PathManager.get_applications())
 DESKTOP_DIR = PathManager.user_desktop()
 
+
+def appmenu_shortcut_path(name):
+    return f"{APP_DIR}/{APP_ID}.{name}.desktop" if IS_FLATPAK else f"{APP_DIR}/{name}.desktop"
+
+
 BACKUP_ITEMS = {
     "covers": COVERS_DIR,
     "banners": BANNERS_DIR,

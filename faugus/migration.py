@@ -7,7 +7,7 @@ from pathlib import Path
 
 import vdf
 
-from faugus.path_manager import PathManager, APP_DIR, DESKTOP_DIR, ICONS_DIR, SHORTCUT_ICONS_DIR, COVERS_DIR, BANNERS_DIR, GAMES_JSON, CONFIG_FILE_DIR, FILECHOOSER_FOLDERS_FILE, FAUGUS_LAUNCHER_DIR, FAUGUS_LAUNCHER_SHARE_DIR, FAUGUS_LAUNCHER_STATE_DIR
+from faugus.path_manager import PathManager, IS_FLATPAK, APP_ID, APP_DIR, DESKTOP_DIR, ICONS_DIR, SHORTCUT_ICONS_DIR, COVERS_DIR, BANNERS_DIR, GAMES_JSON, CONFIG_FILE_DIR, FILECHOOSER_FOLDERS_FILE, FAUGUS_LAUNCHER_DIR, FAUGUS_LAUNCHER_SHARE_DIR, FAUGUS_LAUNCHER_STATE_DIR
 
 _LEGACY_ICON_BASES = (
     PathManager.user_config('faugus-launcher/icons'),
@@ -63,6 +63,23 @@ def _fix_desktop_shortcuts():
             continue
         for entry in d.glob('*.desktop'):
             _fix_desktop_file(entry)
+
+
+def _prefix_flatpak_appmenu_shortcuts():
+    if not IS_FLATPAK or not APP_DIR.is_dir():
+        return
+    for entry in APP_DIR.glob('*.desktop'):
+        if entry.name.startswith(f'{APP_ID}.'):
+            continue
+        try:
+            content = entry.read_text(encoding='utf-8', errors='ignore')
+        except OSError:
+            continue
+        if '--command=' not in content or f' {APP_ID} ' not in content:
+            continue
+        target = APP_DIR / f'{APP_ID}.{entry.name}'
+        if not target.exists():
+            entry.rename(target)
 
 
 def _fix_steam_shortcuts():
@@ -544,6 +561,10 @@ def fix_legacy_shortcut_icons():
 
     try:
         _fix_desktop_shortcuts()
+    except Exception:
+        pass
+    try:
+        _prefix_flatpak_appmenu_shortcuts()
     except Exception:
         pass
     try:

@@ -107,7 +107,7 @@ def update_ea_path(prefix):
             game_title = game.get("title") or game.get("name") or "EA App"
 
             if gameid:
-                applications_shortcut_path = f"{APP_DIR}/{gameid}.desktop"
+                applications_shortcut_path = appmenu_shortcut_path(gameid)
                 desktop_shortcut_path = f"{DESKTOP_DIR}/{gameid}.desktop"
 
                 if os.path.exists(applications_shortcut_path):
