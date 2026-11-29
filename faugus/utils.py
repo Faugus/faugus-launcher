@@ -1009,19 +1009,6 @@ def build_bottom_button_box(button_cancel, button_ok, *middle_buttons):
     return bottom_box
 
 
-def build_dialog_ok_cancel_box(dialog):
-    button_cancel = Gtk.Button(label=_("Cancel"))
-    button_cancel.set_hexpand(True)
-    button_cancel.connect("clicked", lambda b: dialog.response(Gtk.ResponseType.CANCEL))
-
-    button_ok = Gtk.Button(label=_("Ok"))
-    button_ok.set_hexpand(True)
-    button_ok.set_focus_on_click(False)
-    button_ok.connect("clicked", lambda b: dialog.response(Gtk.ResponseType.OK))
-
-    return build_bottom_button_box(button_cancel, button_ok)
-
-
 def _release_widgets(widget):
     if isinstance(widget, IdComboBox):
         widget.release()
