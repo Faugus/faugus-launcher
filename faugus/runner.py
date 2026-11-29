@@ -24,6 +24,8 @@ from faugus.steam_setup import is_steam_app_installed, get_steam_install_space, 
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
+UMU_RUNTIMES = ["umu-steamrt4", "umu-sniper", "umu-soldier", "umu-scout", "umu-host"]
+
 os.makedirs(COMPATIBILITY_DIR, exist_ok=True)
 fix_legacy_shortcut_icons()
 
@@ -297,12 +299,12 @@ class FaugusRun:
                             os.remove(f"{target_dir}/{file}")
 
         if not os.environ.get("WINEPREFIX") and not os.environ.get("DISABLE_UMU") and not self.aurelia_appid:
-            if not os.environ.get("PROTONPATH") in ["umu-steamrt4", "umu-sniper", "umu-soldier", "umu-scout", "umu-host"]:
+            if os.environ.get("PROTONPATH") not in UMU_RUNTIMES:
                 set_env("WINEPREFIX", f"{self.default_prefix}/default")
                 set_env("PROTONPATH", f"{resolve_protonpath(self.default_runner)}")
 
         protonpath = os.environ.get("PROTONPATH")
-        if protonpath and protonpath not in ["Proton-GE Latest", "Proton-CachyOS Latest", "DW-Proton Latest", "Proton-Wineland Latest", "umu-steamrt4", "umu-sniper", "umu-soldier", "umu-scout", "umu-host"]:
+        if protonpath and protonpath not in ["Proton-GE Latest", "Proton-CachyOS Latest", "DW-Proton Latest", "Proton-Wineland Latest"] + UMU_RUNTIMES:
             if protonpath == "Proton-CachyOS (System)" and not os.path.exists(PROTON_CACHYOS):
                 self.close_splash_window()
                 self.show_error_dialog(protonpath)
@@ -334,13 +336,21 @@ class FaugusRun:
             os.environ.pop("PROTON_ENABLE_WAYLAND", None)
             _env_set.discard("PROTON_ENABLE_WAYLAND")
 
-        self.components_exists = (
-            os.path.exists(EAC_DIR) and
-            os.path.exists(BE_DIR) and
-            os.path.exists(os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")) and
-            os.path.exists(UMU_RUN) and
-            os.path.exists(AURELIA)
-        )
+        windows = bool(protonpath) and protonpath not in UMU_RUNTIMES + ["Linux-Native"]
+        steam = bool(self.aurelia_appid)
+        component_files = {
+            "umu": [UMU_RUN],
+            "anticheat": [EAC_DIR, BE_DIR],
+            "voices": [os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")],
+            "aurelia": [AURELIA],
+        }
+        self.components = [name for name, wanted in (
+            ("umu", not os.environ.get("DISABLE_UMU") and (windows or not steam)),
+            ("anticheat", windows and not steam),
+            ("voices", windows),
+            ("aurelia", steam),
+        ) if wanted]
+        self.components_exists = all(os.path.exists(f) for name in self.components for f in component_files[name])
 
         env_from_file = self.load_env_from_file()
         if env_from_file:
@@ -460,10 +470,10 @@ class FaugusRun:
         cmds_to_run = []
         is_sniper = os.environ.get("PROTONPATH") == "umu-sniper"
         force_off = os.environ.get("FAUGUS_DISABLE_UPDATES") or not self.automatic_updates
-        if not os.environ.get("DISABLE_UMU") and (not force_off or not self.components_exists):
-            cmds_to_run.append([sys.executable, "-m", "faugus.components"])
+        if self.components and (not force_off or not self.components_exists):
+            cmds_to_run.append([sys.executable, "-m", "faugus.components", *self.components])
 
-        if not is_sniper and not self.aurelia_appid:
+        if not is_sniper:
             if force_off: set_env("UMU_RUNTIME_UPDATE", "0")
             if self.proton_latest and (not force_off or not self.proton_exists):
                 cmds_to_run.append([sys.executable, "-m", "faugus.proton_downloader", self.proton_latest])
@@ -1156,8 +1166,10 @@ def aurelia_launch_options(game, lossless_location):
         game.get("lossless_performance", ""), game.get("lossless_hdr", ""), game.get("lossless_present", ""))
     if env and lossless_location:
         env += [f"LSFG_DLL_PATH={lossless_location}", f"LSFGVK_DLL_PATH={lossless_location}"]
-    if game.get("sdl_enabled") and game.get("steam_platform") != "linux":
-        env.append("PROTON_PREFER_SDL=1")
+    if game.get("steam_platform") != "linux":
+        env.append(f"PROTON_VOICE_FILES={VOICES_DIR}")
+        if game.get("sdl_enabled"):
+            env.append("PROTON_PREFER_SDL=1")
     words = env + shlex.split(expand_path(game.get("launch_arguments", "")))
     if game.get("gamemode") and os.path.exists(GAMEMODERUN):
         words.append("gamemoderun")

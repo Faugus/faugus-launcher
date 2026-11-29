@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import os
+import sys
 import platform
 import requests
 import tarfile
@@ -160,11 +161,17 @@ def download_voices():
             os.remove(path + ".part")
 
 
+UPDATERS = {
+    "umu": update_umu,
+    "anticheat": check_for_updates,
+    "voices": download_voices,
+    "aurelia": update_aurelia,
+}
+
+
 def main():
-    update_umu()
-    update_aurelia()
-    check_for_updates()
-    download_voices()
+    for name in sys.argv[1:]:
+        UPDATERS[name]()
 
 
 if __name__ == "__main__":
