@@ -3686,7 +3686,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         title_formatted = game.gameid
         if game.runner == "Steam":
             runner = resolve_game_runner(game.aurelia or "Default")
-            game_directory = str(get_steam_app_paths(game.path)[0] or "")
+            steam_game_dir, steam_prefix_dir = get_steam_app_paths(game.path)
+            prefix = prefix or str(steam_prefix_dir or "")
+            game_directory = str(steam_game_dir or "")
         else:
             runner = resolve_game_runner(game.runner)
             game_directory = os.path.dirname(expand_path(game.path))
