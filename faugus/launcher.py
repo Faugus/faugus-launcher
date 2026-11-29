@@ -8283,17 +8283,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.label_steam_user = Gtk.Label(label=_("Steam User"))
         self.label_steam_user.set_halign(Gtk.Align.START)
 
-        def build_steam_user_combobox(users):
-            combobox = IdComboBox()
-            for account_id, persona_name in users:
-                combobox.append(account_id, f"{persona_name} ({account_id})", short_text=persona_name)
-            if not users:
-                combobox.append(None, "")
-            combobox.set_active(0)
-            return combobox
-
-        steam_users = read_steam_users()
-
         self.aurelia_account = None
         self.edit_steam_user = None
         self.entry_steam_user = Gtk.Entry()
@@ -8323,7 +8312,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             "Steam Linux Runtime",
             "Steamworks Common Redistributables",
         ]
-
 
         self.label_title = Gtk.Label(label=_("Title"))
         self.label_title.set_halign(Gtk.Align.START)
@@ -8465,8 +8453,13 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_shortcut_appmenu = Gtk.CheckButton(label=_("App Menu"))
         self.checkbox_shortcut_steam = Gtk.CheckButton(label=_("Steam"))
 
-        self.steam_shortcut_users = steam_users
-        self.combobox_steam_shortcut_user = build_steam_user_combobox(steam_users)
+        self.steam_shortcut_users = read_steam_users()
+        self.combobox_steam_shortcut_user = IdComboBox()
+        for account_id, persona_name in self.steam_shortcut_users:
+            self.combobox_steam_shortcut_user.append(account_id, f"{persona_name} ({account_id})", short_text=persona_name)
+        if not self.steam_shortcut_users:
+            self.combobox_steam_shortcut_user.append(None, "")
+        self.combobox_steam_shortcut_user.set_active(0)
         self.combobox_steam_shortcut_user.connect("changed", self.on_combobox_steam_shortcut_user_changed)
 
         self.button_shortcut_icon = Gtk.Button()
