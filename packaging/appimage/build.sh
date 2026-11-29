@@ -34,7 +34,7 @@ for cmd in meson ninja python3 curl tar msgfmt; do
 done
 
 if ! python3 -m pip --version >/dev/null 2>&1; then
-    echo "pip for python3 is required to bundle dependencies (requests, vdf, icoextract, pefile, psutil)." >&2
+    echo "pip for python3 is required to bundle dependencies (requests, vdf, icoextract, pefile, psutil, qrcode)." >&2
     echo "Install it first, e.g. on Arch: sudo pacman -S python-pip" >&2
     exit 1
 fi
@@ -77,7 +77,7 @@ PY_TAG=$(python3 -c 'import sys; print(f"python{sys.version_info.major}.{sys.ver
 VENDOR_DIR="$APPDIR/usr/lib/$PY_TAG/site-packages"
 mkdir -p "$VENDOR_DIR"
 python3 -m pip install --target="$VENDOR_DIR" --no-compile \
-    --only-binary=psutil requests vdf icoextract pefile psutil
+    --only-binary=psutil requests vdf icoextract pefile psutil qrcode
 
 DESKTOP_SRC="$APPDIR/usr/share/applications/$APP_ID.desktop"
 ICON_SVG_SRC="$APPDIR/usr/share/icons/hicolor/scalable/apps/$APP_ID.svg"
