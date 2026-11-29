@@ -19,8 +19,8 @@ from threading import Thread, Event
 from faugus.config_manager import *
 from faugus.core import *
 from faugus.ea_fix import *
-from faugus.steam_setup import IS_STEAM_FLATPAK
 from faugus.migration import fix_legacy_shortcut_icons
+from faugus.steam_setup import is_steam_app_installed, get_steam_install_space, has_aurelia_backlog, platform_build_missing, is_steam_running
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -211,6 +211,7 @@ class FaugusRun:
         self.log_process = None
         self.proton_latest = None
         self.proton_exists = False
+        self.aurelia_appid = ""
 
         self.load_config()
         GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGUSR1, lambda: self.on_process_exit(None, None))
@@ -263,6 +264,7 @@ class FaugusRun:
         set_env("UMU_CONTAINER_NSENTER", "1")
 
         self.extract_env_from_message()
+        self.aurelia_appid = os.environ.get("AURELIA", "")
 
         if os.environ.get("FAUGUS_LOG") == "1":
             self.logging_enabled = True
@@ -271,23 +273,6 @@ class FaugusRun:
 
         if self.command == "winetricks":
             GLib.idle_add(self.show_log_window)
-
-        if os.environ.get("PROTONPATH") == "Steam":
-            subprocess.Popen(self.message, shell=True, env=child_env())
-
-            def update_ui():
-                if self.splash_allowed:
-                    self.splash_label(_("Starting Steam game..."))
-                return False
-
-            GLib.idle_add(update_ui)
-
-            def close_app():
-                self.loop.quit()
-                sys.exit()
-
-            GLib.timeout_add(5000, close_app)
-            return
 
         if os.environ.get("LSFG_LEGACY") or os.environ.get("LSFGVK_ENV"):
             if self.lossless_location:
@@ -310,7 +295,7 @@ class FaugusRun:
                         if "steam" in file or "proton" in file:
                             os.remove(f"{target_dir}/{file}")
 
-        if not os.environ.get("WINEPREFIX") and not os.environ.get("DISABLE_UMU"):
+        if not os.environ.get("WINEPREFIX") and not os.environ.get("DISABLE_UMU") and not self.aurelia_appid:
             if not os.environ.get("PROTONPATH") in ["umu-steamrt4", "umu-sniper", "umu-soldier", "umu-scout", "umu-host"]:
                 set_env("WINEPREFIX", f"{self.default_prefix}/default")
                 set_env("PROTONPATH", f"{resolve_protonpath(self.default_runner)}")
@@ -321,8 +306,6 @@ class FaugusRun:
                 self.close_splash_window()
                 self.show_error_dialog(protonpath)
             elif protonpath == "Linux-Native":
-                pass
-            elif protonpath == "Steam":
                 pass
             else:
                 protonpath_path = find_compatibilitytool(protonpath)
@@ -353,7 +336,8 @@ class FaugusRun:
         self.components_exists = (
             os.path.exists(EAC_DIR) and
             os.path.exists(BE_DIR) and
-            os.path.exists(UMU_RUN)
+            os.path.exists(UMU_RUN) and
+            os.path.exists(AURELIA)
         )
 
         env_from_file = self.load_env_from_file()
@@ -398,7 +382,7 @@ class FaugusRun:
 
                     self.check_game_output(clean_line)
 
-                    if clean_line.startswith("PROGRESS "):
+                    if clean_line.startswith("PROGRESS ") or is_aurelia_progress(clean_line):
                         continue
 
                     if os.environ.get("GAMEID") == "winetricks-gui":
@@ -439,6 +423,7 @@ class FaugusRun:
                 for t in threads: t.join(timeout=1)
                 if log_file:
                     log_file.close()
+            return process
 
         self.inhibit_handle = None
         self.inhibit_bus = None
@@ -476,13 +461,50 @@ class FaugusRun:
         if not os.environ.get("DISABLE_UMU") and (not force_off or not self.components_exists):
             cmds_to_run.append([sys.executable, "-m", "faugus.components"])
 
-        if not is_sniper:
+        if not is_sniper and not self.aurelia_appid:
             if force_off: set_env("UMU_RUNTIME_UPDATE", "0")
             if self.proton_latest and (not force_off or not self.proton_exists):
                 cmds_to_run.append([sys.executable, "-m", "faugus.proton_downloader", self.proton_latest])
 
         for cmd in cmds_to_run:
             start_and_watch(cmd)
+
+        if self.aurelia_appid:
+            aurelia_game = load_game_from_json(os.environ.get("FAUGUSID", "")) or {"path": self.aurelia_appid}
+            apply_aurelia_config(aurelia_game, self.lossless_location,
+                                 os.environ.get("PROTONPATH", ""), os.environ.get("WINEPREFIX", ""))
+            platform = aurelia_game.get("steam_platform") or "windows"
+            switching = is_steam_app_installed(self.aurelia_appid) and platform_build_missing(self.aurelia_appid, platform)
+            if switching or not is_steam_app_installed(self.aurelia_appid):
+                def finish():
+                    self.close_splash_window()
+                    self.loop.quit()
+                    return False
+
+                library = aurelia_game.get("steam_library")
+                if has_aurelia_backlog(self.aurelia_appid, platform, library):
+                    install_cmd = [AURELIA, "--json", "install", "resume", self.aurelia_appid]
+                else:
+                    install_cmd = [AURELIA, "--json", "install", self.aurelia_appid, "--platform", platform]
+                    if library and os.path.isdir(library):
+                        install_cmd += ["--library", library]
+                if not self.confirm_install_space(library, platform):
+                    GLib.idle_add(finish)
+                    return
+                while switching and is_steam_running():
+                    if not self.ask_to_close_steam():
+                        GLib.idle_add(finish)
+                        return
+                if start_and_watch(install_cmd).returncode != 0:
+                    GLib.idle_add(finish)
+                    return
+
+                def installed():
+                    self.splash_label(_("Installed") + "\\n" + self.title)
+                    self.hide_progress()
+                    return False
+
+                GLib.idle_add(installed)
 
         if self.pre_launch:
             try:
@@ -511,6 +533,36 @@ class FaugusRun:
         if result.stdout.strip() == "checked":
             self.cfg.set_value("show-donate", False)
             self.cfg.save_config()
+
+    def confirm_install_space(self, library, platform):
+        space = get_steam_install_space(self.aurelia_appid, library, platform)
+        if not space or space[0] <= space[1]:
+            return True
+        needed, free, lib = space
+        result = subprocess.run(
+            [
+                sys.executable, "-m", "faugus.runner",
+                "--dialog", _("Not enough space to install %s") % self.title,
+                "--dialog-detail", _("It needs %s, but %s has only %s free.") % (GLib.format_size(needed), lib, GLib.format_size(free)),
+                "--dialog-confirm", _("Install anyway"),
+                "--dialog-cancel", _("Cancel"),
+            ],
+            stdout=subprocess.PIPE, text=True, env=child_env(),
+        )
+        return result.stdout.strip() == "confirmed"
+
+    def ask_to_close_steam(self):
+        result = subprocess.run(
+            [
+                sys.executable, "-m", "faugus.runner",
+                "--dialog", _("Close Steam to switch the platform of %s") % self.title,
+                "--dialog-detail", _("Steam is open and would undo the switch."),
+                "--dialog-confirm", _("Try again"),
+                "--dialog-cancel", _("Cancel"),
+            ],
+            stdout=subprocess.PIPE, text=True, env=child_env(),
+        )
+        return result.stdout.strip() == "confirmed"
 
     def show_error_dialog(self, protonpath):
         subprocess.run(
@@ -575,8 +627,14 @@ class FaugusRun:
         image_path = game_icon if game_icon and os.path.exists(game_icon) else FAUGUS_PNG_RASTER
         self.splash_process = subprocess.Popen(
             [sys.executable, "-m", "faugus.runner", "--splash", image_path],
-            stdin=subprocess.PIPE, text=True, env=child_env(),
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=child_env(),
         )
+        Thread(target=self.read_splash_output, args=(self.splash_process,), daemon=True).start()
+
+    def read_splash_output(self, process):
+        for line in process.stdout:
+            if line.strip() == "STOP" and self.aurelia_appid:
+                subprocess.run([AURELIA, "install", "stop", self.aurelia_appid], env=child_env())
 
     def pipe_send(self, process, text):
         try:
@@ -617,6 +675,46 @@ class FaugusRun:
         )
 
     def check_game_output(self, clean_line):
+        if self.aurelia_appid and clean_line.startswith("Launching "):
+            self.splash_allowed = False
+            GLib.idle_add(self.close_splash_window)
+            return False
+
+        if is_aurelia_progress(clean_line):
+            try:
+                event = json.loads(clean_line)
+                total = int(event.get("total_bytes") or 0)
+                if not total:
+                    return False
+                percent = event.get("percent") or 0
+                speed = int(event.get("speed_bps") or 0)
+                downloaded = int(event.get("bytes_downloaded") or 0)
+                fetch = event.get("fetch_bytes")
+                fetched = downloaded - int(event.get("reused_bytes") or 0)
+                action = _("Verifying") if event.get("state") == "verifying" else _("Downloading")
+                detail = f"{GLib.format_size(downloaded)} / {GLib.format_size(total)}"
+                bar = downloaded or action == _("Verifying")
+                if fetch is not None:
+                    bar = fetched < fetch
+                    action = _("Downloading") if bar else _("Installing")
+                    detail = f"{GLib.format_size(fetched)} / {GLib.format_size(fetch)}" if bar else ""
+                    percent = 100 * fetched / fetch if bar else None
+                label = action + "\\n" + self.title
+                if action == _("Downloading"):
+                    detail += f" ({GLib.format_size(speed)}/s)"
+            except (ValueError, TypeError, AttributeError):
+                return False
+
+            def update_install_progress():
+                self.splash_label(label)
+                self.splash_send(f"DETAIL {detail if downloaded else ''}")
+                self.show_progress(percent / 100 if bar else None)
+                self.splash_send("STOPPABLE")
+                return False
+
+            GLib.idle_add(update_install_progress)
+            return False
+
         if "Downloading upscaler file" in clean_line:
             return False
 
@@ -639,6 +737,7 @@ class FaugusRun:
                 or "Updating BattlEye..." in clean_line
                 or "Updating Easy Anti-Cheat..." in clean_line
                 or "Updating UMU-Launcher..." in clean_line
+                or "Updating Aurelia..." in clean_line
             ):
                 if self.splash_process is None:
                     self.show_splash()
@@ -650,7 +749,7 @@ class FaugusRun:
                 return False
 
             component = next((c for c in (
-                "UMU-Launcher", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
+                "UMU-Launcher", "Aurelia", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
                 "Proton-CachyOS", "DW-Proton", "Proton-Wineland",
             ) if c in clean_line), None)
             if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
@@ -687,6 +786,9 @@ class FaugusRun:
         try:
             parent = psutil.Process(self.process.pid)
         except:
+            return
+
+        if self.aurelia_appid:
             return
 
         ignore = ("bash", "sh", "python")
@@ -825,6 +927,8 @@ class FaugusRun:
         if not os.path.exists(path):
             return True
         os.remove(path)
+        if self.aurelia_appid:
+            subprocess.run([AURELIA, "stop", self.aurelia_appid], env=child_env())
         self.on_process_exit(None, None)
         return False
 
@@ -847,7 +951,8 @@ class FaugusRun:
         games = load_json_file(GAMES_JSON, [])
         for game in games:
             if game.get("gameid") == self.gameid:
-                game["playtime"] = self.game_playtime_baseline + runtime
+                if not self.aurelia_appid:
+                    game["playtime"] = self.game_playtime_baseline + runtime
                 game["last_played"] = datetime.now().isoformat()
                 break
         save_json_file(games, GAMES_JSON)
@@ -979,6 +1084,20 @@ def build_launch_command(game):
         command_parts.append(f"FAUGUSID={gameid}")
         if "GAMEID=" not in launch_arguments and runner != "Steam" and not disable_umu:
             command_parts.append(f"GAMEID={umu_game_id(gameid)}")
+    if runner == "Steam":
+        native = game.get("steam_platform") == "linux"
+        aurelia_runner = None if native else resolve_game_runner(game.get("aurelia") or "Default")
+        command_parts.append(f"AURELIA={path}")
+        if not native and prefix:
+            command_parts.append(f"WINEPREFIX={shlex.quote(prefix)}")
+        if aurelia_runner:
+            command_parts.append(f"PROTONPATH={shlex.quote(resolve_protonpath(aurelia_runner))}")
+        if no_sleep:
+            command_parts.append("NO_SLEEP=1")
+        if discord_rpc:
+            command_parts.append("DISCORD_RPC=1")
+        command_parts.append(f"env -u WINEPREFIX -u PROTONPATH -u AURELIA {shlex.quote(AURELIA)} play --steam {path}")
+        return " ".join(command_parts)
     if sdl_enabled:
         command_parts.append("PROTON_PREFER_SDL=1")
     if no_sleep:
@@ -1017,24 +1136,51 @@ def build_launch_command(game):
     if mangohud and os.path.exists(MANGOHUD_DIR):
         command_parts.append("mangohud")
 
-    if runner != "Steam" and not disable_umu:
+    if not disable_umu:
         command_parts.append(f"'{UMU_RUN}'")
 
     if addapp_enabled == "addapp_enabled":
         command_parts.append(shlex.quote(addapp_bat))
-    elif runner != "Steam":
-        command_parts.append(shlex.quote(path))
     else:
-        steam_arguments = "-nobigpicture -nochatui -nofriendsui -silent -applaunch"
-        steam_cmd = "flatpak run com.valvesoftware.Steam" if IS_STEAM_FLATPAK else "steam"
-        if IS_FLATPAK:
-            steam_cmd = f"flatpak-spawn --host {steam_cmd}"
-        command_parts.append(f"{steam_cmd} {steam_arguments} {path}")
+        command_parts.append(shlex.quote(path))
 
     if game_arguments:
         command_parts.append(game_arguments)
 
     return " ".join(command_parts)
+
+
+def is_aurelia_progress(line):
+    return line.startswith("{") and '"event":"progress"' in line
+
+
+def aurelia_launch_options(game, lossless_location):
+    env = build_lossless_env(
+        game.get("lossless_enabled", ""), game.get("lossless_multiplier", ""), game.get("lossless_flow", ""),
+        game.get("lossless_performance", ""), game.get("lossless_hdr", ""), game.get("lossless_present", ""))
+    if env and lossless_location:
+        env += [f"LSFG_DLL_PATH={lossless_location}", f"LSFGVK_DLL_PATH={lossless_location}"]
+    if game.get("sdl_enabled") and game.get("steam_platform") != "linux":
+        env.append("PROTON_PREFER_SDL=1")
+    words = env + shlex.split(expand_path(game.get("launch_arguments", "")))
+    if game.get("gamemode") and os.path.exists(GAMEMODERUN):
+        words.append("gamemoderun")
+    if game.get("mangohud") and os.path.exists(MANGOHUD_DIR):
+        words.append("mangohud")
+    game_arguments = game.get("game_arguments", "")
+    if not words and not game_arguments:
+        return ""
+    return " ".join([shlex.quote(w) for w in words] + ["%command%"] + ([game_arguments] if game_arguments else []))
+
+
+def apply_aurelia_config(game, lossless_location, protonpath, prefix):
+    line = aurelia_launch_options(game, lossless_location)
+    options = ["--launch-options", line] if line else ["--no-launch-options"]
+    platform = game.get("steam_platform") or "windows"
+    options += ["--proton", os.path.basename(protonpath.rstrip("/"))] if protonpath and platform == "windows" else ["--clear-proton"]
+    options += ["--prefix", prefix] if prefix and platform == "windows" else ["--no-prefix"]
+    options += ["--platform", platform]
+    subprocess.run([AURELIA, "config", "game", game.get("path", "")] + options, env=child_env())
 
 
 def load_game_from_json(gameid):
@@ -1079,6 +1225,8 @@ def main():
     parser.add_argument("--donate", action="store_true")
     parser.add_argument("--dialog")
     parser.add_argument("--dialog-detail", default="")
+    parser.add_argument("--dialog-confirm")
+    parser.add_argument("--dialog-cancel")
     parser.add_argument("--winetricks-log", action="store_true")
 
     args = parser.parse_args()
@@ -1088,7 +1236,7 @@ def main():
     elif args.donate:
         run_window("FaugusDonate")
     elif args.dialog:
-        run_window("FaugusMessage", args.dialog, args.dialog_detail)
+        run_window("FaugusMessage", args.dialog, args.dialog_detail, args.dialog_confirm, args.dialog_cancel)
     elif args.winetricks_log:
         run_window("FaugusLogWindow")
     elif args.game:

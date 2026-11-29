@@ -164,6 +164,38 @@ def _migrate_games_json_fields():
         save_json_file(games, GAMES_JSON)
 
 
+def _steam_runner(tool):
+    from faugus.path_manager import COMPATIBILITY_DIRS
+    if tool and any((Path(d) / tool).is_dir() for d in COMPATIBILITY_DIRS):
+        return tool
+    return "Default"
+
+
+def _migrate_steam_games():
+    from faugus.core import load_json_file_or_none, save_json_file
+    from faugus.steam_setup import read_steam_compat_tools, read_steam_launch_options, has_native_linux_build, get_steam_app_library
+
+    games = load_json_file_or_none(GAMES_JSON)
+    legacy = [game for game in games or [] if isinstance(game, dict) and game.get("runner") == "Steam" and "aurelia" not in game]
+    if not legacy:
+        return
+
+    tools = read_steam_compat_tools()
+    for game in legacy:
+        appid = str(game.get("path", ""))
+        native = appid not in tools and has_native_linux_build(appid)
+        launch_options = read_steam_launch_options(appid, game.get("steam_user", ""))
+        before, marker, after = launch_options.partition("%command%")
+        library = get_steam_app_library(appid)
+        game["steam_platform"] = "linux" if native else "windows"
+        game["aurelia"] = _steam_runner(tools.get(appid) or tools.get("0"))
+        game["prefix"] = ""
+        game["launch_arguments"] = before.strip() if marker else ""
+        game["game_arguments"] = (after if marker else launch_options).strip()
+        game["steam_library"] = str(library) if library else ""
+    save_json_file(games, GAMES_JSON)
+
+
 def _migrate_config_json_values():
     from faugus.core import latest_installed_umu_proton, load_json_file_or_none, save_json_file
 
@@ -561,6 +593,10 @@ def fix_legacy_shortcut_icons():
         pass
     try:
         _migrate_games_json_fields()
+    except Exception:
+        pass
+    try:
+        _migrate_steam_games()
     except Exception:
         pass
     try:

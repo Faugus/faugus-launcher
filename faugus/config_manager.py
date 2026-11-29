@@ -23,6 +23,7 @@ class ConfigManager:
             'labels-enabled': 'False',
             'zoom-enabled': 'False',
             'auto-create-shortcuts': 'False',
+            'steam-prefix': 'False',
             'wayland-driver': 'False',
             'wow64-enabled': 'False',
             'language': lang,

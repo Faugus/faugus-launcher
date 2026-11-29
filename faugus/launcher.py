@@ -137,6 +137,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.processes = {}
         self.play_sessions = {}
+        self.launching = {}
+        self.play_cooldown = False
 
         if not os.path.exists(RUNNING_GAMES):
             save_json_file({}, RUNNING_GAMES)
@@ -304,6 +306,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.action_context_delete.connect("activate", self.on_context_menu_delete)
         self.add_action(self.action_context_delete)
 
+        self.action_context_uninstall = Gio.SimpleAction.new("context-uninstall", None)
+        self.action_context_uninstall.connect("activate", self.on_context_menu_uninstall)
+        self.add_action(self.action_context_uninstall)
+
         self.action_context_duplicate = Gio.SimpleAction.new("context-duplicate", None)
         self.action_context_duplicate.connect("activate", self.on_context_menu_duplicate)
         self.add_action(self.action_context_duplicate)
@@ -422,6 +428,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         gameid = game.gameid if game else None
 
         is_running = gameid in self.running if gameid else False
+        self.button_play.set_sensitive(not self.play_cooldown and (is_running or gameid not in self.launching))
         icon = "faugus-stop-symbolic" if is_running else "faugus-play-symbolic"
         if icon == self.play_icon:
             return
@@ -605,6 +612,23 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             """,
             Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
         )
+
+    def on_game_started(self, gameid):
+        session = self.play_sessions.get(gameid)
+        if session:
+            self.play_sessions[gameid] = (datetime.now().isoformat(), session[1])
+        self.refresh_game_artwork(gameid)
+
+    def refresh_game_artwork(self, gameid):
+        self._installed_games_cache = None
+        for child in widget_children(self.flowbox):
+            if child.game.gameid == gameid:
+                self.update_game_visual(child)
+
+        for slot in getattr(self, 'carrousel_slots', []):
+            game = getattr(slot['box'], 'game', None)
+            if game and game.gameid == gameid:
+                self.set_carrousel_slot_content(slot, game)
 
     def refresh_placeholder_covers(self):
         for child in widget_children(self.flowbox):
@@ -1045,8 +1069,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         except OSError:
             running_mtime = None
         if running_mtime != getattr(self, '_running_file_mtime', 0) or not hasattr(self, '_running_file'):
+            previous = getattr(self, '_running_file', None)
             self._running_file_mtime = running_mtime
             self._running_file = load_json_file(RUNNING_GAMES, {})
+            if previous is not None:
+                for gameid in self._running_file.keys() - previous.keys():
+                    self.on_game_started(gameid)
         running_file = self._running_file
         for gameid, pid in running_file.items():
             if gameid not in self.running:
@@ -1084,10 +1112,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.on_exit(pid, None, gameid)
                 changed = True
 
+        for gameid, proc in list(self.launching.items()):
+            if gameid in self.running or (proc is not None and proc.poll() is not None):
+                self.launching.pop(gameid)
+                changed = True
+
         if changed:
             self.save_running()
 
-        if self.running or changed:
+        if self.running or self.launching or changed:
             self.update_icon()
 
         if (self.running or changed) and self.selected():
@@ -2858,11 +2891,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             category_menu.append_item(cat_item)
 
         show_duplicate = game.runner != "Steam"
-        show_prefix_location = game.runner != "Linux-Native"
+        steam_native = game.runner == "Steam" and game.steam_platform == "linux"
+        show_prefix_location = game.runner != "Linux-Native" and not steam_native
 
         if game.runner == "Steam":
             steam_game_dir, steam_prefix_dir = get_steam_app_paths(game.path)
             self.current_game = str(steam_game_dir) if steam_game_dir and os.path.isdir(steam_game_dir) else None
+            steam_prefix_dir = expand_path(game.prefix) or steam_prefix_dir
             self.current_prefix = str(steam_prefix_dir) if steam_prefix_dir and os.path.isdir(steam_prefix_dir) else None
         else:
             game_prefix = expand_path(game.prefix)
@@ -2885,6 +2920,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         actions_section.append(_("Edit"), "win.context-edit")
         actions_section.append(_("Delete"), "win.context-delete")
 
+        if game.runner == "Steam" and has_steam_app_files(game.path):
+            actions_section.append(_("Uninstall"), "win.context-uninstall")
+
         if show_duplicate:
             actions_section.append(_("Duplicate"), "win.context-duplicate")
 
@@ -2903,7 +2941,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         run_section = Gio.Menu()
 
-        if supports_logs:
+        if supports_logs or (game.runner == "Steam" and not steam_native):
             run_section.append(_("Run file in the prefix"), "win.context-run")
 
             recent_files = load_json_file(RECENT_RUN_FILES, {}).get(game.gameid, [])
@@ -3427,12 +3465,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         is_running = game.gameid in self.running
         session_start, session_baseline_playtime = self.get_play_session(game)
 
-        if is_running:
-            elapsed = self.elapsed_seconds_since(session_start) or 0
-            formatted_playtime = self.format_playtime_display(session_baseline_playtime + elapsed)
-        elif game.runner == "Steam":
+        if game.runner == "Steam":
             steam_minutes = get_steam_app_playtime_minutes(game.path, game.steam_user)
             formatted_playtime = self.format_playtime_display(steam_minutes * 60)
+        elif is_running:
+            elapsed = self.elapsed_seconds_since(session_start) or 0
+            formatted_playtime = self.format_playtime_display(session_baseline_playtime + elapsed)
         else:
             formatted_playtime = self.format_playtime_display(game.playtime)
         playtime_visible = bool(formatted_playtime)
@@ -3490,6 +3528,46 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         game = self.selected()
         if game:
             self.on_button_delete_clicked(game)
+
+    def on_context_menu_uninstall(self, action, param):
+        self.context_menu.popdown()
+        game = self.selected()
+        if not game:
+            return
+
+        def on_confirmed(confirmed):
+            if confirmed:
+                self.uninstall_steam_game(game)
+
+        show_message_dialog(
+            _("Uninstall %s?") % game.title,
+            parent=self,
+            confirm_label=_("Yes"),
+            cancel_label=_("No"),
+            callback=on_confirmed,
+        )
+
+    def warn_install_space(self, game):
+        def check():
+            space = get_steam_install_space(game.path, game.steam_library, game.steam_platform)
+            if space and space[0] > space[1]:
+                needed, free, lib = space
+                GLib.idle_add(
+                    self.show_warning_dialog_main, self,
+                    _("Not enough space to install %s") % game.title,
+                    _("It needs %s, but %s has only %s free.") % (GLib.format_size(needed), lib, GLib.format_size(free)))
+
+        run_in_background(check)
+
+    def uninstall_steam_game(self, game):
+        def run_uninstall():
+            result = subprocess.run([AURELIA, "uninstall", str(game.path)], capture_output=True, text=True)
+            subprocess.run([AURELIA, "install", "forget", str(game.path)], capture_output=True)
+            if result.returncode != 0:
+                GLib.idle_add(self.show_warning_dialog_main, self, _("Failed to uninstall %s") % game.title, (result.stderr or result.stdout).strip())
+            GLib.idle_add(self.refresh_game_artwork, game.gameid)
+
+        run_in_background(run_uninstall)
 
     def on_context_menu_duplicate(self, action, param):
         self.context_menu.popdown()
@@ -3605,9 +3683,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def run_file_in_prefix(self, game, file_run):
         prefix = expand_path(game.prefix)
-        runner = resolve_game_runner(game.runner)
         title_formatted = game.gameid
-        game_directory = os.path.dirname(expand_path(game.path))
+        if game.runner == "Steam":
+            runner = resolve_game_runner(game.aurelia or "Default")
+            game_directory = str(get_steam_app_paths(game.path)[0] or "")
+        else:
+            runner = resolve_game_runner(game.runner)
+            game_directory = os.path.dirname(expand_path(game.path))
         cwd = game_directory if game_directory and os.path.isdir(game_directory) else None
         escaped_file_run = file_run.replace("'", "'\\''")
         command_parts = []
@@ -4502,11 +4584,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if os.path.exists(autostart_path):
                 os.remove(autostart_path)
 
-    def on_button_play_clicked(self, widget=None, game=None, with_logs=False):
+    def on_button_play_clicked(self, widget=None, game=None, with_logs=False, steam_checked=False):
+        self.play_cooldown = True
         self.button_play.set_sensitive(False)
 
         def reenable():
-            self.button_play.set_sensitive(True)
+            self.play_cooldown = False
+            self.update_icon()
             return False
         GLib.timeout_add(1000, reenable)
 
@@ -4514,6 +4598,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game = self.selected()
 
         if not game:
+            return
+
+        if game.runner == "Steam" and game.gameid not in self.running and not steam_checked:
+            self.launching[game.gameid] = None
+            run_in_background(lambda: GLib.idle_add(self.check_steam_account, game, prepare_steam_account(game.steam_user), with_logs))
             return
 
         play_ui_sound("confirm")
@@ -4552,7 +4641,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if game.runner == "Steam":
             self.update_last_played(gameid)
             self.sync_last_played_order(gameid)
-            subprocess.Popen(cmd, cwd=cwd, env=run_env)
+            self.launching[gameid] = subprocess.Popen(cmd, cwd=cwd, env=run_env)
+            self.update_icon()
             return
 
         if gameid in self.running:
@@ -4579,6 +4669,35 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.update_icon()
 
+    def check_steam_account(self, game, account, with_logs):
+        self.launching.pop(game.gameid, None)
+        self.update_icon()
+        if account and game.steam_user in ("", None, account["account_id"]):
+            host = read_host_steam_account()
+            if host and host["account_id"] != account["account_id"]:
+                self.show_warning_dialog_main(
+                    self,
+                    _("Steam is logged in as %s") % host["account_name"],
+                    _("Switch the Steam user to %s to play %s.") % (account["account_name"], game.title))
+                return False
+            self.on_button_play_clicked(None, game, with_logs, steam_checked=True)
+            return False
+
+        if game.steam_user:
+            message = _("Sign in as %s to play") % steam_account_name(game.steam_user)
+        else:
+            message = _("Sign in to play")
+        message = f"{message}\n{game.title}"
+
+        def on_response(dialog, response):
+            destroy_and_release(dialog)
+            if response == Gtk.ResponseType.OK:
+                self.on_button_play_clicked(None, game, with_logs)
+
+        dialog = SteamLoginDialog(self, game.steam_user or "", message=message)
+        dialog.connect("response", on_response)
+        return False
+
     def stop_running_game(self, gameid):
         request_game_stop(gameid)
         kill_by_faugusid(gameid)
@@ -4587,7 +4706,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if session:
             elapsed = self.elapsed_seconds_since(session[0])
             if elapsed:
-                self.update_last_played(gameid, playtime=session[1] + int(elapsed))
+                is_steam = any(g.gameid == gameid and g.runner == "Steam" for g in self.games)
+                self.update_last_played(gameid, playtime=None if is_steam else session[1] + int(elapsed))
 
     def on_exit(self, pid, status, game):
         play_ui_sound("cancel")
@@ -4723,26 +4843,34 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             edit_game_dialog.combobox_launcher.set_active_id_silent("steam")
             edit_game_dialog.on_combobox_changed(edit_game_dialog.combobox_launcher, skip_cleanup=True)
 
-        if getattr(game, 'steam_user', ''):
-            persona_name = dict(edit_game_dialog.steam_users).get(game.steam_user, game.steam_user)
-            edit_game_dialog.combobox_steam_user.append(
-                game.steam_user, f"{persona_name} ({game.steam_user})", short_text=persona_name)
-            edit_game_dialog.combobox_steam_user.set_active_id_silent(game.steam_user)
-            edit_game_dialog.populate_steam_title_combobox(game.steam_user)
+        if game_runner == "Steam":
+            edit_game_dialog.edit_steam_user = steam_account_name(game.steam_user) if game.steam_user else _("Unknown")
+            edit_game_dialog.entry_steam_user.set_text(edit_game_dialog.edit_steam_user)
+            edit_game_dialog.button_steam_login.set_visible(False)
+            edit_game_dialog.grid_steam_user.remove(edit_game_dialog.entry_steam_user)
+            edit_game_dialog.grid_steam_user.attach(edit_game_dialog.entry_steam_user, 0, 1, 4, 1)
+            edit_game_dialog.update_steam_login_state()
 
         if game_runner == "Steam" and game.path:
-            edit_game_dialog.combobox_steam_title.set_active_id_silent(game.path)
+            edit_game_dialog.set_steam_title_silently(game.title, game.path)
+            edit_game_dialog.update_steam_library(game.path, game.steam_library)
+            edit_game_dialog.update_steam_platform(game.path, game.steam_platform)
 
-        if game_runner != "Default":
+        runner_choice = game_runner
+        if game_runner == "Steam":
+            runner_choice = game.aurelia or "Default"
+        if runner_choice != "Default":
             edit_game_dialog.checkbox_custom_runner.set_active(True)
-            if not edit_game_dialog.combobox_runner.set_active_id(game_runner):
+            if not edit_game_dialog.combobox_runner.set_active_id(runner_choice):
                 edit_game_dialog.combobox_runner.set_active(0)
         edit_game_dialog.set_title_silently(game.title)
         edit_game_dialog._artwork_title = game.title
         edit_game_dialog._steamgriddb_suggestion_id = getattr(game, "steamgriddb_id", "") or None
         edit_game_dialog._steamgriddb_steam_appid = game.path if game_runner == "Steam" else None
         edit_game_dialog.entry_path.set_text(game.path)
-        edit_game_dialog.entry_prefix.set_text(game.prefix)
+        edit_game_dialog.checkbox_steam_prefix.set_active(not game.prefix)
+        if game.prefix:
+            edit_game_dialog.entry_prefix.set_text(game.prefix)
         edit_game_dialog.launch_arguments = game.launch_arguments
         edit_game_dialog.pre_launch = game.pre_launch
         edit_game_dialog.post_launch = game.post_launch
@@ -4804,8 +4932,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         edit_game_dialog.check_existing_shortcut(game.gameid)
 
-        edit_game_dialog.combobox_steam_title.set_sensitive(False)
-        edit_game_dialog.combobox_steam_user.set_sensitive(False)
+        edit_game_dialog.entry_steam_title.set_sensitive(False)
         edit_game_dialog.entry_title.handler_block(edit_game_dialog.update_prefix_entry_handler_id)
 
         if game.gameid in self.running:
@@ -4835,11 +4962,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def on_button_delete_clicked(self, *_):
         self.reload_playtimes()
         game = self.selected()
-        delete_dialog = DeleteDialog(self, game.title, game.prefix, game.runner)
+        installed = game.runner == "Steam" and has_steam_app_files(game.path)
+        delete_dialog = DeleteDialog(self, game.title, game.prefix, game.runner, installed)
         delete_dialog.connect("response", self._on_confirm_delete_response, game)
 
     def _on_confirm_delete_response(self, dialog, response, game):
         remove_prefix = dialog.checkbox_remove_prefix.get_active()
+        uninstall = dialog.checkbox_uninstall.get_active()
         destroy_and_release(dialog)
 
         if response == Gtk.ResponseType.YES:
@@ -4853,6 +4982,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.processes.pop(gameid, None)
                 self.save_running()
                 self.update_icon()
+
+            if uninstall:
+                self.uninstall_steam_game(game)
 
             if remove_prefix:
                 prefix_path = expand_path(game.prefix)
@@ -4954,7 +5086,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             add_game_dialog.lossless_panel.save_location()
             launcher_id = add_game_dialog.combobox_launcher.get_active_id()
 
-            prefix = os.path.normpath(add_game_dialog.entry_prefix.get_text())
+            prefix = "" if add_game_dialog.uses_steam_prefix() else os.path.normpath(add_game_dialog.entry_prefix.get_text())
             if launcher_id in ("windows", "linux", "steam"):
                 title = add_game_dialog.entry_title.get_text()
             else:
@@ -5019,20 +5151,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if launcher_id == "steam":
                 runner = "Steam"
 
-            if runner == "Steam":
-                mangohud = ""
-                gamemode = ""
-                sdl_enabled = ""
-                addapp_enabled = ""
-                no_sleep = ""
-                discord_rpc = ""
-            else:
-                mangohud = True if add_game_dialog.checkbox_mangohud.get_active() else ""
-                gamemode = True if add_game_dialog.checkbox_gamemode.get_active() else ""
-                sdl_enabled = True if add_game_dialog.checkbox_sdl.get_active() else ""
-                addapp_enabled = "addapp_enabled" if add_game_dialog.addapp_enabled else ""
-                no_sleep = True if add_game_dialog.checkbox_no_sleep.get_active() else ""
-                discord_rpc = True if add_game_dialog.checkbox_discord_rpc.get_active() else ""
+            mangohud = True if add_game_dialog.checkbox_mangohud.get_active() else ""
+            gamemode = True if add_game_dialog.checkbox_gamemode.get_active() else ""
+            sdl_enabled = True if add_game_dialog.checkbox_sdl.get_active() else ""
+            no_sleep = True if add_game_dialog.checkbox_no_sleep.get_active() else ""
+            discord_rpc = True if add_game_dialog.checkbox_discord_rpc.get_active() else ""
+            addapp_enabled = "addapp_enabled" if runner != "Steam" and add_game_dialog.addapp_enabled else ""
 
             disable_umu = True if (
                 launcher_id == "linux" and add_game_dialog.combobox_runtime.get_active_id() == "disable-runtime"
@@ -5069,10 +5193,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 steamgriddb_id=add_game_dialog._steamgriddb_suggestion_id or "",
                 pre_launch=add_game_dialog.pre_launch,
                 post_launch=add_game_dialog.post_launch,
-                steam_user=add_game_dialog.combobox_steam_user.get_active_id() if launcher_id == "steam" else "",
+                steam_user=add_game_dialog.aurelia_account["account_id"] if launcher_id == "steam" else "",
                 disable_umu=disable_umu,
                 discord_rpc=discord_rpc,
-                runtime=add_game_dialog.combobox_runtime.get_active_id()
+                runtime=add_game_dialog.combobox_runtime.get_active_id(),
+                aurelia=add_game_dialog.selected_runner() if runner == "Steam" else "",
+                steam_library=add_game_dialog.combobox_steam_library.get_active_id() if runner == "Steam" else "",
+                steam_platform=add_game_dialog.combobox_steam_platform.get_active_id() if runner == "Steam" else ""
             )
 
             desktop_shortcut_state = add_game_dialog.checkbox_shortcut_desktop.get_active()
@@ -5111,6 +5238,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     write_addapp_bat(addapp_bat, path, addapp, addapp_delay, addapp_first, game_arguments)
 
                 self.show_new_game(game)
+
+                if launcher_id == "steam" and not is_steam_app_installed(game.path):
+                    self.warn_install_space(game)
 
         else:
             def finish_cancel():
@@ -5371,7 +5501,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             edit_game_dialog.lossless_panel.save_location()
             game.title = edit_game_dialog.entry_title.get_text()
             game.path = edit_game_dialog.entry_path.get_text()
-            game.prefix = os.path.normpath(edit_game_dialog.entry_prefix.get_text())
+            game.prefix = "" if edit_game_dialog.uses_steam_prefix() else os.path.normpath(edit_game_dialog.entry_prefix.get_text())
             edit_game_dialog.launch_arguments_editor.save_presets()
             game.launch_arguments = edit_game_dialog.launch_arguments
             game.pre_launch = edit_game_dialog.pre_launch
@@ -5424,7 +5554,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 game.disable_umu = ""
             if edit_game_dialog.combobox_launcher.get_active_id() == "steam":
                 game.runner = "Steam"
-                game.steam_user = edit_game_dialog.combobox_steam_user.get_active_id()
+                game.steam_user = game.steam_user or (edit_game_dialog.aurelia_account or {}).get("account_id", "")
+                game.aurelia = edit_game_dialog.selected_runner()
+                game.steam_library = edit_game_dialog.combobox_steam_library.get_active_id()
+                game.steam_platform = edit_game_dialog.combobox_steam_platform.get_active_id()
+            else:
+                game.aurelia = ""
+                game.steam_library = ""
+                game.steam_platform = ""
 
             desktop_shortcut_state = edit_game_dialog.checkbox_shortcut_desktop.get_active()
             appmenu_shortcut_state = edit_game_dialog.checkbox_shortcut_appmenu.get_active()
@@ -5717,6 +5854,7 @@ class Settings(Gtk.Dialog):
         ("auto-hide-enabled", "checkbox_auto_hide", False),
         ("steamgriddb-enabled", "checkbox_steamgriddb", False),
         ("auto-create-shortcuts", "checkbox_auto_create_shortcuts", False),
+        ("steam-prefix", "checkbox_steam_prefix", False),
         ("show-hidden", "checkbox_hidden_games", False),
         ("overview-enabled", "checkbox_overview", False),
         ("gamepad-navigation", "checkbox_gamepad_navigation", False),
@@ -6070,6 +6208,9 @@ class Settings(Gtk.Dialog):
             _("Automatically creates shortcuts when installing something through the file manager")
         )
 
+        self.checkbox_steam_prefix = Gtk.CheckButton(label=_("Steam prefix"))
+        self.checkbox_steam_prefix.set_tooltip_text(_("Uses the default Steam prefix instead of the Faugus prefix"))
+
         self.checkbox_categories = Gtk.CheckButton(label=_("Categories"))
         self.checkbox_categories.set_tooltip_text(_("Displays a button to manage game categories"))
 
@@ -6305,8 +6446,9 @@ class Settings(Gtk.Dialog):
         grid_miscellaneous.attach(self.checkbox_minimized_startup, 0, 7, 1, 1)
         grid_miscellaneous.attach(self.checkbox_mono_icon, 0, 8, 1, 1)
         grid_miscellaneous.attach(self.checkbox_auto_create_shortcuts, 0, 9, 1, 1)
-        grid_miscellaneous.attach(self.checkbox_wayland_driver, 0, 10, 1, 1)
-        grid_miscellaneous.attach(self.checkbox_wow64, 0, 11, 1, 1)
+        grid_miscellaneous.attach(self.checkbox_steam_prefix, 0, 10, 1, 1)
+        grid_miscellaneous.attach(self.checkbox_wayland_driver, 0, 11, 1, 1)
+        grid_miscellaneous.attach(self.checkbox_wow64, 0, 12, 1, 1)
 
         grid_gpu.attach(self.label_gpu, 0, 0, 1, 1)
         grid_gpu.attach(self.combobox_gpu, 0, 1, 1, 1)
@@ -7249,6 +7391,9 @@ class Game:
         runtime="",
         last_played="",
         discord_rpc="",
+        aurelia="",
+        steam_library="",
+        steam_platform="",
     ):
         self.gameid = gameid
         self.title = title
@@ -7285,6 +7430,9 @@ class Game:
         self.steam_user = steam_user
         self.disable_umu = disable_umu
         self.last_played = last_played
+        self.aurelia = aurelia
+        self.steam_library = steam_library
+        self.steam_platform = steam_platform
 
 
 class InterfaceSoundsDialog(Gtk.Dialog):
@@ -7509,7 +7657,7 @@ class DuplicateDialog(Gtk.Dialog):
 
 
 class DeleteDialog(Gtk.Dialog):
-    def __init__(self, parent, title, prefix, runner):
+    def __init__(self, parent, title, prefix, runner, installed=False):
         super().__init__(title=_("Delete %s") % title, transient_for=parent)
         apply_titlebar_preference(self)
         hide_dialog_action_area(self)
@@ -7546,6 +7694,9 @@ class DeleteDialog(Gtk.Dialog):
         self.checkbox_remove_prefix = Gtk.CheckButton(label=_("Also remove the prefix:"))
         self.checkbox_remove_prefix.set_halign(Gtk.Align.CENTER)
 
+        self.checkbox_uninstall = Gtk.CheckButton(label=_("Also uninstall the game"))
+        self.checkbox_uninstall.set_halign(Gtk.Align.CENTER)
+
         content_area = self.get_content_area()
         content_area.set_halign(Gtk.Align.CENTER)
         content_area.set_valign(Gtk.Align.CENTER)
@@ -7565,7 +7716,9 @@ class DeleteDialog(Gtk.Dialog):
         box_top.set_margin_bottom(20)
 
         box_top.append(label)
-        if os.path.basename(prefix) != "default" and runner != "Linux-Native" and runner != "Steam":
+        if installed:
+            box_top.append(self.checkbox_uninstall)
+        if prefix and os.path.basename(prefix) != "default" and runner != "Linux-Native":
             box_top.append(self.checkbox_remove_prefix)
             box_top.append(prefix_label)
             if pfx_count > 0:
@@ -7577,6 +7730,443 @@ class DeleteDialog(Gtk.Dialog):
         content_area.append(build_bottom_button_box(button_no, button_yes))
 
         self.present()
+
+
+class SteamLoginDialog(Gtk.Dialog):
+    def __init__(self, parent, account_id="", message="", current_account=None):
+        super().__init__(title=_("Sign in to Steam"), transient_for=parent)
+        apply_titlebar_preference(self)
+        hide_dialog_action_area(self)
+        self.set_modal(True)
+        self.set_resizable(False)
+        self.closed_event = threading.Event()
+        self.process = None
+        self.qr_process = None
+        self.qr_started = 0
+        self.waiting_guard = False
+
+        box_top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box_top.set_margin_start(20)
+        box_top.set_margin_end(20)
+        box_top.set_margin_top(20)
+        box_top.set_margin_bottom(20)
+        box_top.set_valign(Gtk.Align.CENTER)
+
+        label_message = Gtk.Label(label=message)
+        label_message.set_wrap(True)
+        label_message.set_max_width_chars(1)
+        label_message.set_justify(Gtk.Justification.CENTER)
+        label_message.set_visible(bool(message))
+        box_top.append(label_message)
+
+        self.password_required = False
+        self.current_account = current_account
+        self.label_account = Gtk.Label(label=_("Account"))
+        self.label_account.set_halign(Gtk.Align.START)
+        self.combobox_account = IdComboBox()
+        self.combobox_account.set_hexpand(True)
+        self.button_remove_account = Gtk.Button()
+        self.button_remove_account.set_child(Gtk.Image.new_from_icon_name("user-trash-symbolic"))
+        self.button_remove_account.set_tooltip_text(_("Remove account"))
+        self.button_remove_account.connect("clicked", self.on_button_remove_account_clicked)
+        self.box_account = Gtk.Box(spacing=10)
+        self.box_account.append(self.combobox_account)
+        self.box_account.append(self.button_remove_account)
+        self.populate_accounts(account_id or (current_account or {}).get("account_id"))
+        self.combobox_account.connect("changed", lambda combobox: self.update_account_fields())
+        box_top.append(self.label_account)
+        box_top.append(self.box_account)
+
+        self.label_username = Gtk.Label(label=_("Username"))
+        self.label_username.set_halign(Gtk.Align.START)
+        self.entry_username = Gtk.Entry()
+
+        self.label_password = Gtk.Label(label=_("Password"))
+        self.label_password.set_halign(Gtk.Align.START)
+        self.entry_password = Gtk.PasswordEntry()
+        self.entry_password.set_show_peek_icon(True)
+
+        self.label_guard = Gtk.Label()
+        self.label_guard.set_halign(Gtk.Align.START)
+        self.entry_guard = Gtk.Entry()
+        self.label_guard.set_visible(False)
+        self.entry_guard.set_visible(False)
+
+        for widget in (self.label_username, self.entry_username, self.label_password, self.entry_password,
+                       self.label_guard, self.entry_guard):
+            box_top.append(widget)
+
+        for entry in (self.entry_username, self.entry_password, self.entry_guard):
+            entry.connect("activate", self.on_button_login_clicked)
+
+        self.box_qr = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.box_qr.set_margin_start(20)
+        self.box_qr.set_margin_end(20)
+        self.box_qr.set_margin_top(20)
+        self.box_qr.set_margin_bottom(20)
+        self.box_qr.set_valign(Gtk.Align.CENTER)
+        self.picture_qr = Gtk.Image()
+        self.picture_qr.set_pixel_size(200)
+        self.spinner_qr = Gtk.Spinner()
+        self.spinner_qr.set_size_request(32, 32)
+        self.spinner_qr.set_halign(Gtk.Align.CENTER)
+        self.spinner_qr.set_valign(Gtk.Align.CENTER)
+        self.stack_qr = Gtk.Stack()
+        self.stack_qr.set_size_request(200, 200)
+        self.stack_qr.set_halign(Gtk.Align.CENTER)
+        self.stack_qr.add_named(self.spinner_qr, "loading")
+        self.stack_qr.add_named(self.picture_qr, "qr")
+        self.box_qr.append(self.stack_qr)
+
+        self.box_columns = box_columns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        box_columns.set_homogeneous(True)
+        box_columns.set_size_request(320, -1)
+        box_columns.append(box_top)
+        box_columns.append(self.box_qr)
+
+        frame = Gtk.Frame()
+        frame.set_margin_start(10)
+        frame.set_margin_end(10)
+        frame.set_margin_top(10)
+        frame.set_margin_bottom(10)
+        self.label_status = Gtk.Label()
+        self.label_status.set_wrap(True)
+        self.label_status.set_max_width_chars(1)
+        self.label_status.set_justify(Gtk.Justification.CENTER)
+        self.label_status.set_margin_start(20)
+        self.label_status.set_margin_end(20)
+        self.label_status.set_margin_bottom(20)
+        self.label_status.set_visible(False)
+
+        box_frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box_frame.append(box_columns)
+        box_frame.append(self.label_status)
+        frame.set_child(box_frame)
+
+        button_cancel = Gtk.Button(label=_("Cancel"))
+        button_cancel.connect("clicked", lambda button: self.response(Gtk.ResponseType.CANCEL))
+        self.button_login = Gtk.Button(label=_("Sign in"))
+        self.button_login.connect("clicked", self.on_button_login_clicked)
+
+        content_area = self.get_content_area()
+        content_area.append(frame)
+        content_area.append(build_bottom_button_box(button_cancel, self.button_login))
+
+        try:
+            import qrcode
+            self.qr = qrcode
+        except ImportError:
+            self.qr = None
+
+        self.connect("response", self.on_response)
+        self.update_account_fields()
+        self.present()
+
+    def populate_accounts(self, account_id=None):
+        accounts = list(reversed(load_steam_accounts()))
+        self.accounts = {a["account_name"]: a for a in accounts}
+        self.combobox_account.remove_all()
+        for account in accounts:
+            self.combobox_account.append(account["account_name"], account["account_name"])
+        self.combobox_account.append("", _("Other account"))
+        if account_id:
+            preferred = next((a["account_name"] for a in accounts if a.get("account_id") == account_id), "")
+        else:
+            preferred = accounts[0]["account_name"] if accounts else ""
+        self.combobox_account.set_active_id(preferred)
+        self.label_account.set_visible(bool(accounts))
+        self.box_account.set_visible(bool(accounts))
+
+    def on_button_remove_account_clicked(self, button):
+        account = self.accounts.get(self.combobox_account.get_active_id())
+        if not account:
+            return
+        current = self.selected_is_current()
+
+        def remove():
+            if current:
+                logout_aurelia_session(account["account_id"])
+            forget_steam_account(account["account_name"])
+
+        def removed():
+            if current:
+                self.current_account = None
+                self.set_busy(False)
+                self.show_status("")
+            self.populate_accounts()
+            self.update_account_fields()
+
+        def on_confirmed(confirmed):
+            if not confirmed:
+                return
+            if not current:
+                remove()
+                removed()
+                return
+            self.stop_qr()
+            self.set_busy(True, _("Signing out..."))
+            closed_event = self.closed_event
+
+            def worker():
+                remove()
+                idle_add_while_open(closed_event, removed)
+
+            run_in_background(worker)
+
+        show_message_dialog(_("Remove %s?") % account["account_name"], parent=self,
+                            confirm_label=_("Yes"), cancel_label=_("No"), callback=on_confirmed)
+
+    def refresh_qr(self):
+        wanted = self.qr is not None and not self.selected_is_current() and self.saved_session_account() is None
+        self.box_qr.set_visible(wanted)
+        if not wanted:
+            self.stop_qr()
+        elif not self.qr_process:
+            self.start_qr()
+
+    def start_qr(self):
+        self.stop_qr()
+        self.show_qr(None)
+        self.qr_started = GLib.get_monotonic_time()
+        self.qr_process = subprocess.Popen([AURELIA, "--json", "login", "--qr"],
+                                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                           text=True, env={**os.environ, "AURELIA_NO_DAEMON": "1"})
+        run_in_background(self.read_qr_events, self.qr_process, self.closed_event)
+
+    def show_qr(self, texture):
+        self.picture_qr.set_from_paintable(texture)
+        self.spinner_qr.set_spinning(texture is None)
+        self.stack_qr.set_visible_child_name("loading" if texture is None else "qr")
+
+    def stop_qr(self):
+        process, self.qr_process = self.qr_process, None
+        if process and process.poll() is None:
+            process.kill()
+
+    def qr_texture(self, url):
+        code = self.qr.QRCode(border=2)
+        code.add_data(url)
+        code.make(fit=True)
+        matrix = code.get_matrix()
+        scale = max(1, 200 // len(matrix))
+        size = len(matrix) * scale
+        pixels = bytearray()
+        for row in matrix:
+            line = b"".join((b"\x00\x00\x00" if cell else b"\xff\xff\xff") * scale for cell in row)
+            pixels += line * scale
+        return Gdk.MemoryTexture.new(size, size, Gdk.MemoryFormat.R8G8B8, GLib.Bytes.new(bytes(pixels)), size * 3)
+
+    def read_qr_events(self, process, closed_event):
+        for line in process.stderr:
+            try:
+                idle_add_while_open(closed_event, self.on_qr_event, process, json.loads(line))
+            except ValueError:
+                continue
+        output = process.stdout.read()
+        process.wait()
+        result = {}
+        for line in output.splitlines():
+            try:
+                result.update(json.loads(line))
+            except ValueError:
+                continue
+        idle_add_while_open(closed_event, self.on_qr_finished, process, result)
+
+    def on_qr_event(self, process, event):
+        if process is not self.qr_process:
+            return False
+        if event.get("event") == "qr_challenge" and event.get("url"):
+            self.show_qr(self.qr_texture(event["url"]))
+        elif event.get("event") == "qr_scanned":
+            self.set_busy(True, _("Approve this sign-in in your Steam Mobile app."))
+        return False
+
+    def on_qr_finished(self, process, result):
+        if process is not self.qr_process:
+            return False
+        self.qr_process = None
+        if result.get("ok") or result.get("logged_in"):
+            self.set_busy(True, _("Signing in..."))
+            self.finish_after(reconnect_aurelia_account)
+            return False
+        self.set_busy(False)
+        if GLib.get_monotonic_time() - self.qr_started > 30_000_000:
+            self.refresh_qr()
+        else:
+            self.box_qr.set_visible(False)
+            self.show_status(self.error_text(result.get("error")) or _("QR sign-in is unavailable"))
+        return False
+
+    def saved_session_account(self):
+        account = self.accounts.get(self.combobox_account.get_active_id())
+        if account and not self.password_required and has_stored_session(account.get("account_id")):
+            return account
+        return None
+
+    def selected_is_current(self):
+        account = self.accounts.get(self.combobox_account.get_active_id())
+        return bool(account and self.current_account and account.get("account_id") == self.current_account["account_id"])
+
+    def update_account_fields(self):
+        known = bool(self.combobox_account.get_active_id())
+        current = self.selected_is_current()
+        saved = current or self.saved_session_account() is not None
+        self.button_login.set_label(_("Sign out") if current else _("Sign in"))
+        self.button_remove_account.set_visible(known)
+        self.label_username.set_visible(not known)
+        self.entry_username.set_visible(not known)
+        self.label_password.set_visible(not saved)
+        self.entry_password.set_visible(not saved)
+        if not saved:
+            (self.entry_password if known else self.entry_username).grab_focus()
+        self.refresh_qr()
+
+    def set_busy(self, busy, text=""):
+        self.box_columns.set_sensitive(not busy)
+        self.button_login.set_sensitive(not busy)
+        if busy:
+            self.show_status(text)
+
+    def error_text(self, error):
+        parts = []
+        for part in str(error or "").split(": "):
+            if part and part not in parts:
+                parts.append(part)
+        return ": ".join(parts)
+
+    def show_status(self, text):
+        self.label_status.set_text(text)
+        self.label_status.set_visible(bool(text))
+
+    def on_button_login_clicked(self, *args):
+        if self.waiting_guard:
+            code = self.entry_guard.get_text().strip()
+            if not code:
+                return
+            self.waiting_guard = False
+            self.set_busy(True, _("Signing in..."))
+            self.process.stdin.write(code + "\n")
+            self.process.stdin.flush()
+            return
+
+        if self.selected_is_current():
+            self.stop_qr()
+            self.set_busy(True, _("Signing out..."))
+            self.finish_after(logout_aurelia_session, self.current_account["account_id"])
+            return
+
+        saved = self.saved_session_account()
+        if saved:
+            self.stop_qr()
+            self.set_busy(True, _("Switching user..."))
+            closed_event = self.closed_event
+
+            def worker():
+                switched = switch_aurelia_session(saved["account_id"])
+                idle_add_while_open(closed_event, self.on_session_switched, switched)
+
+            run_in_background(worker)
+            return
+
+        username = self.combobox_account.get_active_id() or self.entry_username.get_text().strip()
+        password = self.entry_password.get_text()
+        if not username or not password:
+            return
+
+        self.stop_qr()
+        self.set_busy(True)
+        env = {**os.environ, "AURELIA_PASSWORD": password, "AURELIA_NO_DAEMON": "1"}
+        self.process = subprocess.Popen([AURELIA, "--json", "login", "-u", username],
+                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                        text=True, env=env)
+        run_in_background(self.read_events, self.process, self.closed_event)
+
+    def on_session_switched(self, switched):
+        if switched:
+            self.response(Gtk.ResponseType.OK)
+            return False
+        self.password_required = True
+        self.set_busy(False)
+        self.update_account_fields()
+        self.show_status(_("The saved session has expired. Enter your password."))
+        return False
+
+    def read_events(self, process, closed_event):
+        for line in process.stderr:
+            try:
+                idle_add_while_open(closed_event, self.on_event, json.loads(line))
+            except ValueError:
+                continue
+        output = process.stdout.read()
+        process.wait()
+        result = {}
+        for line in output.splitlines():
+            try:
+                result.update(json.loads(line))
+            except ValueError:
+                continue
+        idle_add_while_open(closed_event, self.on_finished, process, result)
+
+    def on_event(self, event):
+        kind = event.get("event")
+        if kind == "confirmation_methods" and "device_confirmation" in event.get("methods", []):
+            self.show_status(_("Approve this sign-in in your Steam Mobile app."))
+        elif kind == "guard_required" and event.get("type") in ("email", "device"):
+            if event["type"] == "email":
+                self.label_guard.set_text(_("Steam Guard code sent to your email"))
+            else:
+                self.label_guard.set_text(_("Steam Guard code from your Steam Mobile app"))
+            self.label_guard.set_visible(True)
+            self.entry_guard.set_visible(True)
+            self.waiting_guard = True
+            self.set_busy(False)
+            self.combobox_account.set_sensitive(False)
+            self.entry_username.set_sensitive(False)
+            self.entry_password.set_sensitive(False)
+            self.show_status("")
+            self.entry_guard.grab_focus()
+        elif kind == "guard_required" and event.get("type") == "device_confirmation":
+            self.show_status(_("Approve this sign-in in your Steam Mobile app, then sign in again."))
+        elif event.get("error"):
+            self.show_status(self.error_text(event["error"]))
+        return False
+
+    def on_finished(self, process, result):
+        if process is not self.process:
+            return False
+        self.process = None
+        self.waiting_guard = False
+        if result.get("logged_in"):
+            self.set_busy(True, _("Signing in..."))
+            self.finish_after(reconnect_aurelia_account)
+            return False
+        self.label_guard.set_visible(False)
+        self.entry_guard.set_visible(False)
+        self.entry_guard.set_text("")
+        self.set_busy(False)
+        self.refresh_qr()
+        message = result.get("error") or result.get("message")
+        if message:
+            self.show_status(self.error_text(message))
+        elif not self.label_status.get_visible() or self.label_status.get_text() == _("Signing in..."):
+            self.show_status(_("Sign-in failed"))
+        return False
+
+    def finish_after(self, task, *args):
+        closed_event = self.closed_event
+
+        def worker():
+            task(*args)
+            idle_add_while_open(closed_event, self.response, Gtk.ResponseType.OK)
+
+        run_in_background(worker)
+
+    def on_response(self, dialog, response):
+        self.closed_event.set()
+        self.stop_qr()
+        if self.process and self.process.poll() is None:
+            self.process.kill()
+        self.process = None
 
 
 class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAppMixin, LosslessMixin):
@@ -7653,6 +8243,12 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         self.grid_prefix = build_grid(margin_bottom=False)
 
+        self.grid_steam_library = build_grid(margin_bottom=False)
+        self.grid_steam_library.set_visible(False)
+
+        self.grid_steam_platform = build_grid(margin_bottom=False)
+        self.grid_steam_platform.set_visible(False)
+
         self.grid_runner = build_grid(margin_bottom=False)
 
         self.grid_shortcut = build_grid(column_homogeneous=True)
@@ -7712,16 +8308,30 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             return combobox
 
         steam_users = read_steam_users()
-        self.steam_users = steam_users
-        self.combobox_steam_user = build_steam_user_combobox(steam_users)
-        self.combobox_steam_user.set_sensitive(bool(steam_users))
-        if not steam_users:
-            self.combobox_steam_user.set_tooltip_text(_("No Steam users found"))
-        self.combobox_steam_user.connect("changed", self.on_combobox_steam_user_changed)
+
+        self.aurelia_account = None
+        self.edit_steam_user = None
+        self.entry_steam_user = Gtk.Entry()
+        self.entry_steam_user.set_sensitive(False)
+        self.entry_steam_user.set_hexpand(True)
+        self.entry_steam_user.set_text(_("Loading..."))
+        self.button_steam_login = Gtk.Button(label=_("Sign in"))
+        self.button_steam_login.set_size_request(120, -1)
+        self.button_steam_login.connect("clicked", self.on_button_steam_login_clicked)
+        self.aurelia_account_requested = False
 
         self.label_steam_title = Gtk.Label(label=_("Title"))
         self.label_steam_title.set_halign(Gtk.Align.START)
-        self.combobox_steam_title = None
+        self.entry_steam_title = Gtk.Entry()
+        self.entry_steam_title.connect("changed", self.on_entry_steam_title_changed)
+        self.popover_steam_title = create_suggestion_popover(self.entry_steam_title, self, self.on_steam_title_picked)
+        steam_title_click = Gtk.GestureClick()
+        steam_title_click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        steam_title_click.connect("pressed", lambda *args: self.show_steam_title_suggestions())
+        self.entry_steam_title.add_controller(steam_title_click)
+        self.steam_appid = None
+        self.steam_games = []
+        self.steam_games_user = None
 
         self.steam_title_filter_keywords = [
             "Proton",
@@ -7729,8 +8339,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             "Steamworks Common Redistributables",
         ]
 
-        initial_steam_user = self.combobox_steam_user.get_active_id() if steam_users else 'all'
-        self.populate_steam_title_combobox(initial_steam_user)
 
         self.label_title = Gtk.Label(label=_("Title"))
         self.label_title.set_halign(Gtk.Align.START)
@@ -7800,8 +8408,29 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.combobox_runtime = IdComboBox()
         self.combobox_runtime.set_visible(False)
 
+        self.label_steam_library = Gtk.Label(label=_("Library"))
+        self.label_steam_library.set_halign(Gtk.Align.START)
+        self.combobox_steam_library = IdComboBox()
+        for library in read_library_folders():
+            try:
+                free = GLib.format_size(shutil.disk_usage(library).free)
+            except OSError:
+                continue
+            self.combobox_steam_library.append(str(library), f"{library} ({_('%s free') % free})", short_text=str(library))
+        self.combobox_steam_library.set_active(0)
+
+        self.label_steam_platform = Gtk.Label(label=_("Platform"))
+        self.label_steam_platform.set_halign(Gtk.Align.START)
+        self.combobox_steam_platform = IdComboBox()
+        self.set_steam_platforms(["windows"], "windows")
+        self.combobox_steam_platform.connect("changed", lambda *_args: self.update_steam_login_state())
+
         self.label_prefix = Gtk.Label(label=_("Prefix"))
         self.label_prefix.set_halign(Gtk.Align.START)
+        self.checkbox_steam_prefix = Gtk.CheckButton(label=_("Steam Prefix"))
+        self.checkbox_steam_prefix.set_tooltip_text(_("Uses the default Steam prefix instead of the Faugus prefix"))
+        self.checkbox_steam_prefix.connect("toggled", self.on_checkbox_steam_prefix_toggled)
+        self.checkbox_steam_prefix.set_visible(False)
         self.entry_prefix = Gtk.Entry()
         self.entry_prefix.connect("changed", on_entry_changed)
         self.entry_prefix.set_tooltip_text(_("Path to the prefix"))
@@ -8060,12 +8689,12 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.combobox_launcher.set_valign(Gtk.Align.CENTER)
 
         self.grid_steam_user.attach(self.label_steam_user, 0, 0, 4, 1)
-        self.grid_steam_user.attach(self.combobox_steam_user, 0, 1, 4, 1)
-        self.combobox_steam_user.set_hexpand(True)
+        self.grid_steam_user.attach(self.entry_steam_user, 0, 1, 3, 1)
+        self.grid_steam_user.attach(self.button_steam_login, 3, 1, 1, 1)
 
         self.grid_steam_title.attach(self.label_steam_title, 0, 0, 4, 1)
-        self.grid_steam_title.attach(self.combobox_steam_title, 0, 1, 4, 1)
-        self.combobox_steam_title.set_hexpand(True)
+        self.grid_steam_title.attach(self.entry_steam_title, 0, 1, 4, 1)
+        self.entry_steam_title.set_hexpand(True)
 
         self.grid_title.attach(self.label_title, 0, 0, 4, 1)
         self.grid_title.attach(self.entry_title, 0, 1, 4, 1)
@@ -8081,9 +8710,18 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.combobox_runtime.set_hexpand(True)
 
         self.grid_prefix.attach(self.label_prefix, 0, 0, 1, 1)
+        self.grid_prefix.attach(self.checkbox_steam_prefix, 0, 0, 1, 1)
         self.grid_prefix.attach(self.entry_prefix, 0, 1, 3, 1)
         self.entry_prefix.set_hexpand(True)
         self.grid_prefix.attach(self.button_search_prefix, 3, 1, 1, 1)
+
+        self.grid_steam_library.attach(self.label_steam_library, 0, 0, 1, 1)
+        self.grid_steam_library.attach(self.combobox_steam_library, 0, 1, 1, 1)
+        self.combobox_steam_library.set_hexpand(True)
+
+        self.grid_steam_platform.attach(self.label_steam_platform, 0, 0, 1, 1)
+        self.grid_steam_platform.attach(self.combobox_steam_platform, 0, 1, 1, 1)
+        self.combobox_steam_platform.set_hexpand(True)
 
         self.grid_runner.attach(self.checkbox_custom_runner, 0, 0, 1, 1)
         self.grid_runner.attach(self.combobox_runner, 0, 1, 1, 1)
@@ -8107,7 +8745,9 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         page1.append(self.grid_title)
         page1.append(self.grid_path)
         page1.append(self.grid_runtime)
+        page1.append(self.grid_steam_library)
         page1.append(self.grid_prefix)
+        page1.append(self.grid_steam_platform)
         page1.append(self.grid_runner)
         page1.append(self.label_shortcut)
         page1.append(self.grid_shortcut)
@@ -8194,6 +8834,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
+        self.checkbox_steam_prefix.set_active(self.default_steam_prefix)
 
         disable_mangohud_gamemode_if_missing(self)
 
@@ -8219,15 +8860,57 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         self.present()
 
-    def on_combobox_steam_changed(self, combobox):
-        self.combobox_steam_title.remove_css_class("combobox")
-
-        title = self.combobox_steam_title.get_active_text()
-        steamid = self.combobox_steam_title.get_active_id()
-
-        if not title or not steamid:
+    def load_steam_games(self, steam_user):
+        self.steam_games_user = steam_user
+        self.steam_games = []
+        if not steam_user:
             return
+        closed_event = self.closed_event
 
+        def worker():
+            library = read_aurelia_library(steam_user)
+            idle_add_while_open(closed_event, self.set_steam_games, steam_user, library)
+
+        run_in_background(worker)
+
+    def filter_steam_games(self, games):
+        return [(appid, name) for appid, name in games
+                if not any(keyword.lower() in name.lower() for keyword in self.steam_title_filter_keywords)]
+
+    def set_steam_games(self, steam_user, library):
+        if steam_user != self.steam_games_user:
+            return
+        self.steam_games = sorted(self.filter_steam_games(library), key=lambda game: game[1].lower())
+        if self.popover_steam_title.get_visible():
+            self.show_steam_title_suggestions()
+
+    def show_steam_title_suggestions(self):
+        if not self.entry_steam_title.get_sensitive():
+            return
+        text = self.entry_steam_title.get_text().strip().lower()
+        self.popover_steam_title.populate(
+            [{"name": name, "id": appid} for appid, name in self.steam_games if text in name.lower()])
+
+    def set_steam_title_silently(self, title, appid):
+        self._suggestion_programmatic = True
+        self.entry_steam_title.set_text(title)
+        self._suggestion_programmatic = False
+        self.steam_appid = appid
+
+    def on_entry_steam_title_changed(self, entry):
+        entry.remove_css_class("entry")
+        if self._suggestion_programmatic:
+            return
+        self.steam_appid = None
+        self.show_steam_title_suggestions()
+
+    def on_steam_title_picked(self, item):
+        self.popover_steam_title.popdown()
+        self.entry_steam_title.grab_focus_without_selecting()
+        self.select_steam_game(item["id"], item["name"])
+
+    def select_steam_game(self, steamid, title):
+        self.set_steam_title_silently(title, steamid)
         self.set_title_silently(title)
         self._steamgriddb_suggestion_id = None
         self._steamgriddb_steam_appid = steamid
@@ -8235,6 +8918,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.popover_suggestion.popdown()
 
         self.entry_path.set_text(steamid)
+        self.update_steam_library(steamid)
+        self.update_steam_platform(steamid)
 
         icon_path = get_steam_icon_path(steamid)
         if not icon_path:
@@ -8244,6 +8929,45 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         shutil.copyfile(icon_path, os.path.expanduser(self.icon_temp))
         self.refresh_icon_preview()
+
+    def update_steam_library(self, appid, saved=""):
+        installed = get_steam_app_library(appid) if appid else None
+        if installed:
+            self.combobox_steam_library.set_active_id(str(installed))
+            self.combobox_steam_library.set_tooltip_text(_("Already installed in this library"))
+        else:
+            if not saved or not self.combobox_steam_library.set_active_id(saved):
+                self.combobox_steam_library.set_active(0)
+            self.combobox_steam_library.set_tooltip_text(None)
+        self.combobox_steam_library.set_sensitive(installed is None)
+
+    def update_steam_platform(self, appid, saved=""):
+        self.set_steam_platforms([saved or "windows"], saved or "windows")
+        if not appid:
+            return
+        closed_event = self.closed_event
+
+        def worker():
+            platforms = read_steam_platforms(appid)
+            if platforms:
+                idle_add_while_open(closed_event, self.on_steam_platforms_loaded, appid, platforms, saved)
+
+        run_in_background(worker)
+
+    def on_steam_platforms_loaded(self, appid, platforms, saved):
+        if self.entry_path.get_text() != appid:
+            return
+        self.set_steam_platforms(platforms, saved or self.combobox_steam_platform.get_active_id())
+
+    def set_steam_platforms(self, platforms, selected):
+        names = {"windows": _("Windows"), "linux": _("Linux")}
+        self.combobox_steam_platform.remove_all()
+        for platform in platforms:
+            self.combobox_steam_platform.append(platform, names[platform])
+        if not self.combobox_steam_platform.set_active_id(selected):
+            self.combobox_steam_platform.set_active(0)
+        self.grid_steam_platform.set_visible(self.combobox_launcher.get_active_id() == "steam" and len(platforms) > 1)
+        self.combobox_steam_platform.emit("changed")
 
     def populate_combobox_settings(self, show_addapp):
         active_id = self.combobox_settings.get_active_id()
@@ -8757,6 +9481,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
+        self.checkbox_steam_prefix.set_active(self.default_steam_prefix)
         self.button_shortcut_icon.set_child(self.set_image_shortcut_icon())
         if os.path.isfile(self.cover_path_temp):
             os.remove(self.cover_path_temp)
@@ -8765,14 +9490,20 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.update_image_cover()
         self.update_banner_preview(self.banner_path_temp)
 
-        self.combobox_steam_title.set_active(0)
+        self.set_steam_title_silently("", None)
+        self.update_steam_library("")
+        self.update_steam_platform("")
 
-        for w in (self.combobox_steam_title, self.entry_title,
+        for w in (self.entry_steam_title, self.entry_title,
                   self.entry_prefix, self.entry_path):
             w.remove_css_class("entry")
 
     def on_combobox_changed(self, combobox, skip_cleanup=False):
         active_id = combobox.get_active_id()
+
+        if active_id == "steam" and not self.aurelia_account_requested:
+            self.aurelia_account_requested = True
+            self.refresh_aurelia_account()
 
         if not skip_cleanup:
             self.cleanup_fields()
@@ -8786,6 +9517,11 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.grid_runner.set_visible(False)
         self.grid_runtime.set_visible(False)
         self.grid_prefix.set_visible(False)
+        self.label_prefix.set_visible(active_id != "steam")
+        self.checkbox_steam_prefix.set_visible(active_id == "steam")
+        self.update_prefix_sensitivity()
+        self.grid_steam_library.set_visible(False)
+        self.grid_steam_platform.set_visible(False)
         self.button_winetricks.set_visible(False)
         self.button_winecfg.set_visible(False)
         self.button_run.set_visible(False)
@@ -8825,9 +9561,14 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.grid_steam_user.set_visible(True)
             self.checkbox_shortcut_steam.set_visible(False)
             self.combobox_steam_shortcut_user.set_visible(False)
-            self.grid_page2.set_visible(False)
-            self.tab_button_widgets[self.tab_names.index("page2")].set_visible(False)
-            self.tab_switcher.set_visible(False)
+            self.grid_runner.set_visible(True)
+            self.grid_prefix.set_visible(True)
+            self.grid_steam_library.set_visible(True)
+            self.grid_steam_platform.set_visible(len(self.combobox_steam_platform.get_ids()) > 1)
+            self.button_winetricks.set_visible(True)
+            self.button_winecfg.set_visible(True)
+            self.button_run.set_visible(True)
+            self.checkbox_sdl.set_visible(True)
 
         else:
             self.grid_runner.set_visible(True)
@@ -8856,6 +9597,47 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         if (self.interface_mode in ("Covers", "Carrousel") or self.steamgriddb_enabled) and self.entry_title.get_text():
             self.get_artwork()
 
+        self.update_steam_login_state()
+
+    def refresh_aurelia_account(self):
+        closed_event = self.closed_event
+
+        def worker():
+            idle_add_while_open(closed_event, self.set_aurelia_account, read_aurelia_account())
+
+        run_in_background(worker)
+
+    def set_aurelia_account(self, account):
+        previous = self.aurelia_account
+        self.aurelia_account = account
+        if self.edit_steam_user is None:
+            self.entry_steam_user.set_text(account["account_name"] if account else _("Not logged in"))
+        if (previous or {}).get("account_id") != (account or {}).get("account_id"):
+            self.load_steam_games(account["account_id"] if account else None)
+        self.update_steam_login_state()
+
+    def update_steam_login_state(self):
+        account_id = (self.aurelia_account or {}).get("account_id")
+        self.button_steam_login.set_label(_("Switch User") if account_id else _("Sign in"))
+        unlocked = bool(account_id) or self.edit_steam_user is not None or self.combobox_launcher.get_active_id() != "steam"
+        for widget in (self.grid_steam_title, self.grid_steam_library, self.grid_steam_platform, self.grid_prefix,
+                       self.grid_runner, self.label_shortcut, self.grid_shortcut, self.button_cover, self.button_cover2,
+                       self.button_ok, self.tab_button_widgets[self.tab_names.index("page2")]):
+            widget.set_sensitive(unlocked)
+        if self.combobox_launcher.get_active_id() == "steam":
+            proton = self.combobox_steam_platform.get_active_id() != "linux"
+            for widget in (self.grid_prefix, self.grid_runner, self.button_winetricks, self.button_winecfg,
+                           self.button_run, self.checkbox_sdl):
+                widget.set_visible(proton)
+
+    def on_button_steam_login_clicked(self, button):
+        def on_response(dialog, response):
+            destroy_and_release(dialog)
+            self.refresh_aurelia_account()
+
+        dialog = SteamLoginDialog(self, current_account=self.aurelia_account)
+        dialog.connect("response", on_response)
+
     def populate_combobox_with_launchers(self):
         self.combobox_launcher.append("windows", _("Windows Game"))
         self.combobox_launcher.append("linux", _("Linux Game"))
@@ -8879,6 +9661,25 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
     def populate_combobox_with_runners(self):
         populate_combobox_with_runners(self.combobox_runner)
 
+    def on_checkbox_steam_prefix_toggled(self, checkbox):
+        if not checkbox.get_active() and not self.entry_prefix.get_text():
+            self.update_prefix_entry(self.entry_title)
+        self.update_prefix_sensitivity()
+
+    def update_prefix_sensitivity(self):
+        custom = not self.uses_steam_prefix()
+        self.entry_prefix.set_sensitive(custom)
+        self.button_search_prefix.set_sensitive(custom)
+
+    def uses_steam_prefix(self):
+        return self.combobox_launcher.get_active_id() == "steam" and self.checkbox_steam_prefix.get_active()
+
+    def selected_prefix(self):
+        if not self.uses_steam_prefix():
+            return expand_path(self.entry_prefix.get_text())
+        prefix_dir = get_steam_app_paths(self.steam_appid)[1] if self.steam_appid else None
+        return str(prefix_dir) if prefix_dir else ""
+
     def on_checkbox_custom_runner_toggled(self, checkbox):
         custom = checkbox.get_active()
         self.combobox_runner.set_sensitive(custom)
@@ -8898,6 +9699,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.default_sdl_enabled = cfg.config.get('sdl-enabled') == 'True'
         self.default_no_sleep = cfg.config.get('no-sleep-enabled') == 'True'
         self.default_discord_rpc = cfg.config.get('discord-rpc-enabled') == 'True'
+        self.default_steam_prefix = cfg.config.get('steam-prefix') == 'True'
 
     def record_created_prefix(self, prefix):
         if prefix and os.path.isdir(prefix) and prefix not in self.created_prefixes:
@@ -8920,7 +9722,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             if response == Gtk.ResponseType.ACCEPT:
                 file_run = dialog_fc.get_file().get_path()
                 title = self.entry_title.get_text()
-                prefix = expand_path(self.entry_prefix.get_text())
+                prefix = self.selected_prefix()
                 title_formatted = format_title(title)
                 runner = self.combobox_runner.get_active_id()
                 game_directory = os.path.dirname(file_run)
@@ -8971,7 +9773,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             if response == Gtk.ResponseType.ACCEPT:
                 file_run = dialog_fc.get_file().get_path()
                 title = self.entry_title.get_text()
-                prefix = expand_path(self.entry_prefix.get_text())
+                prefix = self.selected_prefix()
                 title_formatted = format_title(title)
                 runner = self.combobox_runner.get_active_id()
                 game_directory = os.path.dirname(file_run)
@@ -9062,38 +9864,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             has_shortcut = self.parent_window.check_steam_shortcut(title, steam_user)
             self.checkbox_shortcut_steam.set_active(has_shortcut)
 
-    def populate_steam_title_combobox(self, steam_user):
-        new_combobox = IdComboBox()
-        new_combobox.append(None, "")
-        for appid, name in read_installed_games(steam_user):
-            lname = name.lower()
-            if any(keyword.lower() in lname for keyword in self.steam_title_filter_keywords):
-                continue
-            new_combobox.append(appid, name)
-        new_combobox.disable_first_item_selection()
-        new_combobox.set_hexpand(True)
-        new_combobox.set_sensitive(bool(self.steam_users))
-        new_combobox.connect("changed", self.on_combobox_steam_changed)
-
-        old_combobox = self.combobox_steam_title
-        if old_combobox is not None:
-            parent = old_combobox.get_parent()
-            if parent is not None:
-                parent.remove(old_combobox)
-                parent.attach(new_combobox, 0, 1, 4, 1)
-            old_combobox.release()
-
-        self.combobox_steam_title = new_combobox
-
-    def on_combobox_steam_user_changed(self, combobox):
-        steam_user = combobox.get_active_id()
-        self.cleanup_fields()
-        GLib.timeout_add(200, self._populate_steam_title_combobox_once, steam_user)
-
-    def _populate_steam_title_combobox_once(self, steam_user):
-        self.populate_steam_title_combobox(steam_user)
-        return False
-
     def on_button_shortcut_icon_clicked(self, widget):
         if not self.validate_fields(entry="path"):
             return
@@ -9134,7 +9904,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         play_ui_sound("confirm")
         title = self.entry_title.get_text()
-        prefix = expand_path(self.entry_prefix.get_text())
+        prefix = self.selected_prefix()
         title_formatted = format_title(title)
         runner = self.combobox_runner.get_active_id()
 
@@ -9171,7 +9941,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         play_ui_sound("confirm")
         title = self.entry_title.get_text()
-        prefix = expand_path(self.entry_prefix.get_text())
+        prefix = self.selected_prefix()
         title_formatted = format_title(title)
         runner = self.combobox_runner.get_active_id()
 
@@ -9250,16 +10020,19 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
     def validate_fields(self, entry):
         title = self.entry_title.get_text()
         prefix = self.entry_prefix.get_text()
+        if self.uses_steam_prefix():
+            prefix = self.selected_prefix() if entry == "prefix" else True
         path = self.entry_path.get_text()
 
-        self.combobox_steam_title.remove_css_class("combobox")
+        self.entry_steam_title.remove_css_class("entry")
         self.entry_title.remove_css_class("entry")
         self.entry_prefix.remove_css_class("entry")
         self.entry_path.remove_css_class("entry")
 
-        if self.grid_steam_title.get_visible() and not self.combobox_steam_title.get_active_text():
-            mark_invalid_widget(self.combobox_steam_title, "combobox")
+        if self.grid_steam_title.get_visible() and not self.steam_appid:
+            mark_invalid_widget(self.entry_steam_title)
             self.tab_button_widgets[self.tab_names.index("page1")].set_active(True)
+            return False
 
         required = {
             "prefix": [(self.entry_title, title), (self.entry_prefix, prefix)],

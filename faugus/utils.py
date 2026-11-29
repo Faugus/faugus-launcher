@@ -888,31 +888,6 @@ class IdComboBox(Gtk.DropDown):
         self._ellipsize = True
         self._max_width_chars = max_width_chars
 
-    def _on_list_factory_bind(self, factory, list_item):
-        self._on_factory_bind(factory, list_item)
-        label = list_item.get_child()
-        row_widget = label.get_parent()
-        is_first = list_item.get_position() == 0
-        list_item.set_selectable(not is_first)
-        list_item.set_activatable(not is_first)
-        label.set_visible(not is_first)
-        if row_widget:
-            if is_first:
-                row_widget.add_css_class("hidden-combo-row")
-            else:
-                row_widget.remove_css_class("hidden-combo-row")
-
-    def disable_first_item_selection(self):
-        add_css_once(
-            "hidden_combo_row",
-            "row.hidden-combo-row { min-height: 0px; padding: 0px; margin: 0px; border: none; }",
-        )
-        list_factory = Gtk.SignalListItemFactory()
-        list_factory.connect("setup", self._on_factory_setup)
-        list_factory.connect("bind", self._on_list_factory_bind)
-        self.set_list_factory(list_factory)
-        self._list_factory_bind_func = self._on_list_factory_bind
-
     def append(self, id_, text, short_text=None):
         self._ids.append(id_)
         if short_text:
@@ -2079,6 +2054,7 @@ GAME_FIELDS = [
     "playtime", "hidden", "no_sleep", "category", "icon",
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
+    "aurelia", "steam_library", "steam_platform",
 ]
 
 
@@ -2093,7 +2069,8 @@ def game_to_save_dict(game, hidden=None):
          "sdl_enabled": True if game.sdl_enabled else "",
          "discord_rpc": True if game.discord_rpc else "",
          "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
-         "disable_umu": True if game.disable_umu else ""}
+         "disable_umu": True if game.disable_umu else "",
+         "aurelia": game.aurelia or ""}
     if hidden is not None:
         d["hidden"] = hidden
     return d
@@ -3302,12 +3279,24 @@ class FaugusSplash(HiDpiMixin):
         status_box.set_margin_bottom(20)
 
         self.label = Gtk.Label()
+        self.label.set_justify(Gtk.Justification.CENTER)
+        self.label.set_wrap(True)
+        self.label.set_max_width_chars(30)
         status_box.append(self.label)
 
         self.progress_bar = Gtk.ProgressBar()
         self.progress_bar.set_size_request(240, -1)
         self.progress_bar.set_visible(False)
         status_box.append(self.progress_bar)
+
+        self.label_detail = Gtk.Label()
+        self.label_detail.set_visible(False)
+        status_box.append(self.label_detail)
+
+        self.button_stop = Gtk.Button(label=_("Stop"))
+        self.button_stop.set_visible(False)
+        self.button_stop.connect("clicked", self.on_button_stop_clicked)
+        status_box.append(self.button_stop)
 
         box.append(status_box)
 
@@ -3327,7 +3316,10 @@ class FaugusSplash(HiDpiMixin):
     def handle_command(self, line):
         name, _sep, value = line.partition(" ")
         if name == "LABEL":
-            self.label.set_text(value)
+            self.label.set_text(value.replace("\\n", "\n"))
+        elif name == "DETAIL":
+            self.label_detail.set_text(value)
+            self.label_detail.set_visible(bool(value))
         elif name == "FRACTION":
             self.stop_pulse()
             self.progress_bar.set_visible(True)
@@ -3339,7 +3331,15 @@ class FaugusSplash(HiDpiMixin):
         elif name == "HIDE":
             self.stop_pulse()
             self.progress_bar.set_visible(False)
+            self.label_detail.set_visible(False)
+            self.button_stop.set_visible(False)
+        elif name == "STOPPABLE":
+            self.button_stop.set_visible(True)
         return False
+
+    def on_button_stop_clicked(self, button):
+        button.set_sensitive(False)
+        print("STOP", flush=True)
 
     def pulse_progress(self):
         self.progress_bar.pulse()
@@ -3444,11 +3444,16 @@ class FaugusDonate(HiDpiMixin):
 
 
 class FaugusMessage:
-    def __init__(self, text1, text2=""):
+    def __init__(self, text1, text2="", confirm_label=None, cancel_label=None):
         apply_runner_theme(_load_config())
         load_frame_css()
         self.loop = GLib.MainLoop()
-        show_message_dialog(text1, text2, callback=lambda ok: self.loop.quit())
+        show_message_dialog(text1, text2, confirm_label=confirm_label, cancel_label=cancel_label, callback=self.on_response)
+
+    def on_response(self, confirmed):
+        if confirmed:
+            print("confirmed", flush=True)
+        self.loop.quit()
 
     def run(self):
         self.loop.run()
