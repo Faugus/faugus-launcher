@@ -1,12 +1,13 @@
 #!/usr/bin/python3
 
 import os
+import platform
 import requests
 import tarfile
 import shutil
 
 from faugus.proton_downloader import ProgressPrinter
-from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN
+from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, AURELIA
 from faugus.core import github_api_headers
 
 UMU_URL_TEMPLATE = "https://github.com/Faugus/umu-launcher/releases/download/{}/umu-run"
@@ -80,6 +81,60 @@ def update_umu():
         print("UMU-Launcher is up to date.", flush=True)
 
 
+AURELIA_URL_TEMPLATE = "https://github.com/Drackrath/Aurelia/releases/download/{}/aurelia_linux_{}"
+AURELIA_VERSION_API = "https://api.github.com/repos/Drackrath/Aurelia/releases/latest"
+AURELIA_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "aurelia-version.txt")
+
+
+def get_latest_aurelia_version():
+    try:
+        r = requests.get(AURELIA_VERSION_API, headers=github_api_headers(AURELIA_VERSION_API), timeout=5)
+        if r.status_code == 200:
+            return r.json()["tag_name"]
+    except Exception:
+        return None
+
+
+def get_installed_aurelia_version():
+    if os.path.exists(AURELIA_VERSION_FILE):
+        with open(AURELIA_VERSION_FILE) as f:
+            return f.read().strip()
+    return None
+
+
+def download_aurelia(version):
+    try:
+        os.makedirs(FAUGUS_LAUNCHER_SHARE_DIR, exist_ok=True)
+        arch = "arm64" if platform.machine() in ("aarch64", "arm64") else "x86_64"
+        url = AURELIA_URL_TEMPLATE.format(version, arch)
+
+        print("Updating Aurelia...", version, flush=True)
+        temp = AURELIA + ".part"
+        if not download_file(url, temp, 10):
+            return
+
+        os.chmod(temp, 0o755)
+        os.replace(temp, AURELIA)
+
+        with open(AURELIA_VERSION_FILE, "w") as f:
+            f.write(version)
+    except Exception:
+        return
+
+
+def update_aurelia():
+    latest = get_latest_aurelia_version()
+    current = get_installed_aurelia_version()
+
+    if latest is None:
+        return
+
+    if latest != current or not os.path.exists(AURELIA):
+        download_aurelia(latest)
+    else:
+        print("Aurelia is up to date.", flush=True)
+
+
 BE_URL = "https://github.com/Faugus/components/releases/download/{}/be.tar.gz"
 EAC_URL = "https://github.com/Faugus/components/releases/download/{}/eac.tar.gz"
 REPO_URL = "https://api.github.com/repos/Faugus/components/releases/latest"
@@ -145,6 +200,7 @@ def check_for_updates():
 
 def main():
     update_umu()
+    update_aurelia()
     check_for_updates()
 
 

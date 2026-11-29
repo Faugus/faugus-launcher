@@ -175,6 +175,8 @@ GAMES_JSON = PathManager.user_data('faugus-launcher/games.json')
 PRESETS_FILE = PathManager.user_data('faugus-launcher/presets.json')
 LATEST_GAMES = PathManager.user_state('faugus-launcher/latest-games.json')
 RECENT_RUN_FILES = PathManager.user_state('faugus-launcher/recent-run-files.json')
+STEAM_ACCOUNTS = PathManager.user_state('faugus-launcher/steam-accounts.json')
+STEAM_SESSIONS_DIR = PathManager.user_state('faugus-launcher/steam-sessions')
 CATEGORIES_FILE = PathManager.user_data('faugus-launcher/categories.json')
 CUSTOM_ORDER = PathManager.user_data('faugus-launcher/custom-order.json')
 FAUGUS_LAUNCHER_SHARE_DIR = PathManager.user_data('faugus-launcher')
@@ -185,6 +187,8 @@ FILECHOOSER_FOLDERS_FILE = PathManager.user_state('faugus-launcher/filechooser_f
 ICONS_DIR = PathManager.user_data('faugus-launcher/icons')
 PROTON_CACHYOS = PathManager.system_data('steam/compatibilitytools.d/proton-cachyos-slr/')
 UMU_RUN = PathManager.user_data('faugus-launcher/umu-run')
+AURELIA = PathManager.user_data('faugus-launcher/aurelia')
+os.environ.setdefault('AURELIA_DAEMON_IDLE_TIMEOUT', '1')
 COMPATIBILITY_DIR = Path(PathManager.get_compatibilitytools())
 COMPATIBILITY_DIRS = [Path(p) for p in PathManager.get_compatibilitytools_dirs()]
 
