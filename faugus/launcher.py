@@ -7931,7 +7931,7 @@ class SteamLoginDialog(Gtk.Dialog):
         self.qr_process = subprocess.Popen([AURELIA, "--json", "login", "--qr"],
                                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                            text=True, env={**os.environ, "AURELIA_NO_DAEMON": "1"})
-        run_in_background(self.read_qr_events, self.qr_process, self.closed_event)
+        run_in_background(self.read_login_output, self.qr_process, self.closed_event, self.on_qr_event, self.on_qr_finished)
 
     def show_qr(self, texture):
         self.picture_qr.set_from_paintable(texture)
@@ -7955,22 +7955,6 @@ class SteamLoginDialog(Gtk.Dialog):
             line = b"".join((b"\x00\x00\x00" if cell else b"\xff\xff\xff") * scale for cell in row)
             pixels += line * scale
         return Gdk.MemoryTexture.new(size, size, Gdk.MemoryFormat.R8G8B8, GLib.Bytes.new(bytes(pixels)), size * 3)
-
-    def read_qr_events(self, process, closed_event):
-        for line in process.stderr:
-            try:
-                idle_add_while_open(closed_event, self.on_qr_event, process, json.loads(line))
-            except ValueError:
-                continue
-        output = process.stdout.read()
-        process.wait()
-        result = {}
-        for line in output.splitlines():
-            try:
-                result.update(json.loads(line))
-            except ValueError:
-                continue
-        idle_add_while_open(closed_event, self.on_qr_finished, process, result)
 
     def on_qr_event(self, process, event):
         if process is not self.qr_process:
@@ -8079,7 +8063,7 @@ class SteamLoginDialog(Gtk.Dialog):
         self.process = subprocess.Popen([AURELIA, "--json", "login", "-u", username],
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                         text=True, env=env)
-        run_in_background(self.read_events, self.process, self.closed_event)
+        run_in_background(self.read_login_output, self.process, self.closed_event, self.on_event, self.on_finished)
 
     def on_session_switched(self, switched):
         if switched:
@@ -8091,12 +8075,13 @@ class SteamLoginDialog(Gtk.Dialog):
         self.show_status(_("The saved session has expired. Enter your password."))
         return False
 
-    def read_events(self, process, closed_event):
+    def read_login_output(self, process, closed_event, on_event, on_finished):
         for line in process.stderr:
             try:
-                idle_add_while_open(closed_event, self.on_event, json.loads(line))
+                event = json.loads(line)
             except ValueError:
                 continue
+            idle_add_while_open(closed_event, on_event, process, event)
         output = process.stdout.read()
         process.wait()
         result = {}
@@ -8105,9 +8090,9 @@ class SteamLoginDialog(Gtk.Dialog):
                 result.update(json.loads(line))
             except ValueError:
                 continue
-        idle_add_while_open(closed_event, self.on_finished, process, result)
+        idle_add_while_open(closed_event, on_finished, process, result)
 
-    def on_event(self, event):
+    def on_event(self, process, event):
         kind = event.get("event")
         if kind == "confirmation_methods" and "device_confirmation" in event.get("methods", []):
             self.show_status(_("Approve this sign-in in your Steam Mobile app."))
