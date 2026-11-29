@@ -266,16 +266,22 @@ def switch_aurelia_session(account_id):
     return bool(account) and account["account_id"] == account_id
 
 
-def _aurelia_session_status(flag):
-    if not os.path.exists(AURELIA):
-        return None
+def _aurelia_json(*args, timeout=30):
     try:
-        data = json.loads(subprocess.run([AURELIA, "--json", "login", flag], capture_output=True, text=True,
-                                         timeout=60, stdin=subprocess.DEVNULL).stdout)
+        result = subprocess.run([AURELIA, "--json", *args], capture_output=True, text=True, timeout=timeout,
+                                stdin=subprocess.DEVNULL)
+        return json.loads(result.stdout)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+
+
+def _aurelia_session_status(flag):
+    data = _aurelia_json("login", flag, timeout=60)
+    try:
         if not data.get("logged_in"):
             return None
         account = {"account_id": str(int(data["steam_id"]) - _STEAMID64_BASE), "account_name": data["account"]}
-    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+    except (AttributeError, ValueError, KeyError, TypeError):
         return None
     remember_steam_account(account)
     store_aurelia_session(account["account_id"])
@@ -295,10 +301,9 @@ def read_aurelia_library(account_id):
     if not account or account["account_id"] != account_id:
         return []
     try:
-        games = json.loads(subprocess.run([AURELIA, "--json", "list"], capture_output=True, text=True, timeout=60).stdout)
-        return [(str(game["app_id"]), game["name"]) for game in games
+        return [(str(game["app_id"]), game["name"]) for game in _aurelia_json("list", timeout=60)
                 if game.get("is_owned")]
-    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+    except (AttributeError, KeyError, TypeError):
         return []
 
 
@@ -392,9 +397,8 @@ def is_steam_app_installed(appid):
 
 def read_steam_platforms(appid):
     try:
-        result = subprocess.run([AURELIA, "--json", "info", str(appid)], capture_output=True, text=True, timeout=30)
-        platforms = [p.lower() for p in json.loads(result.stdout).get("platforms") or []]
-    except (OSError, ValueError, AttributeError, subprocess.TimeoutExpired):
+        platforms = [p.lower() for p in _aurelia_json("info", str(appid)).get("platforms") or []]
+    except (AttributeError, TypeError):
         return None
     return [p for p in ("windows", "linux") if p in platforms] or None
 
@@ -445,9 +449,8 @@ def is_steam_running():
 
 def platform_build_missing(appid, platform):
     try:
-        result = subprocess.run([AURELIA, "--json", "launch-targets", str(appid)], capture_output=True, text=True, timeout=30)
-        targets = json.loads(result.stdout).get("targets") or []
-    except (OSError, ValueError, AttributeError, subprocess.TimeoutExpired):
+        targets = _aurelia_json("launch-targets", str(appid)).get("targets") or []
+    except AttributeError:
         return False
     return any(
         isinstance(target, dict) and target.get("platform") == platform and target.get("missing") == "build"
@@ -456,31 +459,25 @@ def platform_build_missing(appid, platform):
 
 
 def has_aurelia_backlog(appid, platform, library=None):
-    try:
-        result = subprocess.run([AURELIA, "--json", "install", "list"], capture_output=True, text=True, timeout=30)
-        entries = json.loads(result.stdout)
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        return False
     return any(
         str(entry.get("app_id")) == str(appid) and entry.get("platform") == platform
         and (not library or os.path.realpath(entry.get("library") or "") == os.path.realpath(library))
-        for entry in entries if isinstance(entry, dict)
+        for entry in _aurelia_json("install", "list") or [] if isinstance(entry, dict)
     )
 
 
 def get_steam_install_space(appid, library=None, platform=None):
     libraries = read_library_folders()
     lib = Path(library) if library and os.path.isdir(library) else (libraries[0] if libraries else None)
-    if lib is None or not os.path.exists(AURELIA):
+    if lib is None:
         return None
 
+    data = _aurelia_json("install", str(appid), "--dry-run", "--library", str(lib), "--platform", platform or "windows",
+                         timeout=60)
     try:
-        result = subprocess.run([AURELIA, "--json", "install", str(appid), "--dry-run", "--library", str(lib),
-                                 "--platform", platform or "windows"],
-                                capture_output=True, text=True, timeout=60)
-        needed = int(json.loads(result.stdout)["disk_size"])
+        needed = int(data["disk_size"])
         free = shutil.disk_usage(lib).free
-    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+    except (OSError, ValueError, KeyError, TypeError):
         return None
 
     game_dir = get_steam_app_paths(appid)[0]
