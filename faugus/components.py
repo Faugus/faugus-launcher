@@ -6,7 +6,7 @@ import tarfile
 import shutil
 
 from faugus.proton_downloader import ProgressPrinter
-from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN
+from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, VOICES_DIR
 from faugus.core import github_api_headers
 
 UMU_URL_TEMPLATE = "https://github.com/Faugus/umu-launcher/releases/download/{}/umu-run"
@@ -143,9 +143,32 @@ def check_for_updates():
             print("Components are up to date.", flush=True)
 
 
+VOICES_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/en/en_US/libritts_r/medium/{}"
+VOICE_FILES = ("en_US-libritts_r-medium.onnx", "en_US-libritts_r-medium.onnx.json")
+
+
+def download_voices():
+    missing = [f for f in VOICE_FILES if not os.path.exists(os.path.join(VOICES_DIR, f))]
+    if not missing:
+        return
+
+    os.makedirs(VOICES_DIR, exist_ok=True)
+    print("Downloading Proton Voice Files...", flush=True)
+    for name in missing:
+        path = os.path.join(VOICES_DIR, name)
+        try:
+            if download_file(VOICES_URL.format(name), path + ".part", 15):
+                os.replace(path + ".part", path)
+        except Exception:
+            pass
+        if os.path.exists(path + ".part"):
+            os.remove(path + ".part")
+
+
 def main():
     update_umu()
     check_for_updates()
+    download_voices()
 
 
 if __name__ == "__main__":
