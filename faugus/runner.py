@@ -92,6 +92,7 @@ DISCORD_FALLBACK_CLIENT_ID = "1566097048770707516"
 DISCORD_DETECTABLE_URL = "https://discord.com/api/v10/applications/detectable"
 DISCORD_DETECTABLE_CACHE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "discord-detectable.json")
 DISCORD_IPC_DIRS = (
+    "",
     "app/com.discordapp.Discord",
     "app/com.discordapp.DiscordCanary",
     "app/dev.vencord.Vesktop",
