@@ -292,7 +292,7 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         os.makedirs(APP_DIR, exist_ok=True)
         os.makedirs(DESKTOP_DIR, exist_ok=True)
 
-        applications_shortcut_path = f"{APP_DIR}/{title_formatted}.desktop"
+        applications_shortcut_path = appmenu_shortcut_path(title_formatted)
 
         with open(applications_shortcut_path, 'w') as desktop_file:
             desktop_file.write(desktop_file_content)

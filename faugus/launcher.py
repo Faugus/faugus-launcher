@@ -5643,7 +5643,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         os.makedirs(APP_DIR, exist_ok=True)
         os.makedirs(DESKTOP_DIR, exist_ok=True)
 
-        shortcut_path = f"{DESKTOP_DIR if shortcut == 'desktop' else APP_DIR}/{game.gameid}.desktop"
+        shortcut_path = f"{DESKTOP_DIR}/{game.gameid}.desktop" if shortcut == 'desktop' else appmenu_shortcut_path(game.gameid)
         with open(shortcut_path, 'w') as shortcut_file:
             shortcut_file.write(desktop_file_content)
         os.chmod(shortcut_path, 0o755)
@@ -5760,7 +5760,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 os.remove(file_path)
 
     def remove_shortcut(self, game, shortcut):
-        applications_shortcut_path = f"{APP_DIR}/{game.gameid}.desktop"
+        applications_shortcut_path = appmenu_shortcut_path(game.gameid)
         desktop_shortcut_path = f"{DESKTOP_DIR}/{game.gameid}.desktop"
 
         if shortcut in ("appmenu", "both") and os.path.exists(applications_shortcut_path):
@@ -9865,7 +9865,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         title_formatted = gameid or format_title(title)
         desktop_file_path = f"{DESKTOP_DIR}/{title_formatted}.desktop"
-        applications_shortcut_path = f"{APP_DIR}/{title_formatted}.desktop"
+        applications_shortcut_path = appmenu_shortcut_path(title_formatted)
 
         self.checkbox_shortcut_desktop.set_active(os.path.exists(desktop_file_path))
         self.checkbox_shortcut_appmenu.set_active(os.path.exists(applications_shortcut_path))
@@ -10061,7 +10061,7 @@ def create_shortcuts_from_installer(prefix, existing_shortcuts):
         return
 
     title_formatted = format_title(title)
-    applications_shortcut_path = f"{APP_DIR}/{title_formatted}.desktop"
+    applications_shortcut_path = appmenu_shortcut_path(title_formatted)
     desktop_shortcut_path = f"{DESKTOP_DIR}/{title_formatted}.desktop"
 
     needs_appmenu = on_appmenu and not os.path.isfile(applications_shortcut_path)

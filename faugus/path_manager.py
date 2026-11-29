@@ -165,6 +165,7 @@ FAUGUS_MONO_ICON = PathManager.get_icon('faugus-mono.svg')
 EAC_DIR = PathManager.user_data("faugus-launcher/components/eac")
 BE_DIR = PathManager.user_data("faugus-launcher/components/be")
 DOWNLOAD_DIR = PathManager.user_data('faugus-launcher/components')
+VOICES_DIR = PathManager.user_data('faugus-launcher/voices')
 SHORTCUT_ICONS_DIR = PathManager.user_data('faugus-launcher/icons-nolauncher')
 FAUGUS_LAUNCHER_DIR = PathManager.user_config('faugus-launcher')
 PREFIXES_DIR = PathManager.user_home('Faugus')
@@ -213,6 +214,11 @@ else:
         LAUNCHER_MODULE_ARGS = "-m faugus.launcher "
 APP_DIR = Path(PathManager.get_applications())
 DESKTOP_DIR = PathManager.user_desktop()
+
+
+def appmenu_shortcut_path(name):
+    return f"{APP_DIR}/{APP_ID}.{name}.desktop" if IS_FLATPAK else f"{APP_DIR}/{name}.desktop"
+
 
 BACKUP_ITEMS = {
     "covers": COVERS_DIR,
