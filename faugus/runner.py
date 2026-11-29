@@ -474,8 +474,9 @@ class FaugusRun:
             apply_aurelia_config(aurelia_game, self.lossless_location,
                                  os.environ.get("PROTONPATH", ""), os.environ.get("WINEPREFIX", ""))
             platform = aurelia_game.get("steam_platform") or "windows"
-            switching = is_steam_app_installed(self.aurelia_appid) and platform_build_missing(self.aurelia_appid, platform)
-            if switching or not is_steam_app_installed(self.aurelia_appid):
+            installed = is_steam_app_installed(self.aurelia_appid)
+            switching = installed and platform_build_missing(self.aurelia_appid, platform)
+            if switching or not installed:
                 def finish():
                     self.close_splash_window()
                     self.loop.quit()
@@ -492,19 +493,20 @@ class FaugusRun:
                     GLib.idle_add(finish)
                     return
                 while switching and is_steam_running():
-                    if not self.ask_to_close_steam():
+                    if not self.confirm(_("Close Steam to switch the platform of %s") % self.title,
+                                        _("Steam is open and would undo the switch."), _("Try again")):
                         GLib.idle_add(finish)
                         return
                 if start_and_watch(install_cmd).returncode != 0:
                     GLib.idle_add(finish)
                     return
 
-                def installed():
+                def show_installed():
                     self.splash_label(_("Installed") + "\\n" + self.title)
                     self.hide_progress()
                     return False
 
-                GLib.idle_add(installed)
+                GLib.idle_add(show_installed)
 
         if self.pre_launch:
             try:
@@ -539,25 +541,17 @@ class FaugusRun:
         if not space or space[0] <= space[1]:
             return True
         needed, free, lib = space
-        result = subprocess.run(
-            [
-                sys.executable, "-m", "faugus.runner",
-                "--dialog", _("Not enough space to install %s") % self.title,
-                "--dialog-detail", _("It needs %s, but %s has only %s free.") % (GLib.format_size(needed), lib, GLib.format_size(free)),
-                "--dialog-confirm", _("Install anyway"),
-                "--dialog-cancel", _("Cancel"),
-            ],
-            stdout=subprocess.PIPE, text=True, env=child_env(),
-        )
-        return result.stdout.strip() == "confirmed"
+        return self.confirm(_("Not enough space to install %s") % self.title,
+                            _("It needs %s, but %s has only %s free.") % (GLib.format_size(needed), lib, GLib.format_size(free)),
+                            _("Install anyway"))
 
-    def ask_to_close_steam(self):
+    def confirm(self, text, detail, confirm_label):
         result = subprocess.run(
             [
                 sys.executable, "-m", "faugus.runner",
-                "--dialog", _("Close Steam to switch the platform of %s") % self.title,
-                "--dialog-detail", _("Steam is open and would undo the switch."),
-                "--dialog-confirm", _("Try again"),
+                "--dialog", text,
+                "--dialog-detail", detail,
+                "--dialog-confirm", confirm_label,
                 "--dialog-cancel", _("Cancel"),
             ],
             stdout=subprocess.PIPE, text=True, env=child_env(),
