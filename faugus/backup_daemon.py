@@ -181,8 +181,6 @@ def list_game_prefixes():
     for game in games:
         if not isinstance(game, dict):
             continue
-        if game.get('runner') == 'Steam':
-            continue
         prefix = game.get('prefix', '')
         if not prefix:
             continue
