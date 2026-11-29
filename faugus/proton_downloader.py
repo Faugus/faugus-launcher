@@ -191,7 +191,7 @@ def install_proton_latest(proton_dir, url, asset_name, label, progress=None):
     tmp = COMPATIBILITY_DIR / "__proton_tmp__"
 
     try:
-        print(f"Downloading & extracting {label}...", flush=True)
+        print(f"{'Updating' if proton_dir.exists() else 'Downloading'} {label}...", flush=True)
         tmp.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         response = urllib.request.urlopen(req, timeout=30)

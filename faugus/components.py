@@ -77,7 +77,8 @@ def update_binary(name, version, url, path, version_file):
 
     try:
         os.makedirs(FAUGUS_LAUNCHER_SHARE_DIR, exist_ok=True)
-        print(f"Updating {name}...", version, flush=True)
+        action = "Updating" if os.path.exists(path) else "Downloading"
+        print(f"{action} {name}...", version, flush=True)
         temp = path + ".part"
         if not download_file(url, temp, 10):
             return
@@ -124,19 +125,20 @@ def check_for_updates():
         if latest_version != installed_version:
             be_url = BE_URL.format(latest_version)
             eac_url = EAC_URL.format(latest_version)
+            action = "Updating" if installed_version else "Downloading"
 
             if os.path.exists(DOWNLOAD_DIR):
                 shutil.rmtree(DOWNLOAD_DIR)
             os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
-            print("Updating BattlEye...", flush=True)
+            print(f"{action} BattlEye...", flush=True)
             download_and_extract(be_url, DOWNLOAD_DIR)
-            print("Updating Easy Anti-Cheat...", flush=True)
+            print(f"{action} Easy Anti-Cheat...", flush=True)
             download_and_extract(eac_url, DOWNLOAD_DIR)
 
             write_version(VERSION_FILE, latest_version)
         else:
-            print("Components are up to date.", flush=True)
+            print("BattlEye and Easy Anti-Cheat are up to date.", flush=True)
 
 
 VOICES_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/en/en_US/libritts_r/medium/{}"
