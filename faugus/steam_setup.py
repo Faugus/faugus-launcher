@@ -7,6 +7,7 @@ import zlib
 import vdf
 from pathlib import Path
 from faugus.path_manager import PathManager, IS_FLATPAK, AURELIA, STEAM_ACCOUNTS, STEAM_SESSIONS_DIR
+from faugus.core import load_json_file, save_json_file
 
 
 def _check_command(cmd):
@@ -166,54 +167,34 @@ def _read_family_group_members(account_id):
 
 
 def load_steam_accounts():
-    try:
-        with open(STEAM_ACCOUNTS, "r") as f:
-            accounts = json.load(f)
-        return [a for a in accounts if isinstance(a, dict) and a.get("account_name")]
-    except (OSError, ValueError):
-        return []
+    return [a for a in load_json_file(STEAM_ACCOUNTS, []) if isinstance(a, dict) and a.get("account_name")]
 
 
 def remember_steam_account(account):
     accounts = load_steam_accounts()
     if accounts and accounts[-1] == account:
         return
-    accounts = [a for a in accounts if a["account_name"] != account["account_name"]]
-    accounts.append(account)
-    os.makedirs(os.path.dirname(STEAM_ACCOUNTS), exist_ok=True)
-    with open(STEAM_ACCOUNTS, "w") as f:
-        json.dump(accounts, f, indent=4)
+    save_json_file([a for a in accounts if a["account_name"] != account["account_name"]] + [account], STEAM_ACCOUNTS)
 
 
 def forget_steam_account(account_name):
     accounts = load_steam_accounts()
-    removed = [a for a in accounts if a["account_name"] == account_name]
-    os.makedirs(os.path.dirname(STEAM_ACCOUNTS), exist_ok=True)
-    with open(STEAM_ACCOUNTS, "w") as f:
-        json.dump([a for a in accounts if a["account_name"] != account_name], f, indent=4)
-    for account in removed:
-        try:
-            os.remove(stored_session_path(account.get("account_id")))
-        except OSError:
-            pass
+    save_json_file([a for a in accounts if a["account_name"] != account_name], STEAM_ACCOUNTS)
+    for account in accounts:
+        if account["account_name"] == account_name:
+            try:
+                os.remove(stored_session_path(account.get("account_id")))
+            except OSError:
+                pass
     forget_machine_token(account_name)
 
 
 def forget_machine_token(account_name):
     path = os.path.join(os.path.dirname(aurelia_session_path()), "machine_tokens.json")
-    try:
-        with open(path, "r") as f:
-            tokens = json.load(f)
-    except (OSError, ValueError):
-        return
+    tokens = load_json_file(path, {})
     remaining = {name: token for name, token in tokens.items() if name.lower() != account_name.lower()}
-    if remaining == tokens:
-        return
-    temp = path + ".tmp"
-    with open(temp, "w") as f:
-        json.dump(remaining, f, separators=(",", ":"))
-    os.chmod(temp, 0o600)
-    os.replace(temp, path)
+    if remaining != tokens:
+        save_json_file(remaining, path)
 
 
 def steam_account_name(account_id):
@@ -234,14 +215,17 @@ def has_stored_session(account_id):
     return bool(account_id) and os.path.isfile(stored_session_path(account_id))
 
 
-def store_aurelia_session(account_id):
-    if not os.path.isfile(aurelia_session_path()):
-        return
-    os.makedirs(STEAM_SESSIONS_DIR, mode=0o700, exist_ok=True)
-    temp = stored_session_path(account_id) + ".tmp"
-    shutil.copyfile(aurelia_session_path(), temp)
+def _copy_private(source, target):
+    os.makedirs(os.path.dirname(target), mode=0o700, exist_ok=True)
+    temp = target + ".tmp"
+    shutil.copyfile(source, temp)
     os.chmod(temp, 0o600)
-    os.replace(temp, stored_session_path(account_id))
+    os.replace(temp, target)
+
+
+def store_aurelia_session(account_id):
+    if os.path.isfile(aurelia_session_path()):
+        _copy_private(aurelia_session_path(), stored_session_path(account_id))
 
 
 def logout_aurelia_session(account_id):
@@ -257,11 +241,7 @@ def switch_aurelia_session(account_id):
     if not has_stored_session(account_id):
         return False
     read_aurelia_account()
-    temp = aurelia_session_path() + ".tmp"
-    os.makedirs(os.path.dirname(temp), exist_ok=True)
-    shutil.copyfile(stored_session_path(account_id), temp)
-    os.chmod(temp, 0o600)
-    os.replace(temp, aurelia_session_path())
+    _copy_private(stored_session_path(account_id), aurelia_session_path())
     account = reconnect_aurelia_account()
     return bool(account) and account["account_id"] == account_id
 
