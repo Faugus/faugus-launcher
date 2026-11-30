@@ -8616,7 +8616,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.banner_preview1_overlay, self.spinner_banner1 = wrap_with_spinner(self.banner_preview1)
 
         self.menu = Gtk.Popover()
-        self.menu.connect("closed", lambda popover: play_ui_sound("navigate"))
+        self.menu.connect("closed", lambda popover: (play_ui_sound("navigate"), popover.unparent()))
         self.menu.set_has_arrow(False)
         menu_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         menu_box.set_margin_start(6)

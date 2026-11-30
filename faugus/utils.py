@@ -1018,9 +1018,6 @@ def _release_widgets(widget):
         widget.clear()
     for child in widget_children(widget):
         _release_widgets(child)
-    if isinstance(widget, Gtk.Popover):
-        widget.popdown()
-        widget.unparent()
 
 
 _trim_source = [0]
