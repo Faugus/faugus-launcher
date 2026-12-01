@@ -1417,6 +1417,36 @@ def add_image_file_filters(filechooser, include_ico=True):
     filechooser.add_filter(image_filter)
 
 
+_active_media_streams = []
+
+
+def find_sound_theme_file(name):
+    theme = Gtk.Settings.get_default().get_property("gtk-sound-theme-name") or "freedesktop"
+    data_dirs = [GLib.get_user_data_dir(), *GLib.get_system_data_dirs()]
+    for theme_name in dict.fromkeys((theme, "freedesktop")):
+        for data_dir in data_dirs:
+            for ext in ("oga", "ogg", "wav"):
+                path = os.path.join(data_dir, "sounds", theme_name, "stereo", f"{name}.{ext}")
+                if os.path.isfile(path):
+                    return path
+    return None
+
+
+def play_system_bell():
+    path = find_sound_theme_file("bell")
+    if not path:
+        return
+    media = Gtk.MediaFile.new_for_filename(path)
+    _active_media_streams.append(media)
+
+    def on_notify_ended(stream, _pspec):
+        if stream.get_ended() and stream in _active_media_streams:
+            _active_media_streams.remove(stream)
+
+    media.connect("notify::ended", on_notify_ended)
+    media.play()
+
+
 def mark_invalid_widget(widget, css_class="entry"):
     widget.add_css_class(css_class)
 
@@ -1450,6 +1480,7 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
     hide_dialog_action_area(dialog)
     dialog.set_modal(modal)
     dialog.set_resizable(False)
+    play_system_bell()
 
     content_area = dialog.get_content_area()
     content_area.set_halign(Gtk.Align.CENTER)
@@ -3138,6 +3169,7 @@ class FaugusDonate(HiDpiMixin):
         hide_dialog_action_area(dialog)
         dialog.set_decorated(False)
         dialog.set_resizable(False)
+        play_system_bell()
     
         add_css_once("donate_dialog", """
         .paypal {

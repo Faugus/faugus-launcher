@@ -7307,6 +7307,7 @@ class DeleteDialog(Gtk.Dialog):
         hide_dialog_action_area(self)
         self.set_modal(True)
         self.set_resizable(False)
+        play_system_bell()
 
         label = Gtk.Label()
         label.set_label(_("Are you sure you want to delete %s?") % title)
