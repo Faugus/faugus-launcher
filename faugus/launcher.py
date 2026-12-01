@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 
+import colorsys
 import filecmp
 import shutil
 import subprocess
@@ -546,11 +547,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if not os.path.isfile(color_source):
             return self.get_accent_rgb()
 
-        if getattr(self, '_overview_panel_dominant_gameid', None) != game.gameid:
-            self._overview_panel_dominant_gameid = game.gameid
-            self._overview_panel_dominant_rgb = get_dominant_color(color_source)
+        return self.dominant_rgb(color_source)
 
-        return self._overview_panel_dominant_rgb
+    def dominant_rgb(self, color_source):
+        h, l, s = colorsys.rgb_to_hls(*(c / 255 for c in get_dominant_color(color_source)))
+        if sum(self.get_named_rgb("theme_fg_color")) > 382:
+            l += (1 - l) * 0.4
+        else:
+            l *= 0.6
+        return tuple(round(c * 255) for c in colorsys.hls_to_rgb(h, l, s))
 
     def update_widget_color_css(self):
         if self.widget_color_mode == "accent":
@@ -640,7 +645,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if not os.path.isfile(color_source):
                 return
 
-            rgb = get_dominant_color(color_source)
+            rgb = self.dominant_rgb(color_source)
         else:
             return
 
@@ -820,7 +825,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if dominant is None and self.interface_mode in ("Covers", "Carrousel"):
                 color_source = f"{COVERS_DIR}/cover_temp.png"
                 if os.path.isfile(color_source):
-                    dominant = get_dominant_color(color_source)
+                    dominant = self.dominant_rgb(color_source)
                     self.launcher_banner_dominant_rgb = dominant
 
             if dominant:
@@ -844,7 +849,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.background_mode == "dominant_color":
             color_source = self.dominant_color_source(game)
             if os.path.isfile(color_source):
-                return self.fade_rgb(get_dominant_color(color_source))
+                return self.fade_rgb(self.dominant_rgb(color_source))
         elif self.background_mode in ("accent", "custom"):
             return self.fade_rgb(self.get_background_rgb())
         return self.get_named_rgb("theme_bg_color")
@@ -990,7 +995,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 if base_mode == "dominant_color":
                     color_source = self.dominant_color_source(game)
                     if os.path.isfile(color_source):
-                        r, g, b = get_dominant_color(color_source)
+                        r, g, b = self.dominant_rgb(color_source)
                         color_css = f"background-color: rgba({r}, {g}, {b}, 0.2);"
 
                 if show_banner and page.banner_picture is not None:
