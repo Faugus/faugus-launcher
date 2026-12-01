@@ -4490,7 +4490,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 exec_cmd = "flatpak run io.github.Faugus.faugus-launcher"
                 icon = "io.github.Faugus.faugus-launcher"
             else:
-                exec_cmd = f"{LAUNCHER_PATH} {LAUNCHER_MODULE_ARGS}"
+                exec_cmd = f"{quote_desktop_exec_arg(LAUNCHER_PATH)} {LAUNCHER_MODULE_ARGS}".rstrip()
                 icon = "faugus-launcher"
 
             with open(autostart_path, "w") as f:
@@ -9064,10 +9064,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
 
 def build_desktop_file_content(title, exec_args, icon_path, working_directory, wm_class=None):
-    if IS_FLATPAK:
-        exec_line = f'Exec=flatpak run --command={LAUNCHER_PATH} io.github.Faugus.faugus-launcher {LAUNCHER_MODULE_ARGS}{exec_args}\n'
-    else:
-        exec_line = f'Exec={LAUNCHER_PATH} {LAUNCHER_MODULE_ARGS}{exec_args}\n'
+    exec_prefix = desktop_launcher_exec_prefix(LAUNCHER_PATH, IS_FLATPAK)
+    exec_line = f'Exec={exec_prefix} {LAUNCHER_MODULE_ARGS}{exec_args}\n'
 
     return (
         f'[Desktop Entry]\n'

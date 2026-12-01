@@ -1828,6 +1828,13 @@ def quote_desktop_exec_arg(value):
     return f'"{value}"'
 
 
+def desktop_launcher_exec_prefix(launcher_path, is_flatpak):
+    if is_flatpak:
+        command = quote_desktop_exec_arg(f"--command={launcher_path}")
+        return f"flatpak run {command} io.github.Faugus.faugus-launcher"
+    return quote_desktop_exec_arg(launcher_path)
+
+
 def populate_combobox_with_runners(combobox):
     combobox.append("Proton-CachyOS Latest", "Proton-CachyOS {} ({})".format(_("Latest"), _("Default")), "Proton-CachyOS {}".format(_("Latest")))
     combobox.append("Proton-GE Latest", "GE-Proton {}".format(_("Latest")))

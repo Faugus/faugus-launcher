@@ -278,7 +278,7 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         if self.post_launch:
             hook_args += f' --post-launch {quote_desktop_exec_arg(self.post_launch)}'
 
-        exec_prefix = f"flatpak run --command={LAUNCHER_PATH} io.github.Faugus.faugus-launcher" if IS_FLATPAK else LAUNCHER_PATH
+        exec_prefix = desktop_launcher_exec_prefix(LAUNCHER_PATH, IS_FLATPAK)
         desktop_file_content = (
             f'[Desktop Entry]\n'
             f'Name={title}\n'
