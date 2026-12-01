@@ -3226,6 +3226,7 @@ def compute_dominant_color(image_path):
 
     num_bins = 24
     hue_bins = {}
+    colored = 0
 
     for y in range(height):
         row_offset = y * rowstride
@@ -3233,23 +3234,28 @@ def compute_dominant_color(image_path):
             offset = row_offset + x * n_channels
             r, g, b = pixels[offset], pixels[offset + 1], pixels[offset + 2]
 
-            h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-
-            if v < 0.15 or v > 0.95 or s < 0.25:
+            chroma = (max(r, g, b) - min(r, g, b)) / 255
+            if chroma < 0.12:
                 continue
 
+            colored += 1
+            h = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)[0]
             bin_idx = int(h * num_bins) % num_bins
             bucket = hue_bins.setdefault(bin_idx, [0.0, 0.0, 0.0, 0.0])
-            bucket[0] += r * s
-            bucket[1] += g * s
-            bucket[2] += b * s
-            bucket[3] += s
+            bucket[0] += r * chroma
+            bucket[1] += g * chroma
+            bucket[2] += b * chroma
+            bucket[3] += chroma
 
-    if not hue_bins:
-        return get_average_color(image_path)
+    if colored < width * height * 0.05:
+        r, g, b = get_average_color(image_path)
+        gray = int(0.299 * r + 0.587 * g + 0.114 * b)
+        return gray, gray, gray
 
     r_total, g_total, b_total, weight = max(hue_bins.values(), key=lambda bucket: bucket[3])
-    return int(r_total / weight), int(g_total / weight), int(b_total / weight)
+    h, s, v = colorsys.rgb_to_hsv(r_total / weight / 255, g_total / weight / 255, b_total / weight / 255)
+    r, g, b = colorsys.hsv_to_rgb(h, max(s, 0.6), max(v, 0.45))
+    return int(r * 255), int(g * 255), int(b * 255)
 
 
 def _load_config():
