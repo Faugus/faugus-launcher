@@ -3144,41 +3144,56 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         box.set_margin_end(30)
         box.set_halign(Gtk.Align.CENTER)
 
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        card.add_css_class("overview-panel")
+
+        deco_entry = GObject.new(Gtk.Box, css_name="entry")
+        deco_entry.set_can_target(False)
+        deco_entry.set_focusable(False)
+        deco_entry.add_css_class("overview-entry")
+        deco_entry.add_css_class("list-row-entry")
+        self._overview_entry_provider = Gtk.CssProvider()
+        deco_entry.get_style_context().add_provider(self._overview_entry_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 2)
+
+        card_overlay = Gtk.Overlay()
+        card_overlay.set_halign(Gtk.Align.CENTER)
+        card_overlay.set_child(deco_entry)
+        card_overlay.add_overlay(card)
+        card_overlay.set_measure_overlay(card, True)
+        box.append(card_overlay)
+
         self.label_overview_title = Gtk.Label()
         self.label_overview_title.add_css_class("overview-panel-title")
         self.label_overview_title.set_halign(Gtk.Align.CENTER)
         self.label_overview_title.set_ellipsize(Pango.EllipsizeMode.END)
-        box.append(self.label_overview_title)
+        card.append(self.label_overview_title)
 
-        separator = Gtk.Box()
-        separator.add_css_class("overview-panel-separator")
-        separator.set_hexpand(True)
-        box.append(separator)
-
-        stats_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+        stats_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         stats_row.set_halign(Gtk.Align.CENTER)
 
         self.label_overview_categories = Gtk.Label()
         self.label_overview_categories.add_css_class("overview-panel-stat")
         stats_row.append(self.label_overview_categories)
 
-        self.label_overview_sep1 = Gtk.Label(label="•")
+        self.label_overview_sep1 = Gtk.Label(label="·")
         self.label_overview_sep1.add_css_class("overview-panel-stat")
+        self.label_overview_sep1.add_css_class("overview-panel-dot")
         stats_row.append(self.label_overview_sep1)
 
         self.label_overview_playtime = Gtk.Label()
         self.label_overview_playtime.add_css_class("overview-panel-stat")
         stats_row.append(self.label_overview_playtime)
 
-        self.label_overview_sep2 = Gtk.Label(label="•")
+        self.label_overview_sep2 = Gtk.Label(label="·")
         self.label_overview_sep2.add_css_class("overview-panel-stat")
+        self.label_overview_sep2.add_css_class("overview-panel-dot")
         stats_row.append(self.label_overview_sep2)
 
         self.label_overview_last_played = Gtk.Label()
         self.label_overview_last_played.add_css_class("overview-panel-stat")
         stats_row.append(self.label_overview_last_played)
 
-        box.append(stats_row)
+        card.append(stats_row)
 
         self.overview_panel = box
         self.connect_overview_panel_resize()
@@ -3384,29 +3399,29 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         overview_r, overview_g, overview_b = self.get_overview_rgb()
         overview_rgb = f"rgb({overview_r}, {overview_g}, {overview_b})"
-        overview_transparent = f"rgba({overview_r}, {overview_g}, {overview_b}, 0)"
+        entry_css = ""
+        game = self.selected()
+        if game:
+            r, g, b = self.banner_fade_rgb(game)
+            entry_css = f".overview-entry {{ background: rgba({r}, {g}, {b}, 0.6); }}"
+        self.load_css_if_changed(self._overview_entry_provider, entry_css)
         add_css_once("overview_panel", f"""
+            .overview-panel {{
+                padding: 14px 32px 16px 32px;
+            }}
             .overview-panel-title {{
                 font-size: 56px;
-                font-weight: bold;
+                font-weight: 800;
                 color: {overview_rgb};
-                text-shadow: 0 2px 4px alpha(black, 0.6);
-            }}
-            .overview-panel-separator {{
-                margin-top: 20px;
-                margin-bottom: 20px;
-                min-height: 3px;
-                background-image: linear-gradient(to right,
-                    {overview_transparent},
-                    {overview_rgb} 25%,
-                    {overview_rgb} 75%,
-                    {overview_transparent}
-                );
             }}
             .overview-panel-stat {{
+                margin-top: 4px;
                 font-size: 22px;
+                font-weight: 600;
                 color: {overview_rgb};
-                text-shadow: 0 1px 3px alpha(black, 0.6);
+            }}
+            .overview-panel-dot {{
+                font-weight: 900;
             }}
         """)
 
