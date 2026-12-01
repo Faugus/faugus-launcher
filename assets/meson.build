@@ -3,11 +3,6 @@ install_data(
   'gamecontrollerdb.txt',
 )
 
-install_subdir(
-  'sounds',
-  install_dir: get_option('datadir') / 'faugus-launcher',
-)
-
 install_data(
   'faugus-add-symbolic.svg',
   'faugus-kill-symbolic.svg',
