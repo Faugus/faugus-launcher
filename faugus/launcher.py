@@ -489,7 +489,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return position_wrapper
 
     def get_named_rgb(self, name, fallback=(30, 30, 34)):
-        found, rgba = Gtk.Box().get_style_context().lookup_color(name)
+        found, rgba = self.get_style_context().lookup_color(name)
         if not found:
             return fallback
         return (int(rgba.red * 255), int(rgba.green * 255), int(rgba.blue * 255))
