@@ -262,7 +262,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             popover.popover-accent-background contents,
             popover.popover-accent-background arrow {
                 background-color: @window_bg_color;
-                background-image: linear-gradient(alpha(@accent_bg_color, 0.2), alpha(@accent_bg_color, 0.2));
+                background-image: linear-gradient(alpha(@accent_bg_color, 0.3), alpha(@accent_bg_color, 0.3));
             }
             popover.menu label.title,
             modelbutton.title {
@@ -501,7 +501,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def fade_rgb(self, rgb):
         window_rgb = self.get_named_rgb("theme_bg_color")
-        return tuple(int(w * 0.8 + c * 0.2) for w, c in zip(window_rgb, rgb))
+        return tuple(int(w * 0.7 + c * 0.3) for w, c in zip(window_rgb, rgb))
 
     def dominant_color_source(self, game):
         if self.interface_mode in ("Covers", "Carrousel"):
@@ -995,7 +995,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     color_source = self.dominant_color_source(game)
                     if os.path.isfile(color_source):
                         r, g, b = self.dominant_rgb(color_source)
-                        color_css = f"background-color: rgba({r}, {g}, {b}, 0.2);"
+                        color_css = f"background-color: rgba({r}, {g}, {b}, 0.3);"
 
                 if show_banner and page.banner_picture is not None:
                     fade_css = self.banner_fade_css("banner-bg-fade", self.banner_fade_rgb(game))
@@ -3400,7 +3400,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         game = self.selected()
         if game:
             r, g, b = self.banner_fade_rgb(game)
-            entry_css = f".overview-entry {{ background: rgba({r}, {g}, {b}, 0.6); }}"
+            entry_css = f".overview-entry {{ background: rgba({r}, {g}, {b}, 0.5); }}"
         self.load_css_if_changed(self._overview_entry_provider, entry_css)
         add_css_once("overview_panel", f"""
             .overview-panel {{
