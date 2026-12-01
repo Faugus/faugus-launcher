@@ -840,6 +840,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.launcher_banner_fade_provider is not None:
             self.load_css_if_changed(self.launcher_banner_fade_provider, self.banner_fade_css("launcher-screen-banner-fade", fade_rgb))
 
+    def banner_fade_rgb(self, game):
+        if self.background_mode == "dominant_color":
+            color_source = self.dominant_color_source(game)
+            if os.path.isfile(color_source):
+                return self.fade_rgb(get_dominant_color(color_source))
+        elif self.background_mode in ("accent", "custom"):
+            return self.fade_rgb(self.get_background_rgb())
+        return self.get_named_rgb("theme_bg_color")
+
     def banner_fade_css(self, css_class, rgb):
         r, g, b = rgb
         return f"""
@@ -981,23 +990,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 if base_mode == "dominant_color":
                     color_source = self.dominant_color_source(game)
                     if os.path.isfile(color_source):
-                        dominant = get_dominant_color(color_source)
-                        r, g, b = dominant
+                        r, g, b = get_dominant_color(color_source)
                         color_css = f"background-color: rgba({r}, {g}, {b}, 0.2);"
 
                 if show_banner and page.banner_picture is not None:
+                    fade_css = self.banner_fade_css("banner-bg-fade", self.banner_fade_rgb(game))
                     candidate = f"{BANNERS_DIR}/{game.gameid}.png"
                     if os.path.isfile(candidate):
                         banner_path = candidate
-
-                        if base_mode == "dominant_color" and color_css:
-                            fade_rgb = self.fade_rgb(dominant)
-                        elif base_mode in ("accent", "custom"):
-                            fade_rgb = self.fade_rgb(self.get_background_rgb())
-                        else:
-                            fade_rgb = self.get_named_rgb("theme_bg_color")
-
-                        fade_css = self.banner_fade_css("banner-bg-fade", fade_rgb)
 
             self._banner_request = getattr(self, '_banner_request', 0) + 1
             request = self._banner_request
@@ -1011,7 +1011,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     self._banner_color_provider,
                     f".banner-bg-color {{ transition: background-color 150ms; {color_css} }}",
                 )
-                if texture is not None and self._banner_fade_provider is not None:
+                if self._banner_fade_provider is not None:
                     transition = ""
                     if getattr(self._banner_fade_provider, "loaded_css", None) is not None:
                         transition = ".banner-bg-fade { transition: color 150ms; }"
