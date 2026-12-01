@@ -2533,7 +2533,11 @@ def apply_theme_engine(theme_engine):
     elif theme_engine == "system":
         prefers_dark = get_system_prefers_dark()
         if prefers_dark is not None:
-            settings.set_property("gtk-application-prefer-dark-theme", prefers_dark)
+            if hasattr(Gtk, "InterfaceColorScheme"):
+                scheme = Gtk.InterfaceColorScheme.DARK if prefers_dark else Gtk.InterfaceColorScheme.LIGHT
+                settings.set_property("gtk-interface-color-scheme", scheme)
+            else:
+                settings.set_property("gtk-application-prefer-dark-theme", prefers_dark)
     elif theme_engine:
         settings.set_property("gtk-theme-name", theme_engine)
 

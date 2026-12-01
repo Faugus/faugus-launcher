@@ -146,6 +146,16 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.running = {}
 
         add_css_once("main_window", """
+            windowcontrols.floating-window-controls > button > image {
+                background-color: @theme_bg_color;
+                background-image: linear-gradient(alpha(currentColor, 0.1), alpha(currentColor, 0.1));
+            }
+            windowcontrols.floating-window-controls > button:hover > image {
+                background-image: linear-gradient(alpha(currentColor, 0.15), alpha(currentColor, 0.15));
+            }
+            windowcontrols.floating-window-controls > button:active > image {
+                background-image: linear-gradient(alpha(currentColor, 0.3), alpha(currentColor, 0.3));
+            }
             .list-row-entry {
                 padding: 0;
                 min-height: 0;
@@ -1677,7 +1687,29 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.load_games()
 
-        self.set_child(self.stack_main)
+        if self.titlebar_hidden():
+            self.set_titlebar(Gtk.Box(visible=False))
+            if is_big:
+                overlay = Gtk.Overlay()
+                overlay.set_child(self.stack_main)
+                box_controls = Gtk.Box()
+                box_controls.set_margin_top(10)
+                box_controls.set_margin_start(10)
+                box_controls.set_margin_end(10)
+                for side in (Gtk.PackType.START, Gtk.PackType.END):
+                    controls = self.build_window_controls(side)
+                    if self.theme_engine == "adwaita":
+                        controls.add_css_class("floating-window-controls")
+                    controls.set_hexpand(True)
+                    box_controls.append(controls)
+                handle = Gtk.WindowHandle(child=box_controls)
+                handle.set_valign(Gtk.Align.START)
+                overlay.add_overlay(handle)
+                self.set_child(overlay)
+            else:
+                self.set_child(self.stack_main)
+        else:
+            self.set_child(self.stack_main)
 
         def on_first_map(*args):
             self.disconnect_by_func(on_first_map)
@@ -3242,6 +3274,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.scroll_box.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         return horizontal_mode
 
+    def titlebar_hidden(self):
+        return self.hide_title_bar and not self.header_bar
+
+    def build_window_controls(self, side):
+        layout = Gtk.Settings.get_default().get_property("gtk-decoration-layout") or ""
+        layout = ":".join(",".join(b for b in part.split(",") if b and b != "icon") for part in layout.split(":"))
+        controls = Gtk.WindowControls(side=side, decoration_layout=layout)
+        controls.set_halign(Gtk.Align.START if side == Gtk.PackType.START else Gtk.Align.END)
+        self.bind_property("fullscreened", controls, "visible", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
+        return controls
+
     def arrange_action_buttons(self):
         for button in (self.button_sort, self.button_category):
             parent = button.get_parent()
@@ -3273,17 +3316,23 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if old_top_bar is not None:
             self.box_top.remove(self.top_bar_wrapper)
             self.top_bar = None
-        if buttons:
+        if buttons or self.titlebar_hidden():
             top_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
             self.top_bar = top_bar
             top_bar.set_margin_top(10)
             top_bar.set_margin_start(10)
             top_bar.set_margin_end(10)
+            if self.titlebar_hidden():
+                top_bar.append(self.build_window_controls(Gtk.PackType.START))
             for button in buttons:
                 button.set_size_request(110, -1)
                 button.set_hexpand(True)
                 top_bar.append(button)
-            self.top_bar_wrapper = self.auto_hide.wrap(top_bar, "top")
+            if self.titlebar_hidden():
+                controls = self.build_window_controls(Gtk.PackType.END)
+                controls.set_hexpand(not buttons)
+                top_bar.append(controls)
+            self.top_bar_wrapper = self.auto_hide.wrap(Gtk.WindowHandle(child=top_bar) if self.titlebar_hidden() else top_bar, "top")
             self.box_top.prepend(self.top_bar_wrapper)
 
     def arrange_main_content(self):
@@ -3988,6 +4037,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.categories_enabled = cfg.config.get('categories-enabled', 'False') == 'True'
         self.sort_enabled = cfg.config.get('sort-enabled', 'False') == 'True'
         self.header_bar = cfg.config.get('header-bar', 'False') == 'True'
+        self.hide_title_bar = cfg.config.get('hide-title-bar', 'False') == 'True'
         self.startup_window_size = cfg.config.get('startup-window-size', '')
         self.window_width = int(cfg.config.get('width', 1280))
         self.window_height = int(cfg.config.get('height', 720))
@@ -4437,7 +4487,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     or self.widget_color_mode != settings_dialog.combobox_widget_color.get_active_id()
                     or self.theme_engine != settings_dialog.combobox_theme_engine.get_active_id()
                     or self.language != settings_dialog.combobox_language.get_active_id()
-                    or self.header_bar != settings_dialog.checkbox_header_bar.get_active()):
+                    or self.header_bar != settings_dialog.checkbox_header_bar.get_active()
+                    or self.hide_title_bar != settings_dialog.checkbox_hide_title_bar.get_active()):
                 os.execv(sys.executable, [sys.executable, '-m', 'faugus.launcher'] + sys.argv[1:])
 
             settings_dialog.update_envar_file()
@@ -5729,6 +5780,7 @@ class Settings(Gtk.Dialog):
         ("categories-enabled", "checkbox_categories", False),
         ("sort-enabled", "checkbox_sort", False),
         ("header-bar", "checkbox_header_bar", False),
+        ("hide-title-bar", "checkbox_hide_title_bar", False),
     )
 
     def __init__(self, parent):
@@ -6078,6 +6130,11 @@ class Settings(Gtk.Dialog):
 
         self.checkbox_header_bar = Gtk.CheckButton(label=_("Header bar") + " *")
         self.checkbox_header_bar.set_tooltip_text(_("Displays the default GTK header bar"))
+        self.checkbox_header_bar.connect("toggled", self.on_titlebar_option_toggled)
+
+        self.checkbox_hide_title_bar = Gtk.CheckButton(label=_("Hide title bar") + " *")
+        self.checkbox_hide_title_bar.set_tooltip_text(_("Hides the title bar of the main window, keeping only the window buttons"))
+        self.checkbox_hide_title_bar.connect("toggled", self.on_titlebar_option_toggled)
 
         self.checkbox_hidden_games = Gtk.CheckButton(label=_("Hidden games"))
         self.checkbox_hidden_games.set_tooltip_text(_("Displays hidden games") + "\n" + _("Ctrl+H toggles hidden games"))
@@ -6339,8 +6396,9 @@ class Settings(Gtk.Dialog):
         grid_interface_checkboxes.attach(self.checkbox_banner, 0, 5, 1, 1)
         grid_interface_checkboxes.attach(self.checkbox_overview, 0, 6, 1, 1)
         grid_interface_checkboxes.attach(self.checkbox_header_bar, 0, 7, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_hidden_games, 0, 8, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_auto_hide, 0, 9, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_hide_title_bar, 0, 8, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_hidden_games, 0, 9, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_auto_hide, 0, 10, 1, 1)
 
         grid_envar.attach(self.label_envar, 0, 0, 1, 1)
         grid_envar.attach(scrolled_window, 0, 1, 1, 1)
@@ -6721,6 +6779,12 @@ class Settings(Gtk.Dialog):
     def on_widget_color_changed(self, widget):
         self.parent.widget_color_mode = self.combobox_widget_color.get_active_id()
         self.parent.update_widget_color_css()
+
+    def on_titlebar_option_toggled(self, widget):
+        if not widget.get_active():
+            return
+        other = self.checkbox_hide_title_bar if widget is self.checkbox_header_bar else self.checkbox_header_bar
+        other.set_active(False)
 
     def on_checkbox_overview_toggled(self, widget):
         enabled = widget.get_active()
