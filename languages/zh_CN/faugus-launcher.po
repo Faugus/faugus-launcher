@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 02:38+0000\n"
-"PO-Revision-Date: 2026-11-25 00:51+0000\n"
+"PO-Revision-Date: 2026-12-02 15:49+0000\n"
 "Last-Translator: EyKettle <eykettle@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hans/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
 msgid "Calculating..."
@@ -288,10 +288,8 @@ msgid "Reboot"
 msgstr "重启"
 
 #: faugus/launcher.py:2775
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "打开 Faugus"
+msgstr "关闭 Faugus"
 
 #: faugus/launcher.py:2887 faugus/launcher.py:3570
 msgid "Playtime: {}"
@@ -846,11 +844,11 @@ msgstr "显示默认的 GTK 标题栏"
 
 #: faugus/launcher.py:6226
 msgid "Hide title bar"
-msgstr ""
+msgstr "隐藏标题栏"
 
 #: faugus/launcher.py:6227
 msgid "Hides the title bar of the main window, keeping only the window buttons"
-msgstr ""
+msgstr "隐藏主窗口的标题栏，只保留窗口按钮"
 
 #: faugus/launcher.py:6230
 msgid "Hidden games"
@@ -883,10 +881,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "支持使用游戏手柄在应用程序中浏览"
 
 #: faugus/launcher.py:6240 faugus/launcher.py:7773
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Wayland 驱动 (实验性)"
+msgstr "Wayland 驱动"
 
 #: faugus/launcher.py:6241 faugus/launcher.py:7774
 msgid "Runs games using the Wine Wayland driver"
