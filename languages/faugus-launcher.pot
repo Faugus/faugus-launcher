@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:38+0000\n"
+"POT-Creation-Date: 2026-12-02 15:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,7 +55,7 @@ msgid "Proton"
 msgstr ""
 
 #: faugus/backup.py:584 faugus/backup.py:1151 faugus/launcher.py:7693
-#: faugus/utils.py:2150
+#: faugus/utils.py:2137
 msgid "Path"
 msgstr ""
 
@@ -114,15 +114,14 @@ msgstr ""
 #: faugus/backup.py:755 faugus/backup.py:1056 faugus/launcher.py:6273
 #: faugus/launcher.py:7407 faugus/launcher.py:7822 faugus/launcher.py:8350
 #: faugus/proton_manager.py:408 faugus/proton_manager.py:517
-#: faugus/shortcut.py:64 faugus/utils.py:1037 faugus/utils.py:1158
-#: faugus/utils.py:1169
+#: faugus/shortcut.py:64 faugus/utils.py:1145 faugus/utils.py:1156
 msgid "Cancel"
 msgstr ""
 
 #: faugus/backup.py:759 faugus/backup.py:1060 faugus/backup.py:1249
 #: faugus/launcher.py:6277 faugus/launcher.py:7185 faugus/launcher.py:7411
 #: faugus/launcher.py:7826 faugus/launcher.py:8346 faugus/shortcut.py:68
-#: faugus/utils.py:1041 faugus/utils.py:1524
+#: faugus/utils.py:1511
 msgid "Ok"
 msgstr ""
 
@@ -481,7 +480,7 @@ msgstr ""
 msgid "Do you want to discard this prefix?"
 msgstr ""
 
-#: faugus/launcher.py:5340 faugus/runner.py:659 faugus/runner.py:666
+#: faugus/launcher.py:5340 faugus/runner.py:656 faugus/runner.py:663
 msgid "Downloading"
 msgstr ""
 
@@ -552,7 +551,7 @@ msgstr ""
 #: faugus/launcher.py:6014 faugus/launcher.py:6026 faugus/launcher.py:6038
 #: faugus/launcher.py:6049 faugus/launcher.py:6058 faugus/launcher.py:6066
 #: faugus/launcher.py:6179 faugus/launcher.py:7757 faugus/launcher.py:8838
-#: faugus/utils.py:1832 faugus/utils.py:2331
+#: faugus/utils.py:1819 faugus/utils.py:2318
 msgid "Default"
 msgstr ""
 
@@ -1111,7 +1110,7 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
-#: faugus/launcher.py:8208 faugus/shortcut.py:127 faugus/utils.py:1981
+#: faugus/launcher.py:8208 faugus/shortcut.py:127 faugus/utils.py:1968
 msgid "Launch Arguments"
 msgstr ""
 
@@ -1195,32 +1194,32 @@ msgstr ""
 msgid "Download failed"
 msgstr ""
 
-#: faugus/runner.py:277
+#: faugus/runner.py:278
 msgid "Starting Steam game..."
 msgstr ""
 
-#: faugus/runner.py:517
+#: faugus/runner.py:525
 #, python-format
 msgid "%s was not found"
 msgstr ""
 
-#: faugus/runner.py:518
+#: faugus/runner.py:526
 msgid "Please install it or use another Proton version."
 msgstr ""
 
-#: faugus/runner.py:643
-msgid "Components are up to date"
-msgstr ""
-
-#: faugus/runner.py:656 faugus/runner.py:673
+#: faugus/runner.py:653 faugus/runner.py:672
 msgid "is up to date"
 msgstr ""
 
-#: faugus/runner.py:659 faugus/runner.py:664 faugus/runner.py:666
+#: faugus/runner.py:656 faugus/runner.py:661
 msgid "Updating"
 msgstr ""
 
-#: faugus/runner.py:731
+#: faugus/runner.py:665
+msgid "are up to date"
+msgstr ""
+
+#: faugus/runner.py:730
 msgid "The keys and values were successfully added to the registry."
 msgstr ""
 
@@ -1232,180 +1231,180 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-#: faugus/utils.py:1157 faugus/utils.py:1170
+#: faugus/utils.py:1144 faugus/utils.py:1157
 msgid "Open"
 msgstr ""
 
-#: faugus/utils.py:1220
+#: faugus/utils.py:1207
 msgid "Windows files"
 msgstr ""
 
-#: faugus/utils.py:1228
+#: faugus/utils.py:1215
 msgid "All files"
 msgstr ""
 
-#: faugus/utils.py:1407
+#: faugus/utils.py:1394
 msgid "Image files"
 msgstr ""
 
-#: faugus/utils.py:1547
+#: faugus/utils.py:1534
 msgid "The selected file is not a valid image."
 msgstr ""
 
-#: faugus/utils.py:1548
+#: faugus/utils.py:1535
 msgid "Please choose another one."
 msgstr ""
 
-#: faugus/utils.py:1590 faugus/utils.py:1604
+#: faugus/utils.py:1577 faugus/utils.py:1591
 msgid ""
 "Shows an overlay for monitoring FPS, temperatures, CPU/GPU load and more"
 msgstr ""
 
-#: faugus/utils.py:1591
+#: faugus/utils.py:1578
 msgid "MangoHud not found"
 msgstr ""
 
-#: faugus/utils.py:1598 faugus/utils.py:1606
+#: faugus/utils.py:1585 faugus/utils.py:1593
 msgid "Tweaks your system to improve performance"
 msgstr ""
 
-#: faugus/utils.py:1598
+#: faugus/utils.py:1585
 msgid "GameMode not found"
 msgstr ""
 
-#: faugus/utils.py:1612
+#: faugus/utils.py:1599
 msgid "Select an icon for the shortcut"
 msgstr ""
 
-#: faugus/utils.py:1832 faugus/utils.py:1833 faugus/utils.py:1834
-#: faugus/utils.py:1835
+#: faugus/utils.py:1819 faugus/utils.py:1820 faugus/utils.py:1821
+#: faugus/utils.py:1822
 msgid "Latest"
 msgstr ""
 
-#: faugus/utils.py:1838
+#: faugus/utils.py:1825
 msgid "System"
 msgstr ""
 
-#: faugus/utils.py:1859 faugus/utils.py:1865
+#: faugus/utils.py:1846 faugus/utils.py:1852
 msgid "Flatpak"
 msgstr ""
 
-#: faugus/utils.py:1930
+#: faugus/utils.py:1917
 msgid "Select a command or script"
 msgstr ""
 
-#: faugus/utils.py:1979
+#: faugus/utils.py:1966
 msgid "Presets"
 msgstr ""
 
-#: faugus/utils.py:2147 faugus/utils.py:2300
+#: faugus/utils.py:2134 faugus/utils.py:2287
 msgid "Enable"
 msgstr ""
 
-#: faugus/utils.py:2154
+#: faugus/utils.py:2141
 msgid "Path to the application"
 msgstr ""
 
-#: faugus/utils.py:2166
+#: faugus/utils.py:2153
 msgid "Select an additional application"
 msgstr ""
 
-#: faugus/utils.py:2184
+#: faugus/utils.py:2171
 msgid "Delay (seconds)"
 msgstr ""
 
-#: faugus/utils.py:2193
+#: faugus/utils.py:2180
 msgid "Run the application first"
 msgstr ""
 
-#: faugus/utils.py:2255
+#: faugus/utils.py:2242
 msgid "Lossless Scaling Location"
 msgstr ""
 
-#: faugus/utils.py:2263
+#: faugus/utils.py:2250
 msgid "Lossless.dll location"
 msgstr ""
 
-#: faugus/utils.py:2275
+#: faugus/utils.py:2262
 msgid "Select the Lossless.dll file"
 msgstr ""
 
-#: faugus/utils.py:2303
+#: faugus/utils.py:2290
 msgid "Multiplier"
 msgstr ""
 
-#: faugus/utils.py:2308
+#: faugus/utils.py:2295
 msgid "Multiply the FPS"
 msgstr ""
 
-#: faugus/utils.py:2310
+#: faugus/utils.py:2297
 msgid "Flow Scale"
 msgstr ""
 
-#: faugus/utils.py:2318
+#: faugus/utils.py:2305
 msgid "Lower the internal motion estimation resolution"
 msgstr ""
 
-#: faugus/utils.py:2320
+#: faugus/utils.py:2307
 msgid "Performance Mode"
 msgstr ""
 
-#: faugus/utils.py:2321
+#: faugus/utils.py:2308
 msgid "Massively improve performance at the cost of quality"
 msgstr ""
 
-#: faugus/utils.py:2323
+#: faugus/utils.py:2310
 msgid "HDR Mode"
 msgstr ""
 
-#: faugus/utils.py:2324
+#: faugus/utils.py:2311
 msgid "Enable special HDR-only behavior"
 msgstr ""
 
-#: faugus/utils.py:2326
+#: faugus/utils.py:2313
 msgid "Present Mode (Experimental)"
 msgstr ""
 
-#: faugus/utils.py:2330
+#: faugus/utils.py:2317
 msgid "Override the present mode"
 msgstr ""
 
-#: faugus/utils.py:2710
+#: faugus/utils.py:2697
 msgid "No SteamGridDB API key configured."
 msgstr ""
 
-#: faugus/utils.py:2711
+#: faugus/utils.py:2698
 msgid "Add your API key in Settings first."
 msgstr ""
 
-#: faugus/utils.py:2724
+#: faugus/utils.py:2711
 msgid "Choose a cover"
 msgstr ""
 
-#: faugus/utils.py:2725
+#: faugus/utils.py:2712
 msgid "Choose a banner"
 msgstr ""
 
-#: faugus/utils.py:2726
+#: faugus/utils.py:2713
 msgid "Choose an icon"
 msgstr ""
 
-#: faugus/utils.py:2868
+#: faugus/utils.py:2855
 msgid "No results found"
 msgstr ""
 
-#: faugus/utils.py:3214
+#: faugus/utils.py:3201
 msgid "Are you enjoying Faugus?"
 msgstr ""
 
-#: faugus/utils.py:3218
+#: faugus/utils.py:3205
 msgid "Please consider donating"
 msgstr ""
 
-#: faugus/utils.py:3224
+#: faugus/utils.py:3211
 msgid "Never show this message again"
 msgstr ""
 
-#: faugus/utils.py:3234
+#: faugus/utils.py:3221
 msgid "Continue"
 msgstr ""
