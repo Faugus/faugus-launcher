@@ -7853,7 +7853,8 @@ class SteamLoginDialog(Gtk.Dialog):
                             confirm_label=_("Yes"), cancel_label=_("No"), callback=on_confirmed)
 
     def refresh_qr(self):
-        wanted = self.qr is not None and not self.selected_is_current() and self.saved_session_account() is None
+        wanted = (self.qr is not None and os.path.exists(AURELIA) and not self.selected_is_current()
+                  and self.saved_session_account() is None)
         self.box_qr.set_visible(wanted)
         if not wanted:
             self.stop_qr()
@@ -9547,6 +9548,9 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         closed_event = self.closed_event
 
         def worker():
+            if not os.path.exists(AURELIA):
+                from faugus.components import update_aurelia
+                update_aurelia()
             idle_add_while_open(closed_event, self.set_aurelia_account, read_aurelia_account())
 
         run_in_background(worker)
