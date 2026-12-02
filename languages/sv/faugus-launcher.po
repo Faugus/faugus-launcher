@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 02:38+0000\n"
-"PO-Revision-Date: 2026-11-25 00:51+0000\n"
+"PO-Revision-Date: 2026-12-02 15:49+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
 msgid "Calculating..."
@@ -291,10 +291,8 @@ msgid "Reboot"
 msgstr "Starta om"
 
 #: faugus/launcher.py:2775
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "Öppna Faugus"
+msgstr "Stäng Faugus"
 
 #: faugus/launcher.py:2887 faugus/launcher.py:3570
 msgid "Playtime: {}"
@@ -851,11 +849,11 @@ msgstr "Visar standard GTK rubrikfältet"
 
 #: faugus/launcher.py:6226
 msgid "Hide title bar"
-msgstr ""
+msgstr "Dölj titelfältet"
 
 #: faugus/launcher.py:6227
 msgid "Hides the title bar of the main window, keeping only the window buttons"
-msgstr ""
+msgstr "Döljer huvudfönstrets titelfält och behåller endast fönsterknapparna"
 
 #: faugus/launcher.py:6230
 msgid "Hidden games"
@@ -890,10 +888,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "Tillåter navigering genom programmet med hjälp av en spelkontroll"
 
 #: faugus/launcher.py:6240 faugus/launcher.py:7773
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Wayland-drivrutin (experimentell)"
+msgstr "Wayland-drivrutin"
 
 #: faugus/launcher.py:6241 faugus/launcher.py:7774
 msgid "Runs games using the Wine Wayland driver"
