@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 
+import colorsys
 import filecmp
 import shutil
 import subprocess
@@ -75,7 +76,6 @@ class FaugusApp(Gtk.Application):
 
     def do_startup(self):
         Gtk.Application.do_startup(self)
-        install_ui_sound_hooks()
 
         app_icon_dir = os.path.join(
             os.path.dirname(os.path.abspath(__file__)), "..", "assets"
@@ -189,6 +189,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             entry.flowbox-entry.cover-container .game {
                 border: none;
             }
+            entry.flowbox-entry.cover-container:hover:not(:selected):not(.carrousel-cover-box) {
+                transform: scale(1.02);
+                box-shadow: 0 6px 14px alpha(black, 0.65),
+                            0 0 0 2px @theme_selected_bg_color;
+            }
             entry.flowbox-entry.cover-container:selected {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.5);
                 transform: scale(1.05);
@@ -244,6 +249,19 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             .spinner-dim-overlay-icon {
                 border-radius: 8px;
             }
+            .power-menu-content {
+                transition: filter 150ms;
+            }
+            .power-menu-content.blurred {
+                filter: blur(12px);
+            }
+            button.power-menu-option {
+                padding: 20px;
+            }
+            button.power-menu-option label {
+                font-size: 20px;
+                font-weight: bold;
+            }
             .launch-overlay {
                 background-color: @theme_text_color;
                 opacity: 0;
@@ -264,7 +282,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             popover.popover-accent-background contents,
             popover.popover-accent-background arrow {
                 background-color: @window_bg_color;
-                background-image: linear-gradient(alpha(@accent_bg_color, 0.2), alpha(@accent_bg_color, 0.2));
+                background-image: linear-gradient(alpha(@accent_bg_color, 0.3), alpha(@accent_bg_color, 0.3));
             }
             popover.menu label.title,
             modelbutton.title {
@@ -496,7 +514,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return position_wrapper
 
     def get_named_rgb(self, name, fallback=(30, 30, 34)):
-        found, rgba = Gtk.Box().get_style_context().lookup_color(name)
+        found, rgba = self.get_style_context().lookup_color(name)
         if not found:
             return fallback
         return (int(rgba.red * 255), int(rgba.green * 255), int(rgba.blue * 255))
@@ -508,7 +526,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def fade_rgb(self, rgb):
         window_rgb = self.get_named_rgb("theme_bg_color")
-        return tuple(int(w * 0.8 + c * 0.2) for w, c in zip(window_rgb, rgb))
+        return tuple(int(w * 0.7 + c * 0.3) for w, c in zip(window_rgb, rgb))
 
     def dominant_color_source(self, game):
         if self.interface_mode in ("Covers", "Carrousel"):
@@ -553,11 +571,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if not os.path.isfile(color_source):
             return self.get_accent_rgb()
 
-        if getattr(self, '_overview_panel_dominant_gameid', None) != game.gameid:
-            self._overview_panel_dominant_gameid = game.gameid
-            self._overview_panel_dominant_rgb = get_dominant_color(color_source)
+        return self.dominant_rgb(color_source)
 
-        return self._overview_panel_dominant_rgb
+    def dominant_rgb(self, color_source):
+        h, l, s = colorsys.rgb_to_hls(*(c / 255 for c in get_dominant_color(color_source)))
+        if sum(self.get_named_rgb("theme_fg_color")) > 382:
+            l += (1 - l) * 0.4
+        else:
+            l *= 0.6
+        return tuple(round(c * 255) for c in colorsys.hls_to_rgb(h, l, s))
 
     def update_widget_color_css(self):
         if self.widget_color_mode == "accent":
@@ -568,21 +590,27 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         else:
             add_css_once("widget_color", "")
             return
+        controls = "window.main-window windowcontrols.main-window-controls > button"
+        if self.theme_engine == "adwaita":
+            controls += " > image"
         add_css_once(
             "widget_color",
             f"""
             entry.flowbox-entry:not(:selected):not(.carrousel-current) .game,
             window.main-window .main-control:not(.flashing),
+            {controls},
             window.main-window > headerbar,
             window.main-window scale slider,
             popover.widget-color-popover > contents,
             popover.widget-color-popover > arrow {{
                 background: {color};
             }}
-            window.main-window .main-control:hover:not(.flashing) {{
+            window.main-window .main-control:hover:not(.flashing),
+            {controls.replace("> button", "> button:hover")} {{
                 background-image: linear-gradient(alpha(currentColor, 0.07), alpha(currentColor, 0.07));
             }}
-            window.main-window .main-control:active:not(.flashing) {{
+            window.main-window .main-control:active:not(.flashing),
+            {controls.replace("> button", "> button:active")} {{
                 background-image: linear-gradient(alpha(currentColor, 0.15), alpha(currentColor, 0.15));
             }}
             """,
@@ -664,7 +692,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if not os.path.isfile(color_source):
                 return
 
-            rgb = get_dominant_color(color_source)
+            rgb = self.dominant_rgb(color_source)
         else:
             return
 
@@ -844,7 +872,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if dominant is None and self.interface_mode in ("Covers", "Carrousel"):
                 color_source = f"{COVERS_DIR}/cover_temp.png"
                 if os.path.isfile(color_source):
-                    dominant = get_dominant_color(color_source)
+                    dominant = self.dominant_rgb(color_source)
                     self.launcher_banner_dominant_rgb = dominant
 
             if dominant:
@@ -863,6 +891,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         if self.launcher_banner_fade_provider is not None:
             self.load_css_if_changed(self.launcher_banner_fade_provider, self.banner_fade_css("launcher-screen-banner-fade", fade_rgb))
+
+    def banner_fade_rgb(self, game):
+        if self.background_mode == "dominant_color":
+            color_source = self.dominant_color_source(game)
+            if os.path.isfile(color_source):
+                return self.fade_rgb(self.dominant_rgb(color_source))
+        elif self.background_mode in ("accent", "custom"):
+            return self.fade_rgb(self.get_background_rgb())
+        return self.get_named_rgb("theme_bg_color")
 
     def banner_fade_css(self, css_class, rgb):
         r, g, b = rgb
@@ -1005,23 +1042,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 if base_mode == "dominant_color":
                     color_source = self.dominant_color_source(game)
                     if os.path.isfile(color_source):
-                        dominant = get_dominant_color(color_source)
-                        r, g, b = dominant
-                        color_css = f"background-color: rgba({r}, {g}, {b}, 0.2);"
+                        r, g, b = self.dominant_rgb(color_source)
+                        color_css = f"background-color: rgba({r}, {g}, {b}, 0.3);"
 
                 if show_banner and page.banner_picture is not None:
+                    fade_css = self.banner_fade_css("banner-bg-fade", self.banner_fade_rgb(game))
                     candidate = f"{BANNERS_DIR}/{game.gameid}.png"
                     if os.path.isfile(candidate):
                         banner_path = candidate
-
-                        if base_mode == "dominant_color" and color_css:
-                            fade_rgb = self.fade_rgb(dominant)
-                        elif base_mode in ("accent", "custom"):
-                            fade_rgb = self.fade_rgb(self.get_background_rgb())
-                        else:
-                            fade_rgb = self.get_named_rgb("theme_bg_color")
-
-                        fade_css = self.banner_fade_css("banner-bg-fade", fade_rgb)
 
             self._banner_request = getattr(self, '_banner_request', 0) + 1
             request = self._banner_request
@@ -1035,7 +1063,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     self._banner_color_provider,
                     f".banner-bg-color {{ transition: background-color 150ms; {color_css} }}",
                 )
-                if texture is not None and self._banner_fade_provider is not None:
+                if self._banner_fade_provider is not None:
                     transition = ""
                     if getattr(self._banner_fade_provider, "loaded_css", None) is not None:
                         transition = ".banner-bg-fade { transition: color 150ms; }"
@@ -1562,7 +1590,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
                 if self.move_custom_order(ordered, source_id, target_id):
                     self.flowbox.invalidate_sort()
-                    play_ui_sound("navigate")
 
                 return Gdk.DragAction.MOVE
 
@@ -1707,7 +1734,34 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.load_games()
 
-        self.set_child(self.stack_main)
+        if self.titlebar_hidden():
+            self.set_titlebar(Gtk.Box(visible=False))
+            if is_big:
+                overlay = Gtk.Overlay()
+                overlay.set_child(self.stack_main)
+                box_controls = Gtk.Box()
+                box_controls.set_margin_top(10)
+                box_controls.set_margin_start(10)
+                box_controls.set_margin_end(10)
+                for side in (Gtk.PackType.START, Gtk.PackType.END):
+                    controls = self.build_window_controls(side)
+                    controls.set_hexpand(True)
+                    box_controls.append(controls)
+                handle = Gtk.WindowHandle(child=box_controls)
+                handle.set_valign(Gtk.Align.START)
+                overlay.add_overlay(handle)
+                root = overlay
+            else:
+                root = self.stack_main
+        else:
+            root = self.stack_main
+
+        root.add_css_class("power-menu-content")
+        self.power_overlay = Gtk.Overlay()
+        self.power_overlay.add_css_class("power-menu-root")
+        self.power_overlay.set_child(root)
+        self.power_overlay.add_overlay(self.build_power_menu())
+        self.set_child(self.power_overlay)
 
         def on_first_map(*args):
             self.disconnect_by_func(on_first_map)
@@ -2207,7 +2261,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.carrousel_radius = self.carrousel_fit_radius(n, self.carrousel_layout_extent())
         self.carrousel_index = (self.carrousel_index + delta) % n
-        play_ui_sound("navigate")
 
         span = self.carrousel_max_offset - self.carrousel_min_offset + 1
 
@@ -2248,7 +2301,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         if self.move_custom_order(ordered, source_id, target_id):
             self.carrousel_resync_after_reorder(source_id)
-            play_ui_sound("navigate")
 
         return False
 
@@ -2444,7 +2496,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         btn_manage.set_has_frame(False)
 
         def manage_categories(btn_widget):
-            clear_queued_ui_sound()
             popover.popdown()
             GLib.idle_add(self.on_manage_categories_clicked, btn_widget)
 
@@ -2742,39 +2793,88 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         except Exception:
             pass
 
+    def build_power_menu(self):
+        backdrop = Gtk.Box()
+        backdrop.add_css_class("power-menu-backdrop")
+
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=40)
+        box.set_hexpand(True)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_valign(Gtk.Align.CENTER)
+
+        for label, icon, handler in (
+            (_("Shut down"), "faugus-shutdown-symbolic", self.on_shutdown),
+            (_("Reboot"), "faugus-reboot-symbolic", self.on_reboot),
+            (_("Close Faugus"), "faugus-close-symbolic", self.on_close_fullscreen),
+        ):
+            image = new_icon_image(f"{icon}.svg", 64)
+            text = Gtk.Label(label=label)
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+            content.append(image)
+            content.append(text)
+            btn = Gtk.Button(child=content)
+            btn.add_css_class("flat")
+            btn.add_css_class("power-menu-option")
+            btn.set_size_request(180, -1)
+            btn.connect("clicked", lambda w, h=handler: (self.hide_power_menu(), h(w)))
+            box.append(btn)
+
+        backdrop.append(box)
+
+        stack = Gtk.Stack()
+        stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        stack.set_transition_duration(150)
+        stack.set_can_target(False)
+        stack.add_named(Gtk.Box(), "hidden")
+        stack.add_named(backdrop, "menu")
+        stack.set_visible_child_name("hidden")
+
+        self.power_menu = stack
+        self.power_menu_buttons = box
+        return stack
+
+    def power_menu_visible(self):
+        return getattr(self, "power_menu", None) is not None and self.power_menu.get_visible_child_name() == "menu"
+
     def show_power_menu(self, widget):
-        dialog = Gtk.Dialog(title="Faugus", transient_for=self)
-        apply_titlebar_preference(dialog)
-        hide_dialog_action_area(dialog)
-        dialog.set_modal(True)
-        dialog.set_resizable(False)
-        dialog.set_default_size(300, -1)
+        if self.power_menu_visible():
+            self.hide_power_menu()
+            return
+        self._power_menu_prev_focus = self.get_focus()
+        game = self.selected()
+        if game or self.background_mode != "dominant_color":
+            r, g, b = self.banner_fade_rgb(game)
+        else:
+            r, g, b = self.get_named_rgb("theme_bg_color")
+        or_, og, ob = self.get_overview_rgb()
+        add_css_once(
+            "power_menu",
+            f"""
+            .power-menu-root {{ background-color: rgb({r}, {g}, {b}); }}
+            .power-menu-backdrop {{ background-color: rgba({r}, {g}, {b}, 0.9); }}
+            button.power-menu-option {{ color: rgb({or_}, {og}, {ob}); }}
+            """,
+            Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
+        )
+        is_list = self.interface_mode == "List"
+        self.power_menu_buttons.set_orientation(Gtk.Orientation.VERTICAL if is_list else Gtk.Orientation.HORIZONTAL)
+        self.power_menu_buttons.set_spacing(10 if is_list else 40)
+        self.power_overlay.get_child().set_sensitive(False)
+        self.power_overlay.get_child().add_css_class("blurred")
+        self.power_menu.set_can_target(True)
+        self.power_menu.set_visible_child_name("menu")
+        self.power_menu_buttons.get_first_child().grab_focus()
 
-        content = dialog.get_content_area()
-
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        box.set_margin_top(10)
-        box.set_margin_bottom(10)
-        box.set_margin_start(10)
-        box.set_margin_end(10)
-
-        shutdown_btn = Gtk.Button(label=_("Shut down"))
-        shutdown_btn.connect("clicked", lambda w: (self.on_shutdown(w), destroy_and_release(dialog)))
-
-        reboot_btn = Gtk.Button(label=_("Reboot"))
-        reboot_btn.connect("clicked", lambda w: (self.on_reboot(w), destroy_and_release(dialog)))
-
-        close_btn = Gtk.Button(label=_("Close"))
-        close_btn.connect("clicked", lambda w: (self.on_close_fullscreen(w), destroy_and_release(dialog)))
-
-        box.append(shutdown_btn)
-        box.append(reboot_btn)
-        box.append(close_btn)
-
-        content.append(box)
-
-        dialog.connect("response", lambda d, r: destroy_and_release(d))
-        dialog.present()
+    def hide_power_menu(self):
+        if not self.power_menu_visible():
+            return
+        self.power_menu.set_can_target(False)
+        self.power_menu.set_visible_child_name("hidden")
+        self.power_overlay.get_child().set_sensitive(True)
+        self.power_overlay.get_child().remove_css_class("blurred")
+        prev = getattr(self, "_power_menu_prev_focus", None)
+        if prev is not None and prev.get_root() is self:
+            prev.grab_focus()
 
     def on_shutdown(self, widget):
         subprocess.run(["pkexec", "shutdown", "-h", "now"])
@@ -2965,7 +3065,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             root.append_section(None, run_section)
 
         popover = Gtk.PopoverMenu.new_from_model(root)
-        popover.connect("notify::visible-submenu", lambda *_args: play_ui_sound("navigate"))
         popover.set_has_arrow(False)
         popover.add_child(header_box, "header")
         self.apply_popover_background_mode(popover, game)
@@ -3057,8 +3156,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if rect is not None:
             self.context_menu.set_pointing_to(rect)
             self.context_menu.connect("map", lambda popover: GLib.idle_add(self.anchor_menu_to_base, popover, parent, rect))
-        self.context_menu.connect("closed", lambda popover: play_ui_sound("navigate"))
-        play_ui_sound("navigate")
 
     def format_playtime(self, seconds):
         if not seconds:
@@ -3182,41 +3279,56 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         box.set_margin_end(30)
         box.set_halign(Gtk.Align.CENTER)
 
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        card.add_css_class("overview-panel")
+
+        deco_entry = GObject.new(Gtk.Box, css_name="entry")
+        deco_entry.set_can_target(False)
+        deco_entry.set_focusable(False)
+        deco_entry.add_css_class("overview-entry")
+        deco_entry.add_css_class("list-row-entry")
+        self._overview_entry_provider = Gtk.CssProvider()
+        deco_entry.get_style_context().add_provider(self._overview_entry_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 2)
+
+        card_overlay = Gtk.Overlay()
+        card_overlay.set_halign(Gtk.Align.CENTER)
+        card_overlay.set_child(deco_entry)
+        card_overlay.add_overlay(card)
+        card_overlay.set_measure_overlay(card, True)
+        box.append(card_overlay)
+
         self.label_overview_title = Gtk.Label()
         self.label_overview_title.add_css_class("overview-panel-title")
         self.label_overview_title.set_halign(Gtk.Align.CENTER)
         self.label_overview_title.set_ellipsize(Pango.EllipsizeMode.END)
-        box.append(self.label_overview_title)
+        card.append(self.label_overview_title)
 
-        separator = Gtk.Box()
-        separator.add_css_class("overview-panel-separator")
-        separator.set_hexpand(True)
-        box.append(separator)
-
-        stats_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+        stats_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         stats_row.set_halign(Gtk.Align.CENTER)
 
         self.label_overview_categories = Gtk.Label()
         self.label_overview_categories.add_css_class("overview-panel-stat")
         stats_row.append(self.label_overview_categories)
 
-        self.label_overview_sep1 = Gtk.Label(label="•")
+        self.label_overview_sep1 = Gtk.Label(label="·")
         self.label_overview_sep1.add_css_class("overview-panel-stat")
+        self.label_overview_sep1.add_css_class("overview-panel-dot")
         stats_row.append(self.label_overview_sep1)
 
         self.label_overview_playtime = Gtk.Label()
         self.label_overview_playtime.add_css_class("overview-panel-stat")
         stats_row.append(self.label_overview_playtime)
 
-        self.label_overview_sep2 = Gtk.Label(label="•")
+        self.label_overview_sep2 = Gtk.Label(label="·")
         self.label_overview_sep2.add_css_class("overview-panel-stat")
+        self.label_overview_sep2.add_css_class("overview-panel-dot")
         stats_row.append(self.label_overview_sep2)
 
         self.label_overview_last_played = Gtk.Label()
         self.label_overview_last_played.add_css_class("overview-panel-stat")
         stats_row.append(self.label_overview_last_played)
 
-        box.append(stats_row)
+        card.append(stats_row)
 
         self.overview_panel = box
         self.connect_overview_panel_resize()
@@ -3268,6 +3380,18 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.scroll_box.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         return horizontal_mode
 
+    def titlebar_hidden(self):
+        return self.hide_title_bar and not self.header_bar
+
+    def build_window_controls(self, side):
+        layout = Gtk.Settings.get_default().get_property("gtk-decoration-layout") or ""
+        layout = ":".join(",".join(b for b in part.split(",") if b and b != "icon") for part in layout.split(":"))
+        controls = Gtk.WindowControls(side=side, decoration_layout=layout)
+        controls.add_css_class("main-window-controls")
+        controls.set_halign(Gtk.Align.START if side == Gtk.PackType.START else Gtk.Align.END)
+        self.bind_property("fullscreened", controls, "visible", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
+        return controls
+
     def arrange_action_buttons(self):
         for button in (self.button_sort, self.button_category):
             parent = button.get_parent()
@@ -3299,17 +3423,23 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if old_top_bar is not None:
             self.box_top.remove(self.top_bar_wrapper)
             self.top_bar = None
-        if buttons:
+        if buttons or self.titlebar_hidden():
             top_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
             self.top_bar = top_bar
             top_bar.set_margin_top(10)
             top_bar.set_margin_start(10)
             top_bar.set_margin_end(10)
+            if self.titlebar_hidden():
+                top_bar.append(self.build_window_controls(Gtk.PackType.START))
             for button in buttons:
                 button.set_size_request(110, -1)
                 button.set_hexpand(True)
                 top_bar.append(button)
-            self.top_bar_wrapper = self.auto_hide.wrap(top_bar, "top")
+            if self.titlebar_hidden():
+                controls = self.build_window_controls(Gtk.PackType.END)
+                controls.set_hexpand(not buttons)
+                top_bar.append(controls)
+            self.top_bar_wrapper = self.auto_hide.wrap(Gtk.WindowHandle(child=top_bar) if self.titlebar_hidden() else top_bar, "top")
             self.box_top.prepend(self.top_bar_wrapper)
 
     def arrange_main_content(self):
@@ -3422,29 +3552,29 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         overview_r, overview_g, overview_b = self.get_overview_rgb()
         overview_rgb = f"rgb({overview_r}, {overview_g}, {overview_b})"
-        overview_transparent = f"rgba({overview_r}, {overview_g}, {overview_b}, 0)"
+        entry_css = ""
+        game = self.selected()
+        if game:
+            r, g, b = self.banner_fade_rgb(game)
+            entry_css = f".overview-entry {{ background: rgba({r}, {g}, {b}, 0.5); }}"
+        self.load_css_if_changed(self._overview_entry_provider, entry_css)
         add_css_once("overview_panel", f"""
+            .overview-panel {{
+                padding: 14px 32px 16px 32px;
+            }}
             .overview-panel-title {{
                 font-size: 56px;
-                font-weight: bold;
+                font-weight: 800;
                 color: {overview_rgb};
-                text-shadow: 0 2px 4px alpha(black, 0.6);
-            }}
-            .overview-panel-separator {{
-                margin-top: 20px;
-                margin-bottom: 20px;
-                min-height: 3px;
-                background-image: linear-gradient(to right,
-                    {overview_transparent},
-                    {overview_rgb} 25%,
-                    {overview_rgb} 75%,
-                    {overview_transparent}
-                );
             }}
             .overview-panel-stat {{
+                margin-top: 4px;
                 font-size: 22px;
+                font-weight: 600;
                 color: {overview_rgb};
-                text-shadow: 0 1px 3px alpha(black, 0.6);
+            }}
+            .overview-panel-dot {{
+                font-weight: 900;
             }}
         """)
 
@@ -3673,12 +3803,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def on_context_menu_game_location(self, action, param):
         self.context_menu.popdown()
-        play_ui_sound("confirm")
         subprocess.Popen(["xdg-open", self.current_game])
 
     def on_context_menu_prefix_location(self, action, param):
         self.context_menu.popdown()
-        play_ui_sound("confirm")
         subprocess.Popen(["xdg-open", self.current_prefix])
 
     def run_file_in_prefix(self, game, file_run):
@@ -3756,7 +3884,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return
         file_run = param.get_string()
         if os.path.isfile(file_run):
-            play_ui_sound("confirm")
             self.run_file_in_prefix(game, file_run)
 
     def on_context_menu_clear_recent(self, action, param):
@@ -3827,7 +3954,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 button.set_active(True)
             else:
                 button.set_group(first_button)
-            button.connect("toggled", lambda btn, n=name: btn.get_active() and (view_stack.set_visible_child_name(n), play_navigate_if_window_active(btn)))
+            button.connect("toggled", lambda btn, n=name: view_stack.set_visible_child_name(n) if btn.get_active() else None)
             tab_switcher.append(button)
             tab_button_widgets.append(button)
 
@@ -3852,7 +3979,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             dialog.get_clipboard().set(text_buffer.get_text(start_iter, end_iter, False))
 
         def open_location(button):
-            play_ui_sound("confirm")
             subprocess.run(["xdg-open", os.path.dirname(self.proton_log)], check=True)
 
         button_copy_clipboard = Gtk.Button(label=_("Copy to clipboard"))
@@ -3964,8 +4090,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return
 
         self.flowbox.select_child(current_item)
-        if n_press == 1:
-            play_ui_sound("navigate")
         if n_press == 2:
             self.on_item_double_click(current_item)
 
@@ -3984,6 +4108,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.select_first_child()
 
     def on_key_press_event(self, controller, keyval, keycode, state):
+        if self.power_menu_visible():
+            if keyval == Gdk.KEY_Escape:
+                self.hide_power_menu()
+                return True
+            return False
+
         if keyval == Gdk.KEY_f and state & Gdk.ModifierType.CONTROL_MASK:
             self.entry_search.grab_focus()
             return True
@@ -4013,7 +4143,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     self.fullscreen()
                 return True
 
-        if keyval == Gdk.KEY_Escape and getattr(self, 'fullscreen_activated', False):
+        if keyval == Gdk.KEY_Escape:
             self.show_power_menu(self)
             return True
 
@@ -4066,6 +4196,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.categories_enabled = cfg.config.get('categories-enabled', 'False') == 'True'
         self.sort_enabled = cfg.config.get('sort-enabled', 'False') == 'True'
         self.header_bar = cfg.config.get('header-bar', 'False') == 'True'
+        self.hide_title_bar = cfg.config.get('hide-title-bar', 'False') == 'True'
         self.startup_window_size = cfg.config.get('startup-window-size', '')
         self.window_width = int(cfg.config.get('width', 1280))
         self.window_height = int(cfg.config.get('height', 720))
@@ -4515,7 +4646,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     or self.widget_color_mode != settings_dialog.combobox_widget_color.get_active_id()
                     or self.theme_engine != settings_dialog.combobox_theme_engine.get_active_id()
                     or self.language != settings_dialog.combobox_language.get_active_id()
-                    or self.header_bar != settings_dialog.checkbox_header_bar.get_active()):
+                    or self.header_bar != settings_dialog.checkbox_header_bar.get_active()
+                    or self.hide_title_bar != settings_dialog.checkbox_hide_title_bar.get_active()):
                 os.execv(sys.executable, [sys.executable, '-m', 'faugus.launcher'] + sys.argv[1:])
 
             settings_dialog.update_envar_file()
@@ -4525,7 +4657,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             destroy_and_release(settings_dialog)
 
         else:
-            reload_ui_sound_config()
             apply_interface_customization(
                 settings_dialog.original_interface_theme,
                 settings_dialog.original_accent_color,
@@ -4606,8 +4737,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.launching[game.gameid] = None
             run_in_background(lambda: GLib.idle_add(self.check_steam_account, game, prepare_steam_account(game.steam_user), with_logs))
             return
-
-        play_ui_sound("confirm")
 
         if self.carrousel_active():
             center_slot = self.get_carrousel_center_slot() if hasattr(self, 'carrousel_slots') else None
@@ -4712,7 +4841,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.update_last_played(gameid, playtime=None if is_steam else session[1] + int(elapsed))
 
     def on_exit(self, pid, status, game):
-        play_ui_sound("cancel")
         self.running.pop(game, None)
         self.processes.pop(game, None)
         self.play_sessions.pop(game, None)
@@ -4780,7 +4908,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.carrousel_resync_after_reorder(gameid)
 
     def on_button_kill_clicked(self, widget):
-        play_ui_sound("cancel")
         for gameid in list(self.running):
             self.stop_running_game(gameid)
 
@@ -4923,6 +5050,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         edit_game_dialog.checkbox_sdl.set_active(game.sdl_enabled == True)
         edit_game_dialog.checkbox_no_sleep.set_active(game.no_sleep == True)
         edit_game_dialog.checkbox_discord_rpc.set_active(game.discord_rpc == True)
+        edit_game_dialog.checkbox_wayland.set_active(game.wayland == True)
+        edit_game_dialog.checkbox_wow64.set_active(game.wow64 == True)
+        if not edit_game_dialog.combobox_gpu.set_active_id(game.gpu or ""):
+            edit_game_dialog.combobox_gpu.set_active(0)
 
         if edit_game_dialog.steam_shortcut_users:
             matched_user = self.find_steam_shortcut_user(game.title)
@@ -5159,6 +5290,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             no_sleep = True if add_game_dialog.checkbox_no_sleep.get_active() else ""
             discord_rpc = True if add_game_dialog.checkbox_discord_rpc.get_active() else ""
             addapp_enabled = "addapp_enabled" if runner != "Steam" and add_game_dialog.addapp_enabled else ""
+            wayland = True if add_game_dialog.checkbox_wayland.get_active() and launcher_id != "linux" else ""
+            wow64 = True if add_game_dialog.checkbox_wow64.get_active() and launcher_id != "linux" else ""
+            gpu = add_game_dialog.combobox_gpu.get_active_id() or ""
 
             disable_umu = True if (
                 launcher_id == "linux" and add_game_dialog.combobox_runtime.get_active_id() == "disable-runtime"
@@ -5201,7 +5335,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 runtime=add_game_dialog.combobox_runtime.get_active_id(),
                 aurelia=add_game_dialog.selected_runner() if runner == "Steam" else "",
                 steam_library=add_game_dialog.combobox_steam_library.get_active_id() if runner == "Steam" else "",
-                steam_platform=add_game_dialog.combobox_steam_platform.get_active_id() if runner == "Steam" else ""
+                steam_platform=add_game_dialog.combobox_steam_platform.get_active_id() if runner == "Steam" else "",
+                wayland=wayland,
+                wow64=wow64,
+                gpu=gpu,
             )
 
             desktop_shortcut_state = add_game_dialog.checkbox_shortcut_desktop.get_active()
@@ -5384,7 +5521,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 print(f"{title} installed.")
                 self.add_game_shortcuts(game, desktop_shortcut_state, appmenu_shortcut_state, steam_shortcut_state, icon_temp, icon_final, steam_user)
                 self.show_new_game(game)
-                play_ui_sound("confirm")
             else:
                 prefix_path = expand_path(game.prefix)
                 if os.path.exists(prefix_path) and os.path.basename(prefix_path) != "default" and prefixes_count(game.prefix) == 0:
@@ -5512,6 +5648,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game.mangohud = edit_game_dialog.checkbox_mangohud.get_active()
             game.gamemode = edit_game_dialog.checkbox_gamemode.get_active()
             game.sdl_enabled = edit_game_dialog.checkbox_sdl.get_active()
+            game.wayland = edit_game_dialog.checkbox_wayland.get_active()
+            game.wow64 = edit_game_dialog.checkbox_wow64.get_active()
+            game.gpu = edit_game_dialog.combobox_gpu.get_active_id() or ""
             game.runner = edit_game_dialog.selected_runner()
             game.addapp_enabled = edit_game_dialog.addapp_enabled
             game.addapp = edit_game_dialog.addapp
@@ -5860,14 +5999,15 @@ class Settings(Gtk.Dialog):
         ("show-hidden", "checkbox_hidden_games", False),
         ("overview-enabled", "checkbox_overview", False),
         ("gamepad-navigation", "checkbox_gamepad_navigation", False),
-        ("wayland-driver", "checkbox_wayland_driver", False),
-        ("wow64-enabled", "checkbox_wow64", False),
+        ("wayland", "checkbox_wayland", False),
+        ("wow64", "checkbox_wow64", False),
         ("banner-enabled", "checkbox_banner", True),
         ("grid-max-children-enabled", "checkbox_grid_max_children", False),
         ("minimized-startup-enabled", "checkbox_minimized_startup", False),
         ("categories-enabled", "checkbox_categories", False),
         ("sort-enabled", "checkbox_sort", False),
         ("header-bar", "checkbox_header_bar", False),
+        ("hide-title-bar", "checkbox_hide_title_bar", False),
     )
 
     def __init__(self, parent):
@@ -6109,7 +6249,6 @@ class Settings(Gtk.Dialog):
             lower=1, upper=50, step_increment=1, page_increment=5, page_size=0
         )
         self.entry_grid_max_children = Gtk.SpinButton(adjustment=adjustment_grid_max_children, climb_rate=1, digits=0)
-        self.entry_grid_max_children.connect("value-changed", play_navigate_if_window_active)
         self.entry_grid_max_children.set_hexpand(True)
         self.entry_grid_max_children.set_sensitive(False)
 
@@ -6221,6 +6360,11 @@ class Settings(Gtk.Dialog):
 
         self.checkbox_header_bar = Gtk.CheckButton(label=_("Header bar") + " *")
         self.checkbox_header_bar.set_tooltip_text(_("Displays the default GTK header bar"))
+        self.checkbox_header_bar.connect("toggled", self.on_titlebar_option_toggled)
+
+        self.checkbox_hide_title_bar = Gtk.CheckButton(label=_("Hide title bar") + " *")
+        self.checkbox_hide_title_bar.set_tooltip_text(_("Hides the title bar of the main window, keeping only the window buttons"))
+        self.checkbox_hide_title_bar.connect("toggled", self.on_titlebar_option_toggled)
 
         self.checkbox_hidden_games = Gtk.CheckButton(label=_("Hidden games"))
         self.checkbox_hidden_games.set_tooltip_text(_("Displays hidden games") + "\n" + _("Ctrl+H toggles hidden games"))
@@ -6232,10 +6376,10 @@ class Settings(Gtk.Dialog):
         self.checkbox_gamepad_navigation = Gtk.CheckButton(label=_("Gamepad navigation"))
         self.checkbox_gamepad_navigation.set_tooltip_text(_("Allows navigation through the application using a gamepad"))
 
-        self.checkbox_wayland_driver = Gtk.CheckButton(label=_("Wayland driver (experimental)"))
-        self.checkbox_wayland_driver.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
+        self.checkbox_wayland = Gtk.CheckButton(label=_("Wayland driver"))
+        self.checkbox_wayland.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
 
-        self.checkbox_wow64 = Gtk.CheckButton(label=_("WOW64 (experimental)"))
+        self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
         self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
 
         self.button_winetricks_default = Gtk.Button(label="Winetricks")
@@ -6259,9 +6403,6 @@ class Settings(Gtk.Dialog):
         self.checkbox_discord_rpc = Gtk.CheckButton(label="Discord RPC")
         self.checkbox_discord_rpc.set_tooltip_text(_("Shows the running game as your Discord activity"))
 
-        self.button_interface_sounds = Gtk.Button(label=_("Interface Sounds"))
-        self.button_interface_sounds.connect("clicked", self.on_button_interface_sounds_clicked)
-
         self.label_support = Gtk.Label(label=_("Support the Project"))
         self.label_support.set_halign(Gtk.Align.START)
         self.label_support.set_margin_end(10)
@@ -6276,10 +6417,6 @@ class Settings(Gtk.Dialog):
         self.button_ok.connect("clicked", lambda widget: self.response(Gtk.ResponseType.OK))
         self.button_ok.set_hexpand(True)
         self.button_ok.set_focus_on_click(False)
-
-        self.label_settings = Gtk.Label(label=_("Backup/Restore Settings"))
-        self.label_settings.set_halign(Gtk.Align.START)
-        self.label_settings.set_margin_end(10)
 
         button_backup = Gtk.Button(label=_("Backup"))
         button_backup.connect("clicked", self.on_button_backup_clicked)
@@ -6298,7 +6435,6 @@ class Settings(Gtk.Dialog):
         self.liststore.append([""])
 
         treeview = Gtk.TreeView(model=self.liststore)
-        treeview.connect("cursor-changed", play_navigate_if_window_active)
         treeview.add_css_class("envar-list")
         treeview.set_has_tooltip(True)
         treeview.connect("query-tooltip", on_treeview_query_tooltip, self.liststore)
@@ -6344,7 +6480,6 @@ class Settings(Gtk.Dialog):
             '<a href="https://github.com/Faugus/faugus-launcher/releases/tag/{0}">Faugus {0}</a>'.format(VERSION)
         )
         label_version.set_use_markup(True)
-        label_version.connect("activate-link", lambda *_args: play_ui_sound("confirm") or False)
         label_version.set_halign(Gtk.Align.START)
 
         grid_page_general = Gtk.Grid()
@@ -6362,9 +6497,6 @@ class Settings(Gtk.Dialog):
         box_interface_col2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_interface_col3 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
-        box_buttons = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        box_buttons.set_valign(Gtk.Align.CENTER)
-
         grid_language = build_grid()
 
         grid_prefix = build_grid()
@@ -6374,10 +6506,6 @@ class Settings(Gtk.Dialog):
         grid_tools = build_grid()
 
         grid_logs = build_grid()
-
-        grid_version = build_grid()
-        grid_version.set_vexpand(True)
-        grid_version.set_valign(Gtk.Align.END)
 
         grid_gpu = build_grid()
 
@@ -6392,8 +6520,6 @@ class Settings(Gtk.Dialog):
         grid_theme_colors = build_grid()
 
         grid_interface_checkboxes = build_grid()
-
-        grid_interface_sounds = build_grid()
 
         grid_support = build_grid(column_homogeneous=True)
         grid_support.set_vexpand(True)
@@ -6421,22 +6547,20 @@ class Settings(Gtk.Dialog):
         self.combobox_runner.set_hexpand(True)
         self.button_proton_manager.set_hexpand(True)
 
-        box_buttons.append(self.button_winetricks_default)
-        box_buttons.append(self.button_winecfg_default)
-        box_buttons.append(self.button_run_default)
-
         grid_tools.attach(self.checkbox_mangohud, 0, 0, 1, 1)
         self.checkbox_mangohud.set_hexpand(True)
         grid_tools.attach(self.checkbox_gamemode, 0, 1, 1, 1)
         grid_tools.attach(self.checkbox_discord_rpc, 0, 2, 1, 1)
         grid_tools.attach(self.checkbox_no_sleep, 0, 3, 1, 1)
         grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
-        grid_tools.attach(box_buttons, 2, 0, 1, 5)
+        grid_tools.attach(self.checkbox_wayland, 2, 0, 1, 1)
+        grid_tools.attach(self.checkbox_wow64, 2, 1, 1, 1)
+        grid_tools.attach(self.button_winetricks_default, 2, 2, 1, 1)
+        grid_tools.attach(self.button_winecfg_default, 2, 3, 1, 1)
+        grid_tools.attach(self.button_run_default, 2, 4, 1, 1)
 
         grid_logs.attach(self.button_clearlogs, 0, 0, 1, 1)
         self.button_clearlogs.set_hexpand(True)
-
-        grid_version.attach(label_version, 0, 0, 1, 1)
 
         grid_miscellaneous.attach(self.label_miscellaneous, 0, 0, 1, 1)
         grid_miscellaneous.attach(self.checkbox_splash_window, 0, 1, 1, 1)
@@ -6449,8 +6573,6 @@ class Settings(Gtk.Dialog):
         grid_miscellaneous.attach(self.checkbox_mono_icon, 0, 8, 1, 1)
         grid_miscellaneous.attach(self.checkbox_auto_create_shortcuts, 0, 9, 1, 1)
         grid_miscellaneous.attach(self.checkbox_steam_prefix, 0, 10, 1, 1)
-        grid_miscellaneous.attach(self.checkbox_wayland_driver, 0, 11, 1, 1)
-        grid_miscellaneous.attach(self.checkbox_wow64, 0, 12, 1, 1)
 
         grid_gpu.attach(self.label_gpu, 0, 0, 1, 1)
         grid_gpu.attach(self.combobox_gpu, 0, 1, 1, 1)
@@ -6490,17 +6612,15 @@ class Settings(Gtk.Dialog):
         grid_interface_checkboxes.attach(self.checkbox_banner, 0, 5, 1, 1)
         grid_interface_checkboxes.attach(self.checkbox_overview, 0, 6, 1, 1)
         grid_interface_checkboxes.attach(self.checkbox_header_bar, 0, 7, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_hidden_games, 0, 8, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_auto_hide, 0, 9, 1, 1)
-
-        grid_interface_sounds.attach(self.button_interface_sounds, 0, 0, 1, 1)
-        self.button_interface_sounds.set_hexpand(True)
+        grid_interface_checkboxes.attach(self.checkbox_hide_title_bar, 0, 8, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_hidden_games, 0, 9, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_auto_hide, 0, 10, 1, 1)
 
         grid_envar.attach(self.label_envar, 0, 0, 1, 1)
         grid_envar.attach(scrolled_window, 0, 1, 1, 1)
         scrolled_window.set_hexpand(True)
 
-        grid_backup.attach(self.label_settings, 0, 0, 2, 1)
+        grid_backup.attach(label_version, 0, 0, 2, 1)
         grid_backup.attach(button_backup, 0, 1, 1, 1)
         grid_backup.attach(button_restore, 1, 1, 1, 1)
 
@@ -6529,7 +6649,6 @@ class Settings(Gtk.Dialog):
         box_general_col1.append(grid_runner)
         box_general_col1.append(self.label_default_prefix_tools)
         box_general_col1.append(grid_tools)
-        box_general_col1.append(grid_version)
 
         box_general_col2.append(grid_miscellaneous)
 
@@ -6550,7 +6669,6 @@ class Settings(Gtk.Dialog):
         box_interface_col2.append(grid_theme_colors)
 
         box_interface_col3.append(grid_interface_checkboxes)
-        box_interface_col3.append(grid_interface_sounds)
 
         grid_page_interface.attach(box_interface_col1, 0, 0, 1, 1)
         grid_page_interface.attach(box_interface_col2, 1, 0, 1, 1)
@@ -6585,7 +6703,7 @@ class Settings(Gtk.Dialog):
                 button.set_group(first_settings_tab_button)
             button.connect(
                 "toggled",
-                lambda btn, n=name: btn.get_active() and (self.view_stack.set_visible_child_name(n), play_navigate_if_window_active(btn)),
+                lambda btn, n=name: self.view_stack.set_visible_child_name(n) if btn.get_active() else None,
             )
             settings_tab_switcher.append(button)
             self.tab_button_widgets.append(button)
@@ -6692,7 +6810,6 @@ class Settings(Gtk.Dialog):
             self.button_clearlogs.set_sensitive(False)
 
     def on_clear_logs_clicked(self, button):
-        play_ui_sound("confirm")
         if os.path.exists(LOGS_DIR):
             shutil.rmtree(LOGS_DIR)
         self.update_button_label()
@@ -6782,27 +6899,11 @@ class Settings(Gtk.Dialog):
             _("Alt+Enter toggles fullscreen") if not_list else covers_carrousel_grid_tip
         )
 
-    def on_button_interface_sounds_clicked(self, widget):
-        dialog = InterfaceSoundsDialog(self, self.interface_sounds)
-
-        def on_response(dialog, response_id):
-            if response_id == Gtk.ResponseType.OK:
-                values = dialog.get_values()
-                if values != self.interface_sounds:
-                    self.interface_sounds = values
-                    self.modified = True
-            preview_ui_sound_config(self.interface_sounds)
-            destroy_and_release(dialog)
-
-        dialog.connect("response", on_response)
-        dialog.present()
-
     def on_checkbox_steamgriddb_toggled(self, checkbox):
         self.entry_steamgriddb_key.set_sensitive(checkbox.get_active())
         self._refresh_banner_checkbox_sensitivity()
 
     def on_button_steamgriddb_key_clicked(self, widget):
-        play_ui_sound("confirm")
         open_uri(widget, "https://www.steamgriddb.com/profile/preferences/api")
 
     def _refresh_banner_checkbox_sensitivity(self):
@@ -6832,13 +6933,6 @@ class Settings(Gtk.Dialog):
         for window in Gtk.Window.get_toplevels():
             if isinstance(window, Gtk.ColorChooserDialog):
                 window.get_content_area().get_first_child().set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.NEVER)
-                if not getattr(window, "_navigate_on_color_change", False):
-                    window._navigate_on_color_change = True
-                    window.connect("notify::rgba", self.on_color_chooser_rgba_changed)
-
-    def on_color_chooser_rgba_changed(self, dialog, _pspec):
-        if dialog.is_active() and not dialog.get_property("show-editor"):
-            play_ui_sound("navigate")
 
     def on_theme_accent_changed(self, widget):
         self.color_button.set_sensitive(self.combobox_accent.get_active_id() == "custom")
@@ -6901,6 +6995,12 @@ class Settings(Gtk.Dialog):
         self.parent.widget_color_mode = self.combobox_widget_color.get_active_id()
         self.parent.update_widget_color_css()
 
+    def on_titlebar_option_toggled(self, widget):
+        if not widget.get_active():
+            return
+        other = self.checkbox_hide_title_bar if widget is self.checkbox_header_bar else self.checkbox_header_bar
+        other.set_active(False)
+
     def on_checkbox_overview_toggled(self, widget):
         enabled = widget.get_active()
         self.label_overview_color.set_sensitive(enabled)
@@ -6948,10 +7048,7 @@ class Settings(Gtk.Dialog):
         config.set_value("accent-mode", self.combobox_accent.get_active_id())
         config.set_value("accent-color", self.color_button.get_rgba().to_string())
         config.set_value("theme-engine", self.combobox_theme_engine.get_active_id())
-        for key, value in self.interface_sounds.items():
-            config.set_value(key, value)
         config.save_config()
-        reload_ui_sound_config()
 
         self.set_sensitive(False)
 
@@ -7024,7 +7121,6 @@ class Settings(Gtk.Dialog):
 
     def on_button_winetricks_default_clicked(self, widget):
         def proceed():
-            play_ui_sound("confirm")
             self.set_sensitive(False)
 
             default_runner = self.get_default_runner()
@@ -7050,7 +7146,6 @@ class Settings(Gtk.Dialog):
 
     def on_button_winecfg_default_clicked(self, widget):
         def proceed():
-            play_ui_sound("confirm")
             self.set_sensitive(False)
 
             default_runner = self.get_default_runner()
@@ -7324,9 +7419,6 @@ class Settings(Gtk.Dialog):
         self.on_checkbox_overview_toggled(self.checkbox_overview)
         self.combobox_startup_window_size.set_active_id(startup_window_size)
 
-        self.interface_sounds = {key: str(cfg.config.get(key, cfg.default_config[key])) for key in UI_SOUND_CONFIG_KEYS}
-        preview_ui_sound_config(self.interface_sounds)
-
         index_language = 0
         for i, lang_code in enumerate(self.combobox_language.get_ids()):
             if lang_code == "en_US":
@@ -7396,6 +7488,9 @@ class Game:
         aurelia="",
         steam_library="",
         steam_platform="",
+        wayland="",
+        wow64="",
+        gpu="",
     ):
         self.gameid = gameid
         self.title = title
@@ -7435,171 +7530,9 @@ class Game:
         self.aurelia = aurelia
         self.steam_library = steam_library
         self.steam_platform = steam_platform
-
-
-class InterfaceSoundsDialog(Gtk.Dialog):
-    def __init__(self, parent, values):
-        super().__init__(title=_("Interface Sounds"), transient_for=parent)
-        apply_titlebar_preference(self)
-        hide_dialog_action_area(self)
-        self.set_modal(True)
-        self.set_resizable(False)
-
-        self.checkbox_enabled = Gtk.CheckButton(label=_("Enable"))
-        self.checkbox_enabled.set_active(values["interface-sounds-enabled"] == "True")
-
-        self.label_theme = Gtk.Label(label=_("Sound"))
-        self.label_theme.set_halign(Gtk.Align.START)
-        self.combobox_theme = IdComboBox()
-        self.combobox_theme.append("cloud", "Cloud ({})".format(_("Default")), "Cloud")
-        for theme_id in ("glass", "wood", "breeze", "kalimba", "glow", "hush"):
-            self.combobox_theme.append(theme_id, theme_id.capitalize())
-        self.combobox_theme.append("custom", _("Custom"))
-        if not self.combobox_theme.set_active_id(values["interface-sounds-theme"]):
-            self.combobox_theme.set_active_id("cloud")
-        self.combobox_theme.set_hexpand(True)
-
-        self.label_volume = Gtk.Label(label=_("Volume"))
-        self.label_volume.set_halign(Gtk.Align.START)
-        self.scale_volume = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 1)
-        self.scale_volume.set_digits(0)
-        self.scale_volume.set_draw_value(True)
-        self.scale_volume.set_value_pos(Gtk.PositionType.RIGHT)
-        self.scale_volume.set_value(int(values["interface-sounds-volume"]))
-        self.scale_volume.set_hexpand(True)
-
-        grid_general = build_grid()
-        grid_general.attach(self.checkbox_enabled, 0, 0, 1, 1)
-        grid_general.attach(self.label_theme, 0, 1, 1, 1)
-        grid_general.attach(self.combobox_theme, 0, 2, 1, 1)
-        grid_general.attach(self.label_volume, 0, 3, 1, 1)
-        grid_general.attach(self.scale_volume, 0, 4, 1, 1)
-
-        self.labels = {}
-        self.entries = {}
-        self.search_buttons = {}
-        self.preview_buttons = {}
-        grid_files = build_grid()
-        for row, (kind, label) in enumerate(zip(UI_SOUND_KINDS, (_("Navigate"), _("Confirm"), _("Cancel"), _("Warning")))):
-            label_kind = Gtk.Label(label=label)
-            label_kind.set_halign(Gtk.Align.START)
-
-            entry = Gtk.Entry()
-            entry.set_placeholder_text(_("Sound file"))
-            entry.set_text(values[f"interface-sounds-custom-{kind}"])
-            entry.set_width_chars(40)
-            entry.set_hexpand(True)
-
-            button_search = Gtk.Button()
-            button_search.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
-            button_search.connect("clicked", lambda widget, k=kind: self.on_button_search_clicked(k))
-            button_search.set_size_request(50, -1)
-
-            button_preview = Gtk.Button()
-            button_preview.set_child(Gtk.Image.new_from_icon_name("media-playback-start-symbolic"))
-            button_preview.set_tooltip_text(_("Preview"))
-            button_preview.connect("clicked", lambda widget, k=kind: self.on_button_preview_clicked(k))
-            button_preview.set_size_request(50, -1)
-
-            grid_files.attach(label_kind, 0, row * 2, 3, 1)
-            grid_files.attach(entry, 0, row * 2 + 1, 1, 1)
-            grid_files.attach(button_search, 1, row * 2 + 1, 1, 1)
-            grid_files.attach(button_preview, 2, row * 2 + 1, 1, 1)
-
-            self.labels[kind] = label_kind
-            self.entries[kind] = entry
-            self.search_buttons[kind] = button_search
-            self.preview_buttons[kind] = button_preview
-
-        self.checkbox_enabled.connect("toggled", self.on_changed)
-        self.combobox_theme.connect("changed", self.on_changed)
-        self.scale_volume.connect("value-changed", self.on_changed)
-        self.scale_volume.connect("value-changed", self.on_volume_changed)
-        for entry in self.entries.values():
-            entry.connect("changed", self.on_changed)
-
-        grid_content = Gtk.Grid()
-        grid_content.set_column_homogeneous(True)
-        grid_content.set_column_spacing(10)
-        grid_content.attach(grid_general, 0, 0, 1, 1)
-        grid_content.attach(grid_files, 1, 0, 2, 1)
-
-        frame = Gtk.Frame()
-        frame.set_margin_top(10)
-        frame.set_margin_start(10)
-        frame.set_margin_end(10)
-        frame.set_child(grid_content)
-
-        button_cancel = Gtk.Button(label=_("Cancel"))
-        button_cancel.connect("clicked", lambda widget: self.response(Gtk.ResponseType.CANCEL))
-        button_cancel.set_hexpand(True)
-
-        button_ok = Gtk.Button(label=_("Ok"))
-        button_ok.connect("clicked", lambda widget: self.response(Gtk.ResponseType.OK))
-        button_ok.set_hexpand(True)
-
-        box_bottom = build_bottom_button_box(button_cancel, button_ok)
-        box_bottom.set_margin_top(10)
-
-        content_area = self.get_content_area()
-        content_area.append(frame)
-        content_area.append(box_bottom)
-
-        self.on_changed(None)
-
-    def get_values(self):
-        return {
-            "interface-sounds-enabled": str(self.checkbox_enabled.get_active()),
-            "interface-sounds-theme": self.combobox_theme.get_active_id(),
-            "interface-sounds-volume": str(int(self.scale_volume.get_value())),
-            **{f"interface-sounds-custom-{kind}": entry.get_text().strip() for kind, entry in self.entries.items()},
-        }
-
-    def on_changed(self, widget):
-        enabled = self.checkbox_enabled.get_active()
-        custom = self.combobox_theme.get_active_id() == "custom"
-        for widget in (self.label_theme, self.combobox_theme, self.label_volume, self.scale_volume):
-            widget.set_sensitive(enabled)
-        for kind in UI_SOUND_KINDS:
-            self.labels[kind].set_sensitive(enabled)
-            self.entries[kind].set_sensitive(enabled and custom)
-            self.search_buttons[kind].set_sensitive(enabled and custom)
-            self.preview_buttons[kind].set_sensitive(enabled)
-        preview_ui_sound_config(self.get_values())
-
-    def on_volume_changed(self, scale):
-        if self.is_active():
-            play_ui_sound("navigate")
-
-    def on_button_preview_clicked(self, kind):
-        clear_queued_ui_sound()
-        path = get_ui_sound_path(self.combobox_theme.get_active_id(), kind, self.entries[kind].get_text())
-        play_sound_file(path, self.scale_volume.get_value() / 100)
-
-    def on_button_search_clicked(self, kind):
-        entry = self.entries[kind]
-        filechooser = new_file_chooser(
-            self,
-            _("Select a sound file"),
-            Gtk.FileChooserAction.OPEN,
-        )
-        audio_filter = Gtk.FileFilter()
-        audio_filter.set_name(_("Audio files"))
-        audio_filter.add_mime_type("audio/*")
-        filechooser.add_filter(audio_filter)
-        entry_value = entry.get_text()
-        preferred_path = expand_path(entry_value) if entry_value else None
-        set_file_chooser_start_folder(filechooser, "settings_interface_sound", preferred_path)
-
-        def on_response(dialog_fc, response):
-            if response == Gtk.ResponseType.ACCEPT:
-                path = dialog_fc.get_file().get_path()
-                if path:
-                    entry.set_text(path)
-            destroy_and_release(dialog_fc)
-
-        filechooser.connect("response", on_response)
-        filechooser.present()
+        self.wayland = wayland
+        self.wow64 = wow64
+        self.gpu = gpu
 
 
 class DuplicateDialog(Gtk.Dialog):
@@ -7665,7 +7598,7 @@ class DeleteDialog(Gtk.Dialog):
         hide_dialog_action_area(self)
         self.set_modal(True)
         self.set_resizable(False)
-        play_ui_sound("warning")
+        play_system_bell()
 
         label = Gtk.Label()
         label.set_label(_("Are you sure you want to delete %s?") % title)
@@ -8206,9 +8139,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.box.set_vexpand(True)
         self.box.set_hexpand(True)
 
-        box_buttons = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        box_buttons.set_valign(Gtk.Align.CENTER)
-
         self.grid_page1 = Gtk.Grid()
         self.grid_page1.set_column_homogeneous(True)
         self.grid_page2 = Gtk.Grid()
@@ -8247,6 +8177,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self, _("Pre-launch"), "pre_launch", _("Command or script to run before the game"))
         self.grid_post_launch, self.entry_post_launch = build_hook_command_grid(
             self, _("Post-launch"), "post_launch", _("Command or script to run after the game"))
+
+        self.grid_gpu = build_grid(margin_bottom=False)
 
         self.grid_game_arguments = build_grid(margin_bottom=False)
 
@@ -8362,7 +8294,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         path_action_menu.append(_("Run an installer"), "pathaction.installer")
 
         self.button_path_action = Gtk.MenuButton()
-        self.button_path_action.connect("notify::active", lambda *_args: play_ui_sound("navigate"))
         self.button_path_action.set_icon_name("system-search-symbolic")
         self.button_path_action.set_size_request(50, -1)
         self.button_path_action.set_menu_model(path_action_menu)
@@ -8420,6 +8351,13 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_custom_runner.connect("toggled", self.on_checkbox_custom_runner_toggled)
         self.combobox_runner = IdComboBox()
 
+        self.label_gpu = Gtk.Label(label=_("GPU"))
+        self.label_gpu.set_halign(Gtk.Align.START)
+        self.combobox_gpu = IdComboBox()
+        self.combobox_gpu.append("", _("Default"))
+        for gpu in get_gpus():
+            self.combobox_gpu.append(gpu["slot"], gpu["name"])
+
         self.label_game_arguments = Gtk.Label(label=_("Game Arguments"))
         self.label_game_arguments.set_halign(Gtk.Align.START)
         self.entry_game_arguments = Gtk.Entry()
@@ -8432,6 +8370,10 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_no_sleep.set_tooltip_text(_("Prevents the system from suspending while gaming"))
         self.checkbox_discord_rpc = Gtk.CheckButton(label="Discord RPC")
         self.checkbox_discord_rpc.set_tooltip_text(_("Shows the running game as your Discord activity"))
+        self.checkbox_wayland = Gtk.CheckButton(label=_("Wayland driver"))
+        self.checkbox_wayland.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
+        self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
+        self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
 
         self.button_winecfg = Gtk.Button(label="Winecfg")
         self.button_winecfg.set_size_request(120, -1)
@@ -8518,7 +8460,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
                 button.set_active(True)
             else:
                 button.set_group(first_button)
-            button.connect("toggled", lambda btn, n=name: btn.get_active() and (self.view_stack.set_visible_child_name(n), play_navigate_if_window_active(btn)))
+            button.connect("toggled", lambda btn, n=name: self.view_stack.set_visible_child_name(n) if btn.get_active() else None)
             self.tab_switcher.append(button)
             tab_button_widgets.append(button)
 
@@ -8616,7 +8558,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.banner_preview1_overlay, self.spinner_banner1 = wrap_with_spinner(self.banner_preview1)
 
         self.menu = Gtk.Popover()
-        self.menu.connect("closed", lambda popover: (play_ui_sound("navigate"), popover.unparent()))
+        self.menu.connect("closed", lambda popover: popover.unparent())
         self.menu.set_has_arrow(False)
         menu_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         menu_box.set_margin_start(6)
@@ -8737,13 +8679,13 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
             keep_banner_ratio(self.banner_preview1_overlay, self.banner_preview1_overlay)
 
+        self.grid_gpu.attach(self.label_gpu, 0, 0, 4, 1)
+        self.grid_gpu.attach(self.combobox_gpu, 0, 1, 4, 1)
+        self.combobox_gpu.set_hexpand(True)
+
         self.grid_game_arguments.attach(self.label_game_arguments, 0, 0, 4, 1)
         self.grid_game_arguments.attach(self.entry_game_arguments, 0, 1, 4, 1)
         self.entry_game_arguments.set_hexpand(True)
-
-        box_buttons.append(self.button_winetricks)
-        box_buttons.append(self.button_winecfg)
-        box_buttons.append(self.button_run)
 
         self.grid_tools.attach(self.checkbox_mangohud, 0, 0, 1, 1)
         self.checkbox_mangohud.set_hexpand(True)
@@ -8755,11 +8697,16 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_no_sleep.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
         self.checkbox_sdl.set_hexpand(True)
-        self.grid_tools.attach(box_buttons, 2, 0, 1, 5)
+        self.grid_tools.attach(self.checkbox_wayland, 2, 0, 1, 1)
+        self.grid_tools.attach(self.checkbox_wow64, 2, 1, 1, 1)
+        self.grid_tools.attach(self.button_winetricks, 2, 2, 1, 1)
+        self.grid_tools.attach(self.button_winecfg, 2, 3, 1, 1)
+        self.grid_tools.attach(self.button_run, 2, 4, 1, 1)
 
         settings_stack = Gtk.Stack()
 
         box_tools = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box_tools.append(self.grid_gpu)
         box_tools.append(self.grid_game_arguments)
         box_tools.append(self.grid_pre_launch)
         box_tools.append(self.grid_post_launch)
@@ -8788,6 +8735,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.addapp_panel.widget,
             self.lossless_panel.widget,
             self.launch_arguments_editor.widget,
+            self.grid_gpu,
             self.grid_game_arguments,
             self.grid_pre_launch,
             self.grid_post_launch,
@@ -8815,6 +8763,10 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
         self.checkbox_steam_prefix.set_active(self.default_steam_prefix)
+        self.checkbox_wayland.set_active(self.default_wayland)
+        self.checkbox_wow64.set_active(self.default_wow64)
+        if not self.combobox_gpu.set_active_id(self.default_gpu):
+            self.combobox_gpu.set_active(0)
 
         disable_mangohud_gamemode_if_missing(self)
 
@@ -8977,7 +8929,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         rect.x, rect.y, rect.width, rect.height = int(x), int(y), 1, 1
         self.menu.set_pointing_to(rect)
         self.menu.popup()
-        play_ui_sound("navigate")
 
     def artwork_target(self, category):
         if category == "banner":
@@ -9462,6 +9413,10 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_steam_prefix.set_active(self.default_steam_prefix)
+        self.checkbox_wayland.set_active(self.default_wayland)
+        self.checkbox_wow64.set_active(self.default_wow64)
+        if not self.combobox_gpu.set_active_id(self.default_gpu):
+            self.combobox_gpu.set_active(0)
         self.button_shortcut_icon.set_child(self.set_image_shortcut_icon())
         if os.path.isfile(self.cover_path_temp):
             os.remove(self.cover_path_temp)
@@ -9505,6 +9460,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.button_winetricks.set_visible(False)
         self.button_winecfg.set_visible(False)
         self.button_run.set_visible(False)
+        self.checkbox_wayland.set_visible(False)
+        self.checkbox_wow64.set_visible(False)
         self.populate_combobox_settings(False)
         self.checkbox_sdl.set_visible(False)
         self.checkbox_no_sleep.set_visible(True)
@@ -9526,6 +9483,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
             self.button_run.set_visible(True)
+            self.checkbox_wayland.set_visible(True)
+            self.checkbox_wow64.set_visible(True)
             self.populate_combobox_settings(True)
             self.checkbox_sdl.set_visible(True)
 
@@ -9548,6 +9507,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
             self.button_run.set_visible(True)
+            self.checkbox_wayland.set_visible(True)
+            self.checkbox_wow64.set_visible(True)
             self.checkbox_sdl.set_visible(True)
 
         else:
@@ -9556,6 +9517,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
             self.button_run.set_visible(True)
+            self.checkbox_wayland.set_visible(True)
+            self.checkbox_wow64.set_visible(True)
             self.checkbox_sdl.set_visible(True)
             self.button_shortcut_icon.set_visible(self.steamgriddb_enabled)
 
@@ -9680,6 +9643,9 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.default_no_sleep = cfg.config.get('no-sleep-enabled') == 'True'
         self.default_discord_rpc = cfg.config.get('discord-rpc-enabled') == 'True'
         self.default_steam_prefix = cfg.config.get('steam-prefix') == 'True'
+        self.default_wayland = cfg.config.get('wayland') == 'True'
+        self.default_wow64 = cfg.config.get('wow64') == 'True'
+        self.default_gpu = cfg.config.get('gpu', '').strip('"')
 
     def record_created_prefix(self, prefix):
         if prefix and os.path.isdir(prefix) and prefix not in self.created_prefixes:
@@ -9882,7 +9848,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.set_sensitive(True)
             return
 
-        play_ui_sound("confirm")
         title = self.entry_title.get_text()
         prefix = self.selected_prefix()
         title_formatted = format_title(title)
@@ -9919,7 +9884,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.set_sensitive(True)
             return
 
-        play_ui_sound("confirm")
         title = self.entry_title.get_text()
         prefix = self.selected_prefix()
         title_formatted = format_title(title)
@@ -10098,6 +10062,9 @@ def run_file(file_path):
     gamemode = cfg.config.get('gamemode', 'False') == 'True'
     sdl_enabled = cfg.config.get('sdl-enabled', 'False') == 'True'
     no_sleep = cfg.config.get('no-sleep-enabled', 'False') == 'True'
+    wayland = cfg.config.get('wayland', 'False') == 'True'
+    wow64 = cfg.config.get('wow64', 'False') == 'True'
+    gpu = cfg.config.get('gpu', '').strip('"')
     default_runner = cfg.config.get('default-runner', '').strip('"')
     auto_create_shortcuts = cfg.config.get('auto-create-shortcuts', 'False') == 'True'
 
@@ -10115,6 +10082,12 @@ def run_file(file_path):
         command_parts.append("PROTON_PREFER_SDL=1")
     if no_sleep:
         command_parts.append("NO_SLEEP=1")
+    if wayland:
+        command_parts.append("PROTON_ENABLE_WAYLAND=1")
+    if wow64:
+        command_parts.append("PROTON_USE_WOW64=1")
+    if gpu:
+        command_parts.append(f'FAUGUS_GPU="{gpu}"')
     command_parts.append(f'WINEPREFIX="{prefix}"')
     if default_runner:
         command_parts.append(f'PROTONPATH="{resolve_protonpath(default_runner)}"')

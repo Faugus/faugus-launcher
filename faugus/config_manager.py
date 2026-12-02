@@ -24,8 +24,8 @@ class ConfigManager:
             'zoom-enabled': 'False',
             'auto-create-shortcuts': 'False',
             'steam-prefix': 'False',
-            'wayland-driver': 'False',
-            'wow64-enabled': 'False',
+            'wayland': 'False',
+            'wow64': 'False',
             'language': lang,
             'show-hidden': 'False',
             'automatic-updates': 'True',
@@ -38,6 +38,7 @@ class ConfigManager:
             'auto-hide-enabled': 'False',
             'sort-enabled': 'False',
             'header-bar': 'False',
+            'hide-title-bar': 'False',
             'backup-auto-enabled': 'False',
             'backup-frequency': 'daily',
             'backup-target-day': '0',
@@ -67,13 +68,6 @@ class ConfigManager:
             'sort': 'alpha',
             'category': 'all',
             'steam-user': 'all',
-            'interface-sounds-enabled': 'False',
-            'interface-sounds-theme': 'cloud',
-            'interface-sounds-volume': '50',
-            'interface-sounds-custom-navigate': '',
-            'interface-sounds-custom-confirm': '',
-            'interface-sounds-custom-cancel': '',
-            'interface-sounds-custom-warning': '',
         }
 
         self.config = {}
