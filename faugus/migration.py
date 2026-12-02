@@ -7,7 +7,7 @@ from pathlib import Path
 
 import vdf
 
-from faugus.path_manager import PathManager, IS_FLATPAK, APP_ID, APP_DIR, DESKTOP_DIR, ICONS_DIR, SHORTCUT_ICONS_DIR, COVERS_DIR, BANNERS_DIR, GAMES_JSON, CONFIG_FILE_DIR, FILECHOOSER_FOLDERS_FILE, FAUGUS_LAUNCHER_DIR, FAUGUS_LAUNCHER_SHARE_DIR, FAUGUS_LAUNCHER_STATE_DIR
+from faugus.path_manager import PathManager, IS_FLATPAK, APP_ID, APP_DIR, DESKTOP_DIR, ICONS_DIR, SHORTCUT_ICONS_DIR, COVERS_DIR, BANNERS_DIR, GAMES_JSON, CONFIG_FILE_DIR, ENVAR_DIR, FILECHOOSER_FOLDERS_FILE, FAUGUS_LAUNCHER_DIR, FAUGUS_LAUNCHER_SHARE_DIR, FAUGUS_LAUNCHER_STATE_DIR
 
 _LEGACY_ICON_BASES = (
     PathManager.user_config('faugus-launcher/icons'),
@@ -162,10 +162,16 @@ def _migrate_games_json_fields():
         "addapp_checkbox": "addapp_enabled",
     }
 
+    config = load_json_file_or_none(CONFIG_FILE_DIR) or {}
+    default_gpu = config.get("gpu", "").strip('"')
+
     changed = False
     for game in games:
         if not isinstance(game, dict):
             continue
+        if "gpu" not in game:
+            game["gpu"] = default_gpu
+            changed = True
         if "protonfix" in game:
             protonfix = game.pop("protonfix")
             if protonfix:
@@ -226,6 +232,20 @@ def _migrate_config_json_values():
         if old_key in config:
             config[new_key] = config.pop(old_key)
             changed = True
+
+    global_envars = {"wayland-driver": "PROTON_ENABLE_WAYLAND=1", "wow64-enabled": "PROTON_USE_WOW64=1"}
+    for old_key, envar in global_envars.items():
+        if old_key not in config:
+            continue
+        if config[old_key] == 'True':
+            envars = load_json_file_or_none(ENVAR_DIR)
+            if envars is None:
+                continue
+            if envar not in envars:
+                envars.append(envar)
+                save_json_file(envars, ENVAR_DIR)
+        config.pop(old_key)
+        changed = True
 
     if "categories-and-sort-enabled" in config:
         value = config.pop("categories-and-sort-enabled")

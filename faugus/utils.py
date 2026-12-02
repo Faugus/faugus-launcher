@@ -1883,6 +1883,7 @@ GAME_FIELDS = [
     "playtime", "hidden", "no_sleep", "category", "icon",
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
+    "wayland", "wow64", "gpu",
 ]
 
 
@@ -1896,6 +1897,8 @@ def game_to_save_dict(game, hidden=None):
          "gamemode": True if game.gamemode else "",
          "sdl_enabled": True if game.sdl_enabled else "",
          "discord_rpc": True if game.discord_rpc else "",
+         "wayland": True if game.wayland else "",
+         "wow64": True if game.wow64 else "",
          "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
          "disable_umu": True if game.disable_umu else ""}
     if hidden is not None:

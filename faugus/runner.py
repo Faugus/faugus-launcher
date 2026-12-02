@@ -243,7 +243,12 @@ class FaugusRun:
         set_env("PROTON_BATTLEYE_RUNTIME", BE_DIR)
         set_env("PROTON_VOICE_FILES", VOICES_DIR)
 
-        gpu = next((g for g in get_gpus() if g["slot"] == self.gpu), None)
+        set_env("UMU_USE_STEAM", "1")
+        set_env("UMU_CONTAINER_NSENTER", "1")
+
+        self.extract_env_from_message()
+
+        gpu = next((g for g in get_gpus() if g["slot"] == os.environ.get("FAUGUS_GPU")), None)
         if gpu:
             set_child_env("DRI_PRIME", "pci-" + gpu["slot"].replace(":", "_").replace(".", "_"))
             set_child_env("MESA_VK_DEVICE_SELECT", "{}:{}".format(gpu["vendor"], gpu["device"]))
@@ -255,15 +260,6 @@ class FaugusRun:
             else:
                 set_child_env("__GLX_VENDOR_LIBRARY_NAME", "mesa")
             GLib.idle_add(warm_up_gpu)
-        if self.wayland_driver:
-            set_env("PROTON_ENABLE_WAYLAND", "1")
-        if self.wow64_enabled:
-            set_env("PROTON_USE_WOW64", "1")
-
-        set_env("UMU_USE_STEAM", "1")
-        set_env("UMU_CONTAINER_NSENTER", "1")
-
-        self.extract_env_from_message()
 
         if os.environ.get("FAUGUS_LOG") == "1":
             self.logging_enabled = True
@@ -561,13 +557,10 @@ class FaugusRun:
     def load_config(self):
         self.cfg = ConfigManager()
 
-        self.gpu = self.cfg.config.get('gpu', '').strip('"')
         self.splash_window_enabled = self.cfg.config.get('splash-window-enabled', 'True') == 'True'
         self.default_runner = self.cfg.config.get('default-runner', '')
         self.lossless_location = expand_path(self.cfg.config.get('lossless-location', ''))
         self.default_prefix = expand_path(self.cfg.config.get('default-prefix', ''))
-        self.wayland_driver = self.cfg.config.get('wayland-driver', 'False') == 'True'
-        self.wow64_enabled = self.cfg.config.get('wow64-enabled', 'False') == 'True'
         self.show_donate = self.cfg.config.get('show-donate', 'False') == 'True'
         self.playtime = int(self.cfg.config.get("playtime", 0))
         self.automatic_updates = self.cfg.config.get('automatic-updates', 'True') == 'True'
@@ -956,6 +949,9 @@ def build_launch_command(game):
     mangohud = game.get("mangohud", "")
     gamemode = game.get("gamemode", "")
     sdl_enabled = game.get("sdl_enabled", "")
+    wayland = game.get("wayland", "")
+    wow64 = game.get("wow64", "")
+    gpu = game.get("gpu", "")
     no_sleep = game.get("no_sleep", "")
     discord_rpc = game.get("discord_rpc", "")
     addapp_enabled = game.get("addapp_enabled", "")
@@ -983,6 +979,12 @@ def build_launch_command(game):
             command_parts.append(f"GAMEID={umu_game_id(gameid)}")
     if sdl_enabled:
         command_parts.append("PROTON_PREFER_SDL=1")
+    if wayland:
+        command_parts.append("PROTON_ENABLE_WAYLAND=1")
+    if wow64:
+        command_parts.append("PROTON_USE_WOW64=1")
+    if gpu:
+        command_parts.append(f"FAUGUS_GPU={shlex.quote(gpu)}")
     if no_sleep:
         command_parts.append("NO_SLEEP=1")
     if discord_rpc:

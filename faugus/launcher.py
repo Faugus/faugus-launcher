@@ -4846,6 +4846,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         edit_game_dialog.checkbox_sdl.set_active(game.sdl_enabled == True)
         edit_game_dialog.checkbox_no_sleep.set_active(game.no_sleep == True)
         edit_game_dialog.checkbox_discord_rpc.set_active(game.discord_rpc == True)
+        edit_game_dialog.checkbox_wayland.set_active(game.wayland == True)
+        edit_game_dialog.checkbox_wow64.set_active(game.wow64 == True)
+        if not edit_game_dialog.combobox_gpu.set_active_id(game.gpu or ""):
+            edit_game_dialog.combobox_gpu.set_active(0)
 
         if edit_game_dialog.steam_shortcut_users:
             matched_user = self.find_steam_shortcut_user(game.title)
@@ -5079,6 +5083,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 addapp_enabled = ""
                 no_sleep = ""
                 discord_rpc = ""
+                wayland = ""
+                wow64 = ""
+                gpu = ""
             else:
                 mangohud = True if add_game_dialog.checkbox_mangohud.get_active() else ""
                 gamemode = True if add_game_dialog.checkbox_gamemode.get_active() else ""
@@ -5086,6 +5093,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 addapp_enabled = "addapp_enabled" if add_game_dialog.addapp_enabled else ""
                 no_sleep = True if add_game_dialog.checkbox_no_sleep.get_active() else ""
                 discord_rpc = True if add_game_dialog.checkbox_discord_rpc.get_active() else ""
+                wayland = True if add_game_dialog.checkbox_wayland.get_active() and launcher_id != "linux" else ""
+                wow64 = True if add_game_dialog.checkbox_wow64.get_active() and launcher_id != "linux" else ""
+                gpu = add_game_dialog.combobox_gpu.get_active_id() or ""
 
             disable_umu = True if (
                 launcher_id == "linux" and add_game_dialog.combobox_runtime.get_active_id() == "disable-runtime"
@@ -5125,7 +5135,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 steam_user=add_game_dialog.combobox_steam_user.get_active_id() if launcher_id == "steam" else "",
                 disable_umu=disable_umu,
                 discord_rpc=discord_rpc,
-                runtime=add_game_dialog.combobox_runtime.get_active_id()
+                runtime=add_game_dialog.combobox_runtime.get_active_id(),
+                wayland=wayland,
+                wow64=wow64,
+                gpu=gpu,
             )
 
             desktop_shortcut_state = add_game_dialog.checkbox_shortcut_desktop.get_active()
@@ -5432,6 +5445,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game.mangohud = edit_game_dialog.checkbox_mangohud.get_active()
             game.gamemode = edit_game_dialog.checkbox_gamemode.get_active()
             game.sdl_enabled = edit_game_dialog.checkbox_sdl.get_active()
+            game.wayland = edit_game_dialog.checkbox_wayland.get_active()
+            game.wow64 = edit_game_dialog.checkbox_wow64.get_active()
+            game.gpu = edit_game_dialog.combobox_gpu.get_active_id() or ""
             game.runner = edit_game_dialog.selected_runner()
             game.addapp_enabled = edit_game_dialog.addapp_enabled
             game.addapp = edit_game_dialog.addapp
@@ -5772,8 +5788,8 @@ class Settings(Gtk.Dialog):
         ("show-hidden", "checkbox_hidden_games", False),
         ("overview-enabled", "checkbox_overview", False),
         ("gamepad-navigation", "checkbox_gamepad_navigation", False),
-        ("wayland-driver", "checkbox_wayland_driver", False),
-        ("wow64-enabled", "checkbox_wow64", False),
+        ("wayland", "checkbox_wayland", False),
+        ("wow64", "checkbox_wow64", False),
         ("banner-enabled", "checkbox_banner", True),
         ("grid-max-children-enabled", "checkbox_grid_max_children", False),
         ("minimized-startup-enabled", "checkbox_minimized_startup", False),
@@ -6146,10 +6162,10 @@ class Settings(Gtk.Dialog):
         self.checkbox_gamepad_navigation = Gtk.CheckButton(label=_("Gamepad navigation"))
         self.checkbox_gamepad_navigation.set_tooltip_text(_("Allows navigation through the application using a gamepad"))
 
-        self.checkbox_wayland_driver = Gtk.CheckButton(label=_("Wayland driver (experimental)"))
-        self.checkbox_wayland_driver.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
+        self.checkbox_wayland = Gtk.CheckButton(label=_("Wayland driver"))
+        self.checkbox_wayland.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
 
-        self.checkbox_wow64 = Gtk.CheckButton(label=_("WOW64 (experimental)"))
+        self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
         self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
 
         self.button_winetricks_default = Gtk.Button(label="Winetricks")
@@ -6187,10 +6203,6 @@ class Settings(Gtk.Dialog):
         self.button_ok.connect("clicked", lambda widget: self.response(Gtk.ResponseType.OK))
         self.button_ok.set_hexpand(True)
         self.button_ok.set_focus_on_click(False)
-
-        self.label_settings = Gtk.Label(label=_("Backup/Restore Settings"))
-        self.label_settings.set_halign(Gtk.Align.START)
-        self.label_settings.set_margin_end(10)
 
         button_backup = Gtk.Button(label=_("Backup"))
         button_backup.connect("clicked", self.on_button_backup_clicked)
@@ -6271,9 +6283,6 @@ class Settings(Gtk.Dialog):
         box_interface_col2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_interface_col3 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
-        box_buttons = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        box_buttons.set_valign(Gtk.Align.CENTER)
-
         grid_language = build_grid()
 
         grid_prefix = build_grid()
@@ -6283,10 +6292,6 @@ class Settings(Gtk.Dialog):
         grid_tools = build_grid()
 
         grid_logs = build_grid()
-
-        grid_version = build_grid()
-        grid_version.set_vexpand(True)
-        grid_version.set_valign(Gtk.Align.END)
 
         grid_gpu = build_grid()
 
@@ -6328,22 +6333,20 @@ class Settings(Gtk.Dialog):
         self.combobox_runner.set_hexpand(True)
         self.button_proton_manager.set_hexpand(True)
 
-        box_buttons.append(self.button_winetricks_default)
-        box_buttons.append(self.button_winecfg_default)
-        box_buttons.append(self.button_run_default)
-
         grid_tools.attach(self.checkbox_mangohud, 0, 0, 1, 1)
         self.checkbox_mangohud.set_hexpand(True)
         grid_tools.attach(self.checkbox_gamemode, 0, 1, 1, 1)
         grid_tools.attach(self.checkbox_discord_rpc, 0, 2, 1, 1)
         grid_tools.attach(self.checkbox_no_sleep, 0, 3, 1, 1)
         grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
-        grid_tools.attach(box_buttons, 2, 0, 1, 5)
+        grid_tools.attach(self.checkbox_wayland, 2, 0, 1, 1)
+        grid_tools.attach(self.checkbox_wow64, 2, 1, 1, 1)
+        grid_tools.attach(self.button_winetricks_default, 2, 2, 1, 1)
+        grid_tools.attach(self.button_winecfg_default, 2, 3, 1, 1)
+        grid_tools.attach(self.button_run_default, 2, 4, 1, 1)
 
         grid_logs.attach(self.button_clearlogs, 0, 0, 1, 1)
         self.button_clearlogs.set_hexpand(True)
-
-        grid_version.attach(label_version, 0, 0, 1, 1)
 
         grid_miscellaneous.attach(self.label_miscellaneous, 0, 0, 1, 1)
         grid_miscellaneous.attach(self.checkbox_splash_window, 0, 1, 1, 1)
@@ -6355,8 +6358,6 @@ class Settings(Gtk.Dialog):
         grid_miscellaneous.attach(self.checkbox_minimized_startup, 0, 7, 1, 1)
         grid_miscellaneous.attach(self.checkbox_mono_icon, 0, 8, 1, 1)
         grid_miscellaneous.attach(self.checkbox_auto_create_shortcuts, 0, 9, 1, 1)
-        grid_miscellaneous.attach(self.checkbox_wayland_driver, 0, 10, 1, 1)
-        grid_miscellaneous.attach(self.checkbox_wow64, 0, 11, 1, 1)
 
         grid_gpu.attach(self.label_gpu, 0, 0, 1, 1)
         grid_gpu.attach(self.combobox_gpu, 0, 1, 1, 1)
@@ -6404,7 +6405,7 @@ class Settings(Gtk.Dialog):
         grid_envar.attach(scrolled_window, 0, 1, 1, 1)
         scrolled_window.set_hexpand(True)
 
-        grid_backup.attach(self.label_settings, 0, 0, 2, 1)
+        grid_backup.attach(label_version, 0, 0, 2, 1)
         grid_backup.attach(button_backup, 0, 1, 1, 1)
         grid_backup.attach(button_restore, 1, 1, 1, 1)
 
@@ -6433,7 +6434,6 @@ class Settings(Gtk.Dialog):
         box_general_col1.append(grid_runner)
         box_general_col1.append(self.label_default_prefix_tools)
         box_general_col1.append(grid_tools)
-        box_general_col1.append(grid_version)
 
         box_general_col2.append(grid_miscellaneous)
 
@@ -7270,6 +7270,9 @@ class Game:
         runtime="",
         last_played="",
         discord_rpc="",
+        wayland="",
+        wow64="",
+        gpu="",
     ):
         self.gameid = gameid
         self.title = title
@@ -7306,6 +7309,9 @@ class Game:
         self.steam_user = steam_user
         self.disable_umu = disable_umu
         self.last_played = last_played
+        self.wayland = wayland
+        self.wow64 = wow64
+        self.gpu = gpu
 
 
 class DuplicateDialog(Gtk.Dialog):
@@ -7485,9 +7491,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.box.set_vexpand(True)
         self.box.set_hexpand(True)
 
-        box_buttons = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        box_buttons.set_valign(Gtk.Align.CENTER)
-
         self.grid_page1 = Gtk.Grid()
         self.grid_page1.set_column_homogeneous(True)
         self.grid_page2 = Gtk.Grid()
@@ -7520,6 +7523,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self, _("Pre-launch"), "pre_launch", _("Command or script to run before the game"))
         self.grid_post_launch, self.entry_post_launch = build_hook_command_grid(
             self, _("Post-launch"), "post_launch", _("Command or script to run after the game"))
+
+        self.grid_gpu = build_grid(margin_bottom=False)
 
         self.grid_game_arguments = build_grid(margin_bottom=False)
 
@@ -7671,6 +7676,13 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_custom_runner.connect("toggled", self.on_checkbox_custom_runner_toggled)
         self.combobox_runner = IdComboBox()
 
+        self.label_gpu = Gtk.Label(label=_("GPU"))
+        self.label_gpu.set_halign(Gtk.Align.START)
+        self.combobox_gpu = IdComboBox()
+        self.combobox_gpu.append("", _("Default"))
+        for gpu in get_gpus():
+            self.combobox_gpu.append(gpu["slot"], gpu["name"])
+
         self.label_game_arguments = Gtk.Label(label=_("Game Arguments"))
         self.label_game_arguments.set_halign(Gtk.Align.START)
         self.entry_game_arguments = Gtk.Entry()
@@ -7683,6 +7695,10 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_no_sleep.set_tooltip_text(_("Prevents the system from suspending while gaming"))
         self.checkbox_discord_rpc = Gtk.CheckButton(label="Discord RPC")
         self.checkbox_discord_rpc.set_tooltip_text(_("Shows the running game as your Discord activity"))
+        self.checkbox_wayland = Gtk.CheckButton(label=_("Wayland driver"))
+        self.checkbox_wayland.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
+        self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
+        self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
 
         self.button_winecfg = Gtk.Button(label="Winecfg")
         self.button_winecfg.set_size_request(120, -1)
@@ -7972,13 +7988,13 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
             keep_banner_ratio(self.banner_preview1_overlay, self.banner_preview1_overlay)
 
+        self.grid_gpu.attach(self.label_gpu, 0, 0, 4, 1)
+        self.grid_gpu.attach(self.combobox_gpu, 0, 1, 4, 1)
+        self.combobox_gpu.set_hexpand(True)
+
         self.grid_game_arguments.attach(self.label_game_arguments, 0, 0, 4, 1)
         self.grid_game_arguments.attach(self.entry_game_arguments, 0, 1, 4, 1)
         self.entry_game_arguments.set_hexpand(True)
-
-        box_buttons.append(self.button_winetricks)
-        box_buttons.append(self.button_winecfg)
-        box_buttons.append(self.button_run)
 
         self.grid_tools.attach(self.checkbox_mangohud, 0, 0, 1, 1)
         self.checkbox_mangohud.set_hexpand(True)
@@ -7990,11 +8006,16 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_no_sleep.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
         self.checkbox_sdl.set_hexpand(True)
-        self.grid_tools.attach(box_buttons, 2, 0, 1, 5)
+        self.grid_tools.attach(self.checkbox_wayland, 2, 0, 1, 1)
+        self.grid_tools.attach(self.checkbox_wow64, 2, 1, 1, 1)
+        self.grid_tools.attach(self.button_winetricks, 2, 2, 1, 1)
+        self.grid_tools.attach(self.button_winecfg, 2, 3, 1, 1)
+        self.grid_tools.attach(self.button_run, 2, 4, 1, 1)
 
         settings_stack = Gtk.Stack()
 
         box_tools = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box_tools.append(self.grid_gpu)
         box_tools.append(self.grid_game_arguments)
         box_tools.append(self.grid_pre_launch)
         box_tools.append(self.grid_post_launch)
@@ -8023,6 +8044,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.addapp_panel.widget,
             self.lossless_panel.widget,
             self.launch_arguments_editor.widget,
+            self.grid_gpu,
             self.grid_game_arguments,
             self.grid_pre_launch,
             self.grid_post_launch,
@@ -8049,6 +8071,10 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
+        self.checkbox_wayland.set_active(self.default_wayland)
+        self.checkbox_wow64.set_active(self.default_wow64)
+        if not self.combobox_gpu.set_active_id(self.default_gpu):
+            self.combobox_gpu.set_active(0)
 
         disable_mangohud_gamemode_if_missing(self)
 
@@ -8611,6 +8637,10 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
+        self.checkbox_wayland.set_active(self.default_wayland)
+        self.checkbox_wow64.set_active(self.default_wow64)
+        if not self.combobox_gpu.set_active_id(self.default_gpu):
+            self.combobox_gpu.set_active(0)
         self.button_shortcut_icon.set_child(self.set_image_shortcut_icon())
         if os.path.isfile(self.cover_path_temp):
             os.remove(self.cover_path_temp)
@@ -8643,6 +8673,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.button_winetricks.set_visible(False)
         self.button_winecfg.set_visible(False)
         self.button_run.set_visible(False)
+        self.checkbox_wayland.set_visible(False)
+        self.checkbox_wow64.set_visible(False)
         self.populate_combobox_settings(False)
         self.checkbox_sdl.set_visible(False)
         self.checkbox_no_sleep.set_visible(True)
@@ -8664,6 +8696,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
             self.button_run.set_visible(True)
+            self.checkbox_wayland.set_visible(True)
+            self.checkbox_wow64.set_visible(True)
             self.populate_combobox_settings(True)
             self.checkbox_sdl.set_visible(True)
 
@@ -8689,6 +8723,8 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
             self.button_run.set_visible(True)
+            self.checkbox_wayland.set_visible(True)
+            self.checkbox_wow64.set_visible(True)
             self.checkbox_sdl.set_visible(True)
             self.button_shortcut_icon.set_visible(self.steamgriddb_enabled)
 
@@ -8752,6 +8788,9 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.default_sdl_enabled = cfg.config.get('sdl-enabled') == 'True'
         self.default_no_sleep = cfg.config.get('no-sleep-enabled') == 'True'
         self.default_discord_rpc = cfg.config.get('discord-rpc-enabled') == 'True'
+        self.default_wayland = cfg.config.get('wayland') == 'True'
+        self.default_wow64 = cfg.config.get('wow64') == 'True'
+        self.default_gpu = cfg.config.get('gpu', '').strip('"')
 
     def record_created_prefix(self, prefix):
         if prefix and os.path.isdir(prefix) and prefix not in self.created_prefixes:
@@ -9197,6 +9236,9 @@ def run_file(file_path):
     gamemode = cfg.config.get('gamemode', 'False') == 'True'
     sdl_enabled = cfg.config.get('sdl-enabled', 'False') == 'True'
     no_sleep = cfg.config.get('no-sleep-enabled', 'False') == 'True'
+    wayland = cfg.config.get('wayland', 'False') == 'True'
+    wow64 = cfg.config.get('wow64', 'False') == 'True'
+    gpu = cfg.config.get('gpu', '').strip('"')
     default_runner = cfg.config.get('default-runner', '').strip('"')
     auto_create_shortcuts = cfg.config.get('auto-create-shortcuts', 'False') == 'True'
 
@@ -9214,6 +9256,12 @@ def run_file(file_path):
         command_parts.append("PROTON_PREFER_SDL=1")
     if no_sleep:
         command_parts.append("NO_SLEEP=1")
+    if wayland:
+        command_parts.append("PROTON_ENABLE_WAYLAND=1")
+    if wow64:
+        command_parts.append("PROTON_USE_WOW64=1")
+    if gpu:
+        command_parts.append(f'FAUGUS_GPU="{gpu}"')
     command_parts.append(f'WINEPREFIX="{prefix}"')
     if default_runner:
         command_parts.append(f'PROTONPATH="{resolve_protonpath(default_runner)}"')
