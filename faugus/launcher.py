@@ -4562,8 +4562,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     or self.widget_color_mode != settings_dialog.combobox_widget_color.get_active_id()
                     or self.theme_engine != settings_dialog.combobox_theme_engine.get_active_id()
                     or self.language != settings_dialog.combobox_language.get_active_id()
-                    or self.header_bar != settings_dialog.checkbox_header_bar.get_active()
-                    or self.hide_title_bar != settings_dialog.checkbox_hide_title_bar.get_active()):
+                    or self.header_bar != (settings_dialog.combobox_title_bar.get_active_id() == "gtk")
+                    or self.hide_title_bar != (settings_dialog.combobox_title_bar.get_active_id() == "hidden")):
                 os.execv(sys.executable, [sys.executable, '-m', 'faugus.launcher'] + sys.argv[1:])
 
             settings_dialog.update_envar_file()
@@ -5870,8 +5870,6 @@ class Settings(Gtk.Dialog):
         ("minimized-startup-enabled", "checkbox_minimized_startup", False),
         ("categories-enabled", "checkbox_categories", False),
         ("sort-enabled", "checkbox_sort", False),
-        ("header-bar", "checkbox_header_bar", False),
-        ("hide-title-bar", "checkbox_hide_title_bar", False),
     )
 
     def __init__(self, parent):
@@ -6219,13 +6217,14 @@ class Settings(Gtk.Dialog):
         self.checkbox_sort = Gtk.CheckButton(label=_("Sort"))
         self.checkbox_sort.set_tooltip_text(_("Displays a button to change the game sorting order"))
 
-        self.checkbox_header_bar = Gtk.CheckButton(label=_("Header bar") + " *")
-        self.checkbox_header_bar.set_tooltip_text(_("Displays the default GTK header bar"))
-        self.checkbox_header_bar.connect("toggled", self.on_titlebar_option_toggled)
-
-        self.checkbox_hide_title_bar = Gtk.CheckButton(label=_("Hide title bar") + " *")
-        self.checkbox_hide_title_bar.set_tooltip_text(_("Hides the title bar of the main window, keeping only the window buttons"))
-        self.checkbox_hide_title_bar.connect("toggled", self.on_titlebar_option_toggled)
+        self.label_title_bar = Gtk.Label(label=_("Title bar") + " *")
+        self.label_title_bar.set_halign(Gtk.Align.START)
+        self.combobox_title_bar = IdComboBox()
+        self.combobox_title_bar.append("system", _("System"))
+        self.combobox_title_bar.append("gtk", "GTK")
+        self.combobox_title_bar.append("hidden", _("Hidden"))
+        self.combobox_title_bar.set_hexpand(True)
+        self.combobox_title_bar.set_tooltip_text(_("System: title bar drawn by the window manager") + "\n" + _("GTK: default GTK header bar") + "\n" + _("Hidden: hides the title bar of the main window, keeping only the window buttons"))
 
         self.checkbox_hidden_games = Gtk.CheckButton(label=_("Hidden games"))
         self.checkbox_hidden_games.set_tooltip_text(_("Displays hidden games") + "\n" + _("Ctrl+H toggles hidden games"))
@@ -6464,15 +6463,15 @@ class Settings(Gtk.Dialog):
         grid_theme_colors.attach(self.box_overview_color, 0, 11, 2, 1)
         self.combobox_overview_color.set_hexpand(True)
 
-        grid_interface_checkboxes.attach(self.label_display, 0, 0, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_labels, 0, 1, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_zoom, 0, 2, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_sort, 0, 3, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_categories, 0, 4, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_banner, 0, 5, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_overview, 0, 6, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_header_bar, 0, 7, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_hide_title_bar, 0, 8, 1, 1)
+        grid_interface_checkboxes.attach(self.label_title_bar, 0, 0, 1, 1)
+        grid_interface_checkboxes.attach(self.combobox_title_bar, 0, 1, 1, 1)
+        grid_interface_checkboxes.attach(self.label_display, 0, 2, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_labels, 0, 3, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_zoom, 0, 4, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_sort, 0, 5, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_categories, 0, 6, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_banner, 0, 7, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_overview, 0, 8, 1, 1)
         grid_interface_checkboxes.attach(self.checkbox_hidden_games, 0, 9, 1, 1)
         grid_interface_checkboxes.attach(self.checkbox_auto_hide, 0, 10, 1, 1)
 
@@ -6855,12 +6854,6 @@ class Settings(Gtk.Dialog):
         self.parent.widget_color_mode = self.combobox_widget_color.get_active_id()
         self.parent.update_widget_color_css()
 
-    def on_titlebar_option_toggled(self, widget):
-        if not widget.get_active():
-            return
-        other = self.checkbox_hide_title_bar if widget is self.checkbox_header_bar else self.checkbox_header_bar
-        other.set_active(False)
-
     def on_checkbox_overview_toggled(self, widget):
         enabled = widget.get_active()
         self.label_overview_color.set_sensitive(enabled)
@@ -6908,6 +6901,9 @@ class Settings(Gtk.Dialog):
         config.set_value("accent-mode", self.combobox_accent.get_active_id())
         config.set_value("accent-color", self.color_button.get_rgba().to_string())
         config.set_value("theme-engine", self.combobox_theme_engine.get_active_id())
+        title_bar = self.combobox_title_bar.get_active_id()
+        config.set_value("header-bar", title_bar == "gtk")
+        config.set_value("hide-title-bar", title_bar == "hidden")
         config.save_config()
 
         self.set_sensitive(False)
@@ -7277,6 +7273,12 @@ class Settings(Gtk.Dialog):
             getattr(self, attr).set_active(cfg.config.get(key, str(default)) == 'True')
         self.on_checkbox_steamgriddb_toggled(self.checkbox_steamgriddb)
         self.on_checkbox_overview_toggled(self.checkbox_overview)
+        if cfg.config.get('header-bar', 'False') == 'True':
+            self.combobox_title_bar.set_active_id("gtk")
+        elif cfg.config.get('hide-title-bar', 'False') == 'True':
+            self.combobox_title_bar.set_active_id("hidden")
+        else:
+            self.combobox_title_bar.set_active_id("system")
         self.combobox_startup_window_size.set_active_id(startup_window_size)
 
         index_language = 0
