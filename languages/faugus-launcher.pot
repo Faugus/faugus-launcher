@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:06+0000\n"
+"POT-Creation-Date: 2026-12-02 16:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -830,7 +830,7 @@ msgid "Displays a button to change the game sorting order"
 msgstr ""
 
 #: faugus/launcher.py:6220
-msgid "Title bar"
+msgid "Title Bar"
 msgstr ""
 
 #: faugus/launcher.py:6223 faugus/utils.py:1825
