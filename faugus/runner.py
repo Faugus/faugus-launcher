@@ -83,7 +83,7 @@ def warm_up_gpu():
 
 
 STATUS_LINE = re.compile(
-    "Downloading|Updating|Components are up to date|UMU-Launcher|BattlEye|Easy Anti-Cheat|"
+    "Downloading|Updating|UMU-Launcher|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
     "GE-Proton|Proton-CachyOS|DW-Proton|Proton-Wineland|steamrt3|steamrt4|SteamLinuxRuntime"
 )
 
@@ -637,23 +637,12 @@ class FaugusRun:
             return False
 
         def update_ui():
-            if (
-                "Downloading" in clean_line
-                or "Updating BattlEye..." in clean_line
-                or "Updating Easy Anti-Cheat..." in clean_line
-                or "Updating UMU-Launcher..." in clean_line
-            ):
+            if "Downloading" in clean_line or "Updating" in clean_line:
                 if self.splash_process is None:
                     self.show_splash()
 
-            if "Components are up to date" in clean_line:
-                if self.splash_process or self.splash_allowed:
-                    self.splash_label(_("Components are up to date"))
-                    self.hide_progress()
-                return False
-
             component = next((c for c in (
-                "UMU-Launcher", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
+                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
                 "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
             ) if c in clean_line), None)
             if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
@@ -670,9 +659,11 @@ class FaugusRun:
             elif component and (self.splash_process or self.splash_allowed):
                 if "Updating" in clean_line:
                     self.splash_label(_("Updating") + f" {component}...")
-                elif "Downloading" in clean_line or "Extracting" in clean_line:
-                    action = _("Updating") if self.proton_exists and component != "Proton Voice Files" else _("Downloading")
-                    self.splash_label(f"{action} {component}...")
+                elif "Downloading" in clean_line:
+                    self.splash_label(_("Downloading") + f" {component}...")
+                elif "are up to date" in clean_line:
+                    self.splash_label(f"{component} " + _("are up to date"))
+                    self.hide_progress()
                 elif (
                     "is up to date" in clean_line
                     or "mtree is OK" in clean_line
