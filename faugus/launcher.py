@@ -247,6 +247,19 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             .spinner-dim-overlay-icon {
                 border-radius: 8px;
             }
+            .power-menu-content {
+                transition: filter 150ms;
+            }
+            .power-menu-content.blurred {
+                filter: blur(12px);
+            }
+            button.power-menu-option {
+                padding: 20px;
+            }
+            button.power-menu-option label {
+                font-size: 20px;
+                font-weight: bold;
+            }
             .launch-overlay {
                 background-color: @theme_text_color;
                 opacity: 0;
@@ -1704,11 +1717,18 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 handle = Gtk.WindowHandle(child=box_controls)
                 handle.set_valign(Gtk.Align.START)
                 overlay.add_overlay(handle)
-                self.set_child(overlay)
+                root = overlay
             else:
-                self.set_child(self.stack_main)
+                root = self.stack_main
         else:
-            self.set_child(self.stack_main)
+            root = self.stack_main
+
+        root.add_css_class("power-menu-content")
+        self.power_overlay = Gtk.Overlay()
+        self.power_overlay.add_css_class("power-menu-root")
+        self.power_overlay.set_child(root)
+        self.power_overlay.add_overlay(self.build_power_menu())
+        self.set_child(self.power_overlay)
 
         def on_first_map(*args):
             self.disconnect_by_func(on_first_map)
@@ -2740,39 +2760,88 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         except Exception:
             pass
 
+    def build_power_menu(self):
+        backdrop = Gtk.Box()
+        backdrop.add_css_class("power-menu-backdrop")
+
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=40)
+        box.set_hexpand(True)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_valign(Gtk.Align.CENTER)
+
+        for label, icon, handler in (
+            (_("Shut down"), "faugus-shutdown-symbolic", self.on_shutdown),
+            (_("Reboot"), "faugus-reboot-symbolic", self.on_reboot),
+            (_("Close Faugus"), "faugus-close-symbolic", self.on_close_fullscreen),
+        ):
+            image = new_icon_image(f"{icon}.svg", 64)
+            text = Gtk.Label(label=label)
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+            content.append(image)
+            content.append(text)
+            btn = Gtk.Button(child=content)
+            btn.add_css_class("flat")
+            btn.add_css_class("power-menu-option")
+            btn.set_size_request(180, -1)
+            btn.connect("clicked", lambda w, h=handler: (self.hide_power_menu(), h(w)))
+            box.append(btn)
+
+        backdrop.append(box)
+
+        stack = Gtk.Stack()
+        stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        stack.set_transition_duration(150)
+        stack.set_can_target(False)
+        stack.add_named(Gtk.Box(), "hidden")
+        stack.add_named(backdrop, "menu")
+        stack.set_visible_child_name("hidden")
+
+        self.power_menu = stack
+        self.power_menu_buttons = box
+        return stack
+
+    def power_menu_visible(self):
+        return getattr(self, "power_menu", None) is not None and self.power_menu.get_visible_child_name() == "menu"
+
     def show_power_menu(self, widget):
-        dialog = Gtk.Dialog(title="Faugus", transient_for=self)
-        apply_titlebar_preference(dialog)
-        hide_dialog_action_area(dialog)
-        dialog.set_modal(True)
-        dialog.set_resizable(False)
-        dialog.set_default_size(300, -1)
+        if self.power_menu_visible():
+            self.hide_power_menu()
+            return
+        self._power_menu_prev_focus = self.get_focus()
+        game = self.selected()
+        if game or self.background_mode != "dominant_color":
+            r, g, b = self.banner_fade_rgb(game)
+        else:
+            r, g, b = self.get_named_rgb("theme_bg_color")
+        or_, og, ob = self.get_overview_rgb()
+        add_css_once(
+            "power_menu",
+            f"""
+            .power-menu-root {{ background-color: rgb({r}, {g}, {b}); }}
+            .power-menu-backdrop {{ background-color: rgba({r}, {g}, {b}, 0.9); }}
+            button.power-menu-option {{ color: rgb({or_}, {og}, {ob}); }}
+            """,
+            Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
+        )
+        is_list = self.interface_mode == "List"
+        self.power_menu_buttons.set_orientation(Gtk.Orientation.VERTICAL if is_list else Gtk.Orientation.HORIZONTAL)
+        self.power_menu_buttons.set_spacing(10 if is_list else 40)
+        self.power_overlay.get_child().set_sensitive(False)
+        self.power_overlay.get_child().add_css_class("blurred")
+        self.power_menu.set_can_target(True)
+        self.power_menu.set_visible_child_name("menu")
+        self.power_menu_buttons.get_first_child().grab_focus()
 
-        content = dialog.get_content_area()
-
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        box.set_margin_top(10)
-        box.set_margin_bottom(10)
-        box.set_margin_start(10)
-        box.set_margin_end(10)
-
-        shutdown_btn = Gtk.Button(label=_("Shut down"))
-        shutdown_btn.connect("clicked", lambda w: (self.on_shutdown(w), destroy_and_release(dialog)))
-
-        reboot_btn = Gtk.Button(label=_("Reboot"))
-        reboot_btn.connect("clicked", lambda w: (self.on_reboot(w), destroy_and_release(dialog)))
-
-        close_btn = Gtk.Button(label=_("Close"))
-        close_btn.connect("clicked", lambda w: (self.on_close_fullscreen(w), destroy_and_release(dialog)))
-
-        box.append(shutdown_btn)
-        box.append(reboot_btn)
-        box.append(close_btn)
-
-        content.append(box)
-
-        dialog.connect("response", lambda d, r: destroy_and_release(d))
-        dialog.present()
+    def hide_power_menu(self):
+        if not self.power_menu_visible():
+            return
+        self.power_menu.set_can_target(False)
+        self.power_menu.set_visible_child_name("hidden")
+        self.power_overlay.get_child().set_sensitive(True)
+        self.power_overlay.get_child().remove_css_class("blurred")
+        prev = getattr(self, "_power_menu_prev_focus", None)
+        if prev is not None and prev.get_root() is self:
+            prev.grab_focus()
 
     def on_shutdown(self, widget):
         subprocess.run(["pkexec", "shutdown", "-h", "now"])
@@ -3955,6 +4024,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.select_first_child()
 
     def on_key_press_event(self, controller, keyval, keycode, state):
+        if self.power_menu_visible():
+            if keyval == Gdk.KEY_Escape:
+                self.hide_power_menu()
+                return True
+            return False
+
         if keyval == Gdk.KEY_f and state & Gdk.ModifierType.CONTROL_MASK:
             self.entry_search.grab_focus()
             return True
@@ -3984,7 +4059,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     self.fullscreen()
                 return True
 
-        if keyval == Gdk.KEY_Escape and getattr(self, 'fullscreen_activated', False):
+        if keyval == Gdk.KEY_Escape:
             self.show_power_menu(self)
             return True
 

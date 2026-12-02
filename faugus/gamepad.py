@@ -528,12 +528,18 @@ def _handle_button_down(self, button, win):
             _close_combo(self)
         elif is_dialog_active:
             win.close()
+        elif self.power_menu_visible():
+            self.hide_power_menu()
 
     elif active_combo:
         return
 
     elif is_dialog_active and role in ("square", "triangle") and _handle_treeview_action(role, win.get_focus()):
         return
+
+    elif not is_dialog_active and self.power_menu_visible():
+        if role == "start":
+            self.hide_power_menu()
 
     elif not is_dialog_active:
         if role == "square":
