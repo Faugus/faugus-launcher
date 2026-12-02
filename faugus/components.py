@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import os
+import sys
 import requests
 import tarfile
 import shutil
@@ -165,10 +166,16 @@ def download_voices():
             os.remove(path + ".part")
 
 
+UPDATERS = {
+    "umu": update_umu,
+    "anticheat": check_for_updates,
+    "voices": download_voices,
+}
+
+
 def main():
-    update_umu()
-    check_for_updates()
-    download_voices()
+    for name in sys.argv[1:]:
+        UPDATERS[name]()
 
 
 if __name__ == "__main__":

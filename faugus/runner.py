@@ -348,12 +348,19 @@ class FaugusRun:
             os.environ.pop("PROTON_ENABLE_WAYLAND", None)
             _env_set.discard("PROTON_ENABLE_WAYLAND")
 
-        self.components_exists = (
-            os.path.exists(EAC_DIR) and
-            os.path.exists(BE_DIR) and
-            os.path.exists(os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")) and
-            os.path.exists(UMU_RUN)
-        )
+        windows = bool(protonpath) and protonpath not in [
+            "umu-steamrt4", "umu-sniper", "umu-soldier", "umu-scout", "umu-host", "Linux-Native"]
+        component_files = {
+            "umu": [UMU_RUN],
+            "anticheat": [EAC_DIR, BE_DIR],
+            "voices": [os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")],
+        }
+        self.components = [name for name, wanted in (
+            ("umu", not os.environ.get("DISABLE_UMU")),
+            ("anticheat", windows),
+            ("voices", windows),
+        ) if wanted]
+        self.components_exists = all(os.path.exists(f) for name in self.components for f in component_files[name])
 
         env_from_file = self.load_env_from_file()
         if env_from_file:
@@ -472,8 +479,8 @@ class FaugusRun:
         cmds_to_run = []
         is_sniper = os.environ.get("PROTONPATH") == "umu-sniper"
         force_off = os.environ.get("FAUGUS_DISABLE_UPDATES") or not self.automatic_updates
-        if not os.environ.get("DISABLE_UMU") and (not force_off or not self.components_exists):
-            cmds_to_run.append([sys.executable, "-m", "faugus.components"])
+        if self.components and (not force_off or not self.components_exists):
+            cmds_to_run.append([sys.executable, "-m", "faugus.components", *self.components])
 
         if not is_sniper:
             if force_off: set_env("UMU_RUNTIME_UPDATE", "0")
