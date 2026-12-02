@@ -4769,13 +4769,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if with_logs:
             cmd.append("--logs")
 
-        if game.runner == "Steam":
-            self.update_last_played(gameid)
-            self.sync_last_played_order(gameid)
-            self.launching[gameid] = subprocess.Popen(cmd, cwd=cwd, env=run_env)
-            self.update_icon()
-            return
-
         if gameid in self.running:
             self.stop_running_game(gameid)
 
@@ -4783,6 +4776,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.processes.pop(gameid, None)
             self.play_sessions.pop(gameid, None)
             self.save_running()
+            self.update_icon()
+            return
+
+        if game.runner == "Steam":
+            self.update_last_played(gameid)
+            self.sync_last_played_order(gameid)
+            self.launching[gameid] = subprocess.Popen(cmd, cwd=cwd, env=run_env)
             self.update_icon()
             return
 
@@ -4831,13 +4831,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def stop_running_game(self, gameid):
         request_game_stop(gameid)
-        kill_by_faugusid(gameid)
+        is_steam = any(g.gameid == gameid and g.runner == "Steam" for g in self.games)
+        if not is_steam:
+            kill_by_faugusid(gameid)
 
         session = self.play_sessions.get(gameid)
         if session:
             elapsed = self.elapsed_seconds_since(session[0])
             if elapsed:
-                is_steam = any(g.gameid == gameid and g.runner == "Steam" for g in self.games)
                 self.update_last_played(gameid, playtime=None if is_steam else session[1] + int(elapsed))
 
     def on_exit(self, pid, status, game):
