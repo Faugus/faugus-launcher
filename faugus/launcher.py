@@ -187,6 +187,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             entry.flowbox-entry.cover-container .game {
                 border: none;
             }
+            entry.flowbox-entry.cover-container:hover:not(:selected):not(.carrousel-cover-box) {
+                transform: scale(1.02);
+                box-shadow: 0 6px 14px alpha(black, 0.65),
+                            0 0 0 2px @theme_selected_bg_color;
+            }
             entry.flowbox-entry.cover-container:selected {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.5);
                 transform: scale(1.05);
