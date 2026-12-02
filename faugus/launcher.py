@@ -6217,7 +6217,7 @@ class Settings(Gtk.Dialog):
         self.checkbox_sort = Gtk.CheckButton(label=_("Sort"))
         self.checkbox_sort.set_tooltip_text(_("Displays a button to change the game sorting order"))
 
-        self.label_title_bar = Gtk.Label(label=_("Title bar") + " *")
+        self.label_title_bar = Gtk.Label(label=_("Title Bar") + " *")
         self.label_title_bar.set_halign(Gtk.Align.START)
         self.combobox_title_bar = IdComboBox()
         self.combobox_title_bar.append("system", _("System"))
