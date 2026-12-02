@@ -146,16 +146,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.running = {}
 
         add_css_once("main_window", """
-            windowcontrols.floating-window-controls > button > image {
-                background-color: @theme_bg_color;
-                background-image: linear-gradient(alpha(currentColor, 0.1), alpha(currentColor, 0.1));
-            }
-            windowcontrols.floating-window-controls > button:hover > image {
-                background-image: linear-gradient(alpha(currentColor, 0.15), alpha(currentColor, 0.15));
-            }
-            windowcontrols.floating-window-controls > button:active > image {
-                background-image: linear-gradient(alpha(currentColor, 0.3), alpha(currentColor, 0.3));
-            }
             .list-row-entry {
                 padding: 0;
                 min-height: 0;
@@ -575,21 +565,27 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         else:
             add_css_once("widget_color", "")
             return
+        controls = "window.main-window windowcontrols.main-window-controls > button"
+        if self.theme_engine == "adwaita":
+            controls += " > image"
         add_css_once(
             "widget_color",
             f"""
             entry.flowbox-entry:not(:selected):not(.carrousel-current) .game,
             window.main-window .main-control:not(.flashing),
+            {controls},
             window.main-window > headerbar,
             window.main-window scale slider,
             popover.widget-color-popover > contents,
             popover.widget-color-popover > arrow {{
                 background: {color};
             }}
-            window.main-window .main-control:hover:not(.flashing) {{
+            window.main-window .main-control:hover:not(.flashing),
+            {controls.replace("> button", "> button:hover")} {{
                 background-image: linear-gradient(alpha(currentColor, 0.07), alpha(currentColor, 0.07));
             }}
-            window.main-window .main-control:active:not(.flashing) {{
+            window.main-window .main-control:active:not(.flashing),
+            {controls.replace("> button", "> button:active")} {{
                 background-image: linear-gradient(alpha(currentColor, 0.15), alpha(currentColor, 0.15));
             }}
             """,
@@ -1698,8 +1694,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 box_controls.set_margin_end(10)
                 for side in (Gtk.PackType.START, Gtk.PackType.END):
                     controls = self.build_window_controls(side)
-                    if self.theme_engine == "adwaita":
-                        controls.add_css_class("floating-window-controls")
                     controls.set_hexpand(True)
                     box_controls.append(controls)
                 handle = Gtk.WindowHandle(child=box_controls)
@@ -3281,6 +3275,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         layout = Gtk.Settings.get_default().get_property("gtk-decoration-layout") or ""
         layout = ":".join(",".join(b for b in part.split(",") if b and b != "icon") for part in layout.split(":"))
         controls = Gtk.WindowControls(side=side, decoration_layout=layout)
+        controls.add_css_class("main-window-controls")
         controls.set_halign(Gtk.Align.START if side == Gtk.PackType.START else Gtk.Align.END)
         self.bind_property("fullscreened", controls, "visible", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
         return controls
