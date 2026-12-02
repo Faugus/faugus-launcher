@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 16:11+0000\n"
-"PO-Revision-Date: 2026-12-02 15:55+0000\n"
+"PO-Revision-Date: 2026-12-02 16:20+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -839,36 +839,32 @@ msgid "Displays a button to change the game sorting order"
 msgstr "Exibe um botão para alterar a ordenação dos jogos"
 
 #: faugus/launcher.py:6220
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "Título"
+msgstr "Barra de Título"
 
 #: faugus/launcher.py:6223 faugus/utils.py:1825
 msgid "System"
 msgstr "Sistema"
 
 #: faugus/launcher.py:6225
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "Jogos ocultos"
+msgstr "Oculta"
 
 #: faugus/launcher.py:6227
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "Sistema: barra de título desenhada pelo gerenciador de janelas"
 
 #: faugus/launcher.py:6227
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
 msgid "GTK: default GTK header bar"
-msgstr "Exibe a barra de cabeçalho padrão do GTK"
+msgstr "GTK: barra de cabeçalho padrão do GTK"
 
 #: faugus/launcher.py:6227
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
 msgstr ""
+"Oculta: oculta a barra de título da janela principal, mantendo apenas os "
+"botões da janela"
 
 #: faugus/launcher.py:6229
 msgid "Hidden games"
@@ -903,10 +899,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "Permite a navegação pelo aplicativo usando um gamepad"
 
 #: faugus/launcher.py:6239 faugus/launcher.py:7775
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Driver do Wayland (experimental)"
+msgstr "Driver do Wayland"
 
 #: faugus/launcher.py:6240 faugus/launcher.py:7776
 msgid "Runs games using the Wine Wayland driver"
@@ -1189,28 +1183,28 @@ msgstr "Selecione o executável do jogo"
 
 #: faugus/proton_manager.py:169
 msgid "Retry"
-msgstr ""
+msgstr "Tentar novamente"
 
 #: faugus/proton_manager.py:211
 #, python-format
 msgid "GitHub rate limit reached until %s"
-msgstr ""
+msgstr "Limite de requisições do GitHub atingido até %s"
 
 #: faugus/proton_manager.py:213
 msgid "GitHub rate limit reached"
-msgstr ""
+msgstr "Limite de requisições do GitHub atingido"
 
 #: faugus/proton_manager.py:215
 msgid "Set the GITHUB_TOKEN environment variable to raise the limit"
-msgstr ""
+msgstr "Defina a variável de ambiente GITHUB_TOKEN para aumentar o limite"
 
 #: faugus/proton_manager.py:217
 msgid "Could not reach the server"
-msgstr ""
+msgstr "Não foi possível conectar ao servidor"
 
 #: faugus/proton_manager.py:243
 msgid "Could not load releases"
-msgstr ""
+msgstr "Não foi possível carregar as versões"
 
 #: faugus/proton_manager.py:367 faugus/proton_manager.py:385
 #: faugus/proton_manager.py:400 faugus/proton_manager.py:433
@@ -1220,10 +1214,8 @@ msgid "Download"
 msgstr "Baixar"
 
 #: faugus/proton_manager.py:432
-#, fuzzy
-#| msgid "Download"
 msgid "Download failed"
-msgstr "Baixar"
+msgstr "Falha ao baixar"
 
 #: faugus/runner.py:278
 msgid "Starting Steam game..."
@@ -1247,10 +1239,8 @@ msgid "Updating"
 msgstr "Atualizando"
 
 #: faugus/runner.py:665
-#, fuzzy
-#| msgid "is up to date"
 msgid "are up to date"
-msgstr "está atualizado"
+msgstr "estão atualizados"
 
 #: faugus/runner.py:730
 msgid "The keys and values were successfully added to the registry."
