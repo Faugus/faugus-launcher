@@ -557,7 +557,8 @@ class FaugusRun:
             key, value = line.split("=", 1)
             key, value = key.strip(), value.strip()
 
-            os.environ[key] = value
+            if key not in _env_set:
+                os.environ[key] = value
             env_from_file[key] = value
 
         return env_from_file
