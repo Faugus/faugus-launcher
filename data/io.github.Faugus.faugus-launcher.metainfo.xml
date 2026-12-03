@@ -93,13 +93,30 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.5.9" date="2026-11-19">
+    <release version="2.6.1" date="2026-12-02">
       <description>
         <ul>
-          <li>Ctrl+F now focuses the search field, and ESC clears it.</li>
-          <li>Added timeouts for cover search requests.</li>
-          <li>Fixed an issue where the Splash Window would get stuck when there was no internet connection.</li>
-          <li>Fixed the Auto-close feature not working in the AppImage.</li>
+          <li>Redesigned the Overview panel.</li>
+          <li>Improved dominant color extraction and adjusted it to the light and dark themes.</li>
+          <li>Added an option to hide the title bar.</li>
+          <li>Added hover zoom and a border to covers in Covers mode.</li>
+          <li>Replaced the power menu with a fullscreen overlay and now it's also available in windowed mode.</li>
+          <li>Moved GPU, Wayland driver and WOW64 to per-game settings.</li>
+          <li>Removed the interface sounds. A warning now plays the system bell.</li>
+          <li>Added Proton Voice Files download for text-to-speech support.</li>
+          <li>Components are now updated only as needed by each game type, and their download status is shown.</li>
+          <li>The Proton Manager now shows fetch errors and lists installed runners. Thanks, @vsharha!</li>
+          <li>Added support for the GITHUB_TOKEN environment variable when fetching releases from GitHub.</li>
+          <li>Added Russian to the desktop entries. Thanks, @Wehrwolfmann!</li>
+          <li>Updated MangoHud instructions.</li>
+          <li>Shortcuts in the Flatpak app menu are now prefixed with the app ID.</li>
+          <li>Fixed the Discord IPC socket not being found on native Discord installs.</li>
+          <li>Fixed the launcher not loading the base language when the region has no catalog. Thanks, @Wehrwolfmann!</li>
+          <li>Stopped forcing GTK_IM_MODULE=simple, fixing input methods on Wayland.</li>
+          <li>Fixed config files getting corrupted when the system crashes during a write.</li>
+          <li>Fixed a crash when reopening the Edit dialog.</li>
+          <li>Fixed a stale banner gradient on games without a banner.</li>
+          <li>Faster theme color lookups.</li>
           <li>Updated translations.</li>
         </ul>
       </description>

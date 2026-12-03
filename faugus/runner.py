@@ -606,7 +606,8 @@ class FaugusRun:
             key, value = line.split("=", 1)
             key, value = key.strip(), value.strip()
 
-            os.environ[key] = value
+            if key not in _env_set:
+                os.environ[key] = value
             env_from_file[key] = value
 
         return env_from_file
@@ -1227,6 +1228,8 @@ def main():
     parser.add_argument("--game")
     parser.add_argument("--pre-launch", default="")
     parser.add_argument("--post-launch", default="")
+    parser.add_argument("--title", default="")
+    parser.add_argument("--exe", default="")
     parser.add_argument("--logs", action="store_true")
     parser.add_argument("--splash")
     parser.add_argument("--donate", action="store_true")
@@ -1254,7 +1257,7 @@ def main():
         launch_options = build_launch_command(game)
         FaugusRun(launch_options, None, game.get("pre_launch", ""), game.get("post_launch", ""), args.game, with_logs=args.logs, title=game.get("title", ""), exe=game.get("path", "")).run()
     else:
-        FaugusRun(args.message, args.command, args.pre_launch, args.post_launch, with_logs=args.logs).run()
+        FaugusRun(args.message, args.command, args.pre_launch, args.post_launch, with_logs=args.logs, title=args.title, exe=args.exe).run()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 project(
   'faugus-launcher',
-  version: '2.5.9',
+  version: '2.6.1',
   meson_version: '>=1.2.0',
   license: 'MIT',
   license_files: 'LICENSE',

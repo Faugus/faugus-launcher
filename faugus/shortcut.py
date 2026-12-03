@@ -46,6 +46,13 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.entry_title.set_has_tooltip(True)
         self.entry_title.connect("query-tooltip", on_entry_query_tooltip)
 
+        self.label_gpu = Gtk.Label(label=_("GPU"))
+        self.label_gpu.set_halign(Gtk.Align.START)
+        self.combobox_gpu = IdComboBox()
+        self.combobox_gpu.append("", _("Default"))
+        for gpu in get_gpus():
+            self.combobox_gpu.append(gpu["slot"], gpu["name"])
+
         self.label_game_arguments = Gtk.Label(label=_("Game Arguments"))
         self.label_game_arguments.set_halign(Gtk.Align.START)
         self.entry_game_arguments = Gtk.Entry()
@@ -60,6 +67,12 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.checkbox_sdl.set_tooltip_text(_("May fix gamepad issues with some games"))
         self.checkbox_no_sleep = Gtk.CheckButton(label=_("No Sleep"))
         self.checkbox_no_sleep.set_tooltip_text(_("Prevents the system from suspending while gaming"))
+        self.checkbox_discord_rpc = Gtk.CheckButton(label="Discord RPC")
+        self.checkbox_discord_rpc.set_tooltip_text(_("Shows the running game as your Discord activity"))
+        self.checkbox_wayland = Gtk.CheckButton(label=_("Wayland driver"))
+        self.checkbox_wayland.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
+        self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
+        self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
 
         self.button_cancel = Gtk.Button(label=_("Cancel"))
         self.button_cancel.connect("clicked", self.on_cancel_clicked)
@@ -87,11 +100,17 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.grid_post_launch, self.entry_post_launch = build_hook_command_grid(
             self, _("Post-launch"), "post_launch", _("Command or script to run after the game"))
 
+        self.grid_gpu = build_grid(margin_bottom=False)
+
         self.grid_game_arguments = build_grid(margin_bottom=False)
 
         self.grid_title.attach(self.label_title, 0, 0, 4, 1)
         self.grid_title.attach(self.entry_title, 0, 1, 4, 1)
         self.entry_title.set_hexpand(True)
+
+        self.grid_gpu.attach(self.label_gpu, 0, 0, 4, 1)
+        self.grid_gpu.attach(self.combobox_gpu, 0, 1, 4, 1)
+        self.combobox_gpu.set_hexpand(True)
 
         self.grid_game_arguments.attach(self.label_game_arguments, 0, 0, 4, 1)
         self.grid_game_arguments.attach(self.entry_game_arguments, 0, 1, 4, 1)
@@ -101,9 +120,12 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.grid_tools.attach(self.checkbox_mangohud, 0, 0, 1, 1)
         self.checkbox_mangohud.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_gamemode, 0, 1, 1, 1)
-        self.grid_tools.attach(self.checkbox_no_sleep, 0, 2, 1, 1)
-        self.grid_tools.attach(self.checkbox_sdl, 0, 3, 1, 1)
-        self.grid_tools.attach(self.button_shortcut_icon, 1, 0, 1, 4)
+        self.grid_tools.attach(self.checkbox_discord_rpc, 0, 2, 1, 1)
+        self.grid_tools.attach(self.checkbox_no_sleep, 0, 3, 1, 1)
+        self.grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
+        self.grid_tools.attach(self.checkbox_wayland, 1, 0, 1, 1)
+        self.grid_tools.attach(self.checkbox_wow64, 1, 1, 1, 1)
+        self.grid_tools.attach(self.button_shortcut_icon, 1, 2, 1, 3)
         self.button_shortcut_icon.set_hexpand(True)
         self.button_shortcut_icon.set_valign(Gtk.Align.CENTER)
 
@@ -111,6 +133,7 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
 
         box_general = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_general.append(self.grid_title)
+        box_general.append(self.grid_gpu)
         box_general.append(self.grid_game_arguments)
         box_general.append(self.grid_pre_launch)
         box_general.append(self.grid_post_launch)
@@ -189,11 +212,19 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         gamemode = cfg.config.get('gamemode', 'False') == 'True'
         sdl_enabled = cfg.config.get('sdl-enabled', 'False') == 'True'
         no_sleep = cfg.config.get('no-sleep-enabled', 'False') == 'True'
+        discord_rpc = cfg.config.get('discord-rpc-enabled', 'False') == 'True'
+        wayland = cfg.config.get('wayland', 'False') == 'True'
+        wow64 = cfg.config.get('wow64', 'False') == 'True'
 
+        if not self.combobox_gpu.set_active_id(cfg.config.get('gpu', '').strip('"')):
+            self.combobox_gpu.set_active(0)
         self.checkbox_mangohud.set_active(mangohud)
         self.checkbox_gamemode.set_active(gamemode)
         self.checkbox_sdl.set_active(sdl_enabled)
         self.checkbox_no_sleep.set_active(no_sleep)
+        self.checkbox_discord_rpc.set_active(discord_rpc)
+        self.checkbox_wayland.set_active(wayland)
+        self.checkbox_wow64.set_active(wow64)
 
     def _cleanup_icon_temp(self):
         if os.path.isfile(self.icon_temp):
@@ -250,6 +281,14 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
             command_parts.append("PROTON_PREFER_SDL=1")
         if self.checkbox_no_sleep.get_active():
             command_parts.append("NO_SLEEP=1")
+        if self.checkbox_discord_rpc.get_active():
+            command_parts.append("DISCORD_RPC=1")
+        if self.checkbox_wayland.get_active():
+            command_parts.append("PROTON_ENABLE_WAYLAND=1")
+        if self.checkbox_wow64.get_active():
+            command_parts.append("PROTON_USE_WOW64=1")
+        if self.combobox_gpu.get_active_id():
+            command_parts.append(f"FAUGUS_GPU={self.combobox_gpu.get_active_id()}")
         if launch_arguments:
             command_parts.append(launch_arguments)
         command_parts.extend(build_lossless_env(self.lossless_enabled, self.lossless_multiplier, self.lossless_flow, self.lossless_performance, self.lossless_hdr, self.lossless_present))
@@ -277,6 +316,8 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
             hook_args += f' --pre-launch {quote_desktop_exec_arg(self.pre_launch)}'
         if self.post_launch:
             hook_args += f' --post-launch {quote_desktop_exec_arg(self.post_launch)}'
+        if self.checkbox_discord_rpc.get_active():
+            hook_args += f' --title {quote_desktop_exec_arg(title)} --exe {quote_desktop_exec_arg(self.file_path)}'
 
         exec_prefix = f"flatpak run --command={LAUNCHER_PATH} io.github.Faugus.faugus-launcher" if IS_FLATPAK else LAUNCHER_PATH
         desktop_file_content = (
