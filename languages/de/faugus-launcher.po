@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 16:11+0000\n"
-"PO-Revision-Date: 2026-11-25 00:51+0000\n"
+"PO-Revision-Date: 2026-12-03 00:20+0000\n"
 "Last-Translator: Hosted Weblate user 158752 "
 "<mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
@@ -289,10 +289,8 @@ msgid "Reboot"
 msgstr "Neustarten"
 
 #: faugus/launcher.py:2775
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "Öffne Faugus Launcher"
+msgstr "Schließt Faugus Launcher"
 
 #: faugus/launcher.py:2887 faugus/launcher.py:3570
 msgid "Playtime: {}"
@@ -843,36 +841,32 @@ msgstr ""
 "Zeigt eine Schaltfläche für die Änderung der Reihenfolge der Spielsortierung"
 
 #: faugus/launcher.py:6220
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "Titel"
+msgstr "Titelzeile"
 
 #: faugus/launcher.py:6223 faugus/utils.py:1825
 msgid "System"
 msgstr "System"
 
 #: faugus/launcher.py:6225
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "Zeige versteckte Spiele"
+msgstr "Versteckt"
 
 #: faugus/launcher.py:6227
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "System: Titelzeile durch Windows-Manager gezeichnet"
 
 #: faugus/launcher.py:6227
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
 msgid "GTK: default GTK header bar"
-msgstr "Zeigt die Default GTK-Kopfzeile"
+msgstr "Default GTK-Kopfzeile"
 
 #: faugus/launcher.py:6227
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
 msgstr ""
+"Versteckt: Unterdrückt die Titelzeile des Hauptfensters, nur die Window-"
+"Schaltflächen verbleiben"
 
 #: faugus/launcher.py:6229
 msgid "Hidden games"
@@ -906,10 +900,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "Erlaubt die Navigation in der Anwendung mittels eines Gamepads"
 
 #: faugus/launcher.py:6239 faugus/launcher.py:7775
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Wayland-Treiber (experimentell)"
+msgstr "Wayland-Treiber"
 
 #: faugus/launcher.py:6240 faugus/launcher.py:7776
 msgid "Runs games using the Wine Wayland driver"
@@ -1250,10 +1242,8 @@ msgid "Updating"
 msgstr "Aktualisiere"
 
 #: faugus/runner.py:665
-#, fuzzy
-#| msgid "is up to date"
 msgid "are up to date"
-msgstr "ist auf dem neusten Stand"
+msgstr "sind auf dem neusten Stand"
 
 #: faugus/runner.py:730
 msgid "The keys and values were successfully added to the registry."
