@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 16:11+0000\n"
-"PO-Revision-Date: 2026-11-25 00:51+0000\n"
+"PO-Revision-Date: 2026-12-03 00:20+0000\n"
 "Last-Translator: cas9 <cas9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
@@ -289,10 +289,8 @@ msgid "Reboot"
 msgstr "Riavvia"
 
 #: faugus/launcher.py:2775
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "Apri Faugus"
+msgstr "Chiudi Faugus"
 
 #: faugus/launcher.py:2887 faugus/launcher.py:3570
 msgid "Playtime: {}"
@@ -843,30 +841,24 @@ msgid "Displays a button to change the game sorting order"
 msgstr "Mostra un pulsante per cambiare l'ordine dei giochi"
 
 #: faugus/launcher.py:6220
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "Titolo"
+msgstr "Barra del Titolo"
 
 #: faugus/launcher.py:6223 faugus/utils.py:1825
 msgid "System"
 msgstr "Sistema"
 
 #: faugus/launcher.py:6225
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "Giochi nascosti"
+msgstr "Nascosti"
 
 #: faugus/launcher.py:6227
 msgid "System: title bar drawn by the window manager"
 msgstr ""
 
 #: faugus/launcher.py:6227
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
 msgid "GTK: default GTK header bar"
-msgstr "Mostra la barra del titolo predefinita di GTK"
+msgstr "GTK: barra del titolo predefinita di GTK"
 
 #: faugus/launcher.py:6227
 msgid ""
@@ -907,10 +899,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "Consente di muoversi nell'applicazione con un controller"
 
 #: faugus/launcher.py:6239 faugus/launcher.py:7775
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Driver Wayland (sperimentale)"
+msgstr "Driver Wayland"
 
 #: faugus/launcher.py:6240 faugus/launcher.py:7776
 msgid "Runs games using the Wine Wayland driver"
@@ -1250,10 +1240,8 @@ msgid "Updating"
 msgstr "Aggiornamento"
 
 #: faugus/runner.py:665
-#, fuzzy
-#| msgid "is up to date"
 msgid "are up to date"
-msgstr "è aggiornato"
+msgstr "sono aggiornati"
 
 #: faugus/runner.py:730
 msgid "The keys and values were successfully added to the registry."
