@@ -44,18 +44,33 @@ def kill_by_faugusid(gameid):
 
     marker = f"FAUGUSID={gameid}".encode()
     own_pid = os.getpid()
+    own_sid = os.getsid(0)
+    processes = {}
+    sessions = set()
 
     for entry in os.scandir("/proc"):
         if not entry.name.isdigit() or int(entry.name) == own_pid:
             continue
+        pid = int(entry.name)
         try:
-            with open(f"/proc/{entry.name}/environ", "rb") as f:
+            with open(f"/proc/{pid}/stat", "rb") as f:
+                processes[pid] = int(f.read().rsplit(b")", 1)[1].split()[3])
+            with open(f"/proc/{pid}/environ", "rb") as f:
                 environ = f.read()
-        except OSError:
+        except (OSError, ValueError, IndexError):
             continue
         if marker in environ.split(b"\0"):
+            sessions.add(processes[pid])
             try:
-                os.kill(int(entry.name), signal.SIGKILL)
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+
+    sessions.discard(own_sid)
+    for pid, sid in processes.items():
+        if sid in sessions:
+            try:
+                os.kill(pid, signal.SIGKILL)
             except OSError:
                 pass
 
