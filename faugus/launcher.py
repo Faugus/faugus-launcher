@@ -39,7 +39,6 @@ LAUNCHER_EXE_PATHS = {
     "amazon": "drive_c/users/steamuser/AppData/Local/Amazon Games/App/Amazon Games.exe",
     "battle": "drive_c/Program Files (x86)/Battle.net/Battle.net.exe",
     "ea": "drive_c/Program Files/Electronic Arts/EA Desktop/EA Desktop/EALauncher.exe",
-    "epic": "drive_c/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EpicGamesLauncher.exe",
     "gog": "drive_c/Program Files/GOG Galaxy/GalaxyClient.exe",
     "rockstar": "drive_c/Program Files/Rockstar Games/Launcher/Launcher.exe",
     "ubisoft": "drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe",
@@ -5414,7 +5413,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "amazon": "Amazon Games",
             "battle": "Battle.net",
             "ea": "EA App",
-            "epic": "Epic Games",
             "gog": "GOG Galaxy",
             "rockstar": "Rockstar Launcher",
             "ubisoft": "Ubisoft Connect",
@@ -5508,14 +5506,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             urls = {"amazon": "https://download.amazongames.com/AmazonGamesSetup.exe",
                 "battle": "https://downloader.battle.net/download/getInstaller?os=win&installer=Battle.net-Setup.exe",
                 "ea": "https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe",
-                "epic": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi",
                 "gog": "https://github.com/Faugus/components/releases/download/v1.0.1/gog.tar.gz",
                 "rockstar": "https://gamedownloads.rockstargames.com/public/installer/Rockstar-Games-Launcher.exe",
                 "ubisoft": "https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe",
                 "wargaming": "https://redirect.wargaming.net/WGC/Wargaming_Game_Center_Install_NA.exe"}
 
             file_name = {"amazon": "AmazonGamesSetup.exe", "battle": "Battle.net-Setup.exe", "ea": "EAappInstaller.exe",
-                "epic": "EpicGamesLauncherInstaller.msi", "gog": "gog.tar.gz",
+                "gog": "gog.tar.gz",
                 "rockstar": "Rockstar-Games-Launcher.exe", "ubisoft": "UbisoftConnectInstaller.exe",
                 "wargaming": "wargaming_game_center_install_na_dgp3m1ci2u7l.exe"}
 
@@ -5555,9 +5552,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 elif launcher == "ea":
                     self.label_download2.set_text(_("Please close the login window and wait."))
                     command = f"PROTON_ENABLE_WAYLAND=0 LOG_DIR='{title_formatted}' WINEPREFIX='{prefix}' {UMU_RUN} '{file_path}' /S"
-                elif launcher == "epic":
-                    self.label_download2.set_text("")
-                    command = f"PROTON_ENABLE_WAYLAND=0 LOG_DIR='{title_formatted}' WINEPREFIX='{prefix}' {UMU_RUN} msiexec /i '{file_path}' /passive"
                 elif launcher == "gog":
                     self.label_download2.set_text("")
                     import tarfile
@@ -9082,7 +9076,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             if getattr(self, 'popover_suggestion', None) is not None:
                 self.popover_suggestion.popdown()
 
-            if active_id in ("amazon", "ea", "epic", "rockstar", "ubisoft"):
+            if active_id in ("amazon", "ea", "rockstar", "ubisoft"):
                 self.launch_arguments = "PROTON_ENABLE_WAYLAND=0"
             elif active_id == "battle":
                 self.launch_arguments = "WINE_SIMULATE_WRITECOPY=1\nPROTON_ENABLE_WAYLAND=0"
