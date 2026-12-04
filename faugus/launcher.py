@@ -17,7 +17,7 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 
 gi.require_version('Gtk', '4.0')
 
-from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, Gio, GObject, Pango
+from gi.repository import Gtk, Gdk, GLib, Gio, GObject, Pango
 from faugus.config_manager import *
 from faugus.utils import *
 from faugus.steam_setup import *

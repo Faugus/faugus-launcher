@@ -3,12 +3,9 @@ import codecs
 import ctypes
 import math
 import os
-import functools
 import json
 import re
-import shlex
 import shutil
-import signal
 import subprocess
 import sys
 import tempfile
@@ -2252,14 +2249,6 @@ class AddAppPanel:
         self.checkbox_first.set_active(bool(first))
         self.on_enable_toggled(self.checkbox_enable)
 
-    def get_values(self):
-        return (
-            self.checkbox_enable.get_active(),
-            self.entry_path.get_text(),
-            self.spin_delay.get_text(),
-            self.checkbox_first.get_active(),
-        )
-
 
 class AddAppMixin:
     addapp_enabled = property(
@@ -2404,15 +2393,6 @@ class LosslessPanel:
             self.combobox_present.set_active(0)
         self.on_enable_toggled(self.checkbox_enable)
 
-    def get_values(self):
-        return (
-            self.checkbox_enable.get_active(),
-            self.spin_multiplier.get_value_as_int(),
-            self.scale_flow.get_value(),
-            self.checkbox_performance.get_active(),
-            self.checkbox_hdr.get_active(),
-            self.combobox_present.get_active_id(),
-        )
 
     def validate(self):
         if self.checkbox_enable.get_active() and not self.entry_location.get_text():
