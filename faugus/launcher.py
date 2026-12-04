@@ -57,6 +57,16 @@ _ = setup_gettext('faugus-launcher')
 _banner_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="faugus-banner")
 
 
+def apply_app_theme(cfg):
+    theme_engine = cfg.config.get('theme-engine', 'adwaita').strip('"')
+    apply_theme_engine(theme_engine)
+    apply_interface_customization(
+        cfg.config.get('interface-theme', 'system'),
+        cfg.get_accent_color(),
+        theme_engine,
+    )
+
+
 class FaugusApp(Gtk.Application):
     def __init__(self, start_hidden=False, console_mode=False):
         super().__init__(application_id=APP_ID)
@@ -85,13 +95,7 @@ class FaugusApp(Gtk.Application):
             Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(app_icon_dir)
 
         cfg = ConfigManager()
-        theme_engine = cfg.config.get('theme-engine', 'adwaita').strip('"')
-        apply_theme_engine(theme_engine)
-        apply_interface_customization(
-            cfg.config.get('interface-theme', 'system'),
-            cfg.get_accent_color(),
-            theme_engine,
-        )
+        apply_app_theme(cfg)
 
         if cfg.config.get('backup-auto-enabled', 'False') == 'True':
             from faugus.backup_daemon import start_daemon_now
@@ -104,6 +108,10 @@ class FaugusApp(Gtk.Application):
             if self.start_hidden:
                 self.window.set_visible(False)
                 return
+
+            self.window.present()
+            show_whats_new()
+            return
 
         self.window.present()
 
@@ -7784,6 +7792,102 @@ class EpicLoginDialog(Gtk.Dialog):
         return False
 
 
+class WhatsNewDialog(Gtk.Dialog):
+    def __init__(self):
+        super().__init__(title=_("What's new"))
+        apply_titlebar_preference(self)
+        hide_dialog_action_area(self)
+        self.set_default_size(1000, 700)
+
+        self.closed_event = threading.Event()
+
+        gi.require_version("WebKit", "6.0")
+        from gi.repository import WebKit
+        self.webview = WebKit.WebView(network_session=WebKit.NetworkSession.new_ephemeral())
+        self.webview.set_vexpand(True)
+        self.webview.set_background_color(Gdk.RGBA(0, 0, 0, 0))
+        self.webview.connect("decide-policy", self.on_decide_policy)
+
+        self.get_content_area().append(self.webview)
+        self.connect("response", self.on_response)
+        self.present()
+
+        closed_event = self.closed_event
+
+        def run():
+            import requests
+            try:
+                response = requests.get(
+                    "https://api.github.com/repos/Faugus/faugus-launcher/releases/tags/{0}".format(VERSION),
+                    headers={"Accept": "application/vnd.github.html+json"},
+                    timeout=15,
+                )
+                response.raise_for_status()
+                body = response.json().get("body_html", "")
+            except Exception as e:
+                print(e)
+                body = ""
+            idle_add_while_open(closed_event, self.show_body, body)
+
+        run_in_background(run)
+
+    def show_body(self, body):
+        color = self.get_color().to_string()
+        self.webview.load_html(f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+body {{ color: {color}; font-family: sans-serif; margin: 20px; line-height: 1.5; }}
+a {{ color: inherit; }}
+img, video {{ max-width: 100%; height: auto; }}
+details {{ margin: 8px 0; }}
+summary {{ cursor: pointer; font-weight: bold; }}
+</style></head><body><h1>Faugus {VERSION}</h1>{body}</body></html>""", "https://github.com/")
+
+    def on_decide_policy(self, webview, decision, decision_type):
+        from gi.repository import WebKit
+        if decision_type == WebKit.PolicyDecisionType.NAVIGATION_ACTION:
+            action = decision.get_navigation_action()
+            if action.get_navigation_type() == WebKit.NavigationType.LINK_CLICKED:
+                decision.ignore()
+                open_uri(self, action.get_request().get_uri())
+                return True
+        if decision_type == WebKit.PolicyDecisionType.NEW_WINDOW_ACTION:
+            decision.ignore()
+            open_uri(self, decision.get_navigation_action().get_request().get_uri())
+            return True
+        return False
+
+    def on_response(self, dialog, response):
+        self.closed_event.set()
+
+
+def show_whats_new():
+    cfg = ConfigManager()
+    if cfg.config.get("whats-new-version") == VERSION:
+        return
+    cfg.set_value("whats-new-version", VERSION)
+    cfg.save_config()
+    tray_only_spawn(["faugus.launcher", "--whats-new"])
+
+
+def run_dialog_process(dialog_class):
+    responses = []
+
+    def on_response(dialog, response):
+        responses.append(response)
+        dialog.destroy()
+
+    def on_activate(app):
+        dialog = dialog_class()
+        dialog.connect("response", on_response)
+        app.add_window(dialog)
+
+    app = Gtk.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.NON_UNIQUE)
+    app.connect("startup", lambda app: apply_app_theme(ConfigManager()))
+    app.connect("activate", on_activate)
+    app.run([])
+    return 0 if Gtk.ResponseType.OK in responses else 1
+
+
 class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAppMixin, LosslessMixin):
     def __init__(self, parent, interface_mode):
         super().__init__(title=_("New Game/App"), transient_for=parent)
@@ -9863,6 +9967,9 @@ def run_file(file_path):
 
 def main():
     suppress_adwaita_theme_warning()
+
+    if "--whats-new" in sys.argv:
+        sys.exit(run_dialog_process(WhatsNewDialog))
 
     start_hidden = "--hide" in sys.argv
     console_mode = "--console" in sys.argv
