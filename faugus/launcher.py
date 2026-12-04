@@ -849,7 +849,22 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.launcher_banner_base_provider = base_provider
         return base_box
 
+    def update_platform_badge_css(self):
+        game = self.selected()
+        if game:
+            r, g, b = self.banner_fade_rgb(game)
+        elif self.background_mode in ("accent", "custom"):
+            r, g, b = self.fade_rgb(self.get_background_rgb())
+        else:
+            r, g, b = self.get_named_rgb("theme_bg_color")
+        add_css_once(
+            "platform_badge_background",
+            f".platform-badge {{ background-color: rgb({r}, {g}, {b}); }}",
+            Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
+        )
+
     def update_launcher_banner_css(self):
+        self.update_platform_badge_css()
         base_provider = getattr(self, 'launcher_banner_base_provider', None)
         if base_provider is None:
             return
@@ -1861,6 +1876,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         card_overlay.set_child(deco_entry)
         card_overlay.add_overlay(hbox)
         card_overlay.set_measure_overlay(hbox, True)
+        platform_badge = self.new_platform_badge()
+        platform_badge.set_visible(False)
+        card_overlay.add_overlay(platform_badge)
         card_overlay.add_overlay(anim_box)
 
         card = GObject.new(Gtk.Box, css_name="entry")
@@ -1878,6 +1896,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "box": card,
             "picture": picture,
             "label": label,
+            "platform_badge": platform_badge,
             "anim_box": anim_box,
             "style_provider": style_provider,
             "offset": offset,
@@ -2009,6 +2028,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         slot["box"].game = game
         slot["label"].set_text(game.title)
         slot["label"].set_visible(self.labels_enabled)
+        slot["platform_badge"].set_from_icon_name(self.platform_icon_name(game))
+        self.size_platform_badge(slot["platform_badge"])
+        slot["platform_badge"].set_visible(self.platform_icons_enabled)
 
     def carrousel_radius_for_count(self, n):
         return min(3, n // 2)
@@ -2206,6 +2228,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 slot["picture"].set_paintable(None)
                 slot["gameid"] = None
                 slot["label"].set_text("")
+                slot["platform_badge"].set_visible(False)
                 slot["box"].game = None
                 self.place_carrousel_slot_base(slot)
                 slot["box"].set_opacity(0.0)
@@ -3500,6 +3523,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if changed & {"labels_enabled", "zoom_enabled"}:
             self.apply_labels_and_zoom_visibility()
 
+        if "platform_icons_enabled" in changed:
+            for child in self.flowbox:
+                child.platform_badge.set_visible(self.platform_icons_enabled)
+            for slot in getattr(self, "carrousel_slots", []):
+                slot["platform_badge"].set_visible(self.platform_icons_enabled and slot["gameid"] is not None)
+
         if "auto_hide_enabled" in changed:
             self.auto_hide.apply()
 
@@ -3522,6 +3551,44 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 gamepad.init_gamepad(self)
             else:
                 gamepad.shutdown_gamepad(self)
+
+    def platform_icon_name(self, game):
+        if game.epic_app:
+            platform = "epic"
+        elif game.runner == "Steam":
+            platform = "steam"
+        elif game.runner == "Linux-Native":
+            platform = "linux"
+        else:
+            platform = "windows"
+        return f"faugus-{platform}-symbolic"
+
+    def new_platform_badge(self):
+        add_css_once(
+            "platform_badge",
+            """
+            .platform-badge {
+                color: @accent_color;
+                border-radius: 9999px;
+            }
+            """,
+        )
+        badge = Gtk.Image()
+        badge.add_css_class("platform-badge")
+        badge.set_halign(Gtk.Align.END)
+        badge.set_valign(Gtk.Align.START)
+        badge.set_can_target(False)
+        badge.set_visible(self.platform_icons_enabled)
+        self.size_platform_badge(badge)
+        return badge
+
+    def size_platform_badge(self, badge):
+        scale = self.cover_size / 100 if self.interface_mode in ("Covers", "Carrousel") else 1
+        badge.set_pixel_size(round(24 * scale))
+        badge.set_size_request(round(40 * scale), round(40 * scale))
+        if self.interface_mode != "List":
+            badge.set_margin_top(round(10 * scale))
+            badge.set_margin_end(round(10 * scale))
 
     def apply_labels_and_zoom_visibility(self):
         if self.interface_mode in ("Covers", "Carrousel"):
@@ -4158,6 +4225,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.banner_enabled = cfg.config.get('banner-enabled', 'True') == 'True'
         self.steamgriddb_enabled = cfg.config.get('steamgriddb-enabled', 'False') == 'True'
         self.labels_enabled = cfg.config.get('labels-enabled', 'False') == 'True'
+        self.platform_icons_enabled = cfg.config.get('platform-icons-enabled', 'False') == 'True'
         self.zoom_enabled = cfg.config.get('zoom-enabled', 'True') == 'True'
         self.auto_hide_enabled = cfg.config.get('auto-hide-enabled', 'False') == 'True'
         self.gamepad_navigation = cfg.config.get('gamepad-navigation', 'False') == 'True'
@@ -4285,6 +4353,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         child.game = game
         child.label = game_label
         child.hbox = hbox
+        child.platform_badge = self.new_platform_badge()
+        child.platform_badge.set_from_icon_name(self.platform_icon_name(game))
         child.add_css_class("flowbox-entry")
         child.set_css_name("entry")
 
@@ -4317,6 +4387,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             hbox.append(image)
             hbox.append(game_label)
+            child.platform_badge.set_valign(Gtk.Align.CENTER)
+            child.platform_badge.set_margin_end(10)
+            hbox.append(child.platform_badge)
 
             child.set_size_request(300, -1)
             self.flowbox.set_homogeneous(True)
@@ -4395,6 +4468,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         overlay.set_child(deco_entry)
         overlay.add_overlay(hbox)
         overlay.set_measure_overlay(hbox, True)
+        if self.interface_mode != "List":
+            overlay.add_overlay(child.platform_badge)
         overlay.add_overlay(anim_box)
         anim_box.set_can_target(False)
         child.set_child(overlay)
@@ -4407,6 +4482,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         game = flowbox_child.game
 
         self.lazy_images.mark_loaded(flowbox_child)
+        flowbox_child.platform_badge.set_from_icon_name(self.platform_icon_name(game))
+        self.size_platform_badge(flowbox_child.platform_badge)
 
         if hasattr(flowbox_child, "image"):
             size = 40 if self.interface_mode == "List" else 100
@@ -5935,6 +6012,7 @@ class Settings(Gtk.Dialog):
         ("autostart-enabled", "checkbox_autostart", False),
         ("mono-icon", "checkbox_mono_icon", False),
         ("labels-enabled", "checkbox_labels", False),
+        ("platform-icons-enabled", "checkbox_platform_icons", False),
         ("zoom-enabled", "checkbox_zoom", True),
         ("auto-hide-enabled", "checkbox_auto_hide", False),
         ("steamgriddb-enabled", "checkbox_steamgriddb", False),
@@ -6160,6 +6238,8 @@ class Settings(Gtk.Dialog):
 
         self.checkbox_labels = Gtk.CheckButton(label=_("Labels"))
         self.checkbox_labels.set_tooltip_text(_("Displays the game title below the cover"))
+        self.checkbox_platform_icons = Gtk.CheckButton(label=_("Platform icons"))
+        self.checkbox_platform_icons.set_tooltip_text(_("Displays the platform icon on each game"))
 
         self.checkbox_zoom = Gtk.CheckButton(label=_("Zoom"))
         self.checkbox_zoom.set_tooltip_text(_("Displays a zoom slider to adjust the size of games"))
@@ -6546,13 +6626,14 @@ class Settings(Gtk.Dialog):
         grid_interface_checkboxes.attach(self.combobox_title_bar, 0, 1, 1, 1)
         grid_interface_checkboxes.attach(self.label_display, 0, 2, 1, 1)
         grid_interface_checkboxes.attach(self.checkbox_labels, 0, 3, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_zoom, 0, 4, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_sort, 0, 5, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_categories, 0, 6, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_banner, 0, 7, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_overview, 0, 8, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_hidden_games, 0, 9, 1, 1)
-        grid_interface_checkboxes.attach(self.checkbox_auto_hide, 0, 10, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_platform_icons, 0, 4, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_zoom, 0, 5, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_sort, 0, 6, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_categories, 0, 7, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_banner, 0, 8, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_overview, 0, 9, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_hidden_games, 0, 10, 1, 1)
+        grid_interface_checkboxes.attach(self.checkbox_auto_hide, 0, 11, 1, 1)
 
         grid_envar.attach(self.label_envar, 0, 0, 1, 1)
         grid_envar.attach(scrolled_window, 0, 1, 1, 1)
@@ -6694,7 +6775,7 @@ class Settings(Gtk.Dialog):
 
         self.on_combobox_interface_changed(self.combobox_interface)
 
-        for checkbox in (self.checkbox_labels, self.checkbox_zoom, self.checkbox_auto_hide, self.checkbox_banner,
+        for checkbox in (self.checkbox_labels, self.checkbox_platform_icons, self.checkbox_zoom, self.checkbox_auto_hide, self.checkbox_banner,
                          self.checkbox_gamepad_navigation, self.checkbox_categories, self.checkbox_sort,
                          self.checkbox_overview, self.checkbox_grid_max_children, self.checkbox_hidden_games):
             checkbox.connect("toggled", self.on_interface_option_changed)
@@ -6913,6 +6994,7 @@ class Settings(Gtk.Dialog):
             max_children = 20
         return {
             "labels_enabled": self.checkbox_labels.get_active(),
+            "platform_icons_enabled": self.checkbox_platform_icons.get_active(),
             "zoom_enabled": self.checkbox_zoom.get_active(),
             "auto_hide_enabled": self.checkbox_auto_hide.get_active(),
             "banner_enabled": self.checkbox_banner.get_active(),
