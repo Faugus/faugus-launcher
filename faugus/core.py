@@ -10,7 +10,7 @@ import urllib.parse
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 
-from faugus.path_manager import COMPATIBILITY_DIRS, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, ICONS_DIR, PROTON_CACHYOS
+from faugus.path_manager import COMPATIBILITY_DIRS, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, ICONS_DIR, LEGENDARY_CONFIG, PROTON_CACHYOS
 
 
 def github_api_headers(url):
@@ -22,6 +22,34 @@ def github_api_headers(url):
 
 def umu_game_id(gameid):
     return f"umu-faugus{zlib.crc32(gameid.encode()):08x}"
+
+
+_epic_installed_cache = [None, {}]
+
+
+def epic_installed_mtime():
+    try:
+        return os.stat(os.path.join(LEGENDARY_CONFIG, "installed.json")).st_mtime_ns
+    except OSError:
+        return None
+
+
+def epic_installed_game(app_name):
+    mtime = epic_installed_mtime()
+    if mtime != _epic_installed_cache[0]:
+        installed = load_json_file(os.path.join(LEGENDARY_CONFIG, "installed.json"), {}) if mtime else {}
+        _epic_installed_cache[:] = [mtime, installed if isinstance(installed, dict) else {}]
+    return _epic_installed_cache[1].get(app_name) if app_name else None
+
+
+def epic_error(output):
+    lines = (output or "").splitlines()
+    failures = [line.split("Failure:", 1)[1].strip() for line in lines if "Failure:" in line]
+    if failures:
+        return "\n".join(failures)
+    errors = [line.split("ERROR:", 1)[-1].split("CRITICAL:", 1)[-1].strip()
+              for line in lines if "ERROR:" in line or "CRITICAL:" in line]
+    return errors[-1] if errors else ""
 
 
 def game_wm_class(game):
@@ -44,18 +72,33 @@ def kill_by_faugusid(gameid):
 
     marker = f"FAUGUSID={gameid}".encode()
     own_pid = os.getpid()
+    own_sid = os.getsid(0)
+    processes = {}
+    sessions = set()
 
     for entry in os.scandir("/proc"):
         if not entry.name.isdigit() or int(entry.name) == own_pid:
             continue
+        pid = int(entry.name)
         try:
-            with open(f"/proc/{entry.name}/environ", "rb") as f:
+            with open(f"/proc/{pid}/stat", "rb") as f:
+                processes[pid] = int(f.read().rsplit(b")", 1)[1].split()[3])
+            with open(f"/proc/{pid}/environ", "rb") as f:
                 environ = f.read()
-        except OSError:
+        except (OSError, ValueError, IndexError):
             continue
         if marker in environ.split(b"\0"):
+            sessions.add(processes[pid])
             try:
-                os.kill(int(entry.name), signal.SIGKILL)
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+
+    sessions.discard(own_sid)
+    for pid, sid in processes.items():
+        if sid in sessions:
+            try:
+                os.kill(pid, signal.SIGKILL)
             except OSError:
                 pass
 

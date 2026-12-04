@@ -2,35 +2,51 @@
 
 import os
 import sys
+import platform
 import requests
 import tarfile
 import shutil
 
 from faugus.proton_downloader import ProgressPrinter
-from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, VOICES_DIR
+from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, LEGENDARY, VOICES_DIR
 from faugus.core import github_api_headers
 
 UMU_URL_TEMPLATE = "https://github.com/Faugus/umu-launcher/releases/download/{}/umu-run"
 UMU_VERSION_API = "https://api.github.com/repos/Faugus/umu-launcher/releases"
 UMU_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "version.txt")
 
+LEGENDARY_URL_TEMPLATE = "https://github.com/Heroic-Games-Launcher/legendary/releases/download/{}/legendary_linux_{}"
+LEGENDARY_VERSION_API = "https://api.github.com/repos/Heroic-Games-Launcher/legendary/releases/latest"
+LEGENDARY_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "legendary-version.txt")
 
-def get_latest_umu_version():
+BE_URL = "https://github.com/Faugus/components/releases/download/{}/be.tar.gz"
+EAC_URL = "https://github.com/Faugus/components/releases/download/{}/eac.tar.gz"
+REPO_URL = "https://api.github.com/repos/Faugus/components/releases/latest"
+VERSION_FILE = f"{DOWNLOAD_DIR}/version.txt"
+
+
+def get_latest_tag(api_url):
     try:
-        r = requests.get(UMU_VERSION_API, headers=github_api_headers(UMU_VERSION_API), timeout=5)
+        r = requests.get(api_url, headers=github_api_headers(api_url), timeout=5)
         if r.status_code == 200:
-            releases = r.json()
-            if releases:
-                return releases[0]["tag_name"]
+            release = r.json()
+            if isinstance(release, list):
+                release = release[0] if release else {}
+            return release.get("tag_name")
     except Exception:
         return None
 
 
-def get_installed_umu_version():
-    if os.path.exists(UMU_VERSION_FILE):
-        with open(UMU_VERSION_FILE) as f:
+def read_version(version_file):
+    if os.path.exists(version_file):
+        with open(version_file) as f:
             return f.read().strip()
     return None
+
+
+def write_version(version_file, version):
+    with open(version_file, "w") as f:
+        f.write(version)
 
 
 def download_file(url, path, timeout):
@@ -51,58 +67,38 @@ def download_file(url, path, timeout):
     return True
 
 
-def download_umu_run(version):
+def update_binary(name, version, url, path, version_file):
+    if version is None:
+        return
+
+    if version == read_version(version_file) and os.path.exists(path):
+        print(f"{name} is up to date.", flush=True)
+        return
+
     try:
         os.makedirs(FAUGUS_LAUNCHER_SHARE_DIR, exist_ok=True)
-        url = UMU_URL_TEMPLATE.format(version)
-
-        action = "Updating" if os.path.exists(UMU_RUN) else "Downloading"
-        print(f"{action} UMU-Launcher...", version, flush=True)
-        if not download_file(url, UMU_RUN, 10):
+        action = "Updating" if os.path.exists(path) else "Downloading"
+        print(f"{action} {name}...", version, flush=True)
+        temp = path + ".part"
+        if not download_file(url, temp, 10):
             return
 
-        os.chmod(UMU_RUN, 0o755)
-
-        with open(UMU_VERSION_FILE, "w") as f:
-            f.write(version)
+        os.chmod(temp, 0o755)
+        os.replace(temp, path)
+        write_version(version_file, version)
     except Exception:
         return
 
 
 def update_umu():
-    latest = get_latest_umu_version()
-    current = get_installed_umu_version()
-
-    if latest is None:
-        return
-
-    if latest != current or not os.path.exists(UMU_RUN):
-        download_umu_run(latest)
-    else:
-        print("UMU-Launcher is up to date.", flush=True)
+    version = get_latest_tag(UMU_VERSION_API)
+    update_binary("UMU-Launcher", version, UMU_URL_TEMPLATE.format(version), UMU_RUN, UMU_VERSION_FILE)
 
 
-BE_URL = "https://github.com/Faugus/components/releases/download/{}/be.tar.gz"
-EAC_URL = "https://github.com/Faugus/components/releases/download/{}/eac.tar.gz"
-REPO_URL = "https://api.github.com/repos/Faugus/components/releases/latest"
-VERSION_FILE = f"{DOWNLOAD_DIR}/version.txt"
-
-
-def get_latest_version():
-    try:
-        response = requests.get(REPO_URL, headers=github_api_headers(REPO_URL), timeout=5)
-        if response.status_code == 200:
-            release_info = response.json()
-            return release_info['tag_name']
-    except Exception:
-        return None
-
-
-def get_installed_version():
-    if os.path.exists(VERSION_FILE):
-        with open(VERSION_FILE, "r") as f:
-            return f.read().strip()
-    return None
+def update_legendary():
+    version = get_latest_tag(LEGENDARY_VERSION_API)
+    arch = "arm64" if platform.machine() in ("aarch64", "arm64") else "x86_64"
+    update_binary("Legendary", version, LEGENDARY_URL_TEMPLATE.format(version, arch), LEGENDARY, LEGENDARY_VERSION_FILE)
 
 
 def download_and_extract(url, download_dir):
@@ -122,8 +118,8 @@ def download_and_extract(url, download_dir):
 
 
 def check_for_updates():
-    latest_version = get_latest_version()
-    installed_version = get_installed_version()
+    latest_version = get_latest_tag(REPO_URL)
+    installed_version = read_version(VERSION_FILE)
 
     if latest_version:
         if latest_version != installed_version:
@@ -140,8 +136,7 @@ def check_for_updates():
             print(f"{action} Easy Anti-Cheat...", flush=True)
             download_and_extract(eac_url, DOWNLOAD_DIR)
 
-            with open(VERSION_FILE, "w") as f:
-                f.write(latest_version)
+            write_version(VERSION_FILE, latest_version)
         else:
             print("BattlEye and Easy Anti-Cheat are up to date.", flush=True)
 
@@ -172,6 +167,7 @@ UPDATERS = {
     "umu": update_umu,
     "anticheat": check_for_updates,
     "voices": download_voices,
+    "legendary": update_legendary,
 }
 
 

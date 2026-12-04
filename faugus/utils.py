@@ -3,12 +3,9 @@ import codecs
 import ctypes
 import math
 import os
-import functools
 import json
 import re
-import shlex
 import shutil
-import signal
 import subprocess
 import sys
 import tempfile
@@ -17,9 +14,9 @@ from concurrent.futures import ThreadPoolExecutor
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from faugus.path_manager import FAUGUS_PNG_RASTER, PathManager, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR
+from faugus.path_manager import FAUGUS_PNG_RASTER, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, GObject, Adw
-from faugus.core import umu_game_id, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, atomic_write, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, scan_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key, latest_installed_umu_proton, update_games_json
+from faugus.core import epic_error, epic_installed_game, epic_installed_mtime, umu_game_id, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, atomic_write, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, scan_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key, latest_installed_umu_proton, update_games_json
 
 os.environ.setdefault("VK_LOADER_LAYERS_DISABLE", "VK_LAYER_LSFGVK_frame_generation")
 
@@ -1858,6 +1855,52 @@ def populate_combobox_with_runners(combobox):
     combobox.configure_ellipsize(20)
 
 
+EPIC_LOGIN_URL = "https://www.epicgames.com/id/login?responseType=code"
+EPIC_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EpicGamesLauncher"
+
+
+def ensure_legendary():
+    if not os.path.exists(LEGENDARY):
+        subprocess.run([sys.executable, "-m", "faugus.components", "legendary"], capture_output=True, env=subprocess_env())
+    return os.path.exists(LEGENDARY)
+
+
+def read_epic_account():
+    user = load_json_file(os.path.join(LEGENDARY_CONFIG, "user.json"), {})
+    if isinstance(user, dict) and user.get("account_id"):
+        return {"account_id": user["account_id"], "name": user.get("displayName") or user["account_id"]}
+    return None
+
+
+def run_legendary(*args):
+    if not ensure_legendary():
+        return None
+    return subprocess.run([LEGENDARY, *args], capture_output=True, text=True)
+
+
+def login_epic_account(code):
+    result = run_legendary("auth", "--code", code)
+    if result is None:
+        return _("Failed to download Legendary")
+    if read_epic_account():
+        return ""
+    return epic_error(result.stderr) or _("Sign-in failed")
+
+
+def logout_epic_account():
+    run_legendary("auth", "--delete")
+
+
+def read_epic_library():
+    result = run_legendary("list", "--json")
+    try:
+        games = json.loads(result.stdout) if result else []
+    except ValueError:
+        return []
+    return sorted(((g["app_name"], g.get("app_title") or g["app_name"]) for g in games if g.get("app_name")),
+                  key=lambda game: game[1].lower())
+
+
 GAME_FIELDS = [
     "gameid", "title", "path", "prefix",
     "launch_arguments", "game_arguments",
@@ -1870,6 +1913,7 @@ GAME_FIELDS = [
     "playtime", "hidden", "no_sleep", "category", "icon",
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
+    "epic_app", "epic_library",
     "wayland", "wow64", "gpu",
 ]
 
@@ -2205,14 +2249,6 @@ class AddAppPanel:
         self.checkbox_first.set_active(bool(first))
         self.on_enable_toggled(self.checkbox_enable)
 
-    def get_values(self):
-        return (
-            self.checkbox_enable.get_active(),
-            self.entry_path.get_text(),
-            self.spin_delay.get_text(),
-            self.checkbox_first.get_active(),
-        )
-
 
 class AddAppMixin:
     addapp_enabled = property(
@@ -2357,15 +2393,6 @@ class LosslessPanel:
             self.combobox_present.set_active(0)
         self.on_enable_toggled(self.checkbox_enable)
 
-    def get_values(self):
-        return (
-            self.checkbox_enable.get_active(),
-            self.spin_multiplier.get_value_as_int(),
-            self.scale_flow.get_value(),
-            self.checkbox_performance.get_active(),
-            self.checkbox_hdr.get_active(),
-            self.combobox_present.get_active_id(),
-        )
 
     def validate(self):
         if self.checkbox_enable.get_active() and not self.entry_location.get_text():
@@ -3103,12 +3130,25 @@ class FaugusSplash(HiDpiMixin):
         status_box.set_margin_bottom(20)
 
         self.label = Gtk.Label()
+        self.label.set_justify(Gtk.Justification.CENTER)
+        self.label.set_wrap(True)
+        self.label.set_max_width_chars(30)
         status_box.append(self.label)
 
         self.progress_bar = Gtk.ProgressBar()
         self.progress_bar.set_size_request(240, -1)
         self.progress_bar.set_visible(False)
         status_box.append(self.progress_bar)
+
+        self.label_detail = Gtk.Label()
+        self.label_detail.set_justify(Gtk.Justification.CENTER)
+        self.label_detail.set_visible(False)
+        status_box.append(self.label_detail)
+
+        self.button_stop = Gtk.Button(label=_("Stop"))
+        self.button_stop.set_visible(False)
+        self.button_stop.connect("clicked", self.on_button_stop_clicked)
+        status_box.append(self.button_stop)
 
         box.append(status_box)
 
@@ -3128,7 +3168,10 @@ class FaugusSplash(HiDpiMixin):
     def handle_command(self, line):
         name, _sep, value = line.partition(" ")
         if name == "LABEL":
-            self.label.set_text(value)
+            self.label.set_text(value.replace("\\n", "\n"))
+        elif name == "DETAIL":
+            self.label_detail.set_text(value.replace("\\n", "\n"))
+            self.label_detail.set_visible(bool(value))
         elif name == "FRACTION":
             self.stop_pulse()
             self.progress_bar.set_visible(True)
@@ -3140,7 +3183,15 @@ class FaugusSplash(HiDpiMixin):
         elif name == "HIDE":
             self.stop_pulse()
             self.progress_bar.set_visible(False)
+            self.label_detail.set_visible(False)
+            self.button_stop.set_visible(False)
+        elif name == "STOPPABLE":
+            self.button_stop.set_visible(True)
         return False
+
+    def on_button_stop_clicked(self, button):
+        button.set_sensitive(False)
+        print("STOP", flush=True)
 
     def pulse_progress(self):
         self.progress_bar.pulse()

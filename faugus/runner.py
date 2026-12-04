@@ -83,7 +83,7 @@ def warm_up_gpu():
 
 
 STATUS_LINE = re.compile(
-    "Downloading|Updating|UMU-Launcher|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
+    "Downloading|Updating|UMU-Launcher|Legendary|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
     "GE-Proton|Proton-CachyOS|DW-Proton|Proton-Wineland|steamrt3|steamrt4|SteamLinuxRuntime"
 )
 
@@ -212,6 +212,10 @@ class FaugusRun:
         self.log_process = None
         self.proton_latest = None
         self.proton_exists = False
+        self.epic_app = ""
+        self.epic_progress = None
+        self.epic_process = None
+        self.epic_stopped = False
 
         self.load_config()
         GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGUSR1, lambda: self.on_process_exit(None, None))
@@ -248,6 +252,8 @@ class FaugusRun:
         set_env("UMU_CONTAINER_NSENTER", "1")
 
         self.extract_env_from_message()
+        self.epic_app = os.environ.pop("EPIC_APP", "")
+        _env_set.discard("EPIC_APP")
 
         gpu = next((g for g in get_gpus() if g["slot"] == os.environ.get("FAUGUS_GPU")), None)
         if gpu:
@@ -354,11 +360,13 @@ class FaugusRun:
             "umu": [UMU_RUN],
             "anticheat": [EAC_DIR, BE_DIR],
             "voices": [os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")],
+            "legendary": [LEGENDARY],
         }
         self.components = [name for name, wanted in (
             ("umu", not os.environ.get("DISABLE_UMU")),
             ("anticheat", windows),
             ("voices", windows),
+            ("legendary", bool(self.epic_app)),
         ) if wanted]
         self.components_exists = all(os.path.exists(f) for name in self.components for f in component_files[name])
 
@@ -390,9 +398,11 @@ class FaugusRun:
 
             process = subprocess.Popen(
                 cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                bufsize=8192, text=True, start_new_session=is_game,
+                bufsize=8192, text=True, start_new_session=is_game or self.epic_progress is not None,
                 env=child_env()
             )
+            if self.epic_progress is not None:
+                self.epic_process = process
 
             def watch_stream(stream, lf=None):
                 for line in iter(stream.readline, ""):
@@ -445,6 +455,7 @@ class FaugusRun:
                 for t in threads: t.join(timeout=1)
                 if log_file:
                     log_file.close()
+            return process
 
         self.inhibit_handle = None
         self.inhibit_bus = None
@@ -490,6 +501,15 @@ class FaugusRun:
         for cmd in cmds_to_run:
             start_and_watch(cmd)
 
+        if self.epic_app and not self.prepare_epic_game(start_and_watch, force_off):
+            def finish():
+                self.close_splash_window()
+                self.loop.quit()
+                return False
+
+            GLib.idle_add(finish)
+            return
+
         if self.pre_launch:
             try:
                 subprocess.Popen(self.pre_launch, shell=True, env=child_env())
@@ -517,6 +537,86 @@ class FaugusRun:
         if result.stdout.strip() == "checked":
             self.cfg.set_value("show-donate", False)
             self.cfg.save_config()
+
+    def prepare_epic_game(self, start_and_watch, force_off):
+        game = load_game_from_json(self.gameid) or {}
+        installed = epic_installed_game(self.epic_app)
+        command = None
+        if not installed:
+            command = [LEGENDARY, "-y", "install", self.epic_app, "--skip-sdl", "--skip-dlcs"]
+            library = expand_path(game.get("epic_library", ""))
+            if library:
+                os.makedirs(library, exist_ok=True)
+                command += ["--base-path", library]
+
+            def show_installing():
+                self.splash_label(_("Installing") + "\\n" + self.title)
+                self.show_progress()
+                return False
+
+            GLib.idle_add(show_installing)
+        elif not force_off:
+            command = [LEGENDARY, "-y", "update", self.epic_app, "--skip-sdl", "--skip-dlcs"]
+
+        if command:
+            self.epic_progress = {}
+            start_and_watch(command)
+            error = epic_error("\n".join(self.epic_progress.get("errors", [])))
+            self.epic_progress = None
+            self.epic_process = None
+            if self.epic_stopped:
+                return False
+            if os.path.exists(stop_request_path(self.gameid)):
+                os.remove(stop_request_path(self.gameid))
+                return False
+            if not epic_installed_game(self.epic_app):
+                self.show_message(_("Failed to install %s") % self.title, error)
+                return False
+            if not installed:
+                def show_installed():
+                    self.splash_label(_("Installed") + "\\n" + self.title)
+                    self.hide_progress()
+                    return False
+
+                GLib.idle_add(show_installed)
+
+        params = None
+        error = ""
+        for offline in ([], ["--offline"]):
+            result = subprocess.run(
+                [LEGENDARY, "launch", self.epic_app, "--json", "--skip-version-check"] + offline,
+                capture_output=True, text=True, env=child_env(),
+            )
+            try:
+                params = json.loads(result.stdout)
+                break
+            except ValueError:
+                error = error or epic_error(result.stderr)
+
+        if not params:
+            self.show_message(_("Failed to launch %s") % self.title, error)
+            return False
+
+        exe = os.path.join(params.get("game_directory", ""), params.get("game_executable", ""))
+        arguments = params.get("game_parameters", []) + params.get("user_parameters", []) + params.get("egl_parameters", [])
+        for key, value in params.get("environment", {}).items():
+            set_env(key, value)
+        working_directory = params.get("working_directory") or params.get("game_directory")
+        if working_directory and os.path.isdir(working_directory):
+            os.chdir(working_directory)
+        self.exe = os.path.basename(exe).lower()
+
+        tokens = shlex.split(self.message)
+        position = tokens.index(UMU_RUN) + 1 if UMU_RUN in tokens else len(tokens)
+        tokens[position:position] = [exe] + arguments
+        self.message = shlex.join(tokens)
+        return True
+
+    def show_message(self, text, detail=""):
+        subprocess.run(
+            [sys.executable, "-m", "faugus.runner", "--dialog", text, "--dialog-detail", detail],
+            env=child_env(),
+        )
 
     def show_error_dialog(self, protonpath):
         subprocess.run(
@@ -579,8 +679,24 @@ class FaugusRun:
         image_path = game_icon if game_icon and os.path.exists(game_icon) else FAUGUS_PNG_RASTER
         self.splash_process = subprocess.Popen(
             [sys.executable, "-m", "faugus.runner", "--splash", image_path],
-            stdin=subprocess.PIPE, text=True, env=child_env(),
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=child_env(),
         )
+        Thread(target=self.read_splash_output, args=(self.splash_process,), daemon=True).start()
+
+    def read_splash_output(self, process):
+        for line in process.stdout:
+            epic_process = self.epic_process
+            if line.strip() == "STOP" and epic_process and epic_process.poll() is None:
+                self.epic_stopped = True
+                os.killpg(epic_process.pid, signal.SIGINT)
+                try:
+                    epic_process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    pass
+                try:
+                    os.killpg(epic_process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
 
     def pipe_send(self, process, text):
         try:
@@ -620,7 +736,50 @@ class FaugusRun:
             stdin=subprocess.PIPE, text=True, env=child_env(),
         )
 
+    def check_epic_output(self, clean_line):
+        progress = self.epic_progress
+        if "ERROR:" in clean_line or "CRITICAL:" in clean_line or "Failure:" in clean_line:
+            progress.setdefault("errors", []).append(clean_line)
+            return
+        match = re.search(r"Download size: ([\d.]+) MiB", clean_line)
+        if match:
+            progress["total"] = float(match.group(1))
+            return
+        match = re.search(r"= Progress: ([\d.]+)%.*ETA: (\S+)", clean_line)
+        if match:
+            progress["percent"] = float(match.group(1))
+            progress["eta"] = match.group(2)
+            return
+        match = re.search(r"Downloaded: ([\d.]+) MiB", clean_line)
+        if match:
+            progress["downloaded"] = float(match.group(1))
+            return
+        match = re.search(r"\+ Download\s+- ([\d.]+) MiB/s", clean_line)
+        if not match or "percent" not in progress:
+            return
+        mib = 1024 * 1024
+        detail = GLib.format_size(int(progress.get("downloaded", 0) * mib))
+        if progress.get("total"):
+            detail += " / " + GLib.format_size(int(progress["total"] * mib))
+        detail += f" ({GLib.format_size(int(float(match.group(1)) * mib))}/s)"
+        if progress.get("eta"):
+            detail += "\\n" + _("Time remaining: %s") % progress["eta"]
+        fraction = progress["percent"] / 100
+
+        def update_progress():
+            self.splash_label(_("Downloading") + "\\n" + self.title)
+            self.splash_send(f"DETAIL {detail}")
+            self.show_progress(fraction)
+            self.splash_send("STOPPABLE")
+            return False
+
+        GLib.idle_add(update_progress)
+
     def check_game_output(self, clean_line):
+        if self.epic_progress is not None:
+            self.check_epic_output(clean_line)
+            return False
+
         if "Downloading upscaler file" in clean_line:
             return False
 
@@ -643,7 +802,7 @@ class FaugusRun:
                     self.show_splash()
 
             component = next((c for c in (
-                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
+                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Legendary", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
                 "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
             ) if c in clean_line), None)
             if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
@@ -964,6 +1123,7 @@ def build_launch_command(game):
     icon = game.get("icon", "")
     disable_umu = bool(game.get("disable_umu", "")) and runner == "Linux-Native"
     linux_runtime = game.get("runtime","")
+    epic_app = game.get("epic_app", "")
 
     if gameid == "ea-app":
         path = update_ea_path(prefix)
@@ -972,6 +1132,8 @@ def build_launch_command(game):
 
     if icon:
         command_parts.append(f"SPLASHICON={icon}")
+    if epic_app:
+        command_parts.append(f"EPIC_APP={shlex.quote(epic_app)}")
     if gameid:
         command_parts.append(f"LOG_DIR='{gameid}'")
         command_parts.append(f"FAUGUSID={gameid}")
@@ -1024,16 +1186,16 @@ def build_launch_command(game):
     if runner != "Steam" and not disable_umu:
         command_parts.append(f"'{UMU_RUN}'")
 
-    if addapp_enabled == "addapp_enabled":
+    if addapp_enabled == "addapp_enabled" and not epic_app:
         command_parts.append(shlex.quote(addapp_bat))
-    elif runner != "Steam":
-        command_parts.append(shlex.quote(path))
-    else:
+    elif runner == "Steam":
         steam_arguments = "-nobigpicture -nochatui -nofriendsui -silent -applaunch"
         steam_cmd = "flatpak run com.valvesoftware.Steam" if IS_STEAM_FLATPAK else "steam"
         if IS_FLATPAK:
             steam_cmd = f"flatpak-spawn --host {steam_cmd}"
         command_parts.append(f"{steam_cmd} {steam_arguments} {path}")
+    elif not epic_app:
+        command_parts.append(shlex.quote(path))
 
     if game_arguments:
         command_parts.append(game_arguments)
