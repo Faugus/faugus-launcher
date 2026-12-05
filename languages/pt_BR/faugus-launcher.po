@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 00:30+0000\n"
-"PO-Revision-Date: 2026-12-05 00:30+0000\n"
+"PO-Revision-Date: 2026-12-05 01:19+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -836,13 +836,11 @@ msgstr ""
 
 #: faugus/launcher.py:6381 faugus/launcher.py:7806
 msgid "What's new"
-msgstr ""
+msgstr "O que há de novo"
 
 #: faugus/launcher.py:6382
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "Exibe o título do jogo abaixo da capa"
+msgstr "Exibe as notas da versão ao iniciar o aplicativo"
 
 #: faugus/launcher.py:6385
 msgid "Auto-create shortcuts"
@@ -1088,7 +1086,7 @@ msgstr "Entrando..."
 
 #: faugus/launcher.py:7820
 msgid "Don't show this next time"
-msgstr ""
+msgstr "Não exibir isto da próxima vez"
 
 #: faugus/launcher.py:7913
 msgid "New Game/App"
