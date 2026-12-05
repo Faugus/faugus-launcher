@@ -91,6 +91,8 @@ esac
 WRAPPER
 chmod +x "$APPDIR/bin/faugus-launcher"
 
+echo 'WEBKIT_DMABUF_RENDERER_FORCE_SHM=1' >> "$APPDIR/.env"
+
 rm -f "$OUTPATH/$OUTNAME"
 sh "$QUICK_SHARUN" --make-appimage
 
