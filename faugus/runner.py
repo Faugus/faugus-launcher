@@ -540,11 +540,11 @@ class FaugusRun:
 
     def prepare_epic_game(self, start_and_watch, force_off):
         game = load_game_from_json(self.gameid) or {}
-        installed = epic_installed_game(self.epic_app)
+        library = expand_path(game.get("epic_library", ""))
+        installed = epic_installed_game(self.epic_app) or self.import_epic_game(start_and_watch, library)
         command = None
         if not installed:
             command = [LEGENDARY, "-y", "install", self.epic_app, "--skip-sdl", "--skip-dlcs"]
-            library = expand_path(game.get("epic_library", ""))
             if library:
                 os.makedirs(library, exist_ok=True)
                 command += ["--base-path", library]
@@ -611,6 +611,25 @@ class FaugusRun:
         tokens[position:position] = [exe] + arguments
         self.message = shlex.join(tokens)
         return True
+
+    def import_epic_game(self, start_and_watch, library):
+        if not library:
+            return None
+        metadata = load_json_file(os.path.join(LEGENDARY_CONFIG, "metadata", f"{self.epic_app}.json"), {})
+        folder = metadata.get("metadata", {}).get("customAttributes", {}).get("FolderName", {}).get("value") or self.epic_app
+        candidates = [os.path.join(library, folder)]
+        if os.path.basename(os.path.normpath(library)) == folder:
+            candidates.append(library)
+        for path in candidates:
+            if os.path.isdir(path):
+                self.epic_progress = {}
+                start_and_watch([LEGENDARY, "-y", "import", self.epic_app, path, "--skip-dlcs"])
+                self.epic_progress = None
+                self.epic_process = None
+                installed = epic_installed_game(self.epic_app)
+                if installed:
+                    return installed
+        return None
 
     def show_message(self, text, detail=""):
         subprocess.run(
