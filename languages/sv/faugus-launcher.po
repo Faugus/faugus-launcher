@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:11+0000\n"
-"PO-Revision-Date: 2026-12-02 15:49+0000\n"
+"POT-Creation-Date: 2026-12-05 01:19+0000\n"
+"PO-Revision-Date: 2026-12-04 07:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -28,7 +28,7 @@ msgstr "Beräknar..."
 msgid "Game"
 msgstr "Spel"
 
-#: faugus/backup.py:178 faugus/backup.py:341 faugus/launcher.py:7740
+#: faugus/backup.py:178 faugus/backup.py:341 faugus/launcher.py:8211
 msgid "Prefix"
 msgstr "Prefix"
 
@@ -57,8 +57,8 @@ msgstr "Inställningar för säkerhetskopiering"
 msgid "Proton"
 msgstr "Proton"
 
-#: faugus/backup.py:584 faugus/backup.py:1151 faugus/launcher.py:7695
-#: faugus/utils.py:2137
+#: faugus/backup.py:584 faugus/backup.py:1151 faugus/launcher.py:8134
+#: faugus/launcher.py:8166 faugus/utils.py:2181
 msgid "Path"
 msgstr "Sökväg"
 
@@ -114,21 +114,21 @@ msgstr "Lördag"
 msgid "Sunday"
 msgstr "Söndag"
 
-#: faugus/backup.py:755 faugus/backup.py:1056 faugus/launcher.py:6272
-#: faugus/launcher.py:7409 faugus/launcher.py:7824 faugus/launcher.py:8352
+#: faugus/backup.py:755 faugus/backup.py:1056 faugus/launcher.py:6487
+#: faugus/launcher.py:7631 faugus/launcher.py:8295 faugus/launcher.py:8840
 #: faugus/proton_manager.py:408 faugus/proton_manager.py:517
-#: faugus/shortcut.py:64 faugus/utils.py:1145 faugus/utils.py:1156
+#: faugus/shortcut.py:77 faugus/utils.py:1142 faugus/utils.py:1153
 msgid "Cancel"
 msgstr "Avbryt"
 
 #: faugus/backup.py:759 faugus/backup.py:1060 faugus/backup.py:1249
-#: faugus/launcher.py:6276 faugus/launcher.py:7181 faugus/launcher.py:7413
-#: faugus/launcher.py:7828 faugus/launcher.py:8348 faugus/shortcut.py:68
-#: faugus/utils.py:1511
+#: faugus/launcher.py:6491 faugus/launcher.py:7399 faugus/launcher.py:7635
+#: faugus/launcher.py:8299 faugus/launcher.py:8836 faugus/shortcut.py:81
+#: faugus/utils.py:1508
 msgid "Ok"
 msgstr "Ok"
 
-#: faugus/backup.py:799 faugus/backup.py:830 faugus/launcher.py:8844
+#: faugus/backup.py:799 faugus/backup.py:830 faugus/launcher.py:9498
 msgid "Disabled"
 msgstr "Inaktiverad"
 
@@ -182,17 +182,17 @@ msgstr "Återställer säkerhetskopia..."
 msgid "Failed to restore backup:"
 msgstr "Misslyckades med att återställa säkerhetskopia:"
 
-#: faugus/backup.py:1259 faugus/launcher.py:7169
+#: faugus/backup.py:1259 faugus/launcher.py:7387
 msgid "Are you sure you want to overwrite the settings?"
 msgstr "Är du säker på att du vill skriva över inställningarna?"
 
-#: faugus/backup.py:1261 faugus/launcher.py:5282 faugus/launcher.py:7181
-#: faugus/launcher.py:7481
+#: faugus/backup.py:1261 faugus/launcher.py:3779 faugus/launcher.py:5492
+#: faugus/launcher.py:7399 faugus/launcher.py:7703
 msgid "Yes"
 msgstr "Ja"
 
-#: faugus/backup.py:1262 faugus/launcher.py:5283 faugus/launcher.py:7182
-#: faugus/launcher.py:7477
+#: faugus/backup.py:1262 faugus/launcher.py:3780 faugus/launcher.py:5493
+#: faugus/launcher.py:7400 faugus/launcher.py:7699
 msgid "No"
 msgstr "Nej"
 
@@ -216,583 +216,615 @@ msgstr "Säkerhetskopiering slutförd"
 msgid "Backup failed."
 msgstr "Säkerhetskopiering misslyckades."
 
-#: faugus/launcher.py:1185 faugus/launcher.py:1379 faugus/launcher.py:1780
-#: faugus/launcher.py:1801 faugus/launcher.py:2440 faugus/launcher.py:2575
-#: faugus/launcher.py:2632 faugus/launcher.py:2679 faugus/launcher.py:2701
+#: faugus/launcher.py:1259 faugus/launcher.py:1453 faugus/launcher.py:1854
+#: faugus/launcher.py:1875 faugus/launcher.py:2522 faugus/launcher.py:2657
+#: faugus/launcher.py:2714 faugus/launcher.py:2761 faugus/launcher.py:2783
 msgid "All"
 msgstr "Alla"
 
-#: faugus/launcher.py:1187 faugus/launcher.py:1381 faugus/launcher.py:1794
-#: faugus/launcher.py:2440 faugus/launcher.py:2575 faugus/launcher.py:2632
+#: faugus/launcher.py:1261 faugus/launcher.py:1455 faugus/launcher.py:1868
+#: faugus/launcher.py:2522 faugus/launcher.py:2657 faugus/launcher.py:2714
 msgid "Uncategorized"
 msgstr "Okategoriserade"
 
-#: faugus/launcher.py:1350
+#: faugus/launcher.py:1424
 msgid "Kill all running games"
 msgstr "Avsluta alla spel som körs"
 
-#: faugus/launcher.py:1356
+#: faugus/launcher.py:1430
 msgid "Search..."
 msgstr "Sök..."
 
-#: faugus/launcher.py:1366
+#: faugus/launcher.py:1440
 msgid "Alphabetical"
 msgstr "Alfabetiskt"
 
-#: faugus/launcher.py:1367
+#: faugus/launcher.py:1441
 msgid "Playtime"
 msgstr "Speltid"
 
-#: faugus/launcher.py:1368
+#: faugus/launcher.py:1442
 msgid "Last played"
 msgstr "Senast spelat"
 
-#: faugus/launcher.py:1369 faugus/launcher.py:6015 faugus/launcher.py:6027
-#: faugus/launcher.py:6065
+#: faugus/launcher.py:1443 faugus/launcher.py:6224 faugus/launcher.py:6236
+#: faugus/launcher.py:6274
 msgid "Custom"
 msgstr "Anpassat"
 
-#: faugus/launcher.py:1795 faugus/launcher.py:1796 faugus/launcher.py:2575
-#: faugus/launcher.py:2632 faugus/launcher.py:2678 faugus/launcher.py:2940
-#: faugus/launcher.py:2951 faugus/launcher.py:3683
+#: faugus/launcher.py:1869 faugus/launcher.py:1870 faugus/launcher.py:2657
+#: faugus/launcher.py:2714 faugus/launcher.py:2760 faugus/launcher.py:3022
+#: faugus/launcher.py:3033 faugus/launcher.py:3852
 msgid "None"
 msgstr "Ingen"
 
-#: faugus/launcher.py:2462
+#: faugus/launcher.py:2544
 msgid "Manage categories..."
 msgstr "Hantera kategorier..."
 
-#: faugus/launcher.py:2493
+#: faugus/launcher.py:2575
 msgid "Manage Categories"
 msgstr "Hantera kategorier"
 
-#: faugus/launcher.py:2539
+#: faugus/launcher.py:2621
 msgid "Add"
 msgstr "Lägg till"
 
-#: faugus/launcher.py:2540 faugus/launcher.py:2985
+#: faugus/launcher.py:2622 faugus/launcher.py:3072
 msgid "Edit"
 msgstr "Redigera"
 
-#: faugus/launcher.py:2541 faugus/launcher.py:7983 faugus/proton_manager.py:341
+#: faugus/launcher.py:2623 faugus/launcher.py:8454 faugus/proton_manager.py:341
 #: faugus/proton_manager.py:367 faugus/proton_manager.py:385
 #: faugus/proton_manager.py:433 faugus/proton_manager.py:460
 #: faugus/proton_manager.py:548
 msgid "Remove"
 msgstr "Ta bort"
 
-#: faugus/launcher.py:2773
+#: faugus/launcher.py:2855
 msgid "Shut down"
 msgstr "Stäng av"
 
-#: faugus/launcher.py:2774
+#: faugus/launcher.py:2856
 msgid "Reboot"
 msgstr "Starta om"
 
-#: faugus/launcher.py:2775
+#: faugus/launcher.py:2857
 msgid "Close Faugus"
 msgstr "Stäng Faugus"
 
-#: faugus/launcher.py:2887 faugus/launcher.py:3570
+#: faugus/launcher.py:2969 faugus/launcher.py:3705
 msgid "Playtime: {}"
 msgstr "Speltid: {}"
 
-#: faugus/launcher.py:2895 faugus/launcher.py:3583
+#: faugus/launcher.py:2977 faugus/launcher.py:3718
 msgid "Playing for: {}"
 msgstr "Spelar för: {}"
 
-#: faugus/launcher.py:2900 faugus/launcher.py:3591
+#: faugus/launcher.py:2982 faugus/launcher.py:3726
 msgid "Last played: {}"
 msgstr "Senast spelat: {}"
 
-#: faugus/launcher.py:2901 faugus/launcher.py:3592
+#: faugus/launcher.py:2983 faugus/launcher.py:3727
 msgid "Never played"
 msgstr "Aldrig spelat"
 
-#: faugus/launcher.py:2929
+#: faugus/launcher.py:3011
 msgid "Remove from hidden"
 msgstr "Ta bort från dolda"
 
-#: faugus/launcher.py:2929
+#: faugus/launcher.py:3011
 msgid "Hide"
 msgstr "Dölj"
 
-#: faugus/launcher.py:2932
+#: faugus/launcher.py:3014 faugus/utils.py:3148
 msgid "Stop"
 msgstr "Stoppa"
 
-#: faugus/launcher.py:2934
+#: faugus/launcher.py:3016
 msgid "Play with logs"
 msgstr "Spela med loggar"
 
-#: faugus/launcher.py:2936
+#: faugus/launcher.py:3018
 msgid "Play"
 msgstr "Spela"
 
-#: faugus/launcher.py:2986
+#: faugus/launcher.py:3073
 msgid "Delete"
 msgstr "Ta bort"
 
-#: faugus/launcher.py:2989
+#: faugus/launcher.py:3076
+msgid "Repair"
+msgstr ""
+
+#: faugus/launcher.py:3077
+#, fuzzy
+#| msgid "Run an installer"
+msgid "Uninstall"
+msgstr "Kör ett installationsprogram"
+
+#: faugus/launcher.py:3080
 msgid "Duplicate"
 msgstr "Duplicera"
 
-#: faugus/launcher.py:2992
+#: faugus/launcher.py:3083
 msgid "Category"
 msgstr "Kategori"
 
-#: faugus/launcher.py:2994
+#: faugus/launcher.py:3085
 msgid "Open game location"
 msgstr "Öppna spelmappen"
 
-#: faugus/launcher.py:2997
+#: faugus/launcher.py:3088
 msgid "Open prefix location"
 msgstr "Öppna prefixmappen"
 
-#: faugus/launcher.py:3000
+#: faugus/launcher.py:3091
 msgid "Show logs"
 msgstr "Visa loggar"
 
-#: faugus/launcher.py:3007
+#: faugus/launcher.py:3098
 msgid "Run file in the prefix"
 msgstr "Kör en fil i prefixet"
 
-#: faugus/launcher.py:3021
+#: faugus/launcher.py:3112
 msgid "Clear recent"
 msgstr "Rensa senaste"
 
-#: faugus/launcher.py:3024 faugus/launcher.py:3072
+#: faugus/launcher.py:3115 faugus/launcher.py:3163
 msgid "Recent"
 msgstr "Senaste"
 
-#: faugus/launcher.py:3140
+#: faugus/launcher.py:3231
 msgid "{} hour"
 msgstr "{} timme"
 
-#: faugus/launcher.py:3140
+#: faugus/launcher.py:3231
 msgid "{} hours"
 msgstr "{} timmar"
 
-#: faugus/launcher.py:3143
+#: faugus/launcher.py:3234
 msgid "{} minute"
 msgstr "{} minut"
 
-#: faugus/launcher.py:3143
+#: faugus/launcher.py:3234
 msgid "{} minutes"
 msgstr "{} minuter"
 
-#: faugus/launcher.py:3150 faugus/launcher.py:3167
+#: faugus/launcher.py:3241 faugus/launcher.py:3258
 msgid "Less than a minute"
 msgstr "Mindre än en minut"
 
-#: faugus/launcher.py:3199
+#: faugus/launcher.py:3290
 msgid "Just now"
 msgstr "Just nu"
 
-#: faugus/launcher.py:3204
+#: faugus/launcher.py:3295
 msgid "A minute ago"
 msgstr "En minut sedan"
 
-#: faugus/launcher.py:3205
+#: faugus/launcher.py:3296
 msgid "{} minutes ago"
 msgstr "{} minuter sedan"
 
-#: faugus/launcher.py:3210
+#: faugus/launcher.py:3301
 msgid "An hour ago"
 msgstr "En timme sedan"
 
-#: faugus/launcher.py:3211
+#: faugus/launcher.py:3302
 msgid "{} hours ago"
 msgstr "{} timmar sedan"
 
-#: faugus/launcher.py:3216
+#: faugus/launcher.py:3307
 msgid "Yesterday"
 msgstr "Igår"
 
-#: faugus/launcher.py:3217
+#: faugus/launcher.py:3308
 msgid "{} days ago"
 msgstr "{} dagar sedan"
 
-#: faugus/launcher.py:3222
+#: faugus/launcher.py:3313
 msgid "A week ago"
 msgstr "En vecka sedan"
 
-#: faugus/launcher.py:3223
+#: faugus/launcher.py:3314
 msgid "{} weeks ago"
 msgstr "{} veckor sedan"
 
-#: faugus/launcher.py:3228
+#: faugus/launcher.py:3319
 msgid "A month ago"
 msgstr "En månad sedan"
 
-#: faugus/launcher.py:3229
+#: faugus/launcher.py:3320
 msgid "{} months ago"
 msgstr "{} månader sedan"
 
-#: faugus/launcher.py:3233
+#: faugus/launcher.py:3324
 msgid "A year ago"
 msgstr "Ett år sedan"
 
-#: faugus/launcher.py:3234
+#: faugus/launcher.py:3325
 msgid "{} years ago"
 msgstr "{} år sedan"
 
-#: faugus/launcher.py:3779 faugus/launcher.py:7032 faugus/launcher.py:8882
+#: faugus/launcher.py:3777
+#, fuzzy, python-format
+#| msgid "Installing %s..."
+msgid "Uninstall %s?"
+msgstr "Installerar %s..."
+
+#: faugus/launcher.py:3788
+#, python-format
+msgid "Failed to uninstall %s"
+msgstr ""
+
+#: faugus/launcher.py:3948 faugus/launcher.py:7250 faugus/launcher.py:9536
 msgid "Select a file to run in the prefix"
 msgstr "Välj en fil att köra i prefixet"
 
-#: faugus/launcher.py:3822
+#: faugus/launcher.py:3991
 #, python-format
 msgid "%s Logs"
 msgstr "Loggar för %s"
 
-#: faugus/launcher.py:3900
+#: faugus/launcher.py:4069
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
 
-#: faugus/launcher.py:3904
+#: faugus/launcher.py:4073
 msgid "Open file location"
 msgstr "Öppna filens plats"
 
-#: faugus/launcher.py:3955 faugus/launcher.py:5100
+#: faugus/launcher.py:4124 faugus/launcher.py:5308
 #, python-format
 msgid "%s already exists"
 msgstr "%s finns redan"
 
-#: faugus/launcher.py:4082 faugus/launcher.py:4945
+#: faugus/launcher.py:4251 faugus/launcher.py:5149
 #, python-format
 msgid "%s is running"
 msgstr "%s körs"
 
-#: faugus/launcher.py:4878
+#: faugus/launcher.py:5082
 #, python-format
 msgid "Edit %s"
 msgstr "Redigera %s"
 
-#: faugus/launcher.py:5001
+#: faugus/launcher.py:5209
 msgid "Failed to remove prefix"
 msgstr "Det gick inte att ta bort prefixet"
 
-#: faugus/launcher.py:5234
+#: faugus/launcher.py:5444
 msgid "No internet connection"
 msgstr "Ingen internetanslutning"
 
-#: faugus/launcher.py:5268
+#: faugus/launcher.py:5478
 msgid "Do you want to discard these prefixes?"
 msgstr "Vill du ta bort dessa prefix?"
 
-#: faugus/launcher.py:5269
+#: faugus/launcher.py:5479
 msgid "Do you want to discard this prefix?"
 msgstr "Vill du ta bort det här prefixet?"
 
-#: faugus/launcher.py:5340 faugus/runner.py:656 faugus/runner.py:663
+#: faugus/launcher.py:5549 faugus/runner.py:816 faugus/runner.py:862
+#: faugus/runner.py:869
 msgid "Downloading"
 msgstr "Laddar ned"
 
-#: faugus/launcher.py:5411
+#: faugus/launcher.py:5620
 #, python-format
 msgid "%s was not installed!"
 msgstr "%s installerades inte!"
 
-#: faugus/launcher.py:5459
+#: faugus/launcher.py:5667
 msgid "Download complete"
 msgstr "Nedladdningen är klar"
 
-#: faugus/launcher.py:5462
+#: faugus/launcher.py:5670
 #, python-format
 msgid "Error during download: %s"
 msgstr "Fel vid nedladdning: %s"
 
-#: faugus/launcher.py:5465
+#: faugus/launcher.py:5673
 #, python-format
 msgid "Installing %s..."
 msgstr "Installerar %s..."
 
-#: faugus/launcher.py:5467 faugus/launcher.py:5470 faugus/launcher.py:5473
-#: faugus/launcher.py:5488
+#: faugus/launcher.py:5675 faugus/launcher.py:5678 faugus/launcher.py:5681
+#: faugus/launcher.py:5693
 msgid "Please close the login window and wait."
 msgstr "Stäng inloggningsfönstret och vänta."
 
-#: faugus/launcher.py:5487
+#: faugus/launcher.py:5692
 msgid "Please don't change the installation path."
 msgstr "Ändra inte installationssökvägen."
 
-#: faugus/launcher.py:5494
+#: faugus/launcher.py:5699
 msgid "Please close Wargaming to finish the installation."
 msgstr "Stäng Wargaming för att slutföra installationen."
 
-#: faugus/launcher.py:5876 faugus/launcher.py:7848 faugus/launcher.py:8004
+#: faugus/launcher.py:6085 faugus/launcher.py:8319 faugus/launcher.py:8475
 msgid "Settings"
 msgstr "Inställningar"
 
-#: faugus/launcher.py:5996
+#: faugus/launcher.py:6205
 msgid "Language"
 msgstr "Språk"
 
-#: faugus/launcher.py:6000
+#: faugus/launcher.py:6209
 msgid "Interface Mode"
 msgstr "Gränssnittsläge"
 
-#: faugus/launcher.py:6004
+#: faugus/launcher.py:6213
 msgid "List"
 msgstr "Lista"
 
-#: faugus/launcher.py:6005
+#: faugus/launcher.py:6214
 msgid "Grid"
 msgstr "Rutnät"
 
-#: faugus/launcher.py:6006
+#: faugus/launcher.py:6215
 msgid "Covers"
 msgstr "Omslag"
 
-#: faugus/launcher.py:6007
+#: faugus/launcher.py:6216
 msgid "Carrousel"
 msgstr "Karusell"
 
-#: faugus/launcher.py:6009
+#: faugus/launcher.py:6218
 msgid "Background Color"
 msgstr "Bakgrundsfärg"
 
-#: faugus/launcher.py:6012 faugus/launcher.py:6024 faugus/launcher.py:6036
-#: faugus/launcher.py:6047 faugus/launcher.py:6056 faugus/launcher.py:6064
-#: faugus/launcher.py:6177 faugus/launcher.py:7759 faugus/launcher.py:8840
-#: faugus/utils.py:1819 faugus/utils.py:2318
+#: faugus/launcher.py:6221 faugus/launcher.py:6233 faugus/launcher.py:6245
+#: faugus/launcher.py:6256 faugus/launcher.py:6265 faugus/launcher.py:6273
+#: faugus/launcher.py:6388 faugus/launcher.py:8230 faugus/launcher.py:9494
+#: faugus/shortcut.py:52 faugus/utils.py:1816 faugus/utils.py:2354
 msgid "Default"
 msgstr "Standard"
 
-#: faugus/launcher.py:6013 faugus/launcher.py:6025 faugus/launcher.py:6037
+#: faugus/launcher.py:6222 faugus/launcher.py:6234 faugus/launcher.py:6246
 msgid "Accent color"
 msgstr "Accentfärg"
 
-#: faugus/launcher.py:6014 faugus/launcher.py:6026
+#: faugus/launcher.py:6223 faugus/launcher.py:6235
 msgid "Dominant color"
 msgstr "Dominerande färg"
 
-#: faugus/launcher.py:6021
+#: faugus/launcher.py:6230
 msgid "Overview Color"
 msgstr "Översikt färg"
 
-#: faugus/launcher.py:6033
+#: faugus/launcher.py:6242
 msgid "Widget Color"
 msgstr "Widgetfärg"
 
-#: faugus/launcher.py:6038
+#: faugus/launcher.py:6247
 msgid "Solid color"
 msgstr "Solid färg"
 
-#: faugus/launcher.py:6041
+#: faugus/launcher.py:6250
 msgid "Banner"
 msgstr "Banner"
 
-#: faugus/launcher.py:6042 faugus/launcher.py:6773
+#: faugus/launcher.py:6251 faugus/launcher.py:6990
 msgid "Displays a banner for the currently selected game"
 msgstr "Visar en banderoll för det för närvarande valda spelet"
 
-#: faugus/launcher.py:6044
+#: faugus/launcher.py:6253
 msgid "Theme"
 msgstr "Tema"
 
-#: faugus/launcher.py:6048
+#: faugus/launcher.py:6257
 msgid "System Theme"
 msgstr "Systemtema"
 
-#: faugus/launcher.py:6053
+#: faugus/launcher.py:6262
 msgid "Color Scheme"
 msgstr "Färgschema"
 
-#: faugus/launcher.py:6057
+#: faugus/launcher.py:6266
 msgid "Light"
 msgstr "Ljust"
 
-#: faugus/launcher.py:6058
+#: faugus/launcher.py:6267
 msgid "Dark"
 msgstr "Mörkt"
 
-#: faugus/launcher.py:6061
+#: faugus/launcher.py:6270
 msgid "Accent Color"
 msgstr "Accentfärg"
 
-#: faugus/launcher.py:6072
+#: faugus/launcher.py:6281
 msgid "Startup Window Size"
 msgstr "Fönsterstorlek vid start"
 
-#: faugus/launcher.py:6076
+#: faugus/launcher.py:6285
 msgid "Default size"
 msgstr "Standardstorlek"
 
-#: faugus/launcher.py:6077
+#: faugus/launcher.py:6286
 msgid "Remember size"
 msgstr "Kom ihåg storleken"
 
-#: faugus/launcher.py:6078
+#: faugus/launcher.py:6287
 msgid "Maximized"
 msgstr "Maximerat"
 
-#: faugus/launcher.py:6079
+#: faugus/launcher.py:6288
 msgid "Fullscreen"
 msgstr "Helskärm"
 
-#: faugus/launcher.py:6080 faugus/launcher.py:6758
+#: faugus/launcher.py:6289 faugus/launcher.py:6975
 msgid "Alt+Enter toggles fullscreen"
 msgstr "Alt+Enter växlar helskärmsläge"
 
-#: faugus/launcher.py:6082
+#: faugus/launcher.py:6291
 msgid "Labels"
 msgstr "Etiketter"
 
-#: faugus/launcher.py:6083 faugus/launcher.py:6718
+#: faugus/launcher.py:6292 faugus/launcher.py:6935
 msgid "Displays the game title below the cover"
 msgstr "Visar speltitel under omslaget"
 
-#: faugus/launcher.py:6085
+#: faugus/launcher.py:6293
+msgid "Platform icons"
+msgstr ""
+
+#: faugus/launcher.py:6294
+#, fuzzy
+#| msgid "Displays the application icon in the system tray"
+msgid "Displays the platform icon on each game"
+msgstr "Visar programikon i systemfältet"
+
+#: faugus/launcher.py:6296
 msgid "Zoom"
 msgstr "Zoom"
 
-#: faugus/launcher.py:6086 faugus/launcher.py:6719
+#: faugus/launcher.py:6297 faugus/launcher.py:6936
 msgid "Displays a zoom slider to adjust the size of games"
 msgstr "Visar ett zoomreglage för att justera storleken på spelen"
 
-#: faugus/launcher.py:6089
+#: faugus/launcher.py:6300
 msgid "Auto-hide"
 msgstr "Dölj automatiskt"
 
-#: faugus/launcher.py:6090
+#: faugus/launcher.py:6301
 msgid "Automatically hides widgets"
 msgstr "Döljer widgetar automatiskt"
 
-#: faugus/launcher.py:6092
+#: faugus/launcher.py:6303
 msgid "Position"
 msgstr "Position"
 
-#: faugus/launcher.py:6095 faugus/launcher.py:6734
+#: faugus/launcher.py:6306 faugus/launcher.py:6951
 msgid "Sets how games are positioned on the screen"
 msgstr "Ställer in hur spel placeras på skärmen"
 
-#: faugus/launcher.py:6096
+#: faugus/launcher.py:6307
 msgid "Top"
 msgstr "Högst upp"
 
-#: faugus/launcher.py:6097
+#: faugus/launcher.py:6308
 msgid "Middle"
 msgstr "Mitten"
 
-#: faugus/launcher.py:6098
+#: faugus/launcher.py:6309
 msgid "Bottom"
 msgstr "Nederst"
 
-#: faugus/launcher.py:6100
+#: faugus/launcher.py:6311
 msgid "Orientation"
 msgstr "Orientering"
 
-#: faugus/launcher.py:6103 faugus/launcher.py:6748
+#: faugus/launcher.py:6314 faugus/launcher.py:6965
 msgid "Sets how games are scrolled through"
 msgstr "Anger hur spel scrollas igenom"
 
-#: faugus/launcher.py:6104
+#: faugus/launcher.py:6315
 msgid "Vertical"
 msgstr "Vertikal"
 
-#: faugus/launcher.py:6105
+#: faugus/launcher.py:6316
 msgid "Horizontal"
 msgstr "Horisontell"
 
-#: faugus/launcher.py:6107 faugus/launcher.py:6126
+#: faugus/launcher.py:6318 faugus/launcher.py:6337
 msgid "Maximum Columns"
 msgstr "Maximalt antal kolumner"
 
-#: faugus/launcher.py:6124
+#: faugus/launcher.py:6335
 msgid "Maximum Rows"
 msgstr "Maximalt antal rader"
 
-#: faugus/launcher.py:6130
+#: faugus/launcher.py:6341
 msgid "SteamGridDB"
 msgstr "SteamGridDB"
 
-#: faugus/launcher.py:6131
+#: faugus/launcher.py:6342
 msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
 msgstr "Hämtar automatiskt spelikoner, omslag och banderoller från SteamGridDB"
 
-#: faugus/launcher.py:6135
+#: faugus/launcher.py:6346
 msgid "API Key"
 msgstr "API nyckel"
 
-#: faugus/launcher.py:6142
+#: faugus/launcher.py:6353
 msgid "Default Prefixes Location"
 msgstr "Standardplats för prefix"
 
-#: faugus/launcher.py:6146
+#: faugus/launcher.py:6357
 msgid "The location where prefixes are created"
 msgstr "Platsen där prefix skapas"
 
-#: faugus/launcher.py:6155
+#: faugus/launcher.py:6366
 msgid "Default Prefix Tools"
 msgstr "Standardverktyg för prefix"
 
-#: faugus/launcher.py:6161
+#: faugus/launcher.py:6372
 msgid "Default Proton"
 msgstr "Standardversion av Proton"
 
-#: faugus/launcher.py:6165 faugus/proton_manager.py:76
+#: faugus/launcher.py:6376 faugus/proton_manager.py:76
 msgid "Proton Manager"
 msgstr "Proton-hanterare"
 
-#: faugus/launcher.py:6168
+#: faugus/launcher.py:6379
 msgid "Miscellaneous"
 msgstr "Övrigt"
 
-#: faugus/launcher.py:6171
+#: faugus/launcher.py:6382
 msgid "Display"
 msgstr "Display"
 
-#: faugus/launcher.py:6174 faugus/launcher.py:7756
+#: faugus/launcher.py:6385 faugus/launcher.py:8227 faugus/shortcut.py:49
 msgid "GPU"
 msgstr "GPU"
 
-#: faugus/launcher.py:6183
+#: faugus/launcher.py:6394
 msgid "Auto-close"
 msgstr "Stäng automatiskt"
 
-#: faugus/launcher.py:6184
+#: faugus/launcher.py:6395
 msgid "Automatically closes the application when launching a game"
 msgstr "Stänger automatiskt programmet när ett spel startas"
 
-#: faugus/launcher.py:6186
+#: faugus/launcher.py:6397
 msgid "Autostart"
 msgstr "Autostart"
 
-#: faugus/launcher.py:6187
+#: faugus/launcher.py:6398
 msgid "Automatically starts the application with the system"
 msgstr "Startar automatiskt programmet tillsammans med systemet"
 
-#: faugus/launcher.py:6189
+#: faugus/launcher.py:6400
 msgid "System tray icon"
 msgstr "Ikon i systemfältet"
 
-#: faugus/launcher.py:6190
+#: faugus/launcher.py:6401
 msgid "Displays the application icon in the system tray"
 msgstr "Visar programikon i systemfältet"
 
-#: faugus/launcher.py:6193
+#: faugus/launcher.py:6404
 msgid "Minimized startup"
 msgstr "Starta minimerat"
 
-#: faugus/launcher.py:6194
+#: faugus/launcher.py:6405
 msgid "Starts the application minimized to the system tray"
 msgstr "Startar programmet minimerat till systemfältet"
 
-#: faugus/launcher.py:6197
+#: faugus/launcher.py:6408
 msgid "Monochrome icon"
 msgstr "Monokrom ikon"
 
-#: faugus/launcher.py:6198
+#: faugus/launcher.py:6409
 msgid "Displays a monochrome application icon in the system tray"
 msgstr "Visar en monokrom programikon i systemfältet"
 
-#: faugus/launcher.py:6201
+#: faugus/launcher.py:6412
 msgid "Splash window"
 msgstr "Startfönster"
 
-#: faugus/launcher.py:6202
+#: faugus/launcher.py:6413
 msgid ""
 "Displays a splash window with information about Proton, Steam Linux Runtime, "
 "and other required components when launching a game"
@@ -800,11 +832,11 @@ msgstr ""
 "Visar ett startfönster med information om Proton, Steam Linux körtid och "
 "andra nödvändiga komponenter när ett spel startas"
 
-#: faugus/launcher.py:6205
+#: faugus/launcher.py:6416
 msgid "Automatic updates"
 msgstr "Automatiska uppdateringar"
 
-#: faugus/launcher.py:6206
+#: faugus/launcher.py:6417
 msgid ""
 "Checks for and updates Proton, Steam Linux Runtime, and other required "
 "components when launching a game"
@@ -812,84 +844,86 @@ msgstr ""
 "Kontrollerar och uppdaterar Proton, Steam Linux körtid samt andra nödvändiga "
 "komponenter när ett spel startas"
 
-#: faugus/launcher.py:6209
+#: faugus/launcher.py:6420 faugus/launcher.py:7845
+msgid "What's new"
+msgstr ""
+
+#: faugus/launcher.py:6421
+#, fuzzy
+#| msgid "Displays the game title below the cover"
+msgid "Displays the release notes when the application starts"
+msgstr "Visar speltitel under omslaget"
+
+#: faugus/launcher.py:6424
 msgid "Auto-create shortcuts"
 msgstr "Skapa genvägar automatiskt"
 
-#: faugus/launcher.py:6211
+#: faugus/launcher.py:6426
 msgid ""
 "Automatically creates shortcuts when installing something through the file "
 "manager"
 msgstr "Skapar automatiskt genvägar när du installerar något via filhanteraren"
 
-#: faugus/launcher.py:6214
+#: faugus/launcher.py:6429
 msgid "Categories"
 msgstr "Kategorier"
 
-#: faugus/launcher.py:6215
+#: faugus/launcher.py:6430
 msgid "Displays a button to manage game categories"
 msgstr "Visar en knapp för att hantera spelkategorier"
 
-#: faugus/launcher.py:6217
+#: faugus/launcher.py:6432
 msgid "Sort"
 msgstr "Sortering"
 
-#: faugus/launcher.py:6218
+#: faugus/launcher.py:6433
 msgid "Displays a button to change the game sorting order"
 msgstr "Visar en knapp för att ändra sorteringsordningen för spel"
 
-#: faugus/launcher.py:6220
-#, fuzzy
-#| msgid "Title"
+#: faugus/launcher.py:6435
 msgid "Title Bar"
-msgstr "Titel"
+msgstr "Titelfält"
 
-#: faugus/launcher.py:6223 faugus/utils.py:1825
+#: faugus/launcher.py:6438 faugus/utils.py:1822
 msgid "System"
 msgstr "System"
 
-#: faugus/launcher.py:6225
-#, fuzzy
-#| msgid "Hidden games"
+#: faugus/launcher.py:6440
 msgid "Hidden"
-msgstr "Dolda spel"
+msgstr "Dold"
 
-#: faugus/launcher.py:6227
+#: faugus/launcher.py:6442
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "System: titelfältet som ritats av fönsterhanteraren"
 
-#: faugus/launcher.py:6227
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
+#: faugus/launcher.py:6442
 msgid "GTK: default GTK header bar"
-msgstr "Visar standard GTK rubrikfältet"
+msgstr "GTK: standard GTK-rubrikfält"
 
-#: faugus/launcher.py:6227
-#, fuzzy
-#| msgid ""
-#| "Hides the title bar of the main window, keeping only the window buttons"
+#: faugus/launcher.py:6442
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
-msgstr "Döljer huvudfönstrets titelfält och behåller endast fönsterknapparna"
+msgstr ""
+"Dold: döljer huvudfönstrets titelfält och behåller endast fönsterknapparna"
 
-#: faugus/launcher.py:6229
+#: faugus/launcher.py:6444
 msgid "Hidden games"
 msgstr "Dolda spel"
 
-#: faugus/launcher.py:6230
+#: faugus/launcher.py:6445
 msgid "Displays hidden games"
 msgstr "Visar dolda spel"
 
-#: faugus/launcher.py:6230
+#: faugus/launcher.py:6445
 msgid "Ctrl+H toggles hidden games"
 msgstr "Ctrl+H visar eller döljer dolda spel"
 
-#: faugus/launcher.py:6232
+#: faugus/launcher.py:6447
 msgid "Overview"
 msgstr "Översikt"
 
-#: faugus/launcher.py:6233 faugus/launcher.py:6739
+#: faugus/launcher.py:6448 faugus/launcher.py:6956
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
@@ -897,294 +931,344 @@ msgstr ""
 "Visar en panel med speltitel, kategorier, speltid och datum för senaste "
 "speltillfälle"
 
-#: faugus/launcher.py:6236
+#: faugus/launcher.py:6451
 msgid "Gamepad navigation"
 msgstr "Navigering med handkontroll"
 
-#: faugus/launcher.py:6237
+#: faugus/launcher.py:6452
 msgid "Allows navigation through the application using a gamepad"
 msgstr "Tillåter navigering genom programmet med hjälp av en spelkontroll"
 
-#: faugus/launcher.py:6239 faugus/launcher.py:7775
+#: faugus/launcher.py:6454 faugus/launcher.py:8246 faugus/shortcut.py:72
 msgid "Wayland driver"
 msgstr "Wayland-drivrutin"
 
-#: faugus/launcher.py:6240 faugus/launcher.py:7776
+#: faugus/launcher.py:6455 faugus/launcher.py:8247 faugus/shortcut.py:73
 msgid "Runs games using the Wine Wayland driver"
 msgstr "Kör spel med Wine Wayland drivrutinen"
 
-#: faugus/launcher.py:6243 faugus/launcher.py:7778
+#: faugus/launcher.py:6458 faugus/launcher.py:8249 faugus/shortcut.py:75
 msgid "Runs 32-bit games using the 64-bit driver"
 msgstr "Kör 32-bitars spel med 64-bitars drivrutinen"
 
-#: faugus/launcher.py:6253 faugus/launcher.py:7788
+#: faugus/launcher.py:6468 faugus/launcher.py:8259
 msgid "Run"
 msgstr "Kör"
 
-#: faugus/launcher.py:6256 faugus/launcher.py:7791
+#: faugus/launcher.py:6471 faugus/launcher.py:8262
 msgid "Run a file in the prefix"
 msgstr "Kör en fil i prefixet"
 
-#: faugus/launcher.py:6260 faugus/launcher.py:7770 faugus/shortcut.py:60
+#: faugus/launcher.py:6475 faugus/launcher.py:8241 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
 msgstr "Kan åtgärda problem med handkontroller i vissa spel"
 
-#: faugus/launcher.py:6261 faugus/launcher.py:7771 faugus/shortcut.py:61
+#: faugus/launcher.py:6476 faugus/launcher.py:8242 faugus/shortcut.py:68
 msgid "No Sleep"
 msgstr "Förhindra viloläge"
 
-#: faugus/launcher.py:6262 faugus/launcher.py:7772 faugus/shortcut.py:62
+#: faugus/launcher.py:6477 faugus/launcher.py:8243 faugus/shortcut.py:69
 msgid "Prevents the system from suspending while gaming"
 msgstr "Förhindrar att systemet försätts i viloläge medan du spelar"
 
-#: faugus/launcher.py:6264 faugus/launcher.py:7774
+#: faugus/launcher.py:6479 faugus/launcher.py:8245 faugus/shortcut.py:71
 msgid "Shows the running game as your Discord activity"
 msgstr "Visar det körande spelelet som din Discord aktivitet"
 
-#: faugus/launcher.py:6266
+#: faugus/launcher.py:6481
 msgid "Support the Project"
 msgstr "Stöd projektet"
 
-#: faugus/launcher.py:6281
+#: faugus/launcher.py:6496
 msgid "Backup"
 msgstr "Säkerhetskopiera"
 
-#: faugus/launcher.py:6284
+#: faugus/launcher.py:6499
 msgid "Restore"
 msgstr "Återställ"
 
-#: faugus/launcher.py:6291
+#: faugus/launcher.py:6506
 msgid "Global Environment Variables"
 msgstr "Globala miljövariabler"
 
-#: faugus/launcher.py:6549 faugus/launcher.py:7847 faugus/launcher.py:7994
-#: faugus/shortcut.py:126
+#: faugus/launcher.py:6766 faugus/launcher.py:8318 faugus/launcher.py:8465
+#: faugus/shortcut.py:149
 msgid "General"
 msgstr "Allmäna"
 
-#: faugus/launcher.py:6550
+#: faugus/launcher.py:6767
 msgid "Interface"
 msgstr "Gränssnitt"
 
-#: faugus/launcher.py:6665
+#: faugus/launcher.py:6882
 #, python-format
 msgid "Clear Logs (%s)"
 msgstr "Rensa loggar (%s)"
 
-#: faugus/launcher.py:6668
+#: faugus/launcher.py:6885
 msgid "Clear Logs"
 msgstr "Rensa loggar"
 
-#: faugus/launcher.py:6715
+#: faugus/launcher.py:6932
 msgid "Covers or Carrousel mode"
 msgstr "Omslag eller karusellläge"
 
-#: faugus/launcher.py:6730
+#: faugus/launcher.py:6947
 msgid "Grid, Covers or Carrousel mode"
 msgstr "Rutnät, Omslag eller karusellläge"
 
-#: faugus/launcher.py:6744
+#: faugus/launcher.py:6961
 msgid "Grid or Covers mode"
 msgstr "Rutnät eller Omslag läge"
 
-#: faugus/launcher.py:6774
+#: faugus/launcher.py:6991
 msgid "Covers or Carrousel mode with SteamGridDB"
 msgstr "Omslag eller karusellläge med SteamGridDB"
 
-#: faugus/launcher.py:6865
+#: faugus/launcher.py:7083
 msgid "Adwaita theme"
 msgstr "Adwaita tema"
 
-#: faugus/launcher.py:6976
+#: faugus/launcher.py:7194
 msgid "Do you want to save the changes?"
 msgstr "Vill du spara ändringarna?"
 
-#: faugus/launcher.py:7084
+#: faugus/launcher.py:7302
 msgid "Select a backup file to restore"
 msgstr "Välj en säkerhetskopia att återställa"
 
-#: faugus/launcher.py:7090
+#: faugus/launcher.py:7308
 msgid "Faugus Backup files"
 msgstr "Faugus säkerhetskopieringsfiler"
 
-#: faugus/launcher.py:7106 faugus/launcher.py:7145
+#: faugus/launcher.py:7324 faugus/launcher.py:7363
 msgid "This is not a valid Faugus backup file."
 msgstr "Det här är inte en giltig säkerhetskopia från Faugus."
 
-#: faugus/launcher.py:7189 faugus/launcher.py:9201
+#: faugus/launcher.py:7407 faugus/launcher.py:9855
 msgid "Select a prefix location"
 msgstr "Välj plats för prefixet"
 
-#: faugus/launcher.py:7396
+#: faugus/launcher.py:7618
 #, python-format
 msgid "Duplicate %s"
 msgstr "Duplicera %s"
 
-#: faugus/launcher.py:7402 faugus/launcher.py:7660 faugus/launcher.py:7673
-#: faugus/shortcut.py:42
+#: faugus/launcher.py:7624 faugus/launcher.py:8095 faugus/launcher.py:8121
+#: faugus/launcher.py:8144 faugus/shortcut.py:42
 msgid "Title"
 msgstr "Titel"
 
-#: faugus/launcher.py:7452
+#: faugus/launcher.py:7674
 #, python-format
 msgid "Delete %s"
 msgstr "Ta bort %s"
 
-#: faugus/launcher.py:7460
+#: faugus/launcher.py:7682
 #, python-format
 msgid "Are you sure you want to delete %s?"
 msgstr "Är du säker på att du vill ta bort %s?"
 
-#: faugus/launcher.py:7469
+#: faugus/launcher.py:7691
 #, python-format
 msgid "WARNING: This prefix is used by %d other games."
 msgstr "VARNING: Det här prefixet används av %d andra spel."
 
-#: faugus/launcher.py:7471
+#: faugus/launcher.py:7693
 msgid "WARNING: This prefix is used by 1 other game."
 msgstr "VARNING: Det här prefixet används av 1 annat spel."
 
-#: faugus/launcher.py:7485
+#: faugus/launcher.py:7707
 msgid "Also remove the prefix:"
 msgstr "Ta även bort prefixet:"
 
-#: faugus/launcher.py:7523
+#: faugus/launcher.py:7710
+msgid "Also uninstall the game"
+msgstr ""
+
+#: faugus/launcher.py:7750
+msgid "Sign in to Epic Games"
+msgstr ""
+
+#: faugus/launcher.py:7823
+msgid "Signing in..."
+msgstr ""
+
+#: faugus/launcher.py:7859
+msgid "Don't show this next time"
+msgstr ""
+
+#: faugus/launcher.py:7952
 msgid "New Game/App"
 msgstr "Nytt spel/program"
 
-#: faugus/launcher.py:7600 faugus/shortcut.py:86
+#: faugus/launcher.py:8035 faugus/shortcut.py:99
 msgid "Pre-launch"
 msgstr "Före start"
 
-#: faugus/launcher.py:7600 faugus/shortcut.py:86
+#: faugus/launcher.py:8035 faugus/shortcut.py:99
 msgid "Command or script to run before the game"
 msgstr "Kommando eller skript som ska köras före spelet"
 
-#: faugus/launcher.py:7602 faugus/shortcut.py:88
+#: faugus/launcher.py:8037 faugus/shortcut.py:101
 msgid "Post-launch"
 msgstr "Efter avslut"
 
-#: faugus/launcher.py:7602 faugus/shortcut.py:88
+#: faugus/launcher.py:8037 faugus/shortcut.py:101
 msgid "Command or script to run after the game"
 msgstr "Kommando eller skript som ska köras efter spelet"
 
-#: faugus/launcher.py:7640
+#: faugus/launcher.py:8075
 msgid "Steam User"
 msgstr "Steam-användare"
 
-#: faugus/launcher.py:7657 faugus/launcher.py:8160 faugus/launcher.py:8162
+#: faugus/launcher.py:8092 faugus/launcher.py:8645 faugus/launcher.py:8647
 msgid "No Steam users found"
 msgstr "Inga Steam-användare hittades"
 
-#: faugus/launcher.py:7699
+#: faugus/launcher.py:8108
+msgid "User"
+msgstr ""
+
+#: faugus/launcher.py:8116
+#, fuzzy
+#| msgid "Cancelling..."
+msgid "Loading..."
+msgstr "Avbryter..."
+
+#: faugus/launcher.py:8117 faugus/launcher.py:9351
+msgid "Sign in"
+msgstr ""
+
+#: faugus/launcher.py:8170
 msgid "Path to the game executable"
 msgstr "Sökväg till spelets körbara fil"
 
-#: faugus/launcher.py:7716
+#: faugus/launcher.py:8187
 msgid "Select an executable"
 msgstr "Välj en körbar fil"
 
-#: faugus/launcher.py:7717
+#: faugus/launcher.py:8188
 msgid "Run an installer"
 msgstr "Kör ett installationsprogram"
 
-#: faugus/launcher.py:7734
+#: faugus/launcher.py:8205
 msgid "Runtime"
 msgstr "Körtid"
 
-#: faugus/launcher.py:7744
+#: faugus/launcher.py:8215
 msgid "Path to the prefix"
 msgstr "Sökväg till prefixet"
 
-#: faugus/launcher.py:7752
+#: faugus/launcher.py:8223
 msgid "Specific Proton"
 msgstr "Specifik proton"
 
-#: faugus/launcher.py:7763 faugus/shortcut.py:49
+#: faugus/launcher.py:8234 faugus/shortcut.py:56
 msgid "Game Arguments"
 msgstr "Spelargument"
 
-#: faugus/launcher.py:7793
+#: faugus/launcher.py:8264
 msgid "Shortcut"
 msgstr "Genväg"
 
-#: faugus/launcher.py:7798
+#: faugus/launcher.py:8269
 msgid "Desktop"
 msgstr "Skrivbord"
 
-#: faugus/launcher.py:7799
+#: faugus/launcher.py:8270
 msgid "App Menu"
 msgstr "Programmeny"
 
-#: faugus/launcher.py:7800
+#: faugus/launcher.py:8271
 msgid "Steam"
 msgstr "Steam"
 
-#: faugus/launcher.py:7974
+#: faugus/launcher.py:8445
 msgid "Refresh"
 msgstr "Uppdatera"
 
-#: faugus/launcher.py:7977
+#: faugus/launcher.py:8448
 msgid "Load from file"
 msgstr "Läs in från fil"
 
-#: faugus/launcher.py:7980
+#: faugus/launcher.py:8451
 msgid "Load from URL"
 msgstr "Läs in från URL"
 
-#: faugus/launcher.py:8166 faugus/shortcut.py:148
+#: faugus/launcher.py:8651 faugus/shortcut.py:171
 msgid "Vulkan Layer not found"
 msgstr "Vulkan-lagret hittades inte"
 
-#: faugus/launcher.py:8209
+#: faugus/launcher.py:8697
 msgid "Tools"
 msgstr "Verktyg"
 
-#: faugus/launcher.py:8210 faugus/shortcut.py:127 faugus/utils.py:1968
+#: faugus/launcher.py:8698 faugus/shortcut.py:150 faugus/utils.py:2012
 msgid "Launch Arguments"
 msgstr "Startargument"
 
-#: faugus/launcher.py:8212 faugus/shortcut.py:128
+#: faugus/launcher.py:8700 faugus/shortcut.py:151
 msgid "Additional Application"
 msgstr "Ytterligare program"
 
-#: faugus/launcher.py:8213 faugus/shortcut.py:129
+#: faugus/launcher.py:8701 faugus/shortcut.py:152
 msgid "Lossless Scaling Frame Generation"
 msgstr "Bildrutegenerering med Lossless Scaling"
 
-#: faugus/launcher.py:8308
+#: faugus/launcher.py:8796
 msgid "Select an image for the cover"
 msgstr "Välj en bild för omslaget"
 
-#: faugus/launcher.py:8309
+#: faugus/launcher.py:8797
 msgid "Select an image for the banner"
 msgstr "Välj en bild för bannern"
 
-#: faugus/launcher.py:8310
+#: faugus/launcher.py:8798
 msgid "Select an image for the icon"
 msgstr "Välj en bild för ikonen"
 
-#: faugus/launcher.py:8340
+#: faugus/launcher.py:8828
 msgid "Enter the image URL"
 msgstr "Ange bildens URL"
 
-#: faugus/launcher.py:8827
+#: faugus/launcher.py:9350
+msgid "Not logged in"
+msgstr ""
+
+#: faugus/launcher.py:9351
+#, fuzzy
+#| msgid "Steam User"
+msgid "Switch User"
+msgstr "Steam-användare"
+
+#: faugus/launcher.py:9455
+msgid "Already installed in this location"
+msgstr ""
+
+#: faugus/launcher.py:9465
+#, fuzzy
+#| msgid "Select a prefix location"
+msgid "Select an install location"
+msgstr "Välj plats för prefixet"
+
+#: faugus/launcher.py:9481
 msgid "Windows Game"
 msgstr "Windows-spel"
 
-#: faugus/launcher.py:8828
+#: faugus/launcher.py:9482
 msgid "Linux Game"
 msgstr "Linux-spel"
 
-#: faugus/launcher.py:8829
+#: faugus/launcher.py:9483
 msgid "Steam Game"
 msgstr "Steam-spel"
 
-#: faugus/launcher.py:8933
+#: faugus/launcher.py:9587
 msgid "Select the game installer"
 msgstr "Välj spelinstallationsprogrammet"
 
-#: faugus/launcher.py:9178
+#: faugus/launcher.py:9832
 msgid "Select the game executable"
 msgstr "Välj spelets körbara fil"
 
@@ -1224,34 +1308,74 @@ msgstr "Ladda ned"
 msgid "Download failed"
 msgstr "Nedladdningen misslyckades"
 
-#: faugus/runner.py:278
+#: faugus/runner.py:285
 msgid "Starting Steam game..."
 msgstr "Startar Steam-spel..."
 
-#: faugus/runner.py:525
+#: faugus/runner.py:558
+#, fuzzy
+#| msgid "Installing %s..."
+msgid "Installing"
+msgstr "Installerar %s..."
+
+#: faugus/runner.py:580
+#, python-format
+msgid "Failed to install %s"
+msgstr ""
+
+#: faugus/runner.py:584
+#, fuzzy, python-format
+#| msgid "Failed to remove prefix"
+msgid "Failed to repair %s"
+msgstr "Det gick inte att ta bort prefixet"
+
+#: faugus/runner.py:586
+#, python-format
+msgid "%s was repaired"
+msgstr ""
+
+#: faugus/runner.py:590
+#, fuzzy
+#| msgid "Installing %s..."
+msgid "Installed"
+msgstr "Installerar %s..."
+
+#: faugus/runner.py:610
+#, python-format
+msgid "Failed to launch %s"
+msgstr ""
+
+#: faugus/runner.py:657
 #, python-format
 msgid "%s was not found"
 msgstr "%s hittades inte"
 
-#: faugus/runner.py:526
+#: faugus/runner.py:658
 msgid "Please install it or use another Proton version."
 msgstr "Installera det eller använd en annan version av Proton."
 
-#: faugus/runner.py:653 faugus/runner.py:672
+#: faugus/runner.py:782
+msgid "Verifying"
+msgstr ""
+
+#: faugus/runner.py:812
+#, python-format
+msgid "Time remaining: %s"
+msgstr ""
+
+#: faugus/runner.py:859 faugus/runner.py:878
 msgid "is up to date"
 msgstr "är uppdaterad"
 
-#: faugus/runner.py:656 faugus/runner.py:661
+#: faugus/runner.py:862 faugus/runner.py:867
 msgid "Updating"
 msgstr "Uppdaterar"
 
-#: faugus/runner.py:665
-#, fuzzy
-#| msgid "is up to date"
+#: faugus/runner.py:871
 msgid "are up to date"
-msgstr "är uppdaterad"
+msgstr "är uppdaterade"
 
-#: faugus/runner.py:730
+#: faugus/runner.py:936
 msgid "The keys and values were successfully added to the registry."
 msgstr "Nycklarna och värdena lades till i registret."
 
@@ -1263,179 +1387,187 @@ msgstr "Öppna Faugus"
 msgid "Quit"
 msgstr "Avsluta"
 
-#: faugus/utils.py:1144 faugus/utils.py:1157
+#: faugus/utils.py:1141 faugus/utils.py:1154
 msgid "Open"
 msgstr "Öppna"
 
-#: faugus/utils.py:1207
+#: faugus/utils.py:1204
 msgid "Windows files"
 msgstr "Windows-filer"
 
-#: faugus/utils.py:1215
+#: faugus/utils.py:1212
 msgid "All files"
 msgstr "Alla filer"
 
-#: faugus/utils.py:1394
+#: faugus/utils.py:1391
 msgid "Image files"
 msgstr "Bildfiler"
 
-#: faugus/utils.py:1534
+#: faugus/utils.py:1531
 msgid "The selected file is not a valid image."
 msgstr "Den valda filen är inte en giltig bild."
 
-#: faugus/utils.py:1535
+#: faugus/utils.py:1532
 msgid "Please choose another one."
 msgstr "Välj en annan."
 
-#: faugus/utils.py:1577 faugus/utils.py:1591
+#: faugus/utils.py:1574 faugus/utils.py:1588
 msgid ""
 "Shows an overlay for monitoring FPS, temperatures, CPU/GPU load and more"
 msgstr ""
 "Visar ett överlägg för övervakning av FPS, temperaturer, CPU-/GPU-belastning "
 "med mera"
 
-#: faugus/utils.py:1578
+#: faugus/utils.py:1575
 msgid "MangoHud not found"
 msgstr "MangoHud hittades inte"
 
-#: faugus/utils.py:1585 faugus/utils.py:1593
+#: faugus/utils.py:1582 faugus/utils.py:1590
 msgid "Tweaks your system to improve performance"
 msgstr "Justerar systemet för bättre prestanda"
 
-#: faugus/utils.py:1585
+#: faugus/utils.py:1582
 msgid "GameMode not found"
 msgstr "GameMode hittades inte"
 
-#: faugus/utils.py:1599
+#: faugus/utils.py:1596
 msgid "Select an icon for the shortcut"
 msgstr "Välj en ikon för genvägen"
 
-#: faugus/utils.py:1819 faugus/utils.py:1820 faugus/utils.py:1821
-#: faugus/utils.py:1822
+#: faugus/utils.py:1816 faugus/utils.py:1817 faugus/utils.py:1818
+#: faugus/utils.py:1819
 msgid "Latest"
 msgstr "Senaste"
 
-#: faugus/utils.py:1846 faugus/utils.py:1852
+#: faugus/utils.py:1843 faugus/utils.py:1849
 msgid "Flatpak"
 msgstr "Flatpak"
 
-#: faugus/utils.py:1917
+#: faugus/utils.py:1884
+msgid "Failed to download Legendary"
+msgstr ""
+
+#: faugus/utils.py:1887
+msgid "Sign-in failed"
+msgstr ""
+
+#: faugus/utils.py:1961
 msgid "Select a command or script"
 msgstr "Välj ett kommando eller skript"
 
-#: faugus/utils.py:1966
+#: faugus/utils.py:2010
 msgid "Presets"
 msgstr "Förinställningar"
 
-#: faugus/utils.py:2134 faugus/utils.py:2287
+#: faugus/utils.py:2178 faugus/utils.py:2323
 msgid "Enable"
 msgstr "Aktivera"
 
-#: faugus/utils.py:2141
+#: faugus/utils.py:2185
 msgid "Path to the application"
 msgstr "Sökväg till programmet"
 
-#: faugus/utils.py:2153
+#: faugus/utils.py:2197
 msgid "Select an additional application"
 msgstr "Välj ett ytterligare program"
 
-#: faugus/utils.py:2171
+#: faugus/utils.py:2215
 msgid "Delay (seconds)"
 msgstr "Fördröjning (sekunder)"
 
-#: faugus/utils.py:2180
+#: faugus/utils.py:2224
 msgid "Run the application first"
 msgstr "Kör programmet först"
 
-#: faugus/utils.py:2242
+#: faugus/utils.py:2278
 msgid "Lossless Scaling Location"
 msgstr "Plats för Lossless Scaling"
 
-#: faugus/utils.py:2250
+#: faugus/utils.py:2286
 msgid "Lossless.dll location"
 msgstr "Plats för Lossless.dll"
 
-#: faugus/utils.py:2262
+#: faugus/utils.py:2298
 msgid "Select the Lossless.dll file"
 msgstr "Välj filen Lossless.dll"
 
-#: faugus/utils.py:2290
+#: faugus/utils.py:2326
 msgid "Multiplier"
 msgstr "Multiplikator"
 
-#: faugus/utils.py:2295
+#: faugus/utils.py:2331
 msgid "Multiply the FPS"
 msgstr "Multiplicera FPS-värdet"
 
-#: faugus/utils.py:2297
+#: faugus/utils.py:2333
 msgid "Flow Scale"
 msgstr "Flödesskala"
 
-#: faugus/utils.py:2305
+#: faugus/utils.py:2341
 msgid "Lower the internal motion estimation resolution"
 msgstr "Sänk den interna upplösningen för rörelseuppskattning"
 
-#: faugus/utils.py:2307
+#: faugus/utils.py:2343
 msgid "Performance Mode"
 msgstr "Prestandaläge"
 
-#: faugus/utils.py:2308
+#: faugus/utils.py:2344
 msgid "Massively improve performance at the cost of quality"
 msgstr "Förbättrar prestandan avsevärt på bekostnad av bildkvaliteten"
 
-#: faugus/utils.py:2310
+#: faugus/utils.py:2346
 msgid "HDR Mode"
 msgstr "HDR-läge"
 
-#: faugus/utils.py:2311
+#: faugus/utils.py:2347
 msgid "Enable special HDR-only behavior"
 msgstr "Aktivera särskilt beteende endast för HDR"
 
-#: faugus/utils.py:2313
+#: faugus/utils.py:2349
 msgid "Present Mode (Experimental)"
 msgstr "Present-läge (experimentellt)"
 
-#: faugus/utils.py:2317
+#: faugus/utils.py:2353
 msgid "Override the present mode"
 msgstr "Åsidosätt present-läget"
 
-#: faugus/utils.py:2697
+#: faugus/utils.py:2724
 msgid "No SteamGridDB API key configured."
 msgstr "Ingen API-nyckel för SteamGridDB har konfigurerats."
 
-#: faugus/utils.py:2698
+#: faugus/utils.py:2725
 msgid "Add your API key in Settings first."
 msgstr "Lägg först till din API-nyckel i Inställningar."
 
-#: faugus/utils.py:2711
+#: faugus/utils.py:2738
 msgid "Choose a cover"
 msgstr "Välj ett omslag"
 
-#: faugus/utils.py:2712
+#: faugus/utils.py:2739
 msgid "Choose a banner"
 msgstr "Välj en banner"
 
-#: faugus/utils.py:2713
+#: faugus/utils.py:2740
 msgid "Choose an icon"
 msgstr "Välj en ikon"
 
-#: faugus/utils.py:2855
+#: faugus/utils.py:2882
 msgid "No results found"
 msgstr "Inga resultat hittades"
 
-#: faugus/utils.py:3201
+#: faugus/utils.py:3252
 msgid "Are you enjoying Faugus?"
 msgstr "Tycker du om Faugus?"
 
-#: faugus/utils.py:3205
+#: faugus/utils.py:3256
 msgid "Please consider donating"
 msgstr "Överväg gärna att donera"
 
-#: faugus/utils.py:3211
+#: faugus/utils.py:3262
 msgid "Never show this message again"
 msgstr "Visa aldrig det här meddelandet igen"
 
-#: faugus/utils.py:3221
+#: faugus/utils.py:3272
 msgid "Continue"
 msgstr "Fortsätt"
 
@@ -1492,11 +1624,6 @@ msgstr "Fortsätt"
 
 #~ msgid "Additional application to run with the game"
 #~ msgstr "Ytterligare program som ska köras tillsammans med spelet"
-
-#, fuzzy
-#~| msgid "Installing %s..."
-#~ msgid "Installing"
-#~ msgstr "Installerar %s..."
 
 #~ msgid "Extracting"
 #~ msgstr "Packar upp"
