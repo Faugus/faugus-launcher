@@ -216,6 +216,7 @@ class FaugusRun:
         self.epic_progress = None
         self.epic_process = None
         self.epic_stopped = False
+        self.epic_repair = False
 
         self.load_config()
         GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGUSR1, lambda: self.on_process_exit(None, None))
@@ -555,6 +556,8 @@ class FaugusRun:
                 return False
 
             GLib.idle_add(show_installing)
+        elif self.epic_repair:
+            command = [LEGENDARY, "-y", "repair", self.epic_app, "--skip-sdl", "--skip-dlcs"]
         elif not force_off:
             command = [LEGENDARY, "-y", "update", self.epic_app, "--skip-sdl", "--skip-dlcs"]
 
@@ -571,6 +574,12 @@ class FaugusRun:
                 return False
             if not epic_installed_game(self.epic_app):
                 self.show_message(_("Failed to install %s") % self.title, error)
+                return False
+            if self.epic_repair:
+                if error:
+                    self.show_message(_("Failed to repair %s") % self.title, error)
+                else:
+                    self.show_message(_("%s was repaired") % self.title)
                 return False
             if not installed:
                 def show_installed():
@@ -759,6 +768,20 @@ class FaugusRun:
         progress = self.epic_progress
         if "ERROR:" in clean_line or "CRITICAL:" in clean_line or "Failure:" in clean_line:
             progress.setdefault("errors", []).append(clean_line)
+            return
+        match = re.search(r"Verification progress: (\d+)/(\d+) \(([\d.]+)%\)", clean_line)
+        if match:
+            detail = f"{match.group(1)} / {match.group(2)}"
+            fraction = float(match.group(3)) / 100
+
+            def update_verification():
+                self.splash_label(_("Verifying") + "\\n" + self.title)
+                self.splash_send(f"DETAIL {detail}")
+                self.show_progress(fraction)
+                self.splash_send("STOPPABLE")
+                return False
+
+            GLib.idle_add(update_verification)
             return
         match = re.search(r"Download size: ([\d.]+) MiB", clean_line)
         if match:
@@ -1262,6 +1285,7 @@ def main():
     parser.add_argument("--title", default="")
     parser.add_argument("--exe", default="")
     parser.add_argument("--logs", action="store_true")
+    parser.add_argument("--repair", action="store_true")
     parser.add_argument("--splash")
     parser.add_argument("--donate", action="store_true")
     parser.add_argument("--dialog")
@@ -1284,7 +1308,9 @@ def main():
             return
 
         launch_options = build_launch_command(game)
-        FaugusRun(launch_options, None, game.get("pre_launch", ""), game.get("post_launch", ""), args.game, with_logs=args.logs, title=game.get("title", ""), exe=game.get("path", "")).run()
+        runner = FaugusRun(launch_options, None, game.get("pre_launch", ""), game.get("post_launch", ""), args.game, with_logs=args.logs, title=game.get("title", ""), exe=game.get("path", ""))
+        runner.epic_repair = args.repair
+        runner.run()
     else:
         FaugusRun(args.message, args.command, args.pre_launch, args.post_launch, with_logs=args.logs, title=args.title, exe=args.exe).run()
 

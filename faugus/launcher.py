@@ -331,6 +331,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.action_context_delete.connect("activate", self.on_context_menu_delete)
         self.add_action(self.action_context_delete)
 
+        self.action_context_repair = Gio.SimpleAction.new("context-repair", None)
+        self.action_context_repair.connect("activate", self.on_context_menu_repair)
+        self.add_action(self.action_context_repair)
+
         self.action_context_uninstall = Gio.SimpleAction.new("context-uninstall", None)
         self.action_context_uninstall.connect("activate", self.on_context_menu_uninstall)
         self.add_action(self.action_context_uninstall)
@@ -3042,6 +3046,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         actions_section.append(_("Delete"), "win.context-delete")
 
         if epic_install:
+            actions_section.append(_("Repair"), "win.context-repair")
             actions_section.append(_("Uninstall"), "win.context-uninstall")
 
         if show_duplicate:
@@ -3723,6 +3728,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         game = self.selected()
         if game:
             self.on_button_delete_clicked(game)
+
+    def on_context_menu_repair(self, action, param):
+        self.context_menu.popdown()
+        game = self.selected()
+        if game:
+            cmd, run_env = self.runner_command(game.gameid)
+            subprocess.Popen(cmd + ["--repair"], env=run_env)
 
     def on_context_menu_uninstall(self, action, param):
         self.context_menu.popdown()
@@ -4816,12 +4828,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         game_directory = os.path.dirname(expand_path(game.path))
         cwd = game_directory if game_directory and os.path.isdir(game_directory) else None
 
-        if APPIMAGE_PATH:
-            cmd = [APPIMAGE_PATH, "--game", gameid]
-            run_env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-        else:
-            cmd = [sys.executable, "-m", "faugus.runner", "--game", gameid]
-            run_env = subprocess_env()
+        cmd, run_env = self.runner_command(gameid)
         if with_logs:
             cmd.append("--logs")
 
@@ -4854,6 +4861,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             sys.exit()
 
         self.update_icon()
+
+    def runner_command(self, gameid):
+        if APPIMAGE_PATH:
+            return [APPIMAGE_PATH, "--game", gameid], {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        return [sys.executable, "-m", "faugus.runner", "--game", gameid], subprocess_env()
 
     def show_epic_login(self, game, with_logs):
         if self._epic_login_open:
