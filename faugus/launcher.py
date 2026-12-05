@@ -652,6 +652,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         )
 
     def refresh_epic_covers(self):
+        installed = {game.gameid for game in self.games if epic_installed_game(game.epic_app)}
+        previous = getattr(self, '_epic_installed_games', installed)
+        self._epic_installed_games = installed
+        if not self.steamgriddb_enabled:
+            for game in self.games:
+                if game.gameid in installed - previous:
+                    self.extract_epic_icon(game)
+
         for child in widget_children(self.flowbox):
             if child.game.epic_app:
                 self.update_game_visual(child)
@@ -660,6 +668,25 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game = getattr(slot['box'], 'game', None)
             if game and game.epic_app:
                 self.set_carrousel_slot_content(slot, game)
+
+    def extract_epic_icon(self, game):
+        installed = epic_installed_game(game.epic_app)
+        exe = os.path.join(installed.get("install_path", ""), installed.get("executable", ""))
+
+        def worker():
+            icon = self.extract_best_icon(exe, game.gameid)
+            if icon:
+                GLib.idle_add(self.apply_epic_icon, game, icon)
+
+        run_in_background(worker)
+
+    def apply_epic_icon(self, game, icon):
+        game.icon = icon
+        self.save_games()
+        child = self.find_flowbox_child_for_game(game)
+        if child is not None:
+            self.update_game_visual(child)
+        return False
 
     def refresh_placeholder_covers(self):
         for child in widget_children(self.flowbox):
@@ -1111,9 +1138,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         changed = False
 
         epic_mtime = epic_installed_mtime()
-        if epic_mtime != getattr(self, '_epic_installed_mtime', epic_mtime):
+        if epic_mtime != getattr(self, '_epic_installed_mtime', 0):
+            self._epic_installed_mtime = epic_mtime
             self.refresh_epic_covers()
-        self._epic_installed_mtime = epic_mtime
 
         try:
             running_mtime = os.stat(RUNNING_GAMES).st_mtime_ns
@@ -9415,6 +9442,11 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         shutil.copyfile(FAUGUS_PNG, os.path.expanduser(self.icon_temp))
         self.refresh_icon_preview()
+
+        installed = epic_installed_game(app)
+        if installed and not self.steamgriddb_enabled:
+            exe = os.path.join(installed.get("install_path", ""), installed.get("executable", ""))
+            run_in_background(lambda: idle_add_while_open(self.closed_event, self.apply_shortcut_icon_status, self.extract_shortcut_icon(exe)))
 
     def update_epic_library(self, app, saved=""):
         installed = epic_installed_game(app)
