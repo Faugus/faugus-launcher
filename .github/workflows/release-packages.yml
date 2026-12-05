@@ -141,7 +141,7 @@ jobs:
         run: |
           pacman -Syu --noconfirm --needed git openssh curl jq \
             python-gobject python-requests python-pillow python-vdf python-psutil \
-            icoextract gtk4 libadwaita libmanette meson
+            icoextract gtk4 libadwaita libmanette webkitgtk-6.0 meson
 
       - name: Prepare PKGBUILD
         run: |
