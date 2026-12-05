@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 16:11+0000\n"
-"PO-Revision-Date: 2026-11-29 16:32+0000\n"
-"Last-Translator: Loïc "
-"<loc637d4b91fab64b58@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-04 07:51+0000\n"
+"Last-Translator: Loïc <loc637d4b91fab64b58@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: French <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/fr/>\n"
 "Language: fr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
 msgid "Calculating..."
@@ -290,10 +290,8 @@ msgid "Reboot"
 msgstr "Redémarrer"
 
 #: faugus/launcher.py:2775
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "Ouvrir Faugus"
+msgstr "Fermer Faugus"
 
 #: faugus/launcher.py:2887 faugus/launcher.py:3570
 msgid "Playtime: {}"
