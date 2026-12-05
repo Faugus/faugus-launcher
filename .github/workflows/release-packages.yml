@@ -80,7 +80,7 @@ jobs:
       - name: Install build tools
         run: |
           pacman -Syu --noconfirm --needed curl jq meson gettext patchelf strace xorg-server-xvfb \
-            python python-gobject python-requests python-pillow python-psutil python-vdf python-pefile \
+            python python-pip python-gobject python-requests python-pillow python-psutil python-vdf python-pefile \
             gtk4 libadwaita libmanette webkitgtk-6.0
 
       - name: Build AppImage
@@ -99,25 +99,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          FILE=$(ls packaging/appimage/Faugus-*.AppImage)
-          NAME=$(basename "$FILE")
-          for attempt in 1 2 3; do
-            ASSET_ID=$(curl -sS -H "Authorization: token $GITHUB_TOKEN" \
-              "https://api.github.com/repos/${{ github.repository }}/releases/${RELEASE_ID}/assets" \
-              | jq -r --arg NAME "$NAME" '.[] | select(.name==$NAME) | .id')
-            if [ -n "$ASSET_ID" ]; then
-              curl -sS -X DELETE -H "Authorization: token $GITHUB_TOKEN" \
-                "https://api.github.com/repos/${{ github.repository }}/releases/assets/$ASSET_ID"
-            fi
-            if curl -sS -f -X POST \
-              -H "Authorization: token $GITHUB_TOKEN" \
-              -H "Content-Type: application/octet-stream" \
-              --data-binary @"$FILE" \
-              "https://uploads.github.com/repos/${{ github.repository }}/releases/${RELEASE_ID}/assets?name=$NAME"; then
-              break
-            fi
-            echo "Upload attempt $attempt failed, retrying..."
-            sleep $((attempt * 10))
+          for FILE in packaging/appimage/Faugus-*.AppImage; do
+            NAME=$(basename "$FILE")
+            for attempt in 1 2 3; do
+              ASSET_ID=$(curl -sS -H "Authorization: token $GITHUB_TOKEN" \
+                "https://api.github.com/repos/${{ github.repository }}/releases/${RELEASE_ID}/assets" \
+                | jq -r --arg NAME "$NAME" '.[] | select(.name==$NAME) | .id')
+              if [ -n "$ASSET_ID" ]; then
+                curl -sS -X DELETE -H "Authorization: token $GITHUB_TOKEN" \
+                  "https://api.github.com/repos/${{ github.repository }}/releases/assets/$ASSET_ID"
+              fi
+              if curl -sS -f -X POST \
+                -H "Authorization: token $GITHUB_TOKEN" \
+                -H "Content-Type: application/octet-stream" \
+                --data-binary @"$FILE" \
+                "https://uploads.github.com/repos/${{ github.repository }}/releases/${RELEASE_ID}/assets?name=$NAME"; then
+                break
+              fi
+              echo "Upload attempt $attempt failed, retrying..."
+              sleep $((attempt * 10))
+            done
           done
 
   arch:
