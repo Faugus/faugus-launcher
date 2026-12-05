@@ -93,7 +93,7 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.6.2" date="2026-12-05">
+    <release version="2.6.3" date="2026-12-05">
       <description>
         <ul>
           <li>Added Epic Games support, using Legendary: login, game list, install location, Repair and Uninstall, and automatic install and update on launch.</li>
