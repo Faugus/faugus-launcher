@@ -540,6 +540,10 @@ class FaugusRun:
             self.cfg.save_config()
 
     def prepare_epic_game(self, start_and_watch, force_off):
+        try:
+            os.remove(stop_request_path(self.gameid))
+        except FileNotFoundError:
+            pass
         game = load_game_from_json(self.gameid) or {}
         library = expand_path(game.get("epic_library", ""))
         installed = epic_installed_game(self.epic_app) or self.import_epic_game(start_and_watch, library)
