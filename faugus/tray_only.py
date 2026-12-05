@@ -41,7 +41,7 @@ def load_running_ids():
         return set()
 
 
-def spawn(module_args, cwd=None):
+def spawn(module_args, cwd=None, on_exit=None):
     proc = subprocess.Popen(
         [sys.executable, "-m"] + module_args,
         cwd=cwd,
@@ -49,7 +49,7 @@ def spawn(module_args, cwd=None):
         stdin=subprocess.DEVNULL,
         close_fds=True,
     )
-    GLib.child_watch_add(proc.pid, lambda pid, status: None)
+    GLib.child_watch_add(proc.pid, lambda pid, status: on_exit and on_exit(status))
 
 
 def spawn_ui(console_mode=False):

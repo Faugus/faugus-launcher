@@ -123,6 +123,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     _background_delay_source = None
     _carrousel_scroll_accum = 0.0
     _carrousel_scroll_time = 0
+    _epic_login_open = False
 
     def __init__(self, app):
         super().__init__(application=app, title="Faugus")
@@ -4855,13 +4856,16 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.update_icon()
 
     def show_epic_login(self, game, with_logs):
-        def on_response(dialog, response):
-            destroy_and_release(dialog)
-            if response == Gtk.ResponseType.OK and read_epic_account():
+        if self._epic_login_open:
+            return
+
+        def on_exit(status):
+            self._epic_login_open = False
+            if status == 0 and read_epic_account():
                 self.on_button_play_clicked(None, game, with_logs)
 
-        dialog = EpicLoginDialog(self)
-        dialog.connect("response", on_response)
+        self._epic_login_open = True
+        tray_only_spawn(["faugus.launcher", "--epic-login"], on_exit=on_exit)
 
     def stop_running_game(self, gameid):
         request_game_stop(gameid)
@@ -7703,11 +7707,10 @@ class DeleteDialog(Gtk.Dialog):
 
 
 class EpicLoginDialog(Gtk.Dialog):
-    def __init__(self, parent):
-        super().__init__(title=_("Sign in to Epic Games"), transient_for=parent)
+    def __init__(self):
+        super().__init__(title=_("Sign in to Epic Games"))
         apply_titlebar_preference(self)
         hide_dialog_action_area(self)
-        self.set_modal(True)
         self.closed_event = threading.Event()
         self.signing_in = False
         self.popup_window = None
@@ -9320,22 +9323,21 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             widget.set_sensitive(unlocked)
 
     def on_button_epic_login_clicked(self, button):
-        def on_response(dialog, response):
-            destroy_and_release(dialog)
+        closed_event = self.closed_event
+
+        def on_login_closed():
             button.set_sensitive(True)
             self.refresh_epic_account()
 
         def open_login():
-            dialog = EpicLoginDialog(self)
-            dialog.connect("response", on_response)
+            tray_only_spawn(["faugus.launcher", "--epic-login"],
+                            on_exit=lambda status: idle_add_while_open(closed_event, on_login_closed))
             return False
 
         button.set_sensitive(False)
         if not self.epic_account:
             open_login()
             return
-
-        closed_event = self.closed_event
 
         def sign_out():
             logout_epic_account()
@@ -9987,6 +9989,9 @@ def main():
 
     if "--whats-new" in sys.argv:
         sys.exit(run_dialog_process(WhatsNewDialog))
+
+    if "--epic-login" in sys.argv:
+        sys.exit(run_dialog_process(EpicLoginDialog))
 
     start_hidden = "--hide" in sys.argv
     console_mode = "--console" in sys.argv
