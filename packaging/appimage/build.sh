@@ -93,6 +93,8 @@ chmod +x "$APPDIR/bin/faugus-launcher"
 
 echo 'WEBKIT_DMABUF_RENDERER_FORCE_SHM=1' >> "$APPDIR/.env"
 
+python3 -m compileall -q -j0 "$APPDIR"/lib/python3*
+
 rm -f "$OUTPATH/$OUTNAME"
 sh "$QUICK_SHARUN" --make-appimage
 
