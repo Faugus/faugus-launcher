@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 16:11+0000\n"
-"PO-Revision-Date: 2026-12-02 15:49+0000\n"
+"PO-Revision-Date: 2026-12-04 07:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -839,39 +839,31 @@ msgid "Displays a button to change the game sorting order"
 msgstr "Visar en knapp för att ändra sorteringsordningen för spel"
 
 #: faugus/launcher.py:6220
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "Titel"
+msgstr "Titelfält"
 
 #: faugus/launcher.py:6223 faugus/utils.py:1825
 msgid "System"
 msgstr "System"
 
 #: faugus/launcher.py:6225
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "Dolda spel"
+msgstr "Dold"
 
 #: faugus/launcher.py:6227
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "System: titelfältet som ritats av fönsterhanteraren"
 
 #: faugus/launcher.py:6227
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
 msgid "GTK: default GTK header bar"
-msgstr "Visar standard GTK rubrikfältet"
+msgstr "GTK: standard GTK-rubrikfält"
 
 #: faugus/launcher.py:6227
-#, fuzzy
-#| msgid ""
-#| "Hides the title bar of the main window, keeping only the window buttons"
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
-msgstr "Döljer huvudfönstrets titelfält och behåller endast fönsterknapparna"
+msgstr ""
+"Dold: döljer huvudfönstrets titelfält och behåller endast fönsterknapparna"
 
 #: faugus/launcher.py:6229
 msgid "Hidden games"
@@ -1246,10 +1238,8 @@ msgid "Updating"
 msgstr "Uppdaterar"
 
 #: faugus/runner.py:665
-#, fuzzy
-#| msgid "is up to date"
 msgid "are up to date"
-msgstr "är uppdaterad"
+msgstr "är uppdaterade"
 
 #: faugus/runner.py:730
 msgid "The keys and values were successfully added to the registry."
