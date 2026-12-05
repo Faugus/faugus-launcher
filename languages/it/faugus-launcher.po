@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 16:11+0000\n"
-"PO-Revision-Date: 2026-12-03 00:20+0000\n"
-"Last-Translator: cas9 <cas9@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-04 07:51+0000\n"
+"Last-Translator: nixxo <nixxo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
 "Language: it\n"
@@ -854,17 +854,20 @@ msgstr "Nascosti"
 
 #: faugus/launcher.py:6227
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "Sistema: barra del titolo disegnata dal gestore finestre"
 
 #: faugus/launcher.py:6227
 msgid "GTK: default GTK header bar"
 msgstr "GTK: barra del titolo predefinita di GTK"
 
 #: faugus/launcher.py:6227
+#, fuzzy
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
 msgstr ""
+"Nascosto: nasconde la barra del titolo della finestra principale, mantenendo "
+"solo i pulsanti della finestra"
 
 #: faugus/launcher.py:6229
 msgid "Hidden games"
@@ -1189,15 +1192,15 @@ msgstr "Riprova"
 #: faugus/proton_manager.py:211
 #, python-format
 msgid "GitHub rate limit reached until %s"
-msgstr ""
+msgstr "Limite di richieste a GitHub raggiunto fino a %s"
 
 #: faugus/proton_manager.py:213
 msgid "GitHub rate limit reached"
-msgstr ""
+msgstr "Limite di richieste a GitHub raggiunto"
 
 #: faugus/proton_manager.py:215
 msgid "Set the GITHUB_TOKEN environment variable to raise the limit"
-msgstr ""
+msgstr "Impostare la variabile ambiente GITHUB_TOKEN per aumentare il limite"
 
 #: faugus/proton_manager.py:217
 msgid "Could not reach the server"
