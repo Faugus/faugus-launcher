@@ -6035,6 +6035,7 @@ class Settings(Gtk.Dialog):
         ("minimized-startup-enabled", "checkbox_minimized_startup", False),
         ("categories-enabled", "checkbox_categories", False),
         ("sort-enabled", "checkbox_sort", False),
+        ("whats-new-enabled", "checkbox_whats_new", True),
     )
 
     def __init__(self, parent):
@@ -6373,6 +6374,10 @@ class Settings(Gtk.Dialog):
         self.checkbox_automatic_updates.set_tooltip_text(_("Checks for and updates Proton, Steam Linux Runtime, and other required components when launching a game"))
         self.checkbox_automatic_updates.set_active(True)
 
+        self.checkbox_whats_new = Gtk.CheckButton(label=_("What's new"))
+        self.checkbox_whats_new.set_tooltip_text(_("Displays the release notes when the application starts"))
+        self.checkbox_whats_new.set_active(True)
+
         self.checkbox_auto_create_shortcuts = Gtk.CheckButton(label=_("Auto-create shortcuts"))
         self.checkbox_auto_create_shortcuts.set_tooltip_text(
             _("Automatically creates shortcuts when installing something through the file manager")
@@ -6599,6 +6604,7 @@ class Settings(Gtk.Dialog):
         grid_miscellaneous.attach(self.checkbox_minimized_startup, 0, 7, 1, 1)
         grid_miscellaneous.attach(self.checkbox_mono_icon, 0, 8, 1, 1)
         grid_miscellaneous.attach(self.checkbox_auto_create_shortcuts, 0, 9, 1, 1)
+        grid_miscellaneous.attach(self.checkbox_whats_new, 0, 10, 1, 1)
 
         grid_gpu.attach(self.label_gpu, 0, 0, 1, 1)
         grid_gpu.attach(self.combobox_gpu, 0, 1, 1, 1)
@@ -7808,7 +7814,14 @@ class WhatsNewDialog(Gtk.Dialog):
         self.webview.set_background_color(Gdk.RGBA(0, 0, 0, 0))
         self.webview.connect("decide-policy", self.on_decide_policy)
 
+        self.checkbox_dont_show = Gtk.CheckButton(label=_("Don't show this next time"))
+        self.checkbox_dont_show.set_margin_start(10)
+        self.checkbox_dont_show.set_margin_end(10)
+        self.checkbox_dont_show.set_margin_top(10)
+        self.checkbox_dont_show.set_margin_bottom(10)
+
         self.get_content_area().append(self.webview)
+        self.get_content_area().append(self.checkbox_dont_show)
         self.connect("response", self.on_response)
         self.present()
 
@@ -7858,11 +7871,15 @@ summary {{ cursor: pointer; font-weight: bold; }}
 
     def on_response(self, dialog, response):
         self.closed_event.set()
+        if self.checkbox_dont_show.get_active():
+            cfg = ConfigManager()
+            cfg.set_value("whats-new-enabled", False)
+            cfg.save_config()
 
 
 def show_whats_new():
     cfg = ConfigManager()
-    if cfg.config.get("whats-new-version") == VERSION:
+    if cfg.config.get("whats-new-enabled") != "True" or cfg.config.get("whats-new-version") == VERSION:
         return
     cfg.set_value("whats-new-version", VERSION)
     cfg.save_config()

@@ -32,6 +32,7 @@ class ConfigManager:
             'show-donate': 'True',
             'donate-last': '',
             'whats-new-version': '',
+            'whats-new-enabled': 'True',
             'playtime': 0,
             'gamepad-navigation': 'False',
             'minimized-startup-enabled': 'False',
