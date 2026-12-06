@@ -452,6 +452,29 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         GLib.timeout_add(1000, self.check_running)
 
+        if any(game.epic_app for game in self.games):
+            self.pull_epic_playtime()
+
+    def pull_epic_playtime(self):
+        if getattr(self, "_epic_playtime_sync", None):
+            return
+        process = subprocess.Popen([sys.executable, "-m", "faugus.core"], env=subprocess_env(),
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self._epic_playtime_sync = process
+        GLib.child_watch_add(GLib.PRIORITY_DEFAULT, process.pid, self.on_epic_playtime_pulled)
+
+    def on_epic_playtime_pulled(self, pid, status):
+        self._epic_playtime_sync = None
+        if os.waitstatus_to_exitcode(status) != 0:
+            return
+        self.reload_playtimes()
+        for game in self.games:
+            self.playtime_data[game.gameid] = game.playtime
+        if self.current_sort_id == "playtime":
+            self.flowbox.invalidate_sort()
+        self.update_overview_panel()
+        return False
+
     def update_icon(self, carrousel_games=None):
         game = self.selected(carrousel_games)
         gameid = game.gameid if game else None
@@ -4924,6 +4947,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.reload_playtimes()
         self.sync_last_played_order(game)
+        if any(g.gameid == game and g.epic_app for g in self.games):
+            self.pull_epic_playtime()
 
         if self.current_sort_id == "playtime":
             try:
