@@ -1107,6 +1107,9 @@ class FaugusRun:
 
         self._save_progress()
 
+        if self.epic_app and self.gameid:
+            queue_epic_session(self.epic_app, self.start_time, time.time())
+
         if self.gameid:
             self._mark_running(False)
             try:
