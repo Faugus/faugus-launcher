@@ -922,7 +922,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             r, g, b = self.get_named_rgb("theme_bg_color")
         add_css_once(
             "platform_badge_background",
-            f".platform-badge {{ background-color: rgb({r}, {g}, {b}); }}",
+            f"entry.platform-badge {{ background-color: rgb({r}, {g}, {b}); }}",
             Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
         )
 
@@ -3631,13 +3631,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         add_css_once(
             "platform_badge",
             """
-            .platform-badge {
+            entry.platform-badge {
                 color: @accent_color;
-                border-radius: 9999px;
+                padding: 0;
+                min-height: 0;
+                min-width: 0;
             }
             """,
         )
-        badge = Gtk.Image()
+        badge = GObject.new(Gtk.Image, css_name="entry")
         badge.add_css_class("platform-badge")
         badge.set_halign(Gtk.Align.END)
         badge.set_valign(Gtk.Align.START)
