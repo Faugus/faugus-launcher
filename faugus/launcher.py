@@ -3521,7 +3521,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         backdrop.append(box)
 
-        stack = Gtk.Stack()
+        stack = Gtk.Stack(hhomogeneous=False, vhomogeneous=False)
         stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         stack.set_transition_duration(150)
         stack.set_can_target(False)
@@ -3534,36 +3534,131 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return stack
 
     def power_menu_visible(self):
-        return getattr(self, "power_menu", None) is not None and self.power_menu.get_visible_child_name() == "menu"
+        return getattr(self, "power_menu", None) is not None and self.power_menu.get_visible_child_name() != "hidden"
 
     def show_power_menu(self, widget):
         if self.power_menu_visible():
             self.hide_power_menu()
             return
+        is_list = self.interface_mode == "List"
+        self.power_menu_buttons.set_orientation(Gtk.Orientation.VERTICAL if is_list else Gtk.Orientation.HORIZONTAL)
+        self.power_menu_buttons.set_spacing(10 if is_list else 40)
+        self.open_power_overlay("menu", self.power_menu_buttons.get_first_child())
+
+    def open_power_overlay(self, page, focus_widget):
         self._power_menu_prev_focus = self.get_focus()
-        game = self.selected()
-        if game or self.background_mode != "dominant_color":
-            r, g, b = self.banner_fade_rgb(game)
-        else:
-            r, g, b = self.get_named_rgb("theme_bg_color")
-        or_, og, ob = self.get_overview_rgb()
+        r, g, b = self.window_background_rgb()
         add_css_once(
             "power_menu",
             f"""
             .power-menu-root {{ background-color: rgb({r}, {g}, {b}); }}
             .power-menu-backdrop {{ background-color: rgba({r}, {g}, {b}, 0.9); }}
-            button.power-menu-option {{ color: rgb({or_}, {og}, {ob}); }}
             """,
             Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
         )
-        is_list = self.interface_mode == "List"
-        self.power_menu_buttons.set_orientation(Gtk.Orientation.VERTICAL if is_list else Gtk.Orientation.HORIZONTAL)
-        self.power_menu_buttons.set_spacing(10 if is_list else 40)
         self.power_overlay.get_child().set_sensitive(False)
         self.power_overlay.get_child().add_css_class("blurred")
         self.power_menu.set_can_target(True)
-        self.power_menu.set_visible_child_name("menu")
-        self.power_menu_buttons.get_first_child().grab_focus()
+        self.power_menu.set_visible_child_name(page)
+        focus_widget.grab_focus()
+
+    def show_delete_overlay(self, game):
+        is_list = self.interface_mode == "List"
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL if is_list else Gtk.Orientation.HORIZONTAL, spacing=20 if is_list else 30)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_margin_start(20)
+        box.set_margin_end(20)
+
+        image_path = self.dominant_color_source(game)
+        if os.path.isfile(image_path):
+            is_cover = self.interface_mode in ("Covers", "Carrousel")
+            max_width, max_height = self.cover_dimensions(100) if is_cover else (128, 128)
+            scale = self.device_scale()
+            pixbuf = load_fitted_pixbuf(image_path, max_width * scale, max_height * scale)
+            picture = new_picture(HiDpiPaintable(Gdk.Texture.new_for_pixbuf(pixbuf), pixbuf.get_width() // scale, pixbuf.get_height() // scale))
+            picture.set_overflow(Gtk.Overflow.HIDDEN)
+            if is_cover:
+                picture.add_css_class("delete-overlay-cover")
+            box.append(picture)
+
+        info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        info.set_valign(Gtk.Align.CENTER)
+        info.set_halign(Gtk.Align.CENTER)
+        box.append(info)
+
+        def info_label(text, wrap_mode=Pango.WrapMode.WORD_CHAR):
+            label = Gtk.Label(label=text)
+            label.set_xalign(0)
+            label.set_max_width_chars(200)
+            label.set_wrap(True)
+            label.set_wrap_mode(wrap_mode)
+            info.append(label)
+            return label
+
+        info_label(game.title).add_css_class("delete-overlay-title")
+        info_label(_("Are you sure you want to delete?"))
+
+        check_uninstall = Gtk.CheckButton(label=_("Uninstall the game"))
+        check_uninstall.set_halign(Gtk.Align.START)
+        if epic_installed_game(game.epic_app) is not None:
+            info.append(check_uninstall)
+
+        check_prefix = Gtk.CheckButton(label=_("Delete the prefix:"))
+        check_prefix.set_halign(Gtk.Align.START)
+        if os.path.basename(game.prefix) != "default" and game.runner not in ("Linux-Native", "Steam"):
+            info.append(check_prefix)
+            info_label(game.prefix, Pango.WrapMode.CHAR).add_css_class("dim-label")
+            pfx_count = prefixes_count(game.prefix)
+            if pfx_count > 0:
+                warn_msg = _("WARNING: This prefix is used by %d other games.") % pfx_count
+                if pfx_count == 1:
+                    warn_msg = _("WARNING: This prefix is used by 1 other game.")
+                info_label("").set_markup(f'<span color="red">{GLib.markup_escape_text(warn_msg)}</span>')
+
+        def respond(confirmed):
+            remove_prefix = check_prefix.get_active()
+            uninstall = check_uninstall.get_active()
+            self.hide_power_menu()
+            if confirmed:
+                self.delete_game(game, remove_prefix, uninstall)
+
+        buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, homogeneous=True)
+        buttons.set_halign(Gtk.Align.CENTER if is_list else Gtk.Align.START)
+        buttons.set_margin_top(10)
+        for label, confirmed in ((_("No"), False), (_("Yes"), True)):
+            button = Gtk.Button(label=label)
+            button.set_size_request(100, -1)
+            if confirmed:
+                button.add_css_class("suggested-action")
+            button.connect("clicked", lambda w, c=confirmed: respond(c))
+            buttons.append(button)
+        (box if is_list else info).append(buttons)
+
+        backdrop = Gtk.Box()
+        backdrop.add_css_class("power-menu-backdrop")
+        backdrop.append(box)
+        box.set_hexpand(True)
+
+        old_page = self.power_menu.get_child_by_name("delete")
+        if old_page is not None:
+            self.power_menu.remove(old_page)
+        self.power_menu.add_named(backdrop, "delete")
+        add_css_once(
+            "delete_overlay",
+            """
+            label.delete-overlay-title {
+                font-size: 20px;
+                font-weight: bold;
+            }
+            picture.delete-overlay-cover {
+                border-radius: 8px;
+                box-shadow: 0 6px 14px alpha(black, 0.65);
+            }
+            """,
+        )
+        play_system_bell()
+        self.open_power_overlay("delete", buttons.get_first_child())
 
     def hide_power_menu(self):
         if not self.power_menu_visible():
@@ -5843,66 +5938,61 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def on_button_delete_clicked(self, *_):
         self.reload_playtimes()
         game = self.selected()
-        delete_dialog = DeleteDialog(self, game.title, game.prefix, game.runner, epic_installed_game(game.epic_app) is not None)
-        delete_dialog.connect("response", self._on_confirm_delete_response, game)
+        if game:
+            self.show_delete_overlay(game)
 
-    def _on_confirm_delete_response(self, dialog, response, game):
-        remove_prefix = dialog.checkbox_remove_prefix.get_active()
-        uninstall = dialog.checkbox_uninstall.get_active()
-        destroy_and_release(dialog)
+    def delete_game(self, game, remove_prefix, uninstall):
+        gameid = game.gameid
+        title = game.title
 
-        if response == Gtk.ResponseType.YES:
-            gameid = game.gameid
-            title = game.title
+        if gameid in self.running:
+            request_game_stop(gameid)
 
-            if gameid in self.running:
-                request_game_stop(gameid)
+            self.running.pop(gameid, None)
+            self.processes.pop(gameid, None)
+            self.save_running()
+            self.update_icon()
 
-                self.running.pop(gameid, None)
-                self.processes.pop(gameid, None)
-                self.save_running()
-                self.update_icon()
+        if uninstall:
+            self.uninstall_epic_game(game)
 
-            if uninstall:
-                self.uninstall_epic_game(game)
+        if remove_prefix:
+            prefix_path = expand_path(game.prefix)
 
-            if remove_prefix:
-                prefix_path = expand_path(game.prefix)
-
+            try:
+                shutil.rmtree(prefix_path)
+            except PermissionError:
                 try:
+                    os.system(f'chmod -R u+rwX "{prefix_path}"')
                     shutil.rmtree(prefix_path)
-                except PermissionError:
-                    try:
-                        os.system(f'chmod -R u+rwX "{prefix_path}"')
-                        shutil.rmtree(prefix_path)
-                    except Exception as e2:
-                        self.show_warning_dialog_main(
-                            self,
-                            _("Failed to remove prefix"),
-                            str(e2)
-                        )
-                except FileNotFoundError:
-                    pass
+                except Exception as e2:
+                    self.show_warning_dialog_main(
+                        self,
+                        _("Failed to remove prefix"),
+                        str(e2)
+                    )
+            except FileNotFoundError:
+                pass
 
-            self.remove_shortcut(game, "both")
-            self.remove_steam_shortcut(title)
-            self.remove_cover_icon(game)
+        self.remove_shortcut(game, "both")
+        self.remove_steam_shortcut(title)
+        self.remove_cover_icon(game)
 
-            addapp_bat_path = expand_path(game.addapp_bat)
-            if os.path.exists(addapp_bat_path):
-                os.remove(addapp_bat_path)
+        addapp_bat_path = expand_path(game.addapp_bat)
+        if os.path.exists(addapp_bat_path):
+            os.remove(addapp_bat_path)
 
-            self._deleted_gameid = gameid
-            self.save_games()
+        self._deleted_gameid = gameid
+        self.save_games()
 
-            deleted_child = self.find_flowbox_child_for_game(game)
-            if deleted_child is not None:
-                self.flowbox.remove(deleted_child)
-            if game in self.games:
-                self.games.remove(game)
+        deleted_child = self.find_flowbox_child_for_game(game)
+        if deleted_child is not None:
+            self.flowbox.remove(deleted_child)
+        if game in self.games:
+            self.games.remove(game)
 
-            self.remove_latest_and_order(gameid)
-            self.select_first_child_when_ready()
+        self.remove_latest_and_order(gameid)
+        self.select_first_child_when_ready()
 
     def reload_playtimes(self):
         games_data = load_json_file(GAMES_JSON, [])
@@ -7932,82 +8022,6 @@ class DuplicateDialog(Gtk.Dialog):
 
         content_area.append(box_top)
         content_area.append(box_bottom)
-
-        self.present()
-
-
-class DeleteDialog(Gtk.Dialog):
-    def __init__(self, parent, title, prefix, runner, installed=False):
-        super().__init__(title=_("Delete %s") % title, transient_for=parent)
-        apply_titlebar_preference(self)
-        hide_dialog_action_area(self)
-        self.set_modal(True)
-        self.set_resizable(False)
-        play_system_bell()
-
-        label = Gtk.Label()
-        label.set_label(_("Are you sure you want to delete %s?") % title)
-        label.set_halign(Gtk.Align.CENTER)
-
-        prefix_label = Gtk.Label()
-        prefix_label.set_label(prefix)
-        prefix_label.set_halign(Gtk.Align.CENTER)
-
-        pfx_count = prefixes_count(prefix)
-        if pfx_count > 0:
-            warn_msg = _("WARNING: This prefix is used by %d other games.") % pfx_count
-            if pfx_count == 1:
-                warn_msg = _("WARNING: This prefix is used by 1 other game.")
-            warn_label = Gtk.Label()
-            warn_label.set_markup(f'<span color="red">{warn_msg}</span>')
-            warn_label.set_use_markup(True)
-            warn_label.set_halign(Gtk.Align.CENTER)
-
-        button_no = Gtk.Button(label=_("No"))
-        button_no.set_hexpand(True)
-        button_no.connect("clicked", lambda x: self.response(Gtk.ResponseType.NO))
-
-        button_yes = Gtk.Button(label=_("Yes"))
-        button_yes.set_hexpand(True)
-        button_yes.connect("clicked", lambda x: self.response(Gtk.ResponseType.YES))
-
-        self.checkbox_remove_prefix = Gtk.CheckButton(label=_("Also remove the prefix:"))
-        self.checkbox_remove_prefix.set_halign(Gtk.Align.CENTER)
-
-        self.checkbox_uninstall = Gtk.CheckButton(label=_("Also uninstall the game"))
-        self.checkbox_uninstall.set_halign(Gtk.Align.CENTER)
-
-        content_area = self.get_content_area()
-        content_area.set_halign(Gtk.Align.CENTER)
-        content_area.set_valign(Gtk.Align.CENTER)
-        content_area.set_vexpand(True)
-        content_area.set_hexpand(True)
-
-        frame = Gtk.Frame()
-        frame.set_margin_start(10)
-        frame.set_margin_end(10)
-        frame.set_margin_top(10)
-        frame.set_margin_bottom(10)
-
-        box_top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
-        box_top.set_margin_start(20)
-        box_top.set_margin_end(20)
-        box_top.set_margin_top(20)
-        box_top.set_margin_bottom(20)
-
-        box_top.append(label)
-        if installed:
-            box_top.append(self.checkbox_uninstall)
-        if os.path.basename(prefix) != "default" and runner != "Linux-Native" and runner != "Steam":
-            box_top.append(self.checkbox_remove_prefix)
-            box_top.append(prefix_label)
-            if pfx_count > 0:
-                box_top.append(warn_label)
-
-        frame.set_child(box_top)
-
-        content_area.append(frame)
-        content_area.append(build_bottom_button_box(button_no, button_yes))
 
         self.present()
 
