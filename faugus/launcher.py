@@ -3514,7 +3514,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             content.append(image)
             content.append(text)
             btn = Gtk.Button(child=content)
-            btn.add_css_class("flat")
             btn.add_css_class("power-menu-option")
             btn.set_size_request(180, -1)
             btn.connect("clicked", lambda w, h=handler: (self.hide_power_menu(), h(w)))
