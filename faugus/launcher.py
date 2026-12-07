@@ -3431,6 +3431,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.power_overlay.add_overlay(self.build_edit_mode())
         self._edit_mode_on_close = on_close
         self._edit_mode_prev_focus = self.get_focus()
+        self._edit_mode_prev_size = (self.get_width(), self.get_height())
         self._edit_mode_snapshot = {attr: getattr(self, attr) for attr, _key in self.APPEARANCE_KEYS}
         self._edit_interface_snapshot = {attr: getattr(self, attr) for attr, _key in self.INTERFACE_KEYS}
         is_list = self.interface_mode == "List"
@@ -3485,6 +3486,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.apply_interface_state(self._edit_interface_snapshot)
         self.edit_mode.set_reveal_child(False)
         self.set_edit_mode_margin(0)
+        if not (self.is_maximized() or self.is_fullscreen()):
+            self.set_default_size(*self._edit_mode_prev_size)
+            self.apply_overview_panel_width(self._edit_mode_prev_size[0])
         self.set_main_interactive(True)
         prev = self._edit_mode_prev_focus
         if prev is not None and prev.get_root() is self:
@@ -4390,11 +4394,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     slot["label"].set_visible(self.labels_enabled)
             self.scale_zoom.set_visible(self.zoom_enabled)
 
-    def apply_overview_panel_width(self):
+    def apply_overview_panel_width(self, width=None):
         panel = getattr(self, 'overview_panel', None)
         if panel is None:
             return
-        width = self.get_width() or self.window_width
+        width = width or self.get_width() or self.window_width
         panel.set_size_request(min(1200, max(240, width - 80)), -1)
 
         overview_r, overview_g, overview_b = self.get_overview_rgb()
