@@ -559,7 +559,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def fade_rgb(self, rgb):
         window_rgb = self.get_named_rgb("theme_bg_color")
-        return tuple(int(w * 0.7 + c * 0.3) for w, c in zip(window_rgb, rgb))
+        amount = self.background_opacity / 100
+        return tuple(int(w * (1 - amount) + c * amount) for w, c in zip(window_rgb, rgb))
 
     def dominant_color_source(self, game):
         if self.interface_mode in ("Covers", "Carrousel"):
@@ -593,18 +594,38 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if mode == 'custom':
             return self.parse_rgb(self.overview_color)
 
+        if mode == 'background':
+            return self.window_background_rgb()
+
         if mode != 'dominant_color':
             return self.get_accent_rgb()
 
+        return self.selected_dominant_rgb()
+
+    def selected_dominant_rgb(self):
+        game = self.selected() if getattr(self, "flowbox", None) is not None else None
+        if game:
+            color_source = self.dominant_color_source(game)
+            if os.path.isfile(color_source):
+                return self.dominant_rgb(color_source)
+        return self.get_accent_rgb()
+
+    def get_overview_background_rgb(self):
+        mode = self.overview_background_mode
         game = self.selected()
-        if not game:
+
+        if mode == 'custom':
+            return self.parse_rgb(self.overview_background_color)
+
+        if mode == 'accent':
             return self.get_accent_rgb()
 
-        color_source = self.dominant_color_source(game)
-        if not os.path.isfile(color_source):
-            return self.get_accent_rgb()
+        if mode == 'dominant_color' and game:
+            return self.selected_dominant_rgb()
 
-        return self.dominant_rgb(color_source)
+        if game:
+            return self.banner_fade_rgb(game)
+        return None
 
     def dominant_rgb(self, color_source):
         h, l, s = colorsys.rgb_to_hls(*(c / 255 for c in get_dominant_color(color_source)))
@@ -614,35 +635,87 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             l *= 0.6
         return tuple(round(c * 255) for c in colorsys.hls_to_rgb(h, l, s))
 
+    def window_background_rgb(self):
+        game = self.selected() if getattr(self, "flowbox", None) is not None else None
+        if game or self.background_mode != "dominant_color":
+            return self.banner_fade_rgb(game)
+        return self.get_named_rgb("theme_bg_color")
+
+    def widget_mode_rgb(self, mode, color):
+        if mode == "background":
+            return self.window_background_rgb()
+        if mode == "accent":
+            return self.get_accent_rgb()
+        if mode == "custom":
+            return self.parse_rgb(color)
+        if mode == "dominant_color":
+            return self.selected_dominant_rgb()
+        return None
+
+    def update_selection_widget_colors(self):
+        if {self.widget_color_mode, self.widget_text_color_mode} & {"dominant_color", "background"}:
+            self.update_widget_color_css()
+
     def update_widget_color_css(self):
-        if self.widget_color_mode == "accent":
-            r, g, b = self.get_accent_rgb()
-            color = f"mix(@theme_bg_color, rgb({r}, {g}, {b}), 0.4)"
-        elif self.widget_color_mode == "solid":
-            color = "@theme_bg_color"
-        else:
+        control_buttons = "window.main-window windowcontrols.main-window-controls > button"
+        controls = control_buttons + (" > image" if self.theme_engine == "adwaita" else "")
+        bases = (
+            "window.main-window .main-control:not(.flashing)",
+            "window.main-window button.power-menu-option",
+            control_buttons,
+            "window.main-window > headerbar",
+            "popover.widget-color-popover > contents",
+        )
+        targets = ",\n".join(
+            ["entry.flowbox-entry:not(:selected):not(.carrousel-current) .game"]
+            + [controls if base == control_buttons else base for base in bases]
+        )
+
+        rgb = self.widget_mode_rgb(self.widget_color_mode, self.widget_color)
+        text_rgb = self.widget_mode_rgb(self.widget_text_color_mode, self.widget_text_color)
+        text_css = ""
+        if text_rgb:
+            r, g, b = text_rgb
+            text_targets = ",\n".join(
+                [f"{base} {node}" for base in bases for node in ("label", "image", "text")]
+                + ["entry.flowbox-entry:not(:selected):not(.carrousel-current) .game-label"]
+            )
+            text_css = f"""{text_targets} {{
+                color: rgb({r}, {g}, {b});
+            }}"""
+            if rgb is None and self.theme_engine == "adwaita":
+                text_css += """
+                window.main-window windowcontrols.main-window-controls > button > image {
+                    background-color: alpha(@theme_fg_color, 0.1);
+                }
+                window.main-window windowcontrols.main-window-controls > button:hover > image {
+                    background-color: alpha(@theme_fg_color, 0.15);
+                }
+                window.main-window windowcontrols.main-window-controls > button:active > image {
+                    background-color: alpha(@theme_fg_color, 0.3);
+                }"""
+        add_css_once("widget_text_color", text_css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+
+        if rgb is None:
             add_css_once("widget_color", "")
             return
-        controls = "window.main-window windowcontrols.main-window-controls > button"
-        if self.theme_engine == "adwaita":
-            controls += " > image"
+        r, g, b = rgb
+        color = f"rgba({r}, {g}, {b}, {self.widget_opacity / 100})"
         add_css_once(
             "widget_color",
-            f"""
-            entry.flowbox-entry:not(:selected):not(.carrousel-current) .game,
-            window.main-window .main-control:not(.flashing),
-            {controls},
-            window.main-window > headerbar,
+            f"""{targets},
             window.main-window scale slider,
-            popover.widget-color-popover > contents,
             popover.widget-color-popover > arrow {{
                 background: {color};
+                transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
             }}
             window.main-window .main-control:hover:not(.flashing),
+            window.main-window button.power-menu-option:hover,
             {controls.replace("> button", "> button:hover")} {{
                 background-image: linear-gradient(alpha(currentColor, 0.07), alpha(currentColor, 0.07));
             }}
             window.main-window .main-control:active:not(.flashing),
+            window.main-window button.power-menu-option:active,
             {controls.replace("> button", "> button:active")} {{
                 background-image: linear-gradient(alpha(currentColor, 0.15), alpha(currentColor, 0.15));
             }}
@@ -1111,7 +1184,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     color_source = self.dominant_color_source(game)
                     if os.path.isfile(color_source):
                         r, g, b = self.dominant_rgb(color_source)
-                        color_css = f"background-color: rgba({r}, {g}, {b}, 0.3);"
+                        color_css = f"background-color: rgba({r}, {g}, {b}, {self.background_opacity / 100});"
 
                 if show_banner and page.banner_picture is not None:
                     fade_css = self.banner_fade_css("banner-bg-fade", self.banner_fade_rgb(game))
@@ -3675,10 +3748,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         overview_r, overview_g, overview_b = self.get_overview_rgb()
         overview_rgb = f"rgb({overview_r}, {overview_g}, {overview_b})"
         entry_css = ""
-        game = self.selected()
-        if game:
-            r, g, b = self.banner_fade_rgb(game)
-            entry_css = f".overview-entry {{ background: rgba({r}, {g}, {b}, 0.5); }}"
+        background_rgb = self.get_overview_background_rgb()
+        if background_rgb:
+            r, g, b = background_rgb
+            entry_css = f".overview-entry {{ background: rgba({r}, {g}, {b}, {self.overview_background_opacity / 100}); }}"
         self.load_css_if_changed(self._overview_entry_provider, entry_css)
         add_css_once("overview_panel", f"""
             .overview-panel {{
@@ -4290,11 +4363,22 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.interface_mode = cfg.config.get('interface-mode', '').strip('"')
         self.background_mode = cfg.config.get('background-mode', 'default').strip('"')
         self.overview_color_mode = cfg.config.get('overview-color-mode', 'default').strip('"')
+        self.overview_background_mode = cfg.config.get('overview-background-mode', 'default').strip('"')
         self.widget_color_mode = cfg.config.get('widget-color-mode', 'default').strip('"')
+        self.widget_color = cfg.config.get('widget-color', 'rgb(61,174,233)').strip('"')
         self.background_color = cfg.config.get('background-color', 'rgb(61,174,233)').strip('"')
         self.overview_color = cfg.config.get('overview-color', 'rgb(61,174,233)').strip('"')
+        self.overview_background_color = cfg.config.get('overview-background-color', 'rgb(61,174,233)').strip('"')
+        self.widget_opacity = int(cfg.config.get('widget-opacity', 100))
+        self.widget_text_color_mode = cfg.config.get('widget-text-color-mode', 'default').strip('"')
+        self.widget_text_color = cfg.config.get('widget-text-color', 'rgb(255,255,255)').strip('"')
+        self.overview_background_opacity = int(cfg.config.get('overview-background-opacity', 50))
+        self.background_opacity = int(cfg.config.get('background-opacity', 30))
         self.theme_engine = cfg.config.get('theme-engine', 'adwaita').strip('"')
         self.accent_color = cfg.get_accent_color()
+        self.accent_mode = "system" if self.accent_color == "system" else "custom"
+        self.accent_custom_color = cfg.config.get('accent-color', 'rgb(61,174,233)').strip('"')
+        self.interface_theme = cfg.config.get('interface-theme', 'system')
         self.banner_enabled = cfg.config.get('banner-enabled', 'True') == 'True'
         self.steamgriddb_enabled = cfg.config.get('steamgriddb-enabled', 'False') == 'True'
         self.labels_enabled = cfg.config.get('labels-enabled', 'False') == 'True'
