@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 15:59+0000\n"
+"POT-Creation-Date: 2026-12-07 19:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -486,7 +486,7 @@ msgid "Close Faugus"
 msgstr ""
 
 #: faugus/launcher.py:3604
-msgid "Are you sure you want to delete?"
+msgid "Are you sure you want to delete it?"
 msgstr ""
 
 #: faugus/launcher.py:3606
