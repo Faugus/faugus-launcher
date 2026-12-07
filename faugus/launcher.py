@@ -3601,7 +3601,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return label
 
         info_label(game.title).add_css_class("delete-overlay-title")
-        info_label(_("Are you sure you want to delete it?"))
+        info_label(_("Are you sure you want to delete?"))
 
         check_uninstall = Gtk.CheckButton(label=_("Uninstall the game"))
         check_uninstall.set_halign(Gtk.Align.START)
