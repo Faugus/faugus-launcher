@@ -5,7 +5,7 @@
   <developer id="io.github.faugus">
     <name>Faugus</name>
   </developer>
-  <summary>A simple and lightweight app for running games using UMU-Launcher</summary>
+  <summary>A lightweight and minimalist game launcher</summary>
   <url type="homepage">https://github.com/Faugus/faugus-launcher</url>
   <url type="donation">https://ko-fi.com/faugus</url>
   <url type="bugtracker">https://github.com/Faugus/faugus-launcher/issues</url>
@@ -17,7 +17,7 @@
     <color type="primary" scheme_preference="dark">#00334E</color>
   </branding>
   <description>
-    <p>Faugus is a simple and lightweight application for running Windows games using UMU-Launcher.</p>
+    <p>Faugus is a lightweight and minimalist game launcher.</p>
     <p>Main Features:</p>
     <ul>
       <li>Play Windows games using Proton</li>
