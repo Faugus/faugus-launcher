@@ -354,7 +354,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 box-shadow: none;
             }
         """, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
-        load_frame_css()
 
         self.context_menu = None
 
@@ -2683,7 +2682,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         separator.set_margin_bottom(5)
         vbox.append(separator)
 
-        btn_manage = Gtk.Button(label=_("Manage categories..."))
+        btn_manage = Gtk.Button(label=_("Manage categories"))
         btn_manage.set_has_frame(False)
         btn_manage.set_sensitive(not self.edit_mode_visible())
 
@@ -2726,22 +2725,20 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         box = dialog.get_content_area()
 
-        frame = Gtk.Frame()
-        frame.set_margin_start(10)
-        frame.set_margin_end(10)
-        frame.set_margin_top(10)
-        frame.set_margin_bottom(10)
-
-        scroll = Gtk.ScrolledWindow()
+        scroll = ListScroll()
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scroll.set_vexpand(True)
+        scroll.set_margin_start(10)
+        scroll.set_margin_end(10)
+        scroll.set_margin_top(10)
+        scroll.set_margin_bottom(10)
 
         listbox = Gtk.ListBox()
         listbox.add_css_class("category-list")
         scroll.set_child(listbox)
-        frame.set_child(scroll)
+        style_list(scroll)
 
-        box.append(frame)
+        box.append(scroll)
 
         def populate_dialog_list():
             for child in widget_children(listbox):
@@ -3041,10 +3038,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         )
         text_modes = modes[:3] + (("background", _("Background color")),) + modes[3:]
         self.edit_items = {}
-        self.edit_frames = {}
+        self.edit_sections = {}
         self._edit_syncing = False
 
-        sections = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        sections = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
 
         self.edit_scheme = IdComboBox()
         self.edit_scheme.append("system", _("Default"))
@@ -3053,14 +3050,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_scheme.connect("changed", self.on_edit_scheme_changed)
         self.add_edit_section(sections, "scheme", _("Color Scheme"), (self.edit_scheme,))
 
-        for frame_key, frame_label, items in (
+        for section_key, section_label, items in (
             ("accent", _("Accent Color"), (("accent", None, (("system", _("Default")), modes[3])),)),
             ("background", _("Background"), (("background", None, modes),)),
             ("widgets", _("Widgets"), (("widget_text", _("Text/Icon"), text_modes), ("widget", _("Background"), modes))),
             ("overview", _("Overview"), (("overview_text", _("Text"), text_modes), ("overview_background", _("Background"), modes))),
         ):
             rows = [self.build_edit_row(key, label, item_modes) for key, label, item_modes in items]
-            self.add_edit_section(sections, frame_key, frame_label, rows)
+            self.add_edit_section(sections, section_key, section_label, rows)
 
         self.edit_position = IdComboBox()
         for position_id, position_name in (("Top", _("Top")), ("Middle", _("Middle")), ("Bottom", _("Bottom"))):
@@ -3116,6 +3113,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 box-shadow: 1px 0 alpha(currentColor, 0.1);
             }
             .edit-mode-swatch { border-radius: 4px; box-shadow: inset 0 0 0 1px alpha(currentColor, 0.2); }
+            scale.edit-mode-opacity > value { margin-left: 10px; }
             """,
             Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
         )
@@ -3163,22 +3161,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return revealer
 
     def add_edit_section(self, sections, key, title, children, spacing=10):
-        frame_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=spacing)
-        frame_box.set_margin_top(10)
-        frame_box.set_margin_bottom(10)
-        frame_box.set_margin_start(10)
-        frame_box.set_margin_end(10)
-        for child in children:
-            frame_box.append(child)
-        frame_title = Gtk.Label(label=title)
-        frame_title.set_halign(Gtk.Align.START)
-        frame = Gtk.Frame()
-        frame.set_child(frame_box)
-        section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        section.append(frame_title)
-        section.append(frame)
+        section = titled_section(title, children, spacing)
         sections.append(section)
-        self.edit_frames[key] = section
+        self.edit_sections[key] = section
 
     def labeled_edit_row(self, label, widget):
         title = Gtk.Label(label=label)
@@ -3282,6 +3267,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             scale.set_draw_value(True)
             scale.set_value_pos(Gtk.PositionType.RIGHT)
             scale.set_tooltip_text(_("Opacity"))
+            scale.add_css_class("edit-mode-opacity")
             scale.connect("value-changed", self.on_edit_opacity_changed, key)
             row.append(scale)
 
@@ -3393,11 +3379,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         covers_or_carrousel = mode in ("Covers", "Carrousel")
         grid_or_covers = mode in ("Grid", "Covers")
         is_adwaita = self.theme_engine == "adwaita"
-        self.edit_frames["scheme"].set_visible(is_adwaita)
-        self.edit_frames["accent"].set_visible(is_adwaita)
-        self.edit_frames["overview"].set_visible(mode != "List")
-        self.edit_frames["overview"].set_sensitive(self.overview_enabled)
-        self.edit_frames["layout"].set_visible(mode != "List")
+        self.edit_sections["scheme"].set_visible(is_adwaita)
+        self.edit_sections["accent"].set_visible(is_adwaita)
+        self.edit_sections["overview"].set_visible(mode != "List")
+        self.edit_sections["overview"].set_sensitive(self.overview_enabled)
+        self.edit_sections["layout"].set_visible(mode != "List")
         self.edit_orientation_row.set_visible(grid_or_covers)
         self.edit_max_children_row.set_visible(grid_or_covers)
         for attr in ("labels_enabled", "zoom_enabled", "banner_enabled"):
@@ -3519,17 +3505,21 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.apply_interface_state(self._edit_interface_snapshot)
         self.edit_mode.set_reveal_child(False)
         self.set_edit_mode_margin(0)
-        if not (self.is_maximized() or self.is_fullscreen()):
-            self.set_default_size(*self._edit_mode_prev_size)
-            self.apply_overview_panel_width(self._edit_mode_prev_size[0])
+        self.restore_window_size(self._edit_mode_prev_size)
         self.set_main_interactive(True)
         prev = self._edit_mode_prev_focus
         if prev is not None and prev.get_root() is self:
             prev.grab_focus()
         on_close = self._edit_mode_on_close
         self._edit_mode_on_close = None
+        self.edit_region_focus = {}
         if on_close:
             on_close()
+
+    def restore_window_size(self, size):
+        if not (self.is_maximized() or self.is_fullscreen()):
+            self.set_default_size(*size)
+            self.apply_overview_panel_width(size[0])
 
     def build_power_menu(self):
         backdrop = Gtk.Box()

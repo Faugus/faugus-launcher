@@ -22,12 +22,12 @@ _ = setup_gettext('faugus-launcher')
 class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAppMixin, LosslessMixin):
     def __init__(self, file_path):
         super().__init__(title="Faugus")
-        apply_titlebar_preference(self)
         self.file_path = expand_path(file_path)
         self.set_resizable(False)
 
         game_title = os.path.basename(file_path)
         self.set_title(game_title)
+        apply_titlebar_preference(self)
 
         self.icon_directory = f"{SHORTCUT_ICONS_DIR}/icon_temp/"
 
@@ -83,15 +83,10 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.button_ok.set_hexpand(True)
 
         load_red_entry_css()
-        load_frame_css()
+        load_section_css()
+        load_page_css()
 
         self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-
-        frame = Gtk.Frame()
-        frame.set_margin_start(10)
-        frame.set_margin_end(10)
-        frame.set_margin_top(10)
-        frame.set_margin_bottom(10)
 
         self.grid_title = build_grid(margin_bottom=False)
 
@@ -129,7 +124,14 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.button_shortcut_icon.set_hexpand(True)
         self.button_shortcut_icon.set_valign(Gtk.Align.CENTER)
 
-        bottom_box = build_bottom_button_box(self.button_cancel, self.button_ok)
+        bottom_box = build_bottom_button_box(self.button_cancel, self.button_ok, margin=20)
+        bottom_box.set_margin_top(10)
+
+        for label in (
+            self.label_title, self.label_gpu, self.label_game_arguments,
+            self.grid_pre_launch.get_child_at(0, 0), self.grid_post_launch.get_child_at(0, 0),
+        ):
+            label.add_css_class("section-title")
 
         box_general = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_general.append(self.grid_title)
@@ -140,27 +142,25 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         box_general.append(self.grid_tools)
 
         settings_stack = Gtk.Stack()
-        settings_stack.add_named(box_general, "general")
-        settings_stack.add_named(self.launch_arguments_editor.widget, "launch_arguments")
-        settings_stack.add_named(self.addapp_panel.widget, "addapp")
-        settings_stack.add_named(self.lossless_panel.widget, "lossless")
+        settings_stack.set_margin_top(10)
+        settings_stack.set_margin_bottom(10)
+        settings_stack.set_margin_start(10)
+        settings_stack.set_margin_end(10)
+        settings_stack.set_size_request(320, -1)
+        settings_stack.set_hexpand(True)
 
-        self.combobox_settings = IdComboBox()
-        self.combobox_settings.append("general", _("General"))
-        self.combobox_settings.append("launch_arguments", _("Launch Arguments"))
-        self.combobox_settings.append("addapp", _("Additional Application"))
-        self.combobox_settings.append("lossless", _("Lossless Scaling Frame Generation"))
-        self.combobox_settings.set_active_id("general")
-        self.combobox_settings.connect("changed", lambda combobox: settings_stack.set_visible_child_name(combobox.get_active_id()))
-        self.combobox_settings.set_hexpand(True)
+        tabs = [
+            ("general", _("General"), box_general),
+            ("launch_arguments", _("Launch Arguments"), self.launch_arguments_editor.widget),
+            ("addapp", _("Additional Application"), self.addapp_panel.widget),
+            ("lossless", "Lossless Scaling", self.lossless_panel.widget),
+        ]
+        for name, _label, page in tabs:
+            settings_stack.add_named(page, name)
+        sidebar, buttons = build_sidebar(settings_stack, [(name, label) for name, label, _page in tabs], 160)
+        self.tab_buttons = dict(zip((name for name, _label, _page in tabs), buttons))
 
-        grid_settings_section = build_grid(margin_bottom=False)
-        grid_settings_section.attach(self.combobox_settings, 0, 0, 1, 1)
-
-        self.box_main = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.box_main.set_size_request(320, -1)
-        self.box_main.append(grid_settings_section)
-        self.box_main.append(settings_stack)
+        self.box_main = sidebar_layout(sidebar, settings_stack, bottom_box)
 
         self.load_config()
 
@@ -170,9 +170,7 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
             self.lossless_panel.widget.set_sensitive(False)
             self.lossless_panel.widget.set_tooltip_text(_("Vulkan Layer not found"))
 
-        frame.set_child(self.box_main)
-        self.box.append(frame)
-        self.box.append(bottom_box)
+        self.box.append(self.box_main)
         self.set_child(self.box)
 
         os.makedirs(self.icon_directory, exist_ok=True)
@@ -370,12 +368,12 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.entry_title.remove_css_class("entry")
 
         if not title:
-            self.combobox_settings.set_active_id("general")
+            self.tab_buttons["general"].set_active(True)
             mark_invalid_widget(self.entry_title)
             return False
 
         if not self.lossless_panel.validate():
-            self.combobox_settings.set_active_id("lossless")
+            self.tab_buttons["lossless"].set_active(True)
             return False
 
         return True
