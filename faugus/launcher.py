@@ -3450,6 +3450,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.power_overlay.add_overlay(self.build_edit_mode())
         self._edit_mode_on_close = on_close
         self._edit_mode_prev_focus = self.get_focus()
+        self.edit_region_focus = {}
         self._edit_mode_prev_size = (self.get_width(), self.get_height())
         self._edit_mode_snapshot = {attr: getattr(self, attr) for attr, _key in self.APPEARANCE_KEYS}
         self._edit_interface_snapshot = {attr: getattr(self, attr) for attr, _key in self.INTERFACE_KEYS}
