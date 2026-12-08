@@ -2761,7 +2761,19 @@ def create_suggestion_popover(entry, window, on_pick, align_start=False):
     popover.add_css_class("suggestion-popover")
     popover.set_parent(entry)
     entry.connect("destroy", lambda w: popover.unparent())
-    window.connect("notify::is-active", lambda w, p: None if w.is_active() else popover.popdown())
+    active_handler = {}
+
+    def on_map(widget):
+        root = widget.get_root()
+        active_handler[root] = root.connect("notify::is-active", lambda w, p: None if w.is_active() else popover.popdown())
+
+    def on_unmap(widget):
+        for root, handler_id in active_handler.items():
+            root.disconnect(handler_id)
+        active_handler.clear()
+
+    entry.connect("map", on_map)
+    entry.connect("unmap", on_unmap)
 
     def on_key_pressed(controller, keyval, keycode, state):
         if keyval == Gdk.KEY_Escape and popover.get_visible():
@@ -3431,39 +3443,3 @@ class FaugusMessage:
 
     def run(self):
         self.loop.run()
-
-
-class FaugusLogWindow:
-    def __init__(self):
-        apply_runner_theme(_load_config())
-        load_frame_css()
-        self.window = Gtk.Window(title="Winetricks Logs")
-        self.window.set_default_size(600, 400)
-
-        scrolled_window = Gtk.ScrolledWindow()
-        scrolled_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-
-        self.text_view = Gtk.TextView()
-        self.text_view.set_editable(False)
-        scrolled_window.set_child(self.text_view)
-        self.window.set_child(scrolled_window)
-
-        self.window.connect("close-request", lambda window: True)
-        self.window.present()
-
-    def run(self):
-        self.loop = GLib.MainLoop()
-        Thread(target=self.read_lines, daemon=True).start()
-        self.loop.run()
-
-    def read_lines(self):
-        for line in sys.stdin:
-            GLib.idle_add(self.append_line, line.rstrip("\n"))
-        GLib.idle_add(self.loop.quit)
-
-    def append_line(self, line):
-        buffer = self.text_view.get_buffer()
-        buffer.insert(buffer.get_end_iter(), line + "\n")
-        adj = self.text_view.get_parent().get_vadjustment()
-        adj.set_value(adj.get_upper() - adj.get_page_size())
-        return False

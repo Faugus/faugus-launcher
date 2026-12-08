@@ -22,7 +22,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib
 from faugus.language_config import *
 from faugus.core import github_api_headers
-from faugus.utils import widget_children, hide_dialog_action_area, run_in_background, idle_add_while_open, IdComboBox, apply_titlebar_preference, get_effective_accent_rgb
+from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, get_effective_accent_rgb
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -71,23 +71,15 @@ class _DownloadCancelled(Exception):
     pass
 
 
-class ProtonDownloader(Gtk.Dialog):
-    def __init__(self):
-        super().__init__(title=_("Proton Manager"))
-        apply_titlebar_preference(self)
-        hide_dialog_action_area(self)
-        self.set_resizable(False)
-        self.set_modal(True)
+class ProtonDownloader(Gtk.Box):
+    def __init__(self, on_close):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.on_close = on_close
 
         self.closed_event = threading.Event()
         self.fetched_variants = set()
         self.fetching_variants = set()
 
-        self.content_area = self.get_content_area()
-        self.content_area.set_halign(Gtk.Align.CENTER)
-        self.content_area.set_valign(Gtk.Align.CENTER)
-        self.content_area.set_vexpand(True)
-        self.content_area.set_hexpand(True)
 
         self.view_stack = Gtk.Stack()
         self.view_stack.set_halign(Gtk.Align.FILL)
@@ -98,7 +90,6 @@ class ProtonDownloader(Gtk.Dialog):
 
         self.tab_switcher = IdComboBox()
         self.tab_switcher.set_hexpand(True)
-        self.tab_switcher.set_margin_top(10)
         self.tab_switcher.set_margin_start(10)
         self.tab_switcher.set_margin_end(10)
         self.tab_switcher.connect("changed", self.on_tab_switcher_changed)
@@ -110,17 +101,14 @@ class ProtonDownloader(Gtk.Dialog):
         content_scroll.set_child(self.view_stack)
 
         box_tabs = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box_tabs.set_margin_top(10)
+        box_tabs.set_margin_start(10)
+        box_tabs.set_margin_end(10)
+        box_tabs.set_margin_bottom(10)
         box_tabs.append(self.tab_switcher)
         box_tabs.append(content_scroll)
 
-        frame = Gtk.Frame()
-        frame.set_margin_top(10)
-        frame.set_margin_start(10)
-        frame.set_margin_end(10)
-        frame.set_margin_bottom(10)
-        frame.set_child(box_tabs)
-
-        self.content_area.append(frame)
+        self.append(box_tabs)
 
         self.grids = {}
         self.status_rows = {}
@@ -152,6 +140,10 @@ class ProtonDownloader(Gtk.Dialog):
         self.tab_switcher.set_active(0)
 
         self.ensure_releases_fetched(self.tab_switcher.get_active_id())
+
+    def cancel(self):
+        self.closed_event.set()
+        self.on_close(self)
 
     def on_tab_switcher_changed(self, combo):
         key = combo.get_active_id()

@@ -209,7 +209,6 @@ class FaugusRun:
         self.splash_process = None
         self.splash_allowed = False
         self.steam_runtime_installed = False
-        self.log_process = None
         self.proton_latest = None
         self.proton_exists = False
         self.epic_app = ""
@@ -273,9 +272,6 @@ class FaugusRun:
             self.logging_enabled = True
 
         self.splash_allowed = self.splash_window_enabled and self.automatic_updates and not os.environ.get("DISABLE_UMU") and not os.environ.get("FAUGUS_DISABLE_UPDATES")
-
-        if self.command == "winetricks":
-            GLib.idle_add(self.show_log_window)
 
         if os.environ.get("PROTONPATH") == "Steam":
             subprocess.Popen(self.message, shell=True, env=child_env())
@@ -419,7 +415,7 @@ class FaugusRun:
                         continue
 
                     if os.environ.get("GAMEID") == "winetricks-gui":
-                        GLib.idle_add(self.append_to_text_view, clean_line)
+                        self.write_winetricks_log(clean_line)
                     else:
                         print(line, end="")
                 stream.close()
@@ -762,12 +758,6 @@ class FaugusRun:
         if self.splash_process:
             self.splash_send("HIDE")
 
-    def show_log_window(self):
-        self.log_process = subprocess.Popen(
-            [sys.executable, "-m", "faugus.runner", "--winetricks-log"],
-            stdin=subprocess.PIPE, text=True, env=child_env(),
-        )
-
     def check_epic_output(self, clean_line):
         progress = self.epic_progress
         if "ERROR:" in clean_line or "CRITICAL:" in clean_line or "Failure:" in clean_line:
@@ -908,20 +898,12 @@ class FaugusRun:
                 return
             time.sleep(0.5)
 
-    def append_to_text_view(self, clean_line):
-        if self.log_process:
-            if any(keyword in clean_line for keyword in
-                   {"zenity", "Gtk-WARNING", "Gtk-Message", "pixbuf"}) or not clean_line:
-                return
-
-            self.pipe_send(self.log_process, clean_line)
+    def write_winetricks_log(self, clean_line):
+        if clean_line and not any(keyword in clean_line for keyword in ("zenity", "Gtk-WARNING", "Gtk-Message", "pixbuf")):
+            print("WINETRICKS " + clean_line, flush=True)
 
     def close_splash_window(self):
         process, self.splash_process = self.splash_process, None
-        self.pipe_close(process)
-
-    def close_log_window(self):
-        process, self.log_process = self.log_process, None
         self.pipe_close(process)
 
     def show_regedit_confirmation(self):
@@ -1135,7 +1117,6 @@ class FaugusRun:
 
         def finish():
             self.close_splash_window()
-            self.close_log_window()
             if not self.show_regedit_confirmation():
                 self.loop.quit()
             return False
@@ -1297,7 +1278,6 @@ def main():
     parser.add_argument("--donate", action="store_true")
     parser.add_argument("--dialog")
     parser.add_argument("--dialog-detail", default="")
-    parser.add_argument("--winetricks-log", action="store_true")
 
     args = parser.parse_args()
 
@@ -1307,8 +1287,6 @@ def main():
         run_window("FaugusDonate")
     elif args.dialog:
         run_window("FaugusMessage", args.dialog, args.dialog_detail)
-    elif args.winetricks_log:
-        run_window("FaugusLogWindow")
     elif args.game:
         game = load_game_from_json(args.game)
         if not game:

@@ -8,7 +8,7 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 gi.require_version('Gtk', '4.0')
 from gi.repository import Gtk, GLib, Gio, Gdk, GObject
 from faugus.language_config import *
-from faugus.utils import mark_invalid_widget, on_entry_changed, on_entry_query_tooltip, load_red_entry_css, load_frame_css, load_compact_time_spin_css, hide_dialog_action_area, new_file_chooser, destroy_and_release, set_file_chooser_start_folder, build_bottom_button_box, expand_path, run_in_background, add_css_once, show_message_dialog, widget_children
+from faugus.utils import ListScroll, style_list, mark_invalid_widget, on_entry_changed, on_entry_query_tooltip, load_red_entry_css, load_compact_time_spin_css, new_file_chooser, destroy_and_release, set_file_chooser_start_folder, build_bottom_button_box, expand_path, run_in_background, add_css_once, show_message_dialog, widget_children
 
 
 from faugus.backup_daemon import (
@@ -185,10 +185,11 @@ class PrefixSelectionList(_RowCapMixin):
 
         enable_cursor_cell_highlight(self.treeview)
 
-        self.scrolled_window = Gtk.ScrolledWindow()
+        self.scrolled_window = ListScroll()
         self.scrolled_window.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         self.scrolled_window.set_propagate_natural_height(True)
         self.scrolled_window.set_child(self.treeview)
+        style_list(self.scrolled_window)
         self.treeview.connect("map", self._on_treeview_mapped)
 
         self.label_total_size = Gtk.Label(label="{} {}".format(_("Total:"), format_size(0)))
@@ -369,10 +370,11 @@ class PrefixShortcutList(_RowCapMixin):
 
         enable_cursor_cell_highlight(self.treeview)
 
-        self.scrolled_window = Gtk.ScrolledWindow()
+        self.scrolled_window = ListScroll()
         self.scrolled_window.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         self.scrolled_window.set_propagate_natural_height(True)
         self.scrolled_window.set_child(self.treeview)
+        style_list(self.scrolled_window)
         self.treeview.connect("map", self._on_treeview_mapped)
 
         self.label_total_size = Gtk.Label(label="{} {}".format(_("Total:"), format_size(0)))
@@ -528,14 +530,10 @@ class PrefixShortcutList(_RowCapMixin):
         return result
 
 
-class BackupWindow(Gtk.Dialog):
+class BackupWindow(Gtk.Box):
     def __init__(self, parent):
-        super().__init__(title=_("Backup Settings"), transient_for=parent)
-        hide_dialog_action_area(self)
-        self.set_modal(True)
-        self.set_resizable(False)
-        self.connect("response", lambda d, r: d.close_dialog())
-        self.connect("close-request", lambda d: d.close_dialog() or True)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.parent = parent
 
         self.backup_active = False
         self.backup_running_poll_id = GLib.timeout_add(1000, self._poll_backup_running)
@@ -543,24 +541,16 @@ class BackupWindow(Gtk.Dialog):
         self.config = load_config()
 
         load_red_entry_css()
-        load_frame_css()
 
         self.root_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.get_content_area().append(self.root_box)
-
-        self.frame = Gtk.Frame()
-        self.frame.set_margin_start(10)
-        self.frame.set_margin_end(10)
-        self.frame.set_margin_top(10)
-        self.frame.set_margin_bottom(10)
+        self.append(self.root_box)
 
         self.main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         self.main_box.set_margin_top(10)
-        self.main_box.set_margin_bottom(10)
-        self.main_box.set_margin_start(10)
-        self.main_box.set_margin_end(10)
-        self.frame.set_child(self.main_box)
-        self.root_box.append(self.frame)
+        self.main_box.set_margin_bottom(20)
+        self.main_box.set_margin_start(20)
+        self.main_box.set_margin_end(20)
+        self.root_box.append(self.main_box)
 
         self.box_columns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=20, homogeneous=True)
         self.main_box.append(self.box_columns)
@@ -871,7 +861,7 @@ class BackupWindow(Gtk.Dialog):
 
     def on_browse_clicked(self, widget):
         filechooser = new_file_chooser(
-            self,
+            self.parent,
             _("Select the backup destination"),
             Gtk.FileChooserAction.SELECT_FOLDER,
         )
@@ -980,7 +970,10 @@ class BackupWindow(Gtk.Dialog):
         self.insert_action_group("backupfreq", None)
         self.prefix_list.release()
         self.proton_list.release()
-        destroy_and_release(self)
+        self.parent.close_page(self)
+
+    def cancel(self):
+        self.close_dialog()
 
     def on_cancel_clicked(self, widget):
         self.close_dialog()
@@ -1012,32 +1005,24 @@ class BackupWindow(Gtk.Dialog):
         self.close_dialog()
 
 
-class RestoreWindow(Gtk.Dialog):
-    def __init__(self, parent):
-        super().__init__(title=_("Restore Backup"), transient_for=parent)
-        hide_dialog_action_area(self)
-        self.set_modal(True)
-        self.set_resizable(False)
+class RestoreWindow(Gtk.Box):
+    def __init__(self, parent, on_restored):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.parent = parent
+        self.on_restored = on_restored
 
         self.temp_dir = None
         self.is_closed = False
 
         self.root_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.get_content_area().append(self.root_box)
-
-        self.frame = Gtk.Frame()
-        self.frame.set_margin_start(10)
-        self.frame.set_margin_end(10)
-        self.frame.set_margin_top(10)
-        self.frame.set_margin_bottom(10)
+        self.append(self.root_box)
 
         self.main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         self.main_box.set_margin_top(10)
-        self.main_box.set_margin_bottom(10)
-        self.main_box.set_margin_start(10)
-        self.main_box.set_margin_end(10)
-        self.frame.set_child(self.main_box)
-        self.root_box.append(self.frame)
+        self.main_box.set_margin_bottom(20)
+        self.main_box.set_margin_start(20)
+        self.main_box.set_margin_end(20)
+        self.root_box.append(self.main_box)
 
         self.progress_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         self.progress_box.set_margin_top(40)
@@ -1158,10 +1143,6 @@ class RestoreWindow(Gtk.Dialog):
         self.button_ok.set_sensitive(True)
         self._hide_progress()
 
-    def _recenter(self):
-        self.set_visible(False)
-        GLib.idle_add(self.present)
-
     def _show_progress(self, text):
         self.progress_label.set_text(text)
         self.progress_box.set_visible(True)
@@ -1169,7 +1150,6 @@ class RestoreWindow(Gtk.Dialog):
         self.proton_list.box.set_visible(False)
         if self.progress_timer_id is None:
             self.progress_timer_id = GLib.timeout_add(100, self._pulse_progress)
-        self._recenter()
 
     def _hide_progress(self):
         if self.progress_timer_id is not None:
@@ -1178,7 +1158,6 @@ class RestoreWindow(Gtk.Dialog):
         self.progress_box.set_visible(False)
         self.prefix_list.box.set_visible(True)
         self.proton_list.box.set_visible(True)
-        self._recenter()
 
     def discard(self):
         self.is_closed = True
@@ -1188,7 +1167,10 @@ class RestoreWindow(Gtk.Dialog):
         for selection_list in (getattr(self, "prefix_list", None), getattr(self, "proton_list", None)):
             if selection_list is not None:
                 selection_list.release()
-        destroy_and_release(self)
+        self.parent.close_page(self)
+
+    def cancel(self):
+        self.on_cancel_clicked(None)
 
     def on_cancel_clicked(self, widget):
         shutil.rmtree(FAUGUS_TEMP, ignore_errors=True)
@@ -1245,19 +1227,22 @@ class RestoreWindow(Gtk.Dialog):
                     self.button_cancel.set_sensitive(True)
                     show_message_dialog(
                         _("Failed to restore backup:") + f"\n{error}",
-                        parent=self,
+                        title=_("Restore Backup"),
+                        parent=self.parent,
                         confirm_label=_("Ok"),
                     )
                     return False
 
-                self.response(Gtk.ResponseType.OK)
+                self.on_restored()
+                self.discard()
                 return False
 
             run_in_background(restore_worker)
 
         show_message_dialog(
             _("Are you sure you want to overwrite the settings?"),
-            parent=self,
+            title=_("Restore Backup"),
+            parent=self.parent,
             confirm_label=_("Yes"),
             cancel_label=_("No"),
             callback=on_confirm,

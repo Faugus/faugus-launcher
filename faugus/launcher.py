@@ -4790,14 +4790,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         view_stack = Gtk.Stack()
         view_stack.set_vexpand(True)
         view_stack.set_hexpand(True)
-
-        tab_switcher = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        tab_switcher.add_css_class("linked")
-        tab_switcher.set_homogeneous(True)
-        tab_switcher.set_hexpand(True)
-        tab_switcher.set_margin_top(10)
-        tab_switcher.set_margin_start(10)
-        tab_switcher.set_margin_end(10)
+        view_stack.set_margin_top(20)
+        view_stack.set_margin_bottom(20)
+        view_stack.set_margin_start(20)
+        view_stack.set_margin_end(20)
 
         text_buffers = {}
         dialog_open = [True]
@@ -4805,51 +4801,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             ("proton", "Proton", self.proton_log),
             ("umu", "UMU-Launcher", self.umu_log),
         ]
-        first_button = None
-        tab_button_widgets = []
         for name, label, log_path in tab_pages:
-            text_view = Gtk.TextView()
-            text_view.set_editable(False)
+            scrolled_window, text_view = log_view()
             text_buffers[name] = text_view.get_buffer()
             if os.path.isfile(log_path):
                 load_text_progressively(
                     log_path, text_view, lambda: dialog_open[0],
                     lambda buffer, name=name: text_buffers.__setitem__(name, buffer))
-
-            scrolled_window = Gtk.ScrolledWindow()
-            scrolled_window.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-            scrolled_window.set_margin_start(10)
-            scrolled_window.set_margin_end(10)
-            scrolled_window.set_margin_top(10)
-            scrolled_window.set_margin_bottom(10)
-            scrolled_window.set_child(text_view)
             view_stack.add_titled(scrolled_window, name, label)
 
-            button = Gtk.ToggleButton(label=label)
-            button.set_focusable(False)
-            if first_button is None:
-                first_button = button
-                button.set_active(True)
-            else:
-                button.set_group(first_button)
-            button.connect("toggled", lambda btn, n=name: view_stack.set_visible_child_name(n) if btn.get_active() else None)
-            tab_switcher.append(button)
-            tab_button_widgets.append(button)
-
-        dialog.view_stack = view_stack
-        dialog.tab_names = [name for name, _label, _path in tab_pages]
+        sidebar, tab_button_widgets = build_sidebar(view_stack, [(name, label) for name, label, _path in tab_pages], 160)
         dialog.tab_button_widgets = tab_button_widgets
-
-        box_tabs = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box_tabs.append(tab_switcher)
-        box_tabs.append(view_stack)
-
-        frame = Gtk.Frame()
-        frame.set_margin_top(10)
-        frame.set_margin_start(10)
-        frame.set_margin_end(10)
-        frame.set_margin_bottom(10)
-        frame.set_child(box_tabs)
 
         def copy_to_clipboard(button):
             text_buffer = text_buffers[view_stack.get_visible_child_name()]
@@ -4870,21 +4832,22 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         content_area = dialog.get_content_area()
         box_bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         box_bottom.set_homogeneous(True)
-        box_bottom.set_margin_start(10)
-        box_bottom.set_margin_end(10)
-        box_bottom.set_margin_bottom(10)
+        box_bottom.set_margin_start(20)
+        box_bottom.set_margin_end(20)
+        box_bottom.set_margin_bottom(20)
         box_bottom.append(button_copy_clipboard)
         box_bottom.append(button_open_location)
 
-        content_area.append(frame)
-        content_area.append(box_bottom)
+        root = sidebar_layout(sidebar, view_stack, box_bottom)
+        root.set_vexpand(True)
+        content_area.append(root)
 
         def on_logs_response(d, r):
             dialog_open[0] = False
             destroy_and_release(d)
 
         dialog.connect("response", on_logs_response)
-        dialog.present()
+        present_dialog(dialog)
 
     def _existing_gameids(self):
         ids = {g.gameid for g in self.games}
@@ -5979,12 +5942,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def on_button_add_clicked(self, widget):
 
         add_game_dialog = AddGame(self, self.interface_mode)
-        add_game_dialog.connect("response", self.on_dialog_response, add_game_dialog)
+        add_game_dialog.on_response = lambda response_id: self.on_dialog_response(add_game_dialog, response_id, add_game_dialog)
 
         add_game_dialog.present()
 
     def on_window_file_drop(self, drop_target, value, x, y):
-        if self.edit_mode_visible():
+        if self.edit_mode_visible() or self.power_menu_visible():
             return False
         files = value.get_files()
         if not files:
@@ -5998,7 +5961,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         launcher_id = "windows" if file_path.lower().endswith(windows_extensions) else "linux"
 
         add_game_dialog = AddGame(self, self.interface_mode)
-        add_game_dialog.connect("response", self.on_dialog_response, add_game_dialog)
+        add_game_dialog.on_response = lambda response_id: self.on_dialog_response(add_game_dialog, response_id, add_game_dialog)
 
         add_game_dialog.combobox_launcher.set_active_id_silent(launcher_id)
         add_game_dialog.on_combobox_changed(add_game_dialog.combobox_launcher, skip_cleanup=True)
@@ -6013,7 +5976,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def on_button_edit_clicked(self, widget):
         game = self.selected()
         edit_game_dialog = AddGame(self, self.interface_mode)
-        edit_game_dialog.connect("response", self.on_edit_dialog_response, edit_game_dialog, game)
+        edit_game_dialog.on_response = lambda response_id: self.on_edit_dialog_response(edit_game_dialog, response_id, edit_game_dialog, game)
 
         game_runner = game.runner
 
@@ -6126,6 +6089,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if game.gameid in self.running:
             edit_game_dialog.button_winetricks.set_sensitive(False)
             edit_game_dialog.button_winetricks.set_tooltip_text(_("%s is running") % game.title)
+
+        edit_game_dialog.present()
 
     def check_steam_shortcut(self, title, steam_user=None):
         for path in get_all_shortcut_paths(steam_user if steam_user is not None else self.steam_user):
@@ -6260,7 +6225,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         def destroy_add_game_dialog():
             add_game_dialog.closed_event.set()
-            destroy_and_release(add_game_dialog)
+            self.close_page(add_game_dialog)
 
         if response_id == Gtk.ResponseType.OK:
             if not add_game_dialog.validate_fields(entry="path+prefix") or not add_game_dialog.validate_lossless():
@@ -6780,7 +6745,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if os.path.isfile(edit_game_dialog.cover_path_temp):
             os.remove(edit_game_dialog.cover_path_temp)
         edit_game_dialog.closed_event.set()
-        destroy_and_release(edit_game_dialog)
+        self.close_page(edit_game_dialog)
 
     def resize_temp_image(self, temp_path, dest, width, height, kind):
         try:
@@ -7729,12 +7694,7 @@ class Settings(Gtk.Box):
             command_parts.append("''")
             command = ' '.join(command_parts)
 
-            def run_command():
-                process = subprocess.Popen([sys.executable, "-m", "faugus.runner", command, "winetricks"], env=subprocess_env())
-                process.wait()
-                GLib.idle_add(self.set_sensitive, True)
-
-            run_in_background(run_command)
+            self.parent.run_winetricks(command, lambda: self.set_sensitive(True))
 
         self.check_modified(proceed, self.default_tools_values() != self.saved_default_tools)
 
@@ -8295,14 +8255,11 @@ def run_dialog_process(dialog_class):
     return 0 if Gtk.ResponseType.OK in responses else 1
 
 
-class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAppMixin, LosslessMixin):
+class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAppMixin, LosslessMixin):
     def __init__(self, parent, interface_mode):
-        super().__init__(title=_("New Game/App"), transient_for=parent)
-        apply_titlebar_preference(self)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.page_title = _("New")
         self.connect("notify::scale-factor", self.on_scale_factor_changed)
-        hide_dialog_action_area(self)
-        self.set_modal(True)
-        self.set_resizable(False)
 
         self.closed_event = threading.Event()
 
@@ -8335,20 +8292,9 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.icon_converted = os.path.expanduser(f'{self.icons_path}/icon_temp/icon.png')
         self.icon_temp = f'{self.icons_path}/icon_temp.png'
 
-        self.box = self.get_content_area()
-        self.box.set_margin_start(0)
-        self.box.set_margin_end(0)
-        self.box.set_margin_top(0)
-        self.box.set_margin_bottom(0)
-        self.box.set_halign(Gtk.Align.FILL)
-        self.box.set_valign(Gtk.Align.CENTER)
-        self.box.set_vexpand(True)
-        self.box.set_hexpand(True)
 
         self.grid_page1 = Gtk.Grid()
         self.grid_page1.set_column_homogeneous(True)
-        self.grid_page2 = Gtk.Grid()
-        self.grid_page2.set_column_homogeneous(True)
         self.launch_arguments_editor = LaunchArgumentsEditor()
 
         self.grid_launcher = build_grid(margin_bottom=False)
@@ -8471,7 +8417,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.entry_epic_title = Gtk.Entry()
         self.entry_epic_title.set_hexpand(True)
         self.entry_epic_title.connect("changed", self.on_entry_epic_title_changed)
-        self.popover_epic_title = create_suggestion_popover(self.entry_epic_title, self, self.on_epic_title_picked)
+        self.popover_epic_title = create_suggestion_popover(self.entry_epic_title, parent, self.on_epic_title_picked)
         epic_title_click = Gtk.GestureClick()
         epic_title_click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         epic_title_click.connect("pressed", lambda *args: self.show_epic_title_suggestions())
@@ -8508,7 +8454,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self._virtual_keyboard_active_for_title = False
 
         if self.steamgriddb_enabled:
-            self.popover_suggestion = create_suggestion_popover(self.entry_title, self, self.on_title_suggestion_picked)
+            self.popover_suggestion = create_suggestion_popover(self.entry_title, parent, self.on_title_suggestion_picked)
             self.entry_title.connect("changed", self.on_title_changed_for_suggestions)
 
         self.label_path = Gtk.Label(label=_("Path"))
@@ -8654,52 +8600,41 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         self.view_stack = Gtk.Stack()
 
-        self.tab_switcher = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        self.tab_switcher.add_css_class("linked")
-        self.tab_switcher.set_homogeneous(True)
-        self.tab_switcher.set_hexpand(True)
-        self.tab_switcher.set_margin_top(10)
-        self.tab_switcher.set_margin_start(10)
-        self.tab_switcher.set_margin_end(10)
-
         tab_buttons = [
             ("page1", _("General")),
-            ("page2", _("Settings")),
+            ("tools", _("Tools")),
+            ("launch_arguments", _("Launch Arguments")),
+            ("addapp", _("Additional Application")),
+            ("lossless", "Lossless Scaling"),
         ]
-        first_button = None
-        tab_button_widgets = []
-        for name, label in tab_buttons:
-            button = Gtk.ToggleButton(label=label)
-            button.set_focusable(False)
-            if first_button is None:
-                first_button = button
-                button.set_active(True)
-            else:
-                button.set_group(first_button)
-            button.connect("toggled", lambda btn, n=name: self.view_stack.set_visible_child_name(n) if btn.get_active() else None)
-            self.tab_switcher.append(button)
-            tab_button_widgets.append(button)
+        self.tab_names = [name for name, _label in tab_buttons]
+        sidebar, self.tab_button_widgets = build_sidebar(self.view_stack, tab_buttons, 160)
+        self.tab_switcher = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        self.tab_switcher.append(sidebar)
+        self.tab_switcher.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
 
-        self.tab_names = [n for n, _ in tab_buttons]
-        self.tab_button_widgets = tab_button_widgets
+        self.view_stack.set_margin_top(10)
+        self.view_stack.set_margin_bottom(10)
+        self.view_stack.set_margin_start(10)
+        self.view_stack.set_margin_end(10)
 
         box_tabs = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box_tabs.append(self.tab_switcher)
-        box_tabs.append(self.view_stack)
+        box_tabs.append(self.grid_page1)
 
-        frame = Gtk.Frame()
-        frame.set_margin_top(10)
-        frame.set_margin_start(10)
-        frame.set_margin_end(10)
-        frame.set_child(box_tabs)
+        content_scroll = Gtk.ScrolledWindow()
+        content_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        content_scroll.set_propagate_natural_width(True)
+        content_scroll.set_propagate_natural_height(True)
+        content_scroll.set_vexpand(True)
+        content_scroll.set_child(box_tabs)
 
-        frame_scroll = Gtk.ScrolledWindow()
-        frame_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        frame_scroll.set_propagate_natural_height(True)
-        frame_scroll.set_vexpand(True)
-        frame_scroll.set_child(frame)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
+        content.append(content_scroll)
 
-        self.box.append(frame_scroll)
+        root = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        root.append(self.tab_switcher)
+        root.append(content)
+        self.append(root)
 
         def on_cover_primary_click(button):
             if self.interface_mode in ("Covers", "Carrousel") and self.steamgriddb_enabled:
@@ -8732,17 +8667,16 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             frame.set_size_request(300, 450)
             frame.set_hexpand(True)
-            frame.set_margin_top(10)
+            frame.set_margin_top(20)
             frame.set_margin_bottom(10)
             frame.set_margin_start(5)
-            frame.set_margin_end(10)
+            frame.set_margin_end(20)
             frame.set_valign(Gtk.Align.CENTER)
             frame.append(button)
             keep_banner_ratio(frame, frame, COVER_RATIO, 300)
             return picture, button, spinner, frame
 
         self.image_cover, self.button_cover, self.spinner_cover1, self.frame_cover = build_cover_button()
-        self.image_cover2, self.button_cover2, self.spinner_cover2, self.frame_cover2 = build_cover_button()
 
         self.picture_banner1 = new_picture()
         self.picture_banner1.set_can_shrink(True)
@@ -8804,23 +8738,13 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         page1 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
-        self.grid_page1.attach(page1, 0, 1, 1, 1)
+        self.grid_page1.attach(self.view_stack, 0, 1, 1, 1)
         if interface_mode in ("Covers", "Carrousel"):
             self.grid_page1.attach(self.frame_cover, 1, 1, 1, 1)
-        page1.set_hexpand(True)
-        page1.set_size_request(320, -1)
+        self.view_stack.set_hexpand(True)
+        self.view_stack.set_size_request(320, -1)
 
-        self.view_stack.add_titled(self.grid_page1, "page1", _("General"))
-
-        page2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-
-        self.grid_page2.attach(page2, 0, 1, 1, 1)
-        if interface_mode in ("Covers", "Carrousel"):
-            self.grid_page2.attach(self.frame_cover2, 1, 1, 1, 1)
-        page2.set_hexpand(True)
-        page2.set_size_request(320, -1)
-
-        self.view_stack.add_titled(self.grid_page2, "page2", _("Settings"))
+        self.view_stack.add_titled(page1, "page1", _("General"))
 
         self.grid_launcher.attach(self.combobox_launcher, 1, 0, 1, 1)
         self.combobox_launcher.set_hexpand(True)
@@ -8922,34 +8846,19 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.grid_tools.attach(self.button_winecfg, 2, 3, 1, 1)
         self.grid_tools.attach(self.button_run, 2, 4, 1, 1)
 
-        settings_stack = Gtk.Stack()
-
         box_tools = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_tools.append(self.grid_gpu)
         box_tools.append(self.grid_game_arguments)
         box_tools.append(self.grid_pre_launch)
         box_tools.append(self.grid_post_launch)
         box_tools.append(self.grid_tools)
-        settings_stack.add_named(box_tools, "tools")
-        settings_stack.add_named(self.addapp_panel.widget, "addapp")
-        settings_stack.add_named(self.lossless_panel.widget, "lossless")
-
-        settings_stack.add_named(self.launch_arguments_editor.widget, "launch_arguments")
-
-        self.combobox_settings = IdComboBox()
-        self.populate_combobox_settings(True)
-        self.combobox_settings.connect("changed", lambda combobox: combobox.get_active_id() and settings_stack.set_visible_child_name(combobox.get_active_id()))
-
-        grid_settings_section = build_grid(margin_bottom=False)
-        grid_settings_section.attach(self.combobox_settings, 0, 0, 1, 1)
-        self.combobox_settings.set_hexpand(True)
-
-        page2.append(grid_settings_section)
-        page2.append(settings_stack)
+        self.view_stack.add_named(box_tools, "tools")
+        self.view_stack.add_named(self.launch_arguments_editor.widget, "launch_arguments")
+        self.view_stack.add_named(self.addapp_panel.widget, "addapp")
+        self.view_stack.add_named(self.lossless_panel.widget, "lossless")
 
         for widget in () if interface_mode not in ("Covers", "Carrousel") else (
             *widget_children(page1),
-            grid_settings_section,
             self.grid_tools,
             self.addapp_panel.widget,
             self.lossless_panel.widget,
@@ -8961,10 +8870,19 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         ):
             widget.set_margin_end(5)
 
-        bottom_box = build_bottom_button_box(self.button_cancel, self.button_ok)
+        bottom_box = build_bottom_button_box(self.button_cancel, self.button_ok, margin=20)
         bottom_box.set_margin_top(10)
 
-        self.box.append(bottom_box)
+        content.append(bottom_box)
+
+        load_section_css()
+        for label in (
+            self.label_steam_user, self.label_steam_title, self.label_epic_user, self.label_epic_title,
+            self.label_epic_library, self.label_title, self.label_path, self.label_runtime, self.label_prefix,
+            self.label_shortcut, self.label_gpu, self.label_game_arguments,
+            self.grid_pre_launch.get_child_at(0, 0), self.grid_post_launch.get_child_at(0, 0),
+        ):
+            label.add_css_class("section-title")
 
         self.populate_combobox_with_launchers()
         self.combobox_launcher.set_active_id("windows")
@@ -9008,10 +8926,18 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.update_image_cover()
         if interface_mode not in ("Covers", "Carrousel"):
             self.button_cover.set_visible(False)
-            self.button_cover2.set_visible(False)
 
+    def set_title(self, title):
+        self.page_title = title
 
-        self.present()
+    def present(self):
+        self.parent_window.show_page(self, self.page_title)
+
+    def response(self, response_id):
+        self.on_response(response_id)
+
+    def cancel(self):
+        self.response(Gtk.ResponseType.CANCEL)
 
     def on_combobox_steam_changed(self, combobox):
         self.combobox_steam_title.remove_css_class("combobox")
@@ -9039,22 +8965,19 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         shutil.copyfile(icon_path, os.path.expanduser(self.icon_temp))
         self.refresh_icon_preview()
 
-    def populate_combobox_settings(self, show_addapp):
-        active_id = self.combobox_settings.get_active_id()
-        self.combobox_settings.remove_all()
-        self.combobox_settings.append("tools", _("Tools"))
-        self.combobox_settings.append("launch_arguments", _("Launch Arguments"))
-        if show_addapp:
-            self.combobox_settings.append("addapp", _("Additional Application"))
-        self.combobox_settings.append("lossless", _("Lossless Scaling Frame Generation"))
-        if not self.combobox_settings.set_active_id(active_id):
-            self.combobox_settings.set_active_id("tools")
+    def tab_button(self, name):
+        return self.tab_button_widgets[self.tab_names.index(name)]
+
+    def set_settings_tabs(self, visible, show_addapp=True):
+        for name in self.tab_names[1:]:
+            self.tab_button(name).set_visible(visible and (show_addapp or name != "addapp"))
+        if not self.tab_button(self.view_stack.get_visible_child_name()).get_visible():
+            self.tab_button("page1").set_active(True)
 
     def validate_lossless(self):
         if self.lossless_panel.validate():
             return True
-        self.tab_button_widgets[self.tab_names.index("page2")].set_active(True)
-        self.combobox_settings.set_active_id("lossless")
+        self.tab_button("lossless").set_active(True)
         return False
 
     def on_image_clicked(self, gesture, n_press, x, y, category="cover"):
@@ -9173,7 +9096,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.menu.popdown()
         category = self._menu_category
         dest_path, refresh = self.artwork_target(category)
-        dialog = Gtk.Dialog(title=_("Enter the image URL"), transient_for=self)
+        dialog = Gtk.Dialog(title=_("Enter the image URL"), transient_for=self.get_root())
         apply_titlebar_preference(dialog)
         hide_dialog_action_area(dialog)
         dialog.set_modal(True)
@@ -9196,19 +9119,10 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         box_top.set_margin_top(10)
         box_top.set_margin_bottom(10)
 
-        box_bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        box_bottom.set_homogeneous(True)
-        box_bottom.set_margin_start(10)
-        box_bottom.set_margin_end(10)
-        box_bottom.set_margin_bottom(10)
-
         box_top.append(entry)
 
-        box_bottom.append(button_cancel)
-        box_bottom.append(button_ok)
-
         dialog.get_content_area().append(box_top)
-        dialog.get_content_area().append(box_bottom)
+        dialog.get_content_area().append(build_bottom_button_box(button_cancel, button_ok))
 
         def on_response(dialog, response_id):
             if response_id != Gtk.ResponseType.OK:
@@ -9248,7 +9162,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             run_in_background(fetch)
 
         dialog.connect("response", on_response)
-        dialog.present()
+        present_dialog(dialog)
 
     def on_remove_image(self, widget):
         self.menu.popdown()
@@ -9259,7 +9173,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             refresh()
 
     def set_cover_loading(self, loading):
-        set_spinner_loading((self.spinner_cover1, self.spinner_cover2), loading)
+        set_spinner_loading((self.spinner_cover1,), loading)
         return False
 
     def set_banner_loading(self, loading):
@@ -9427,9 +9341,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
                 return
             surface = HiDpiPaintable(texture, 300, 450)
             self.image_cover.set_paintable(surface)
-            self.image_cover2.set_paintable(surface)
             self.button_cover.remove_css_class("cover-empty")
-            self.button_cover2.remove_css_class("cover-empty")
 
         scale = self.device_scale()
 
@@ -9442,9 +9354,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             run_in_background(load)
         else:
             self.image_cover.set_paintable(None)
-            self.image_cover2.set_paintable(None)
             self.button_cover.add_css_class("cover-empty")
-            self.button_cover2.add_css_class("cover-empty")
 
     def on_entry_focus_out(self):
         if self._steamgriddb_suggestion_id is not None:
@@ -9597,14 +9507,12 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         self.button_run.set_visible(False)
         self.checkbox_wayland.set_visible(False)
         self.checkbox_wow64.set_visible(False)
-        self.populate_combobox_settings(False)
         self.checkbox_sdl.set_visible(False)
         self.checkbox_no_sleep.set_visible(True)
         self.checkbox_shortcut_steam.set_visible(True)
         self.combobox_steam_shortcut_user.set_visible(True)
         self.combobox_runtime.set_visible(False)
-        self.grid_page2.set_visible(True)
-        self.tab_button_widgets[self.tab_names.index("page2")].set_visible(True)
+        self.set_settings_tabs(True, show_addapp=active_id == "windows")
         self.tab_switcher.set_visible(True)
         self.button_shortcut_icon.set_visible(True)
 
@@ -9620,7 +9528,6 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.button_run.set_visible(True)
             self.checkbox_wayland.set_visible(True)
             self.checkbox_wow64.set_visible(True)
-            self.populate_combobox_settings(True)
             self.checkbox_sdl.set_visible(True)
 
         elif active_id == "linux":
@@ -9635,8 +9542,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
             self.grid_steam_user.set_visible(True)
             self.checkbox_shortcut_steam.set_visible(False)
             self.combobox_steam_shortcut_user.set_visible(False)
-            self.grid_page2.set_visible(False)
-            self.tab_button_widgets[self.tab_names.index("page2")].set_visible(False)
+            self.set_settings_tabs(False)
             self.tab_switcher.set_visible(False)
 
         elif active_id == "egs":
@@ -9706,7 +9612,7 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
         unlocked = bool(self.epic_account) or self.editing_epic or self.combobox_launcher.get_active_id() != "egs"
         for widget in (self.grid_epic_title, self.grid_epic_library, self.grid_prefix, self.grid_runner,
                        self.label_shortcut, self.grid_shortcut, self.button_ok,
-                       self.tab_button_widgets[self.tab_names.index("page2")]):
+                       *(self.tab_button(name) for name in self.tab_names[1:])):
             widget.set_sensitive(unlocked)
 
     def on_button_epic_login_clicked(self, button):
@@ -10163,13 +10069,11 @@ class AddGame(Gtk.Dialog, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, Ad
 
         print(command)
 
-        def run_command():
-            process = subprocess.Popen([sys.executable, "-m", "faugus.runner", command, "winetricks"], env=subprocess_env())
-            process.wait()
-            GLib.idle_add(self.record_created_prefix, prefix)
-            GLib.idle_add(self.set_sensitive, True)
+        def on_finished():
+            self.record_created_prefix(prefix)
+            self.set_sensitive(True)
 
-        run_in_background(run_command)
+        self.parent_window.run_winetricks(command, on_finished)
 
     def on_button_search_clicked(self, widget):
         entry_value = self.entry_path.get_text()
