@@ -1017,12 +1017,14 @@ def track_cell_editing(renderer):
     return lambda: state["editable"] and state["editable"].editing_done()
 
 
-def build_bottom_button_box(button_cancel, button_ok, *middle_buttons):
+def build_bottom_button_box(button_cancel, button_ok, *middle_buttons, margin=10):
     bottom_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     bottom_box.set_homogeneous(True)
-    bottom_box.set_margin_start(10)
-    bottom_box.set_margin_end(10)
-    bottom_box.set_margin_bottom(10)
+    bottom_box.set_margin_start(margin)
+    bottom_box.set_margin_end(margin)
+    bottom_box.set_margin_bottom(margin)
+    button_cancel.add_css_class("page-cancel")
+    button_ok.add_css_class("suggested-action")
     bottom_box.append(button_cancel)
     for button in middle_buttons:
         bottom_box.append(button)
@@ -1039,6 +1041,14 @@ def _release_widgets(widget):
         widget.clear()
     for child in widget_children(widget):
         _release_widgets(child)
+
+
+def _widget_tree(widget):
+    controllers = widget.observe_controllers()
+    tree = [widget, *(controllers.get_item(i) for i in range(controllers.get_n_items()))]
+    for child in widget_children(widget):
+        tree.extend(_widget_tree(child))
+    return tree
 
 
 _trim_source = [0]
@@ -1064,20 +1074,25 @@ def destroy_and_release(widget):
     if isinstance(widget, Gtk.Window):
         widget.set_focus(None)
 
-    _release_widgets(widget)
+    root = widget.get_content_area() if isinstance(widget, Gtk.Dialog) else widget
+    _release_widgets(root)
 
-    if isinstance(widget, Gtk.Dialog):
-        content = widget.get_content_area()
-        for child in widget_children(content):
-            content.remove(child)
+    if isinstance(root, Gtk.Box):
+        tree = _widget_tree(root)
+        for child in widget_children(root):
+            root.remove(child)
+        for item in tree:
+            if not isinstance(item, Gtk.TreeView):
+                GObject.signal_handlers_destroy(item)
     elif hasattr(widget, "set_child"):
         widget.set_child(None)
 
-    controllers = widget.observe_controllers()
-    for controller in [controllers.get_item(i) for i in range(controllers.get_n_items())]:
-        widget.remove_controller(controller)
-
-    widget.destroy()
+    if isinstance(widget, Gtk.Window):
+        widget.destroy()
+    else:
+        controllers = widget.observe_controllers()
+        for controller in [controllers.get_item(i) for i in range(controllers.get_n_items())]:
+            widget.remove_controller(controller)
     for value in vars(widget).values():
         if isinstance(value, (LaunchArgumentsEditor, AddAppPanel, LosslessPanel)):
             value.__dict__.clear()
@@ -1128,7 +1143,26 @@ def unique_gameid(base, existing_ids):
     return f"{base}-{n}"
 
 
+def as_window(widget):
+    if widget is not None and not isinstance(widget, Gtk.Window):
+        widget = widget.get_root()
+    while isinstance(widget, Gtk.Window) and not widget.get_visible() and widget.get_transient_for() is not None:
+        widget = widget.get_transient_for()
+    return widget
+
+
+def present_dialog(dialog):
+    host = as_window(dialog.get_transient_for())
+    if host is None or not hasattr(host, "show_dialog_page"):
+        host = next((w for w in Gtk.Window.list_toplevels() if hasattr(w, "show_dialog_page") and w.get_visible()), None)
+    if host is None:
+        dialog.present()
+        return
+    host.show_dialog_page(dialog)
+
+
 def new_file_chooser(parent, title, action, accept_label=None, cancel_label=None):
+    parent = as_window(parent)
     config = load_json_file(CONFIG_FILE_DIR, default={})
     gamepad_navigation = config.get('gamepad-navigation', 'False') == 'True'
 
@@ -1428,13 +1462,12 @@ def is_valid_image(file_path):
         return False
 
 
-def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, modal=True):
-    dialog = Gtk.Dialog(title="Faugus", transient_for=parent)
+def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, modal=True, title=None):
+    dialog = Gtk.Dialog(title=title or (_("Confirmation") if cancel_label else _("Warning")), transient_for=as_window(parent))
     apply_titlebar_preference(dialog)
     hide_dialog_action_area(dialog)
     dialog.set_modal(modal)
     dialog.set_resizable(False)
-    play_system_bell()
 
     content_area = dialog.get_content_area()
     content_area.set_halign(Gtk.Align.CENTER)
@@ -1442,16 +1475,10 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
     content_area.set_vexpand(True)
     content_area.set_hexpand(True)
 
-    frame = Gtk.Frame()
-    frame.set_margin_start(10)
-    frame.set_margin_end(10)
-    frame.set_margin_top(10)
-    frame.set_margin_bottom(10)
-
-    box_top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-    box_top.set_margin_start(20)
-    box_top.set_margin_end(20)
-    box_top.set_margin_top(20)
+    box_top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, hexpand=True)
+    box_top.set_margin_start(30)
+    box_top.set_margin_end(30)
+    box_top.set_margin_top(10)
     box_top.set_margin_bottom(20)
 
     label1 = Gtk.Label(label=text1)
@@ -1472,17 +1499,17 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
     if cancel_label:
         button_cancel = Gtk.Button(label=cancel_label)
         button_cancel.set_hexpand(True)
+        button_cancel.add_css_class("page-cancel")
         button_cancel.connect("clicked", lambda w: dialog.response(Gtk.ResponseType.CANCEL))
         box_bottom.append(button_cancel)
 
     button_confirm = Gtk.Button(label=confirm_label or _("Ok"))
     button_confirm.set_hexpand(True)
+    button_confirm.add_css_class("suggested-action")
     button_confirm.connect("clicked", lambda w: dialog.response(Gtk.ResponseType.OK))
     box_bottom.append(button_confirm)
 
-    frame.set_child(box_top)
-
-    content_area.append(frame)
+    content_area.append(box_top)
     content_area.append(box_bottom)
 
     def on_response(d, response_id):
@@ -1492,7 +1519,7 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
             callback(confirmed)
 
     dialog.connect("response", on_response)
-    dialog.present()
+    present_dialog(dialog)
     return dialog
 
 
@@ -1613,6 +1640,45 @@ _css_providers = {}
 _css_data = {}
 
 
+class ListScroll(Gtk.ScrolledWindow):
+    pass
+
+
+ListScroll.set_css_name("entry")
+
+
+def style_list(scroll):
+    add_css_once("lists", """
+        entry.list-scroll {
+            padding: 0;
+            min-height: 0;
+        }
+        .list-content:not(:selected):not(:checked),
+        treeview.list-content > header > button {
+            background-color: transparent;
+        }
+    """, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+    scroll.add_css_class("list-scroll")
+    scroll.set_overflow(Gtk.Overflow.HIDDEN)
+    content = scroll.get_child()
+    if isinstance(content, Gtk.Viewport):
+        content = content.get_child()
+    content.add_css_class("list-content")
+
+
+def log_view():
+    text_view = Gtk.TextView(editable=False, cursor_visible=False)
+    text_view.set_left_margin(10)
+    text_view.set_right_margin(10)
+    text_view.set_top_margin(10)
+    text_view.set_bottom_margin(10)
+    scroll = ListScroll()
+    scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+    scroll.set_child(text_view)
+    style_list(scroll)
+    return scroll, text_view
+
+
 def add_css_once(key, css, priority=Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION):
     css_provider = _css_providers.get(key)
     if css_provider is None:
@@ -1625,6 +1691,95 @@ def add_css_once(key, css, priority=Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION):
         return
     _css_data[key] = data
     css_provider.load_from_data(data)
+
+
+def load_section_css():
+    add_css_once("sections", """
+        label.section-title {
+            font-weight: bold;
+            opacity: 0.6;
+        }
+    """)
+
+
+def load_page_css():
+    add_css_once(
+        "pages",
+        """
+        .page-card {
+            background-color: @theme_bg_color;
+            border: 1px solid alpha(currentColor, 0.1);
+            border-radius: 12px;
+        }
+        .page-header { padding: 8px; }
+        label.page-title { font-size: 16px; font-weight: bold; }
+        .settings-sidebar { padding: 12px 8px; background-color: alpha(currentColor, 0.03); }
+        .settings-sidebar > button { padding: 6px 12px; }
+        """,
+    )
+
+
+def decoration_layout():
+    layout = Gtk.Settings.get_default().get_property("gtk-decoration-layout") or ""
+    return ":".join(",".join(b for b in part.split(",") if b and b != "icon") for part in layout.split(":"))
+
+
+def sidebar_button(button_class, label):
+    button = button_class(child=Gtk.Label(label=label, xalign=0))
+    button.add_css_class("flat")
+    return button
+
+
+def build_sidebar(stack, tabs, width):
+    sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+    sidebar.add_css_class("settings-sidebar")
+    sidebar.set_size_request(width, -1)
+    buttons = []
+    for name, label in tabs:
+        button = sidebar_button(Gtk.ToggleButton, label)
+        if buttons:
+            button.set_group(buttons[0])
+        else:
+            button.set_active(True)
+        button.connect("toggled", lambda btn, n=name: stack.set_visible_child_name(n) if btn.get_active() else None)
+        sidebar.append(button)
+        buttons.append(button)
+
+    entering = [False]
+
+    def on_sidebar_enter(controller):
+        entering[0] = True
+        GLib.idle_add(entering.__setitem__, 0, False)
+
+    def on_button_enter(controller):
+        button = controller.get_widget()
+        if not entering[0]:
+            button.set_active(True)
+            return
+        entering[0] = False
+        active = next((b for b in buttons if b.get_active()), button)
+        if active is not button:
+            GLib.idle_add(lambda: active.grab_focus() and GLib.SOURCE_REMOVE)
+
+    focus = Gtk.EventControllerFocus()
+    focus.connect("enter", on_sidebar_enter)
+    sidebar.add_controller(focus)
+    for button in buttons:
+        focus = Gtk.EventControllerFocus()
+        focus.connect("enter", on_button_enter)
+        button.add_controller(focus)
+    return sidebar, buttons
+
+
+def sidebar_layout(sidebar, *children):
+    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
+    for child in children:
+        content.append(child)
+    root = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+    root.append(sidebar)
+    root.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+    root.append(content)
+    return root
 
 
 def load_red_entry_css():
@@ -2046,10 +2201,11 @@ class LaunchArgumentsEditor:
 
         self.attach_drag_and_drop(tree)
 
-        scroll = Gtk.ScrolledWindow()
+        scroll = ListScroll()
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scroll.set_min_content_height(150)
         scroll.set_child(tree)
+        style_list(scroll)
 
         label_header = Gtk.Label(label=header)
         label_header.set_halign(Gtk.Align.START)
@@ -2199,8 +2355,10 @@ class AddAppPanel:
         self.widget = build_grid()
         self.widget.attach(self.checkbox_enable, 0, 0, 1, 1)
         self.widget.attach(self.label_path, 0, 1, 1, 1)
-        self.widget.attach(self.entry_path, 0, 2, 3, 1)
-        self.widget.attach(self.button_search, 3, 2, 1, 1)
+        box_path = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        box_path.append(self.entry_path)
+        box_path.append(self.button_search)
+        self.widget.attach(box_path, 0, 2, 4, 1)
         self.widget.attach(self.label_delay, 0, 3, 1, 1)
         self.widget.attach(self.spin_delay, 0, 4, 4, 1)
         self.widget.attach(self.checkbox_first, 0, 5, 1, 1)
@@ -2712,7 +2870,7 @@ def show_steamgriddb_picker(obj, category):
     ratios = {"cover": 600 / 900, "banner": BANNER_RATIO, "icon": 1.0}
     keys = {"cover": "grids", "banner": "heroes", "icon": "icons"}
 
-    dialog = Gtk.Dialog(title=titles.get(category), transient_for=obj)
+    dialog = Gtk.Dialog(title=titles.get(category), transient_for=as_window(obj))
     apply_titlebar_preference(dialog)
     hide_dialog_action_area(dialog)
     dialog.set_modal(True)
@@ -2965,7 +3123,7 @@ def show_steamgriddb_picker(obj, category):
 
     start_search(game_name, game_id, steam_appid)
 
-    dialog.present()
+    present_dialog(dialog)
 
 
 def get_average_color(image_path):
