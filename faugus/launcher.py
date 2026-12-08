@@ -3661,7 +3661,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             }
             """,
         )
-        play_system_bell()
         self.open_power_overlay("delete", buttons.get_first_child())
 
     def hide_power_menu(self):
