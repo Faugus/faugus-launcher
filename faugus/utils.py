@@ -2744,7 +2744,8 @@ _theme_engine_lock_handler = None
 
 def apply_theme_engine(theme_engine):
     settings = Gtk.Settings.get_default()
-    settings.set_property("gtk-font-rendering", Gtk.FontRendering.MANUAL)
+    if hasattr(Gtk, "FontRendering"):
+        settings.set_property("gtk-font-rendering", Gtk.FontRendering.MANUAL)
 
     global _theme_engine_lock_handler
     if _theme_engine_lock_handler is not None:
