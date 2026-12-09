@@ -161,6 +161,21 @@ class FaugusApp(Gtk.Application):
         self.window.present()
 
 
+def umu_tool_command(tool, runner=None, prefix=None, log_dir=None):
+    parts = []
+    if log_dir:
+        parts.append(f"LOG_DIR='{log_dir}'")
+    if prefix:
+        parts.append(f"WINEPREFIX='{prefix}'")
+    if tool == "winetricks":
+        parts += ["GAMEID=winetricks-gui", "STORE=none"]
+    if runner:
+        parts.append(f"PROTONPATH='{resolve_protonpath(runner)}'")
+    parts.append(f"'{UMU_RUN}'")
+    parts.append("''" if tool == "winetricks" else f"'{tool}'")
+    return " ".join(parts)
+
+
 class Main(Gtk.ApplicationWindow, HiDpiMixin):
     _background_dirty = False
     _background_time = 0
@@ -3533,6 +3548,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.restore_window_size(self._edit_mode_prev_size)
         self.set_main_interactive(True)
         prev = self._edit_mode_prev_focus
+        self._edit_mode_prev_focus = None
         if prev is not None and prev.get_root() is self:
             prev.grab_focus()
         on_close = self._edit_mode_on_close
@@ -3776,6 +3792,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.power_overlay.get_child().set_sensitive(True)
         self.power_overlay.get_child().remove_css_class("blurred")
         prev = getattr(self, "_power_menu_prev_focus", None)
+        self._power_menu_prev_focus = None
         if prev is not None and prev.get_root() is self:
             prev.grab_focus()
 
@@ -4921,8 +4938,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def on_duplicate_clicked(self):
         game = self.selected()
 
-        load_red_entry_css()
-
         dup_dialog = DuplicateDialog(self, game.title)
         dup_dialog.connect("response", self._on_confirm_duplicate_response, game)
 
@@ -5243,7 +5258,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         child = Gtk.FlowBoxChild()
         child.game = game
         child.label = game_label
-        child.hbox = hbox
         child.platform_badge = self.new_platform_badge()
         child.platform_badge.set_from_icon_name(self.platform_icon_name(game))
         child.add_css_class("flowbox-entry")
@@ -7118,20 +7132,6 @@ class Settings(Gtk.Box):
         self.parent = parent
         self.modified = False
 
-        add_css_once("settings_dialog", """
-        .entry {
-            border: 1px solid red;
-        }
-        .paypal {
-            color: white;
-            background: #001C64;
-        }
-        .kofi {
-            color: white;
-            background: #1AC0FF;
-        }
-        """, Gtk.STYLE_PROVIDER_PRIORITY_USER)
-
         self.LANG_NAMES = {
             "af": "Afrikaans",
             "am": "Amharic",
@@ -7784,18 +7784,7 @@ class Settings(Gtk.Box):
         def proceed():
             self.set_sensitive(False)
 
-            default_runner = self.get_default_runner()
-            command_parts = []
-
-            command_parts.append("GAMEID=winetricks-gui")
-            command_parts.append("STORE=none")
-            if default_runner:
-                command_parts.append(f"PROTONPATH='{resolve_protonpath(default_runner)}'")
-
-            command_parts.append(f"'{UMU_RUN}'")
-            command_parts.append("''")
-            command = ' '.join(command_parts)
-
+            command = umu_tool_command("winetricks", self.get_default_runner())
             self.parent.run_winetricks(command, lambda: self.set_sensitive(True))
 
         self.check_modified(proceed, self.default_tools_values() != self.saved_default_tools)
@@ -7804,15 +7793,7 @@ class Settings(Gtk.Box):
         def proceed():
             self.set_sensitive(False)
 
-            default_runner = self.get_default_runner()
-            command_parts = []
-
-            if default_runner:
-                command_parts.append(f"PROTONPATH='{resolve_protonpath(default_runner)}'")
-
-            command_parts.append(f"'{UMU_RUN}'")
-            command_parts.append("'winecfg'")
-            command = ' '.join(command_parts)
+            command = umu_tool_command("winecfg", self.get_default_runner())
 
             def run_command():
                 process = subprocess.Popen([sys.executable, "-m", "faugus.runner", command], env=subprocess_env())
@@ -7882,7 +7863,7 @@ class Settings(Gtk.Box):
                 GLib.idle_add(on_extracted, error)
 
             def on_extracted(error):
-                if restore_dialog.is_closed:
+                if getattr(restore_dialog, "is_closed", True):
                     shutil.rmtree(temp_dir, ignore_errors=True)
                     return False
 
@@ -8447,12 +8428,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_tools = build_grid()
 
         add_css_once("addgame_dialog", """
-        .entry {
-            border: 1px solid red;
-        }
-        .combobox {
-            border: 1px solid red;
-        }
         .add-game-media-button {
             padding: 0;
             margin: 0;
@@ -9883,6 +9858,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.default_wow64 = cfg.config.get('wow64') == 'True'
         self.default_gpu = cfg.config.get('gpu', '').strip('"')
 
+    def apply_detected_path(self, path):
+        self.entry_path.set_text(path)
+
     def record_created_prefix(self, prefix):
         if prefix and os.path.isdir(prefix) and prefix not in self.created_prefixes:
             self.created_prefixes.append(prefix)
@@ -9926,10 +9904,12 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
                 command = ' '.join(command_parts)
                 cmd = (sys.executable, "-m", "faugus.runner", command)
 
+                closed_event = self.closed_event
+
                 def run_command():
                     process = subprocess.Popen(cmd, cwd=cwd, env=subprocess_env())
                     process.wait()
-                    GLib.idle_add(self.record_created_prefix, prefix)
+                    idle_add_while_open(closed_event, self.record_created_prefix, prefix)
 
                 run_in_background(run_command)
 
@@ -9975,25 +9955,27 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
                 cmd = (sys.executable, "-m", "faugus.runner", command)
 
                 existing_shortcuts = list_prefix_shortcuts(prefix)
+                closed_event = self.closed_event
+                extract_icon = not self.steamgriddb_enabled
 
                 def run_command():
                     process = subprocess.Popen(cmd, cwd=cwd, env=subprocess_env())
                     process.wait()
-                    GLib.idle_add(self.record_created_prefix, prefix)
+                    idle_add_while_open(closed_event, self.record_created_prefix, prefix)
 
                     detected_path = None
                     for attempt in range(10):
+                        if closed_event.is_set():
+                            return
                         detected_path = detect_installed_executable(prefix, existing_shortcuts)
                         if detected_path or attempt == 9:
                             break
-                        threading.Event().wait(2)
+                        closed_event.wait(2)
 
                     if detected_path:
-                        GLib.idle_add(self.entry_path.set_text, detected_path)
-
-                        if not self.steamgriddb_enabled:
-                            status = self.extract_shortcut_icon(detected_path)
-                            GLib.idle_add(self.apply_shortcut_icon_status, status)
+                        idle_add_while_open(closed_event, self.apply_detected_path, detected_path)
+                        if extract_icon and not closed_event.is_set():
+                            idle_add_while_open(closed_event, self.apply_shortcut_icon_status, self.extract_shortcut_icon(detected_path))
 
                 run_in_background(run_command)
 
@@ -10116,32 +10098,15 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.set_sensitive(True)
             return
 
-        title = self.entry_title.get_text()
         prefix = expand_path(self.entry_prefix.get_text())
-        title_formatted = format_title(title)
-        runner = self.combobox_runner.get_active_id()
-
-        command_parts = []
-
-        if title_formatted:
-            command_parts.append(f"LOG_DIR='{title_formatted}'")
-        if prefix:
-            command_parts.append(f"WINEPREFIX='{prefix}'")
-        if runner:
-            command_parts.append(f"PROTONPATH='{resolve_protonpath(runner)}'")
-
-        command_parts.append(f"'{UMU_RUN}'")
-        command_parts.append("'winecfg'")
-
-        command = ' '.join(command_parts)
-
-        print(command)
+        command = umu_tool_command("winecfg", self.combobox_runner.get_active_id(), prefix, format_title(self.entry_title.get_text()))
+        closed_event = self.closed_event
 
         def run_command():
             process = subprocess.Popen([sys.executable, "-m", "faugus.runner", command], env=subprocess_env())
             process.wait()
-            GLib.idle_add(self.record_created_prefix, prefix)
-            GLib.idle_add(self.set_sensitive, True)
+            idle_add_while_open(closed_event, self.record_created_prefix, prefix)
+            idle_add_while_open(closed_event, self.set_sensitive, True)
 
         run_in_background(run_command)
 
@@ -10152,28 +10117,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.set_sensitive(True)
             return
 
-        title = self.entry_title.get_text()
         prefix = expand_path(self.entry_prefix.get_text())
-        title_formatted = format_title(title)
-        runner = self.combobox_runner.get_active_id()
-
-        command_parts = []
-
-        if title_formatted:
-            command_parts.append(f"LOG_DIR={title_formatted}")
-        if prefix:
-            command_parts.append(f"WINEPREFIX='{prefix}'")
-        command_parts.append("GAMEID=winetricks-gui")
-        command_parts.append("STORE=none")
-        if runner:
-            command_parts.append(f"PROTONPATH='{resolve_protonpath(runner)}'")
-
-        command_parts.append(f"'{UMU_RUN}'")
-        command_parts.append("''")
-
-        command = ' '.join(command_parts)
-
-        print(command)
+        command = umu_tool_command("winetricks", self.combobox_runner.get_active_id(), prefix, format_title(self.entry_title.get_text()))
 
         def on_finished():
             self.record_created_prefix(prefix)
@@ -10258,24 +10203,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.tab_button_widgets[self.tab_names.index("page1")].set_active(True)
             return False
         return True
-
-
-def build_desktop_file_content(title, exec_args, icon_path, working_directory, wm_class=None):
-    if IS_FLATPAK:
-        exec_line = f'Exec=flatpak run --command={LAUNCHER_PATH} io.github.Faugus.faugus-launcher {LAUNCHER_MODULE_ARGS}{exec_args}\n'
-    else:
-        exec_line = f'Exec={LAUNCHER_PATH} {LAUNCHER_MODULE_ARGS}{exec_args}\n'
-
-    return (
-        f'[Desktop Entry]\n'
-        f'Name={title}\n'
-        f'{exec_line}'
-        f'Icon={icon_path}\n'
-        f'Type=Application\n'
-        f'Categories=Game;\n'
-        f'Path={working_directory}\n'
-        + (f'StartupWMClass={wm_class}\n' if wm_class else '')
-    )
 
 
 def create_shortcuts_from_installer(prefix, existing_shortcuts):

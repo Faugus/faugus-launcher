@@ -1,5 +1,6 @@
 import os
 import shutil
+import threading
 import warnings
 import gi
 
@@ -8,7 +9,7 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 gi.require_version('Gtk', '4.0')
 from gi.repository import Gtk, GLib, Gio, Gdk, GObject
 from faugus.language_config import *
-from faugus.utils import ListScroll, style_list, mark_invalid_widget, on_entry_changed, on_entry_query_tooltip, load_red_entry_css, load_compact_time_spin_css, new_file_chooser, destroy_and_release, set_file_chooser_start_folder, build_bottom_button_box, expand_path, run_in_background, add_css_once, show_message_dialog, widget_children
+from faugus.utils import ListScroll, style_list, mark_invalid_widget, on_entry_changed, on_entry_query_tooltip, load_compact_time_spin_css, new_file_chooser, destroy_and_release, set_file_chooser_start_folder, build_bottom_button_box, expand_path, run_in_background, idle_add_while_open, add_css_once, show_message_dialog, widget_children
 
 
 from faugus.backup_daemon import (
@@ -534,13 +535,12 @@ class BackupWindow(Gtk.Box):
     def __init__(self, parent):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         self.parent = parent
+        self.closed_event = threading.Event()
 
         self.backup_active = False
         self.backup_running_poll_id = GLib.timeout_add(1000, self._poll_backup_running)
 
         self.config = load_config()
-
-        load_red_entry_css()
 
         self.root_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.append(self.root_box)
@@ -930,15 +930,18 @@ class BackupWindow(Gtk.Box):
         self.backup_active = True
         self.button_backup_now.set_label(_("Cancel backup"))
 
+        config = self.config
+        closed_event = self.closed_event
+
         def do_backup():
             try:
                 new_date = run_backup_with_notification(dest_path, prefixes, shortcuts, protons, games)
                 if new_date:
-                    self.config['backup-last-date'] = new_date
-                    save_config(self.config)
-                GLib.idle_add(self.on_backup_finished, new_date)
+                    config['backup-last-date'] = new_date
+                    save_config(config)
+                idle_add_while_open(closed_event, self.on_backup_finished, new_date)
             except Exception:
-                GLib.idle_add(self.on_backup_finished, None)
+                idle_add_while_open(closed_event, self.on_backup_finished, None)
 
         run_in_background(do_backup)
 
@@ -962,6 +965,7 @@ class BackupWindow(Gtk.Box):
         return True
 
     def close_dialog(self):
+        self.closed_event.set()
         self.prefix_list.cancel()
         self.proton_list.cancel()
         if self.backup_running_poll_id is not None:
@@ -1170,7 +1174,8 @@ class RestoreWindow(Gtk.Box):
         self.parent.close_page(self)
 
     def cancel(self):
-        self.on_cancel_clicked(None)
+        if self.button_cancel.get_sensitive():
+            self.on_cancel_clicked(None)
 
     def on_cancel_clicked(self, widget):
         shutil.rmtree(FAUGUS_TEMP, ignore_errors=True)

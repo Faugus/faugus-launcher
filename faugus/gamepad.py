@@ -6,7 +6,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GLib, GObject, Gtk, Manette
 from faugus.keyboard import VirtualKeyboard
 from faugus.path_manager import PathManager
-from faugus.utils import widget_children, IdComboBox, show_steamgriddb_picker, present_dialog
+from faugus.utils import widget_children, IdComboBox, present_dialog
 from faugus.main_screen_nav import (
     navigate_focus,
     get_active_window,
@@ -122,11 +122,13 @@ def init_gamepad(self):
         _attach_device(self, device)
 
     self._gamepad_tick_source = None
+    _watch_app_focus(self)
 
 
 def shutdown_gamepad(self):
     for device, signal_id in self.gamepad_devices.items():
-        device.disconnect(signal_id)
+        if signal_id is not None:
+            device.disconnect(signal_id)
     self.gamepad_devices.clear()
     self.gamepad_monitor = None
     self.held_direction = None
@@ -143,7 +145,47 @@ def _attach_device(self, device):
 
     _apply_gamecontrollerdb_mapping(device)
 
+    self.gamepad_devices[device] = None
+    if get_active_window() is not None:
+        _connect_device(self, device)
+
+
+def _connect_device(self, device):
     self.gamepad_devices[device] = device.connect("event", lambda dev, event: _on_device_event(self, event))
+
+
+def _set_device_events(self, enabled):
+    for device, signal_id in list(self.gamepad_devices.items()):
+        if enabled and signal_id is None:
+            _connect_device(self, device)
+        elif not enabled and signal_id is not None:
+            device.disconnect(signal_id)
+            self.gamepad_devices[device] = None
+    if not enabled:
+        self.held_direction = None
+        self.right_stick_x = 0.0
+        self.right_stick_y = 0.0
+
+
+_focus_windows = weakref.WeakSet()
+
+
+def _watch_app_focus(self):
+    def on_active_changed(_window, _pspec):
+        if getattr(self, "gamepad_monitor", None) is not None:
+            _set_device_events(self, get_active_window() is not None)
+
+    def watch(window):
+        if window not in _focus_windows:
+            _focus_windows.add(window)
+            window.connect("notify::is-active", on_active_changed)
+
+    toplevels = Gtk.Window.get_toplevels()
+    for i in range(toplevels.get_n_items()):
+        watch(toplevels.get_item(i))
+    if not getattr(self, "_gamepad_focus_watch", False):
+        self._gamepad_focus_watch = True
+        toplevels.connect("items-changed", lambda model, position, removed, added: [watch(model.get_item(i)) for i in range(position, position + added)])
 
 
 _cursor_hidden = False
@@ -687,16 +729,6 @@ def _open_context_menu(self):
             self.on_carrousel_slot_right_click(slot)
             active_menu = getattr(self, "context_menu", None)
 
-    elif isinstance(focused, Gtk.ListBoxRow):
-        listbox = focused.get_parent()
-        listbox.select_row(focused)
-
-        menu = getattr(self, "category_context_menu", None)
-        if menu:
-            menu.set_parent(focused)
-            menu.popup()
-            active_menu = menu
-
     if not active_menu:
         return
 
@@ -1010,11 +1042,6 @@ def activate_focused_widget(self):
                 self.running_dialog(game.title)
             else:
                 self.button_play.emit("clicked")
-
-    elif (getattr(active_window, "interface_mode", None) in ("Covers", "Carrousel")
-          and getattr(active_window, "steamgriddb_enabled", False)
-          and focused is getattr(active_window, "banner_preview1", None)):
-        show_steamgriddb_picker(active_window, "banner")
 
     elif type(focused).__name__ == "GtkColorSwatch":
         chooser = focused.get_ancestor(Gtk.ColorChooser)

@@ -14,14 +14,13 @@ from concurrent.futures import ThreadPoolExecutor
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from faugus.path_manager import FAUGUS_PNG_RASTER, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR
+from faugus.path_manager import FAUGUS_PNG_RASTER, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, GObject, Adw
-from faugus.core import epic_error, epic_installed_game, epic_installed_mtime, umu_game_id, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, atomic_write, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, scan_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key, latest_installed_umu_proton, update_games_json
+from faugus.core import epic_error, epic_installed_game, epic_installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
 
 os.environ.setdefault("VK_LOADER_LAYERS_DISABLE", "VK_LAYER_LSFGVK_frame_generation")
 
 def _log_writer_filter(log_level, fields, n_fields, user_data):
-    import ctypes
     for f in fields:
         if f.key == "MESSAGE":
             try:
@@ -106,9 +105,9 @@ class HiDpiMixin:
     def device_scale(self: Gtk.Widget):
         return max(1, self.get_scale_factor())
 
-    def new_texture_from_image(self: Gtk.Widget, path, width=None, height=None, keep_aspect_ratio=False):
+    def new_texture_from_image(self: Gtk.Widget, path, width=None, height=None):
         if not (width and height):
-            return Gdk.Texture.new_for_pixbuf(safe_load_pixbuf(path, None, None, keep_aspect_ratio))
+            return Gdk.Texture.new_for_pixbuf(safe_load_pixbuf(path))
 
         def build(scale):
             return texture_from_pixbuf(load_resized_pixbuf(path, int(width * scale), int(height * scale)), True)
@@ -190,14 +189,14 @@ def load_resized_pixbuf(path, width, height):
         with Image.open(path) as image:
             data = image.convert("RGBA").resize((width, height), Image.LANCZOS).tobytes()
     except OSError:
-        return safe_load_pixbuf(path, width, height, False)
+        return safe_load_pixbuf(path, width, height)
     return GdkPixbuf.Pixbuf.new_from_bytes(GLib.Bytes.new(data), GdkPixbuf.Colorspace.RGB, True, 8, width, height, width * 4)
 
 
-def safe_load_pixbuf(path, w=None, h=None, keep_aspect_ratio=False):
+def safe_load_pixbuf(path, w=None, h=None):
     try:
         if w and h:
-            return GdkPixbuf.Pixbuf.new_from_file_at_scale(path, w, h, keep_aspect_ratio)
+            return GdkPixbuf.Pixbuf.new_from_file_at_scale(path, w, h, False)
         return GdkPixbuf.Pixbuf.new_from_file(path)
     except GLib.GError as e:
         if "Compressed icons" not in str(e):
@@ -1157,6 +1156,24 @@ def load_text_progressively(path, text_view, is_open, on_loaded):
     GLib.idle_add(step)
 
 
+def build_desktop_file_content(title, exec_args, icon_path, working_directory, wm_class=None):
+    if IS_FLATPAK:
+        exec_line = f'Exec=flatpak run --command={LAUNCHER_PATH} io.github.Faugus.faugus-launcher {LAUNCHER_MODULE_ARGS}{exec_args}\n'
+    else:
+        exec_line = f'Exec={LAUNCHER_PATH} {LAUNCHER_MODULE_ARGS}{exec_args}\n'
+
+    return (
+        f'[Desktop Entry]\n'
+        f'Name={title}\n'
+        f'{exec_line}'
+        f'Icon={icon_path}\n'
+        f'Type=Application\n'
+        f'Categories=Game;\n'
+        f'Path={working_directory}\n'
+        + (f'StartupWMClass={wm_class}\n' if wm_class else '')
+    )
+
+
 def format_title(title):
     title = title.strip().lower()
     title = re.sub(r"[^\w\s-]", "", title)
@@ -1492,11 +1509,11 @@ def is_valid_image(file_path):
         return False
 
 
-def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, modal=True, title=None):
+def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, title=None):
     dialog = Gtk.Dialog(title=title or (_("Confirmation") if cancel_label else _("Warning")), transient_for=as_window(parent))
     apply_titlebar_preference(dialog)
     hide_dialog_action_area(dialog)
-    dialog.set_modal(modal)
+    dialog.set_modal(True)
     dialog.set_resizable(False)
 
     content_area = dialog.get_content_area()
@@ -1550,7 +1567,6 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
 
     dialog.connect("response", on_response)
     present_dialog(dialog)
-    return dialog
 
 
 def show_invalid_image_dialog(parent=None):
@@ -1825,7 +1841,7 @@ def load_red_entry_css():
     add_css_once(
         "red_entry",
         """
-        .entry {
+        .entry, .combobox {
             border: 1px solid red;
         }
         """,
@@ -1934,6 +1950,17 @@ def extract_ico(exe_path, output_path):
 
 
 def make_donate_buttons():
+    add_css_once("donate_buttons", """
+    .paypal {
+        color: white;
+        background: #001C64;
+    }
+    .kofi {
+        color: white;
+        background: #1AC0FF;
+    }
+    """, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+
     button_kofi = Gtk.Button(label="Ko-fi")
     button_kofi.connect("clicked", on_button_kofi_clicked)
     button_kofi.add_css_class("kofi")
@@ -2086,19 +2113,16 @@ def game_to_dict(game):
     return {field: getattr(game, field) for field in GAME_FIELDS}
 
 
-def game_to_save_dict(game, hidden=None):
-    d = {**game_to_dict(game),
-         "mangohud": True if game.mangohud else "",
-         "gamemode": True if game.gamemode else "",
-         "sdl_enabled": True if game.sdl_enabled else "",
-         "discord_rpc": True if game.discord_rpc else "",
-         "wayland": True if game.wayland else "",
-         "wow64": True if game.wow64 else "",
-         "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
-         "disable_umu": True if game.disable_umu else ""}
-    if hidden is not None:
-        d["hidden"] = hidden
-    return d
+def game_to_save_dict(game):
+    return {**game_to_dict(game),
+            "mangohud": True if game.mangohud else "",
+            "gamemode": True if game.gamemode else "",
+            "sdl_enabled": True if game.sdl_enabled else "",
+            "discord_rpc": True if game.discord_rpc else "",
+            "wayland": True if game.wayland else "",
+            "wow64": True if game.wow64 else "",
+            "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
+            "disable_umu": True if game.disable_umu else ""}
 
 
 def prepare_game_kwargs(data):
@@ -2444,8 +2468,6 @@ class LosslessPanel:
 
         self.label_location = Gtk.Label(label=_("Lossless Scaling Location"))
         self.label_location.set_halign(Gtk.Align.START)
-
-        load_red_entry_css()
 
         self.entry_location = Gtk.Entry()
         self.entry_location.set_text(current_location)
@@ -2909,7 +2931,6 @@ def show_steamgriddb_picker(obj, category):
         return
 
     if not game_name:
-        load_red_entry_css()
         mark_invalid_widget(obj.entry_title)
         if hasattr(obj, "tab_button_widgets") and hasattr(obj, "tab_names"):
             obj.tab_button_widgets[obj.tab_names.index("page1")].set_active(True)
@@ -3387,17 +3408,6 @@ class FaugusDonate(HiDpiMixin):
         hide_dialog_action_area(dialog)
         dialog.set_decorated(False)
         dialog.set_resizable(False)
-    
-        add_css_once("donate_dialog", """
-        .paypal {
-            color: white;
-            background: #001C64;
-        }
-        .kofi {
-            color: white;
-            background: #1AC0FF;
-        }
-        """, Gtk.STYLE_PROVIDER_PRIORITY_USER)
 
         content_area = dialog.get_content_area()
         content_area.set_halign(Gtk.Align.CENTER)

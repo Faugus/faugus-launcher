@@ -398,7 +398,7 @@ def _prompt_backup_destination():
     from gi.repository import Gtk, GLib
 
     from faugus.utils import (
-        on_entry_changed, load_red_entry_css, load_frame_css, hide_dialog_action_area,
+        on_entry_changed, load_frame_css, hide_dialog_action_area,
         new_file_chooser, set_file_chooser_start_folder, destroy_and_release,
         build_bottom_button_box, expand_path, mark_invalid_widget,
     )
@@ -411,7 +411,6 @@ def _prompt_backup_destination():
     dialog.set_modal(True)
     dialog.set_resizable(False)
 
-    load_red_entry_css()
     load_frame_css()
 
     root_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)

@@ -1,7 +1,8 @@
+import threading
 import gi
 gi.require_version('Gtk', '4.0')
 from gi.repository import Gtk, GLib
-from faugus.utils import hide_dialog_action_area, add_css_once, destroy_and_release, run_in_background, apply_titlebar_preference, widget_children
+from faugus.utils import add_css_once, destroy_and_release, run_in_background, idle_add_while_open, widget_children
 
 LAYOUT_LOWER = [
     [("1", 1), ("2", 1), ("3", 1), ("4", 1), ("5", 1), ("6", 1), ("7", 1), ("8", 1), ("9", 1), ("0", 1), ("-", 1), ("=", 1), ("Back", 2)],
@@ -41,6 +42,7 @@ class VirtualKeyboard(Gtk.Dialog):
         self.on_suggestion_selected = on_suggestion_selected
         self._suggestion_source = None
         self._suggestion_programmatic = False
+        self.closed_event = threading.Event()
 
         self.apply_css()
 
@@ -174,9 +176,12 @@ class VirtualKeyboard(Gtk.Dialog):
         def fire():
             self._suggestion_source = None
 
+            closed_event = self.closed_event
+            fetch_suggestions = self.fetch_suggestions
+
             def worker():
-                items = self.fetch_suggestions(term) or []
-                GLib.idle_add(self.populate_suggestions, term, items)
+                items = fetch_suggestions(term) or []
+                idle_add_while_open(closed_event, self.populate_suggestions, term, items)
 
             run_in_background(worker)
             return False
@@ -285,6 +290,10 @@ class VirtualKeyboard(Gtk.Dialog):
         self._close()
 
     def _close(self):
+        self.closed_event.set()
+        if self._suggestion_source:
+            GLib.source_remove(self._suggestion_source)
+            self._suggestion_source = None
         callback = self.on_close
         destroy_and_release(self)
         if callback:

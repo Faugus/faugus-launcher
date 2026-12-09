@@ -82,7 +82,6 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.button_ok.connect("clicked", self.on_ok_clicked)
         self.button_ok.set_hexpand(True)
 
-        load_red_entry_css()
         load_section_css()
         load_page_css()
 
@@ -317,16 +316,7 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         if self.checkbox_discord_rpc.get_active():
             hook_args += f' --title {quote_desktop_exec_arg(title)} --exe {quote_desktop_exec_arg(self.file_path)}'
 
-        exec_prefix = f"flatpak run --command={LAUNCHER_PATH} io.github.Faugus.faugus-launcher" if IS_FLATPAK else LAUNCHER_PATH
-        desktop_file_content = (
-            f'[Desktop Entry]\n'
-            f'Name={title}\n'
-            f'Exec={exec_prefix} {LAUNCHER_MODULE_ARGS}--run {quote_desktop_exec_arg(command)}{hook_args}\n'
-            f'Icon={new_icon_path}\n'
-            f'Type=Application\n'
-            f'Categories=Game;\n'
-            f'Path={game_directory}\n'
-        )
+        desktop_file_content = build_desktop_file_content(title, f"--run {quote_desktop_exec_arg(command)}{hook_args}", new_icon_path, game_directory)
 
         os.makedirs(APP_DIR, exist_ok=True)
         os.makedirs(DESKTOP_DIR, exist_ok=True)

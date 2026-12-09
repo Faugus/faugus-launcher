@@ -1,11 +1,9 @@
 import calendar
 import fcntl
-import json
 import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -15,52 +13,13 @@ from pathlib import Path
 from gi.repository import GLib, Gio
 
 from faugus.language_config import *
+from faugus.core import load_json_file, save_json_file, expand_path
 
 _background_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="faugus-backup-worker")
 
 
 def run_in_background(fn, *args, **kwargs):
     return _background_executor.submit(fn, *args, **kwargs)
-
-
-def ensure_parent_dir(path):
-    parent = os.path.dirname(path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-
-
-def atomic_write(filepath, write_func):
-    ensure_parent_dir(filepath)
-    dir_name = os.path.dirname(filepath) or "."
-    fd, tmp_path = tempfile.mkstemp(dir=dir_name, prefix=".tmp-")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            write_func(f)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp_path, filepath)
-    except BaseException:
-        if os.path.exists(tmp_path):
-            os.remove(tmp_path)
-        raise
-
-
-def load_json_file(filepath, default=None):
-    try:
-        with open(filepath, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return default if default is not None else []
-
-
-def save_json_file(data, filepath, indent=4):
-    atomic_write(filepath, lambda f: json.dump(data, f, indent=indent, ensure_ascii=False))
-
-
-def expand_path(value):
-    if not value:
-        return value
-    return os.path.expandvars(os.path.expanduser(value))
 
 
 def load_config():
