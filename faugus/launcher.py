@@ -209,6 +209,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.processes = {}
         self.launcher_install = None
+        self.manual_backup = None
         self.play_sessions = {}
 
         if not os.path.exists(RUNNING_GAMES):
@@ -1442,7 +1443,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         config.save_config()
 
     def quit_needs_confirmation(self):
-        return self.launcher_install is not None
+        return self.launcher_install is not None or self.manual_backup_running()
+
+    def manual_backup_running(self):
+        return self.manual_backup is not None and not self.manual_backup.done()
 
     def confirm_quit(self, message, callback):
         show_message_dialog(
@@ -1458,6 +1462,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.launcher_install is not None:
             self.confirm_quit(_("An installation is in progress."), self.on_quit_during_install_confirmed)
             return True
+        if self.manual_backup_running():
+            self.confirm_quit(_("A backup is in progress."), self.on_quit_during_backup_confirmed)
+            return True
 
         self.save_interface_settings()
 
@@ -1472,6 +1479,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def on_quit_during_install_confirmed(self, confirmed):
         if confirmed:
             self.cancel_launcher_install()
+            self.close()
+
+    def on_quit_during_backup_confirmed(self, confirmed):
+        if confirmed and self.manual_backup_running():
+            from faugus.backup_daemon import request_backup_cancel
+            request_backup_cancel()
+            self.set_visible(False)
+            self.manual_backup.add_done_callback(lambda _future: GLib.idle_add(self.close))
+        elif confirmed:
             self.close()
 
     def cancel_launcher_install(self):

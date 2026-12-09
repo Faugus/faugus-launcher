@@ -943,7 +943,7 @@ class BackupWindow(Gtk.Box):
             except Exception:
                 idle_add_while_open(closed_event, self.on_backup_finished, None)
 
-        run_in_background(do_backup)
+        self.parent.manual_backup = run_in_background(do_backup)
 
     def on_backup_finished(self, new_date):
         self.backup_active = False

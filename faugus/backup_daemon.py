@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -295,6 +296,21 @@ def _raise_if_backup_cancelled():
         raise BackupCancelled()
 
 
+def _move_unless_cancelled(src, dst):
+    try:
+        os.rename(src, dst)
+        return
+    except OSError:
+        pass
+    with open(src, "rb") as fin, open(dst, "wb") as fout:
+        offset = 0
+        while sent := os.sendfile(fout.fileno(), fin.fileno(), offset, 8 * 1024 * 1024):
+            _raise_if_backup_cancelled()
+            offset += sent
+    shutil.copystat(src, dst)
+    os.remove(src)
+
+
 def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games=None):
     prefixes = prefixes or []
     shortcuts = shortcuts or []
@@ -302,6 +318,17 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
     games = games or []
     dest_path = expand_path(dest_path)
     temp_dir = os.path.join(FAUGUS_TEMP, "temp-backup")
+    now = datetime.now()
+    archive_path = os.path.join(FAUGUS_TEMP, f"faugus-launcher-{now.strftime('%Y-%m-%d')}.tar")
+    moving = False
+
+    def copy_file(src, dst, *, follow_symlinks=True):
+        _raise_if_backup_cancelled()
+        _link_or_copy(src, dst, follow_symlinks=follow_symlinks)
+
+    def add_member(info):
+        _raise_if_backup_cancelled()
+        return info
 
     os.makedirs(FAUGUS_LAUNCHER_STATE_DIR, exist_ok=True)
     if os.path.exists(BACKUP_CANCEL_FILE):
@@ -345,7 +372,7 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
                 elif entry.name in ("covers", "banners", "icons"):
                     _copy_dir_including(entry.path, target, included_image_basenames)
                 elif entry.is_dir(follow_symlinks=False):
-                    shutil.copytree(entry.path, target, dirs_exist_ok=True, copy_function=_link_or_copy)
+                    shutil.copytree(entry.path, target, dirs_exist_ok=True, copy_function=copy_file)
                 else:
                     _link_or_copy(entry.path, target)
 
@@ -355,7 +382,7 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
             src = prefix_info["path"]
             dst = os.path.join(temp_dir, "prefixes", gameid)
             if os.path.isdir(src):
-                shutil.copytree(src, dst, dirs_exist_ok=True, symlinks=True, copy_function=_link_or_copy)
+                shutil.copytree(src, dst, dirs_exist_ok=True, symlinks=True, copy_function=copy_file)
             manifest["prefixes"].append({
                 "gameid": gameid,
                 "title": prefix_info["title"],
@@ -385,7 +412,7 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
             src = proton_info["path"]
             dst = os.path.join(temp_dir, "protons", gameid)
             if os.path.isdir(src):
-                shutil.copytree(src, dst, dirs_exist_ok=True, symlinks=True, copy_function=_link_or_copy)
+                shutil.copytree(src, dst, dirs_exist_ok=True, symlinks=True, copy_function=copy_file)
             manifest["protons"].append({
                 "gameid": gameid,
                 "title": proton_info["title"],
@@ -400,22 +427,23 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
         with open(marker_path, "w") as f:
             f.write("faugus-launcher-backup")
 
-        now = datetime.now()
-        current_date = now.strftime("%Y-%m-%d")
-        zip_path = os.path.join(FAUGUS_TEMP, f"faugus-launcher-{current_date}")
-
-        shutil.make_archive(zip_path, "tar", temp_dir)
+        with tarfile.open(archive_path, "w") as tar:
+            tar.add(temp_dir, arcname=".", filter=add_member)
         shutil.rmtree(temp_dir)
 
         os.makedirs(os.path.dirname(dest_path), exist_ok=True)
         if os.path.exists(dest_path):
             dest_path = unique_backup_path(os.path.dirname(dest_path), os.path.basename(dest_path))
 
-        shutil.move(zip_path + ".tar", dest_path)
+        moving = True
+        _move_unless_cancelled(archive_path, dest_path)
 
         return now.strftime("%Y-%m-%d %H:%M")
     except BackupCancelled:
         shutil.rmtree(temp_dir, ignore_errors=True)
+        for path in (archive_path, dest_path if moving else None):
+            if path and os.path.exists(path):
+                os.remove(path)
         raise
     finally:
         for state_file in (BACKUP_LOCK_FILE, BACKUP_CANCEL_FILE):
