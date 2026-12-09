@@ -9,7 +9,7 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 gi.require_version('Gtk', '4.0')
 from gi.repository import Gtk, GLib, Gio, Gdk, GObject
 from faugus.language_config import *
-from faugus.utils import ListScroll, style_list, mark_invalid_widget, on_entry_changed, on_entry_query_tooltip, load_compact_time_spin_css, new_file_chooser, destroy_and_release, set_file_chooser_start_folder, build_bottom_button_box, expand_path, run_in_background, idle_add_while_open, add_css_once, show_message_dialog, widget_children
+from faugus.utils import ListScroll, style_list, mark_invalid_widget, on_entry_changed, on_entry_query_tooltip, load_compact_time_spin_css, new_file_chooser, destroy_and_release, set_file_chooser_start_folder, build_bottom_button_box, expand_path, run_in_background, idle_add_while_open, add_css_once, show_message_dialog, widget_children, set_button_progress, clear_button_progress
 
 
 from faugus.backup_daemon import (
@@ -531,6 +531,14 @@ class PrefixShortcutList(_RowCapMixin):
         return result
 
 
+def show_backup_progress(window, fraction):
+    window.manual_backup_progress = fraction
+    for page in window.pages:
+        if isinstance(page, BackupWindow) and page.backup_active:
+            set_button_progress(page.button_backup_now, fraction)
+    return False
+
+
 class BackupWindow(Gtk.Box):
     def __init__(self, parent):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
@@ -929,13 +937,24 @@ class BackupWindow(Gtk.Box):
 
         self.backup_active = True
         self.button_backup_now.set_label(_("Cancel backup"))
+        set_button_progress(self.button_backup_now, 0)
 
         config = self.config
         closed_event = self.closed_event
+        window = self.parent
+        window.manual_backup_progress = 0.0
+        last_pct = -1
+
+        def on_progress(fraction):
+            nonlocal last_pct
+            pct = int(fraction * 100)
+            if pct != last_pct:
+                last_pct = pct
+                GLib.idle_add(show_backup_progress, window, pct / 100)
 
         def do_backup():
             try:
-                new_date = run_backup_with_notification(dest_path, prefixes, shortcuts, protons, games)
+                new_date = run_backup_with_notification(dest_path, prefixes, shortcuts, protons, games, progress=on_progress, expected_bytes=needed_bytes)
                 if new_date:
                     config['backup-last-date'] = new_date
                     save_config(config)
@@ -947,6 +966,7 @@ class BackupWindow(Gtk.Box):
 
     def on_backup_finished(self, new_date):
         self.backup_active = False
+        clear_button_progress(self.button_backup_now)
         self.button_backup_now.set_sensitive(True)
         self.update_backup_button_label()
         if new_date:
@@ -959,6 +979,8 @@ class BackupWindow(Gtk.Box):
             self.backup_active = True
             self.button_backup_now.set_sensitive(True)
             self.button_backup_now.set_label(_("Cancel backup"))
+            if self.parent.manual_backup_running():
+                set_button_progress(self.button_backup_now, self.parent.manual_backup_progress)
         elif not running and self.backup_active:
             self.config = load_config()
             self.on_backup_finished(self.config.get('backup-last-date'))

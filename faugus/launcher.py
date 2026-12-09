@@ -210,6 +210,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.processes = {}
         self.launcher_install = None
         self.manual_backup = None
+        self.manual_backup_progress = 0.0
         self.play_sessions = {}
 
         if not os.path.exists(RUNNING_GAMES):

@@ -255,16 +255,16 @@ def _link_or_copy(src, dst, *, follow_symlinks=True):
         shutil.copy2(src, dst, follow_symlinks=follow_symlinks)
 
 
-def _copy_dir_including(src, dst, included_basenames):
+def _copy_dir_including(src, dst, included_basenames, copy_function=_link_or_copy):
     os.makedirs(dst, exist_ok=True)
     for entry in os.scandir(src):
         if entry.name not in included_basenames:
             continue
         target = os.path.join(dst, entry.name)
         if entry.is_dir():
-            shutil.copytree(entry.path, target, dirs_exist_ok=True, copy_function=_link_or_copy)
+            shutil.copytree(entry.path, target, dirs_exist_ok=True, copy_function=copy_function)
         else:
-            _link_or_copy(entry.path, target)
+            copy_function(entry.path, target)
 
 
 BACKUP_LOCK_FILE = os.path.join(FAUGUS_LAUNCHER_STATE_DIR, "backup.lock")
@@ -296,9 +296,10 @@ def _raise_if_backup_cancelled():
         raise BackupCancelled()
 
 
-def _move_unless_cancelled(src, dst):
+def _move_unless_cancelled(src, dst, advance):
     try:
         os.rename(src, dst)
+        advance(os.path.getsize(dst))
         return
     except OSError:
         pass
@@ -307,11 +308,18 @@ def _move_unless_cancelled(src, dst):
         while sent := os.sendfile(fout.fileno(), fin.fileno(), offset, 8 * 1024 * 1024):
             _raise_if_backup_cancelled()
             offset += sent
+            advance(sent)
     shutil.copystat(src, dst)
     os.remove(src)
 
 
-def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games=None):
+def _device_of(path):
+    while not os.path.exists(path):
+        path = os.path.dirname(path)
+    return os.stat(path).st_dev
+
+
+def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games=None, progress=None, expected_bytes=0):
     prefixes = prefixes or []
     shortcuts = shortcuts or []
     protons = protons or []
@@ -321,13 +329,34 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
     now = datetime.now()
     archive_path = os.path.join(FAUGUS_TEMP, f"faugus-launcher-{now.strftime('%Y-%m-%d')}.tar")
     moving = False
+    phase_weights = [0, 1, 0]
+    phase_base = 0.0
+    phase_span = 0.0
+    phase_total = 1
+    phase_done = 0
+
+    def advance(size):
+        nonlocal phase_done
+        if progress:
+            phase_done += size
+            progress(phase_base + phase_span * min(1.0, phase_done / phase_total))
+
+    def start_phase(index, total):
+        nonlocal phase_base, phase_span, phase_total, phase_done
+        weight_sum = sum(phase_weights)
+        phase_base = sum(phase_weights[:index]) / weight_sum
+        phase_span = phase_weights[index] / weight_sum
+        phase_total, phase_done = max(1, total), 0
 
     def copy_file(src, dst, *, follow_symlinks=True):
         _raise_if_backup_cancelled()
         _link_or_copy(src, dst, follow_symlinks=follow_symlinks)
+        if progress:
+            advance(os.path.getsize(dst))
 
     def add_member(info):
         _raise_if_backup_cancelled()
+        advance(info.size)
         return info
 
     os.makedirs(FAUGUS_LAUNCHER_STATE_DIR, exist_ok=True)
@@ -340,6 +369,13 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
         if os.path.isdir(temp_dir):
             shutil.rmtree(temp_dir)
         os.makedirs(temp_dir, exist_ok=True)
+
+        if progress:
+            temp_device = _device_of(temp_dir)
+            sources = list(faugus_roots().values()) + [item["path"] for item in prefixes + protons]
+            phase_weights[0] = int(any(os.path.isdir(path) and _device_of(path) != temp_device for path in sources))
+            phase_weights[2] = int(_device_of(dest_path) != temp_device)
+            start_phase(0, expected_bytes)
 
         manifest = {
             "version": 2,
@@ -370,11 +406,11 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
                 if entry.name == "games.json":
                     save_json_file(filtered_games, target)
                 elif entry.name in ("covers", "banners", "icons"):
-                    _copy_dir_including(entry.path, target, included_image_basenames)
+                    _copy_dir_including(entry.path, target, included_image_basenames, copy_file)
                 elif entry.is_dir(follow_symlinks=False):
                     shutil.copytree(entry.path, target, dirs_exist_ok=True, copy_function=copy_file)
                 else:
-                    _link_or_copy(entry.path, target)
+                    copy_file(entry.path, target)
 
         for prefix_info in prefixes:
             _raise_if_backup_cancelled()
@@ -427,6 +463,7 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
         with open(marker_path, "w") as f:
             f.write("faugus-launcher-backup")
 
+        start_phase(1, phase_done)
         with tarfile.open(archive_path, "w") as tar:
             tar.add(temp_dir, arcname=".", filter=add_member)
         shutil.rmtree(temp_dir)
@@ -435,8 +472,9 @@ def perform_backup(dest_path, prefixes=None, shortcuts=None, protons=None, games
         if os.path.exists(dest_path):
             dest_path = unique_backup_path(os.path.dirname(dest_path), os.path.basename(dest_path))
 
+        start_phase(2, os.path.getsize(archive_path))
         moving = True
-        _move_unless_cancelled(archive_path, dest_path)
+        _move_unless_cancelled(archive_path, dest_path, advance)
 
         return now.strftime("%Y-%m-%d %H:%M")
     except BackupCancelled:
@@ -482,7 +520,7 @@ def backup_selection_from_config(config):
     return prefixes, shortcuts, protons, games
 
 
-def run_backup_with_notification(dest_path, prefixes, shortcuts=None, protons=None, games=None):
+def run_backup_with_notification(dest_path, prefixes, shortcuts=None, protons=None, games=None, progress=None, expected_bytes=0):
     send_desktop_notification("Faugus", _("Backup started"))
     try:
         new_date = perform_backup(
@@ -491,6 +529,8 @@ def run_backup_with_notification(dest_path, prefixes, shortcuts=None, protons=No
             shortcuts=shortcuts,
             protons=protons,
             games=games,
+            progress=progress,
+            expected_bytes=expected_bytes,
         )
     except BackupCancelled:
         send_desktop_notification("Faugus", _("Backup cancelled"))

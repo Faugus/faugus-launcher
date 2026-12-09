@@ -2716,6 +2716,29 @@ def get_effective_accent_rgb():
     return (30, 30, 34)
 
 
+def set_button_progress(button, fraction):
+    provider = getattr(button, "progress_css_provider", None)
+    if provider is None:
+        provider = Gtk.CssProvider()
+        button.progress_css_provider = provider
+        button.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+    pct = max(0.0, min(1.0, fraction)) * 100
+    r, g, b = get_effective_accent_rgb()
+    css = (
+        "button { background-image: linear-gradient(to right, "
+        f"rgba({r}, {g}, {b}, 0.5) {pct:.1f}%, transparent {pct:.1f}%); }}"
+    )
+    provider.load_from_string(css)
+
+
+def clear_button_progress(button):
+    provider = getattr(button, "progress_css_provider", None)
+    if provider is not None:
+        button.get_style_context().remove_provider(provider)
+        button.progress_css_provider = None
+
+
 _theme_engine_lock_handler = None
 
 

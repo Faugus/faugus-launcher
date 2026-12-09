@@ -22,7 +22,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Pango
 from faugus.language_config import *
 from faugus.core import github_api_headers
-from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, get_effective_accent_rgb
+from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, set_button_progress, clear_button_progress
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -362,7 +362,6 @@ class ProtonDownloader(Gtk.Box):
         button.connect("clicked", self.on_button_clicked, release, variant)
         button.set_size_request(120, -1)
         button.download_cancel_event = None
-        button.progress_css_provider = None
         grid.attach(button, 1, row_index, 1, 1)
 
     def add_latest_row(self, kind):
@@ -381,7 +380,6 @@ class ProtonDownloader(Gtk.Box):
         button.connect("clicked", self.on_latest_clicked, kind)
         button.set_size_request(120, -1)
         button.download_cancel_event = None
-        button.progress_css_provider = None
         grid.attach(button, 1, 0, 1, 1)
 
     def on_latest_clicked(self, button, kind):
@@ -401,10 +399,10 @@ class ProtonDownloader(Gtk.Box):
 
         self.hide_status(kind, "latest")
         self.set_button_label(button, _("Cancel"))
-        self.set_button_progress(button, 0)
+        set_button_progress(button, 0)
 
         def finish(new_label):
-            self.clear_button_progress(button)
+            clear_button_progress(button)
             button.download_cancel_event = None
             self.set_button_label(button, new_label)
 
@@ -417,7 +415,7 @@ class ProtonDownloader(Gtk.Box):
                 pct = int(frac * 100)
                 if pct != last_pct[0]:
                     last_pct[0] = pct
-                    idle_add_while_open(closed_event, self.set_button_progress, button, frac)
+                    idle_add_while_open(closed_event, set_button_progress, button, frac)
 
             try:
                 ensure_latest(kind, _progress)
@@ -457,26 +455,6 @@ class ProtonDownloader(Gtk.Box):
         else:
             button.remove_css_class("destructive-action")
 
-    def set_button_progress(self, button, fraction):
-        provider = button.progress_css_provider
-        if provider is None:
-            provider = Gtk.CssProvider()
-            button.progress_css_provider = provider
-            button.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-
-        pct = max(0.0, min(1.0, fraction)) * 100
-        r, g, b = get_effective_accent_rgb()
-        css = (
-            "button { background-image: linear-gradient(to right, "
-            f"rgba({r}, {g}, {b}, 0.5) {pct:.1f}%, transparent {pct:.1f}%); }}"
-        )
-        provider.load_from_string(css)
-
-    def clear_button_progress(self, button):
-        if button.progress_css_provider is not None:
-            button.get_style_context().remove_provider(button.progress_css_provider)
-            button.progress_css_provider = None
-
     def on_button_clicked(self, widget, release, variant):
         if widget.download_cancel_event is not None:
             widget.download_cancel_event.set()
@@ -510,10 +488,10 @@ class ProtonDownloader(Gtk.Box):
         button.download_cancel_event = cancel_event
 
         self.set_button_label(button, _("Cancel"))
-        self.set_button_progress(button, 0)
+        set_button_progress(button, 0)
 
         def finish(new_label):
-            self.clear_button_progress(button)
+            clear_button_progress(button)
             button.download_cancel_event = None
             self.set_button_label(button, new_label)
 
@@ -533,7 +511,7 @@ class ProtonDownloader(Gtk.Box):
                     pct = int(frac * 100)
                     if pct != last_pct[0]:
                         last_pct[0] = pct
-                        idle_add_while_open(closed_event, self.set_button_progress, button, frac)
+                        idle_add_while_open(closed_event, set_button_progress, button, frac)
 
                 stream = StreamProgress(response.raw, total_size, _progress)
 
