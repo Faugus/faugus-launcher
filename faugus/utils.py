@@ -1083,13 +1083,15 @@ _trim_source = [0]
 
 
 def _trim_tick():
+    _trim_source[0] = 0
     release_unused_memory()
-    return GLib.SOURCE_CONTINUE
+    return GLib.SOURCE_REMOVE
 
 
 def schedule_malloc_trim():
-    if not _trim_source[0]:
-        _trim_source[0] = GLib.timeout_add_seconds(10, _trim_tick)
+    if _trim_source[0]:
+        GLib.source_remove(_trim_source[0])
+    _trim_source[0] = GLib.timeout_add_seconds(10, _trim_tick)
 
 
 def destroy_and_release(widget):

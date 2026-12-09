@@ -491,6 +491,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             import faugus.gamepad as gamepad
             gamepad.init_gamepad(self)
 
+        self._epic_installed_mtime = epic_installed_mtime()
+        self._epic_installed_games = {game.gameid for game in self.games if epic_installed_game(game.epic_app)}
+        self._running_poll = 0
+        os.makedirs(LEGENDARY_CONFIG, exist_ok=True)
+        self.file_monitors = []
+        for path in (RUNNING_GAMES, os.path.join(LEGENDARY_CONFIG, "installed.json")):
+            monitor = Gio.File.new_for_path(path).monitor_file(Gio.FileMonitorFlags.NONE, None)
+            monitor.connect("changed", lambda *_args: self.check_running())
+            self.file_monitors.append(monitor)
         GLib.timeout_add(1000, self.check_running)
 
         if any(game.epic_app for game in self.games):
@@ -788,7 +797,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def refresh_epic_covers(self):
         installed = {game.gameid for game in self.games if epic_installed_game(game.epic_app)}
-        previous = getattr(self, '_epic_installed_games', installed)
+        previous = self._epic_installed_games
         self._epic_installed_games = installed
         if not self.steamgriddb_enabled:
             for game in self.games:
@@ -1276,7 +1285,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         changed = False
 
         epic_mtime = epic_installed_mtime()
-        if epic_mtime != getattr(self, '_epic_installed_mtime', 0):
+        if epic_mtime != self._epic_installed_mtime:
             self._epic_installed_mtime = epic_mtime
             self.refresh_epic_covers()
 
@@ -1333,7 +1342,16 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if (self.running or changed) and self.selected():
             self.update_overview_panel()
 
-        return True
+        if self.running and not self._running_poll:
+            self._running_poll = GLib.timeout_add(1000, self.poll_running)
+        return GLib.SOURCE_REMOVE
+
+    def poll_running(self):
+        self.check_running()
+        if self.running:
+            return GLib.SOURCE_CONTINUE
+        self._running_poll = 0
+        return GLib.SOURCE_REMOVE
 
     def save_running(self):
         save_json_file(self.running, RUNNING_GAMES)
