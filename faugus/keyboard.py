@@ -2,7 +2,7 @@ import threading
 import gi
 gi.require_version('Gtk', '4.0')
 from gi.repository import Gtk, GLib
-from faugus.utils import add_css_once, destroy_and_release, run_in_background, idle_add_while_open, widget_children
+from faugus.utils import add_css_once, destroy_and_release, run_in_background, idle_add_while_open, widget_children, ListScroll, style_list
 
 LAYOUT_LOWER = [
     [("1", 1), ("2", 1), ("3", 1), ("4", 1), ("5", 1), ("6", 1), ("7", 1), ("8", 1), ("9", 1), ("0", 1), ("-", 1), ("=", 1), ("Back", 2)],
@@ -57,14 +57,16 @@ class VirtualKeyboard(Gtk.Dialog):
         if fetch_suggestions:
             self.listbox_suggestions = Gtk.ListBox()
             self.listbox_suggestions.set_selection_mode(Gtk.SelectionMode.NONE)
+            self.listbox_suggestions.set_valign(Gtk.Align.END)
             self.listbox_suggestions.add_css_class("tv-keyboard-suggestions")
             self.listbox_suggestions.connect("row-activated", self.on_suggestion_row_activated)
 
-            self.suggestions_scroll = Gtk.ScrolledWindow()
+            self.suggestions_scroll = ListScroll()
             self.suggestions_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
             self.suggestions_scroll.set_min_content_height(200)
             self.suggestions_scroll.set_max_content_height(200)
             self.suggestions_scroll.set_child(self.listbox_suggestions)
+            style_list(self.suggestions_scroll)
             vbox.append(self.suggestions_scroll)
 
         self.entry_display = Gtk.Entry()
@@ -209,13 +211,9 @@ class VirtualKeyboard(Gtk.Dialog):
             row.suggestion_value = item["value"]
             self.listbox_suggestions.append(row)
 
-        def scroll_to_bottom():
-            adjustment = self.suggestions_scroll.get_vadjustment()
-            adjustment.set_value(adjustment.get_upper() - adjustment.get_page_size())
-            return False
-
-        GLib.idle_add(scroll_to_bottom)
-
+        adjustment = self.suggestions_scroll.get_vadjustment()
+        adjustment.set_upper(max(self.listbox_suggestions.measure(Gtk.Orientation.VERTICAL, -1)[1], adjustment.get_page_size()))
+        adjustment.set_value(adjustment.get_upper() - adjustment.get_page_size())
         return False
 
     def on_suggestion_row_activated(self, listbox, row):

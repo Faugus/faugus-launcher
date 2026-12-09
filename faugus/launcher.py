@@ -9755,7 +9755,15 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         if self._suggestion_programmatic:
             return
         self.epic_app = None
-        self.show_epic_title_suggestions()
+        if not self._virtual_keyboard_active_for_title:
+            self.show_epic_title_suggestions()
+
+    def fetch_epic_suggestions_for_keyboard(self, term):
+        term = term.lower()
+        return [{"label": name, "value": {"name": name, "id": app}} for app, name in self.epic_games if term in name.lower()]
+
+    def on_keyboard_epic_selected(self, item):
+        idle_add_while_open(self.closed_event, self.select_epic_game, item["id"], item["name"])
 
     def on_epic_title_picked(self, item):
         self.popover_epic_title.popdown()

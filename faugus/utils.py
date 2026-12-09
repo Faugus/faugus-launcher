@@ -2906,7 +2906,10 @@ def create_suggestion_popover(entry, on_pick, align_start=False):
             row.set_child(label)
             row.suggestion = item
             listbox.append(row)
+        overflow = listbox.measure(Gtk.Orientation.VERTICAL, -1)[1] > scroll.get_max_content_height()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC if overflow else Gtk.PolicyType.NEVER)
         popover.popup()
+        popover.present()
 
     popover.populate = populate
     return popover
