@@ -7674,7 +7674,6 @@ class Settings(Gtk.Box):
         def open_edit_mode():
             if self.parent.interface_needs_restart(self):
                 os.execv(sys.executable, [sys.executable, '-m', 'faugus.launcher'] + sys.argv[1:] + ["--edit-mode"])
-            self.set_sensitive(True)
             self.parent.hide_power_menu()
             self.parent.show_edit_mode(lambda: self.parent.reveal_page(self))
 
@@ -7770,6 +7769,7 @@ class Settings(Gtk.Box):
                 self.parent.manage_autostart_file(self.checkbox_autostart.get_active(), self.checkbox_minimized_startup.get_active())
                 if self.parent.apply_tray_settings(self.checkbox_system_tray.get_active(), self.checkbox_mono_icon.get_active()):
                     return
+                self.set_sensitive(True)
             else:
                 self.load_config()
 
