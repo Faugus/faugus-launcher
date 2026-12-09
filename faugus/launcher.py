@@ -116,7 +116,10 @@ class FaugusApp(Gtk.Application):
         self.add_action(quit_action)
 
     def on_quit_action(self, action, param):
-        if self.window:
+        if self.window and self.window.quit_needs_confirmation():
+            self.window.present()
+            self.window.on_close()
+        elif self.window:
             self.window.on_quit()
         else:
             self.quit()
@@ -205,6 +208,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.games = []
 
         self.processes = {}
+        self.launcher_install = None
         self.play_sessions = {}
 
         if not os.path.exists(RUNNING_GAMES):
@@ -1437,7 +1441,24 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         config.save_config()
 
+    def quit_needs_confirmation(self):
+        return self.launcher_install is not None
+
+    def confirm_quit(self, message, callback):
+        show_message_dialog(
+            message,
+            _("Are you sure you want to quit?"),
+            parent=self,
+            confirm_label=_("Yes"),
+            cancel_label=_("No"),
+            callback=callback,
+        )
+
     def on_close(self, *args):
+        if self.launcher_install is not None:
+            self.confirm_quit(_("An installation is in progress."), self.on_quit_during_install_confirmed)
+            return True
+
         self.save_interface_settings()
 
         if self.system_tray:
@@ -1447,6 +1468,42 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.on_quit()
         return False
+
+    def on_quit_during_install_confirmed(self, confirmed):
+        if confirmed:
+            self.cancel_launcher_install()
+            self.close()
+
+    def cancel_launcher_install(self):
+        install = self.launcher_install
+        self.launcher_install = None
+        if install["monitor_id"] is not None:
+            GLib.source_remove(install["monitor_id"])
+        process = install["process"]
+        if process is not None:
+            process.kill()
+            process.wait()
+        kill_by_faugusid(install["game"].gameid)
+        self.undo_launcher_install(install["game"], install["title"])
+
+    def undo_launcher_install(self, game, title):
+        if os.path.exists(FAUGUS_TEMP):
+            shutil.rmtree(FAUGUS_TEMP, ignore_errors=True)
+        prefix_path = expand_path(game.prefix)
+        if os.path.exists(prefix_path) and os.path.basename(prefix_path) != "default" and prefixes_count(game.prefix) == 0:
+            shutil.rmtree(prefix_path, ignore_errors=True)
+        self.remove_shortcut(game, "both")
+        self.remove_steam_shortcut(title)
+        self.remove_cover_icon(game)
+
+        removed_child = self.find_flowbox_child_for_game(game)
+        if removed_child is not None:
+            self.flowbox.remove(removed_child)
+        if game in self.games:
+            self.games.remove(game)
+
+        self.save_games()
+        self.remove_latest_and_order(game.gameid)
 
     def on_quit(self, *_):
         app = self.get_application()
@@ -3803,7 +3860,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         subprocess.run(["pkexec", "reboot"])
 
     def on_close_fullscreen(self, widget):
-        self.get_application().quit()
+        if self.quit_needs_confirmation():
+            self.on_close()
+        else:
+            self.get_application().quit()
 
     def build_context_menu(self, game):
         title = game.title
@@ -6628,6 +6688,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         retcode = processo.poll()
 
         if retcode is not None:
+            self.launcher_install = None
             if os.path.exists(FAUGUS_TEMP):
                 shutil.rmtree(FAUGUS_TEMP)
             self.launcher_banner_base_provider = None
@@ -6658,20 +6719,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.add_game_shortcuts(game, desktop_shortcut_state, appmenu_shortcut_state, steam_shortcut_state, icon_temp, icon_final, steam_user)
                 self.show_new_game(game)
             else:
-                prefix_path = expand_path(game.prefix)
-                if os.path.exists(prefix_path) and os.path.basename(prefix_path) != "default" and prefixes_count(game.prefix) == 0:
-                    shutil.rmtree(prefix_path)
-                self.remove_shortcut(game, "both")
-                self.remove_steam_shortcut(title)
-                self.remove_cover_icon(game)
-
-                removed_child = self.find_flowbox_child_for_game(game)
-                if removed_child is not None:
-                    self.flowbox.remove(removed_child)
-                self.games.remove(game)
-
-                self.save_games()
-                self.remove_latest_and_order(game.gameid)
+                self.undo_launcher_install(game, title)
                 self.show_warning_dialog_main(self, _("%s was not installed!") % title, "")
 
             return False
@@ -6703,6 +6751,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             file_path = os.path.join(FAUGUS_TEMP, file_name[launcher])
 
             last_percent = {"value": -1}
+            install = {"game": game, "title": title, "process": None, "monitor_id": None}
+            self.launcher_install = install
 
             def report_progress(block_num, block_size, total_size):
                 if total_size > 0:
@@ -6722,9 +6772,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     GLib.idle_add(self.bar_download.set_text, _("Download complete"))
                     GLib.idle_add(on_download_complete)
                 except Exception as e:
-                    GLib.idle_add(self.show_warning_dialog_main, self, _("Error during download: %s") % e, "")
+                    GLib.idle_add(on_download_failed, e)
+
+            def on_download_failed(error):
+                if self.launcher_install is install:
+                    self.show_warning_dialog_main(self, _("Error during download: %s") % error, "")
 
             def on_download_complete():
+                if self.launcher_install is not install:
+                    return
                 self.label_download.set_text(_("Installing %s...") % title)
                 if launcher == "amazon":
                     self.label_download2.set_text(_("Please close the login window and wait."))
@@ -6756,11 +6812,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
                 if runner:
                     command = f"PROTONPATH='{resolve_protonpath(runner)}' {command}"
+                command = f"FAUGUSID={game.gameid} {command}"
 
                 self.bar_download.set_visible(False)
                 self.label_download2.set_visible(True)
                 processo = subprocess.Popen([sys.executable, "-m", "faugus.runner", command], env=subprocess_env())
-                GLib.timeout_add(100, self.monitor_process, processo, game, desktop_shortcut_state, appmenu_shortcut_state, steam_shortcut_state, icon_temp, icon_final, title, steam_user)
+                install["process"] = processo
+                install["monitor_id"] = GLib.timeout_add(100, self.monitor_process, processo, game, desktop_shortcut_state, appmenu_shortcut_state, steam_shortcut_state, icon_temp, icon_final, title, steam_user)
 
             run_in_background(start_download)
 
