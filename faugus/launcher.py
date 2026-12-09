@@ -3212,7 +3212,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             """
             box.edit-mode-panel {
                 background-color: @theme_bg_color;
-                padding: 16px;
+                padding: 16px 0 16px 16px;
                 box-shadow: 1px 0 alpha(currentColor, 0.1);
             }
             .edit-mode-swatch { border-radius: 4px; box-shadow: inset 0 0 0 1px alpha(currentColor, 0.2); }
@@ -3224,6 +3224,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         scrolled = Gtk.ScrolledWindow()
         scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scrolled.set_vexpand(True)
+        sections.set_margin_end(16)
         scrolled.set_child(sections)
         scroll_controller = Gtk.EventControllerScroll.new(Gtk.EventControllerScrollFlags.VERTICAL)
         scroll_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
@@ -3238,6 +3239,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         button_done.add_css_class("suggested-action")
         button_done.connect("clicked", lambda w: self.close_edit_mode(True))
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        footer.set_margin_end(16)
         footer.append(button_cancel)
         footer.append(button_done)
 
@@ -3245,6 +3247,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         panel.add_css_class("edit-mode-panel")
         panel.set_size_request(340, -1)
         button_restore = Gtk.Button(label=_("Restore Defaults"))
+        button_restore.set_margin_end(16)
         button_restore.connect("clicked", self.on_edit_restore_defaults)
 
         panel.append(scrolled)
