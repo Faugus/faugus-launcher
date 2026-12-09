@@ -30,9 +30,7 @@ LAYOUT_SYMBOLS = [
 
 class VirtualKeyboard(Gtk.Dialog):
     def __init__(self, parent, entry, on_close=None, fetch_suggestions=None, on_suggestion_selected=None):
-        super().__init__(title=_("Virtual Keyboard"), transient_for=parent, modal=True)
-        apply_titlebar_preference(self)
-        hide_dialog_action_area(self)
+        super().__init__(title=_("Virtual Keyboard"), transient_for=parent)
 
         self.entry = entry
         self.on_close = on_close
@@ -44,11 +42,10 @@ class VirtualKeyboard(Gtk.Dialog):
         self._suggestion_source = None
         self._suggestion_programmatic = False
 
-        self.set_resizable(False)
-        self.add_css_class("tv-keyboard")
         self.apply_css()
 
         vbox = self.get_content_area()
+        vbox.add_css_class("tv-keyboard")
         vbox.set_spacing(10)
         vbox.set_margin_start(10)
         vbox.set_margin_end(10)
@@ -285,9 +282,6 @@ class VirtualKeyboard(Gtk.Dialog):
         self._close()
 
     def on_response(self, dialog, response_id):
-        if response_id == Gtk.ResponseType.CANCEL:
-            self.entry.set_text(self.original_text)
-            self.entry_display.set_text(self.original_text)
         self._close()
 
     def _close(self):

@@ -533,7 +533,9 @@ def navigate_focus(direction):
     is_horizontal = direction in (Gtk.DirectionType.LEFT, Gtk.DirectionType.RIGHT)
     is_vertical = direction in (Gtk.DirectionType.UP, Gtk.DirectionType.DOWN)
 
-    listbox_suggestions = getattr(active_window, "listbox_suggestions", None)
+    pages = getattr(active_window, "pages", None)
+    keyboard = getattr(pages[-1], "dialog", None) if pages else None
+    listbox_suggestions = getattr(keyboard, "listbox_suggestions", None)
     if is_vertical and listbox_suggestions is not None and isinstance(focused, Gtk.ListBoxRow) \
             and focused.get_parent() is listbox_suggestions:
         index = focused.get_index()
@@ -548,7 +550,7 @@ def navigate_focus(direction):
             if target:
                 target.grab_focus()
                 return True
-            grid = getattr(active_window, "grid", None)
+            grid = getattr(keyboard, "grid", None)
             first_key = grid.get_child_at(0, 0) if grid else None
             if first_key:
                 first_key.grab_focus()

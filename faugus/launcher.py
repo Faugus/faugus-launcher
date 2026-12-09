@@ -2735,10 +2735,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.edit_mode_visible():
             return
         dialog = Gtk.Dialog(title=_("Manage Categories"), transient_for=self)
-        apply_titlebar_preference(dialog)
-        hide_dialog_action_area(dialog)
-        dialog.set_modal(True)
-        dialog.set_resizable(False)
         dialog.set_default_size(300, 400)
 
         box = dialog.get_content_area()
@@ -4853,9 +4849,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def on_show_logs_clicked(self):
         dialog = Gtk.Dialog(title=_("%s Logs") % self.current_title, transient_for=self)
-        apply_titlebar_preference(dialog)
-        hide_dialog_action_area(dialog)
-        dialog.set_modal(True)
         dialog.set_default_size(1280, 720)
 
         view_stack = Gtk.Stack()
@@ -5575,12 +5568,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def show_dialog_page(self, dialog):
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        if isinstance(dialog, Gtk.Dialog):
-            content = dialog.get_content_area()
-            content.get_parent().remove(content)
-        else:
-            content = dialog.get_child()
-            dialog.set_child(None)
+        content = dialog.get_content_area()
+        content.get_parent().remove(content)
         content.set_vexpand(True)
         page.append(content)
         width, height = dialog.get_default_size()
@@ -8113,10 +8102,6 @@ class Game:
 class DuplicateDialog(Gtk.Dialog):
     def __init__(self, parent, title):
         super().__init__(title=_("Duplicate %s") % title, transient_for=parent)
-        apply_titlebar_preference(self)
-        hide_dialog_action_area(self)
-        self.set_modal(True)
-        self.set_resizable(False)
 
         label_title = Gtk.Label(label=_("Title"))
         label_title.set_halign(Gtk.Align.START)
@@ -8542,7 +8527,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_epic_title = Gtk.Entry()
         self.entry_epic_title.set_hexpand(True)
         self.entry_epic_title.connect("changed", self.on_entry_epic_title_changed)
-        self.popover_epic_title = create_suggestion_popover(self.entry_epic_title, parent, self.on_epic_title_picked)
+        self.popover_epic_title = create_suggestion_popover(self.entry_epic_title, self.on_epic_title_picked)
         epic_title_click = Gtk.GestureClick()
         epic_title_click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         epic_title_click.connect("pressed", lambda *args: self.show_epic_title_suggestions())
@@ -8579,7 +8564,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self._virtual_keyboard_active_for_title = False
 
         if self.steamgriddb_enabled:
-            self.popover_suggestion = create_suggestion_popover(self.entry_title, parent, self.on_title_suggestion_picked)
+            self.popover_suggestion = create_suggestion_popover(self.entry_title, self.on_title_suggestion_picked)
             self.entry_title.connect("changed", self.on_title_changed_for_suggestions)
 
         self.label_path = Gtk.Label(label=_("Path"))
@@ -9222,10 +9207,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         category = self._menu_category
         dest_path, refresh = self.artwork_target(category)
         dialog = Gtk.Dialog(title=_("Enter the image URL"), transient_for=self.get_root())
-        apply_titlebar_preference(dialog)
-        hide_dialog_action_area(dialog)
-        dialog.set_modal(True)
-        dialog.set_resizable(False)
 
         entry = Gtk.Entry()
 
@@ -9261,14 +9242,14 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
                 show_invalid_image_dialog()
                 return
 
-            dialog.set_sensitive(False)
+            dialog.get_content_area().set_sensitive(False)
 
             def finish(loaded):
                 if loaded:
                     refresh()
                     destroy_and_release(dialog)
                 else:
-                    dialog.set_sensitive(True)
+                    dialog.get_content_area().set_sensitive(True)
                     show_invalid_image_dialog()
 
             def fetch():

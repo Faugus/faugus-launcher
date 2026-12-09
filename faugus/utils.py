@@ -2792,28 +2792,27 @@ def fetch_steamgriddb_autocomplete(api_key, term, limit=10):
         return []
 
 
-def create_suggestion_popover(entry, window, on_pick, align_start=False):
+def create_suggestion_popover(entry, on_pick, align_start=False):
     popover = Gtk.Popover()
     popover.set_has_arrow(False)
     popover.set_autohide(False)
     if align_start:
         popover.set_halign(Gtk.Align.START)
     popover.add_css_class("suggestion-popover")
-    popover.set_parent(entry)
-    entry.connect("destroy", lambda w: popover.unparent())
+    entry.connect("realize", lambda w: popover.set_parent(w))
+    entry.connect("unrealize", lambda w: popover.unparent())
     active_handler = {}
 
     def on_map(widget):
         root = widget.get_root()
         active_handler[root] = root.connect("notify::is-active", lambda w, p: None if w.is_active() else popover.popdown())
+        root.add_controller(click_controller)
 
     def on_unmap(widget):
         for root, handler_id in active_handler.items():
             root.disconnect(handler_id)
+            root.remove_controller(click_controller)
         active_handler.clear()
-
-    entry.connect("map", on_map)
-    entry.connect("unmap", on_unmap)
 
     def on_key_pressed(controller, keyval, keycode, state):
         if keyval == Gdk.KEY_Escape and popover.get_visible():
@@ -2845,7 +2844,7 @@ def create_suggestion_popover(entry, window, on_pick, align_start=False):
     def on_click_outside(gesture, n_press, x, y):
         if not popover.get_visible():
             return
-        w = window.pick(x, y, Gtk.PickFlags.DEFAULT)
+        w = gesture.get_widget().pick(x, y, Gtk.PickFlags.DEFAULT)
         while w is not None:
             if w is popover or w is entry:
                 return
@@ -2855,7 +2854,8 @@ def create_suggestion_popover(entry, window, on_pick, align_start=False):
     click_controller = Gtk.GestureClick()
     click_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
     click_controller.connect("pressed", on_click_outside)
-    window.add_controller(click_controller)
+    entry.connect("map", on_map)
+    entry.connect("unmap", on_unmap)
 
     listbox = Gtk.ListBox()
     listbox.set_selection_mode(Gtk.SelectionMode.NONE)
@@ -2924,17 +2924,9 @@ def show_steamgriddb_picker(obj, category):
     keys = {"cover": "grids", "banner": "heroes", "icon": "icons"}
 
     dialog = Gtk.Dialog(title=titles.get(category), transient_for=as_window(obj))
-    apply_titlebar_preference(dialog)
-    hide_dialog_action_area(dialog)
-    dialog.set_modal(True)
     dialog.set_default_size(720, 480)
 
     closed_state = [False]
-
-    def on_close_request(*_a):
-        closed_state[0] = True
-        return False
-    dialog.connect("close-request", on_close_request)
 
     def on_response(d, response_id):
         closed_state[0] = True
@@ -3140,7 +3132,7 @@ def show_steamgriddb_picker(obj, category):
         start_search(name, item["id"])
 
     suggestion_state = {"term": game_name, "request": 0}
-    suggestion_popover = create_suggestion_popover(search_entry, dialog, on_suggestion_picked, align_start=True)
+    suggestion_popover = create_suggestion_popover(search_entry, on_suggestion_picked, align_start=True)
 
     dialog.entry_title = search_entry
     dialog.steamgriddb_enabled = True

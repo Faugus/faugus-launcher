@@ -604,14 +604,6 @@ def _handle_button_down(self, button, win):
         elif role == "start":
             GLib.idle_add(lambda: self.show_power_menu(None))
 
-    elif isinstance(win, VirtualKeyboard):
-        if role == "square":
-            win.on_backspace(None)
-        elif role == "triangle":
-            win.on_toggle_mode(win.get_focus(), "Shift")
-        elif role == "start":
-            win.on_enter(None)
-
 
 def _handle_treeview_action(role, treeview):
     if not isinstance(treeview, Gtk.TreeView):
@@ -949,6 +941,7 @@ def activate_focused_widget(self):
         window = focused.get_root()
         pages = getattr(window, "pages", None)
         parent = pages[-1] if pages else window
+        parent = getattr(parent, "dialog", parent)
         fetch_suggestions = None
         on_suggestion_selected = None
         entry_title = getattr(parent, "entry_title", None)
