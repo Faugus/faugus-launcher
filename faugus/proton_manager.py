@@ -19,7 +19,7 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 
 gi.require_version("Gtk", "4.0")
 
-from gi.repository import Gtk, GLib
+from gi.repository import Gtk, GLib, Pango
 from faugus.language_config import *
 from faugus.core import github_api_headers
 from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, get_effective_accent_rgb
@@ -96,7 +96,7 @@ class ProtonDownloader(Gtk.Box):
 
         content_scroll = Gtk.ScrolledWindow()
         content_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        content_scroll.set_size_request(-1, 500)
+        content_scroll.set_size_request(420, 500)
         content_scroll.set_vexpand(True)
         content_scroll.set_child(self.view_stack)
 
@@ -327,6 +327,7 @@ class ProtonDownloader(Gtk.Box):
         label = Gtk.Label(label=path.name, xalign=0)
         label.set_halign(Gtk.Align.START)
         label.set_hexpand(True)
+        label.set_ellipsize(Pango.EllipsizeMode.END)
         grid.attach(label, 0, row_index, 1, 1)
 
         button = Gtk.Button()
@@ -353,6 +354,7 @@ class ProtonDownloader(Gtk.Box):
         label = Gtk.Label(label=display_tag_name, xalign=0)
         label.set_halign(Gtk.Align.START)
         label.set_hexpand(True)
+        label.set_ellipsize(Pango.EllipsizeMode.END)
         grid.attach(label, 0, row_index, 1, 1)
 
         button = Gtk.Button()
@@ -371,6 +373,7 @@ class ProtonDownloader(Gtk.Box):
         label = Gtk.Label(label=f"{cfg['label']} Latest", xalign=0)
         label.set_halign(Gtk.Align.START)
         label.set_hexpand(True)
+        label.set_ellipsize(Pango.EllipsizeMode.END)
         grid.attach(label, 0, 0, 1, 1)
 
         button = Gtk.Button()

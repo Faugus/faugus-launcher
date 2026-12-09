@@ -1651,17 +1651,26 @@ COVER_RATIO = 2 / 3
 
 
 def keep_banner_ratio(source, target, ratio=BANNER_RATIO, min_width=-1):
-    state = {"width": -1}
-    other = None if target is source else target
+    state = {"width": -1, "clock": None, "handler": 0}
 
-    def on_tick(widget, frame_clock):
-        width = widget.get_width()
+    def on_layout(_clock):
+        width = source.get_width()
         if width > 0 and width != state["width"]:
             state["width"] = width
-            (widget if other is None else other).set_size_request(min_width, math.ceil(width / ratio))
-        return True
+            target.set_size_request(min_width, math.ceil(width / ratio))
 
-    source.add_tick_callback(on_tick)
+    def on_realize(widget):
+        state["clock"] = widget.get_frame_clock()
+        state["handler"] = state["clock"].connect("layout", on_layout)
+
+    def on_unrealize(_widget):
+        state["clock"].disconnect(state["handler"])
+        state["clock"] = None
+
+    source.connect("realize", on_realize)
+    source.connect("unrealize", on_unrealize)
+    if source.get_realized():
+        on_realize(source)
 
 
 _css_providers = {}
