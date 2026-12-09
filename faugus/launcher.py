@@ -701,7 +701,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "window.main-window .main-control:not(.flashing)",
             "window.main-window button.power-menu-option",
             control_buttons,
-            "window.main-window > headerbar",
             "popover.widget-color-popover > contents",
         )
         targets = ",\n".join(
@@ -4559,6 +4558,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         show_message_dialog(
             _("Uninstall %s?") % game.title,
+            title=_("Uninstall"),
             parent=self,
             confirm_label=_("Yes"),
             cancel_label=_("No"),
@@ -8025,23 +8025,32 @@ class DuplicateDialog(Gtk.Dialog):
         box_top.set_margin_top(10)
         box_top.set_margin_bottom(20)
 
-        box_bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        box_bottom.set_homogeneous(True)
-        box_bottom.set_hexpand(True)
-        box_bottom.set_margin_start(10)
-        box_bottom.set_margin_end(10)
-        box_bottom.set_margin_bottom(10)
-
         box_top.append(label_title)
         box_top.append(self.entry_title)
 
-        box_bottom.append(button_cancel)
-        box_bottom.append(button_ok)
-
         content_area.append(box_top)
-        content_area.append(box_bottom)
+        content_area.append(build_bottom_button_box(button_cancel, button_ok))
 
-        self.present()
+        present_dialog(self)
+
+
+def style_webview_scrollbars(webview):
+    from gi.repository import WebKit
+    rgba = webview.get_color()
+    r, g, b = (round(channel * 255) for channel in (rgba.red, rgba.green, rgba.blue))
+    css = f"""
+    ::-webkit-scrollbar {{ width: 12px !important; background: transparent !important; }}
+    ::-webkit-scrollbar-track {{ background: transparent !important; }}
+    ::-webkit-scrollbar-thumb {{
+        background-color: rgba({r}, {g}, {b}, 0.4) !important;
+        border: 4px solid transparent !important;
+        background-clip: padding-box !important;
+        border-radius: 6px !important;
+    }}
+    ::-webkit-scrollbar-thumb:hover {{ background-color: rgba({r}, {g}, {b}, 0.6) !important; }}
+    """
+    webview.get_user_content_manager().add_style_sheet(WebKit.UserStyleSheet(
+        css, WebKit.UserContentInjectedFrames.ALL_FRAMES, WebKit.UserStyleLevel.USER, None, None))
 
 
 class EpicLoginDialog(Gtk.Dialog):
@@ -8079,6 +8088,7 @@ class EpicLoginDialog(Gtk.Dialog):
         content_area.append(self.webview)
         self.maximize()
         self.present()
+        style_webview_scrollbars(self.webview)
 
     def show_status(self, text):
         self.label_status.set_text(text)
@@ -8109,6 +8119,7 @@ class EpicLoginDialog(Gtk.Dialog):
         window = Gtk.Window(title=self.get_title(), transient_for=self, modal=True, default_width=480, default_height=640)
         apply_titlebar_preference(window)
         window.set_child(popup)
+        style_webview_scrollbars(popup)
         popup.connect("ready-to-show", lambda view: view.get_root().present())
         popup.connect("load-changed", lambda view, event: event == WebKit.LoadEvent.STARTED and view.get_root().present())
         popup.connect("close", lambda view: view.get_root().set_visible(False))
@@ -8156,15 +8167,16 @@ class WhatsNewDialog(Gtk.Dialog):
         self.webview.connect("decide-policy", self.on_decide_policy)
 
         self.checkbox_dont_show = Gtk.CheckButton(label=_("Don't show this next time"))
-        self.checkbox_dont_show.set_margin_start(10)
-        self.checkbox_dont_show.set_margin_end(10)
+        self.checkbox_dont_show.set_margin_start(20)
+        self.checkbox_dont_show.set_margin_end(20)
         self.checkbox_dont_show.set_margin_top(10)
-        self.checkbox_dont_show.set_margin_bottom(10)
+        self.checkbox_dont_show.set_margin_bottom(20)
 
         self.get_content_area().append(self.webview)
         self.get_content_area().append(self.checkbox_dont_show)
         self.connect("response", self.on_response)
         self.present()
+        style_webview_scrollbars(self.webview)
 
         closed_event = self.closed_event
 

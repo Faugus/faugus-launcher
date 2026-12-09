@@ -966,7 +966,8 @@ class IdComboBox(Gtk.DropDown):
 
 def apply_titlebar_preference(window):
     from faugus.config_manager import ConfigManager
-    if ConfigManager().config.get('header-bar', 'False') == 'True':
+    config = ConfigManager().config
+    if config.get('header-bar', 'False') == 'True':
         window.set_titlebar(Gtk.HeaderBar())
         add_css_once(
             "headerbar_title_size",
@@ -977,6 +978,33 @@ def apply_titlebar_preference(window):
             }
             """,
         )
+    elif config.get('hide-title-bar', 'False') == 'True':
+        hidden_titlebar = Gtk.Box(visible=False)
+        window.set_titlebar(hidden_titlebar)
+
+        def overlay_controls(window):
+            window.disconnect(handler_id)
+            child = window.get_child()
+            if window.get_titlebar() is not hidden_titlebar or child is None:
+                return
+            box_controls = Gtk.CenterBox()
+            box_controls.set_margin_top(10)
+            box_controls.set_margin_start(10)
+            box_controls.set_margin_end(10)
+            box_controls.set_start_widget(Gtk.WindowControls(side=Gtk.PackType.START, decoration_layout=decoration_layout()))
+            box_controls.set_end_widget(Gtk.WindowControls(side=Gtk.PackType.END, decoration_layout=decoration_layout()))
+            title = Gtk.Label(ellipsize=Pango.EllipsizeMode.END)
+            title.add_css_class("heading")
+            window.bind_property("title", title, "label", GObject.BindingFlags.SYNC_CREATE)
+            box_controls.set_center_widget(title)
+            handle = Gtk.WindowHandle(child=box_controls, valign=Gtk.Align.START)
+            window.set_child(None)
+            overlay = Gtk.Overlay(child=child)
+            overlay.add_overlay(handle)
+            window.set_child(overlay)
+            child.set_margin_top(child.get_margin_top() + handle.measure(Gtk.Orientation.VERTICAL, -1)[1])
+
+        handler_id = window.connect("show", overlay_controls)
 
 
 def hide_dialog_action_area(dialog):
@@ -2863,6 +2891,7 @@ def show_steamgriddb_picker(obj, category):
         show_message_dialog(
             _("No SteamGridDB API key configured."),
             _("Add your API key in Settings first."),
+            title="SteamGridDB",
             parent=obj,
         )
         return
