@@ -148,7 +148,13 @@ class FaugusApp(Gtk.Application):
 
             self.window.present()
             if self.edit_mode:
-                self.window.show_edit_mode(lambda: self.window.on_button_settings_clicked(None))
+                def open_edit_mode(window, _clock):
+                    if not window.get_width():
+                        return GLib.SOURCE_CONTINUE
+                    window.show_edit_mode(lambda: window.on_button_settings_clicked(None))
+                    return GLib.SOURCE_REMOVE
+
+                self.window.add_tick_callback(open_edit_mode)
             show_whats_new()
             return
 
@@ -291,9 +297,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             }
             .spinner-dim-overlay {
                 background-color: alpha(black, 0.3);
-            }
-            .spinner-dim-overlay-icon {
-                border-radius: 8px;
             }
             .power-menu-content {
                 transition: filter 150ms;
@@ -775,7 +778,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         add_css_once(
             "placeholder_accent",
             f"""
-            .cover-placeholder,
             .banner-placeholder,
             .cover-empty {{
                 background-color: rgba({r}, {g}, {b}, 0.4);
