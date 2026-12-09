@@ -2,8 +2,11 @@
 A lightweight and minimalist game launcher
 
 ### Support the project
-<a href='https://ko-fi.com/K3K210EMDU' target='_blank'><img src="https://github.com/Faugus/faugus-launcher/blob/main/assets/ko-fi.png" width="155" height="35"/></a>&nbsp;&nbsp;
-<a href='https://www.paypal.com/donate/?business=57PP9DVD3VWAN&no_recurring=0&currency_code=USD' target='_blank'><img src="https://github.com/Faugus/faugus-launcher/blob/main/assets/paypal.png" width="155" height="35"/></a>
+<a href='https://ko-fi.com/K3K210EMDU' target='_blank'><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-29ABE0?logo=kofi&logoColor=white&style=for-the-badge" height="35"/></a>&nbsp;&nbsp;
+<a href='https://www.paypal.com/donate/?business=57PP9DVD3VWAN&no_recurring=0&currency_code=USD' target='_blank'><img src="https://img.shields.io/badge/PayPal-Donate-003087?logo=paypal&logoColor=white&style=for-the-badge" height="35"/></a>
+
+### Join the community
+<a href='https://discord.gg/WMYtXdkDy9' target='_blank'><img src="https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white&style=for-the-badge" height="35"/></a>
 
 # Installation
 ## Arch-based distributions (AUR)
