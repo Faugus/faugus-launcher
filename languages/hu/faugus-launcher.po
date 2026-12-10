@@ -1,0 +1,1557 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the faugus-launcher package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: faugus-launcher\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 01:19+0000\n"
+"PO-Revision-Date: 2026-12-06 08:30+0000\n"
+"Last-Translator: Zsolt Batki <soth64@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Hungarian <https://hosted.weblate.org/projects/faugus-"
+"launcher/faugus-launcher/hu/>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
+
+#: faugus/backup.py:151 faugus/backup.py:299
+msgid "Calculating..."
+msgstr "Számítás..."
+
+#: faugus/backup.py:173
+msgid "Game"
+msgstr "Játék"
+
+#: faugus/backup.py:178 faugus/backup.py:341 faugus/launcher.py:8211
+msgid "Prefix"
+msgstr "Prefix"
+
+#: faugus/backup.py:183 faugus/backup.py:367
+msgid "Size"
+msgstr "Méret"
+
+#: faugus/backup.py:194 faugus/backup.py:257 faugus/backup.py:378
+#: faugus/backup.py:507
+msgid "Total:"
+msgstr "Összesen:"
+
+#: faugus/backup.py:320
+msgid "Game/App"
+msgstr "Játék/alkalmazás"
+
+#: faugus/backup.py:352
+msgid "Shortcuts"
+msgstr "Parancsikonok"
+
+#: faugus/backup.py:533
+msgid "Backup Settings"
+msgstr "Biztonsági mentés beállításai"
+
+#: faugus/backup.py:584 faugus/backup.py:1151
+msgid "Proton"
+msgstr "Proton"
+
+#: faugus/backup.py:584 faugus/backup.py:1151 faugus/launcher.py:8134
+#: faugus/launcher.py:8166 faugus/utils.py:2181
+msgid "Path"
+msgstr "Elérési út"
+
+#: faugus/backup.py:618
+msgid "Backup Destination"
+msgstr "Mentés helye"
+
+#: faugus/backup.py:631
+msgid "Backup destination path"
+msgstr "A biztonsági mentés célkönyvtára"
+
+#: faugus/backup.py:644
+msgid "No backup yet"
+msgstr "Még nincs biztonsági mentés"
+
+#: faugus/backup.py:645 faugus/backup.py:960
+msgid "Last backup:"
+msgstr "Utolsó mentés:"
+
+#: faugus/backup.py:649 faugus/backup.py:912
+msgid "Backup now"
+msgstr "Mentés most"
+
+#: faugus/backup.py:660
+msgid "Automatic Backup"
+msgstr "Automatikus biztonsági mentés"
+
+#: faugus/backup.py:666
+msgid "Monday"
+msgstr "Hétfő"
+
+#: faugus/backup.py:667
+msgid "Tuesday"
+msgstr "Kedd"
+
+#: faugus/backup.py:668
+msgid "Wednesday"
+msgstr "Szerda"
+
+#: faugus/backup.py:669
+msgid "Thursday"
+msgstr "Csütörtök"
+
+#: faugus/backup.py:670
+msgid "Friday"
+msgstr "Péntek"
+
+#: faugus/backup.py:671
+msgid "Saturday"
+msgstr "Szombat"
+
+#: faugus/backup.py:672
+msgid "Sunday"
+msgstr "Vasárnap"
+
+#: faugus/backup.py:755 faugus/backup.py:1056 faugus/launcher.py:6487
+#: faugus/launcher.py:7631 faugus/launcher.py:8295 faugus/launcher.py:8840
+#: faugus/proton_manager.py:408 faugus/proton_manager.py:517
+#: faugus/shortcut.py:77 faugus/utils.py:1142 faugus/utils.py:1153
+msgid "Cancel"
+msgstr "Mégse"
+
+#: faugus/backup.py:759 faugus/backup.py:1060 faugus/backup.py:1249
+#: faugus/launcher.py:6491 faugus/launcher.py:7399 faugus/launcher.py:7635
+#: faugus/launcher.py:8299 faugus/launcher.py:8836 faugus/shortcut.py:81
+#: faugus/utils.py:1508
+msgid "Ok"
+msgstr "OK"
+
+#: faugus/backup.py:799 faugus/backup.py:830 faugus/launcher.py:9498
+msgid "Disabled"
+msgstr "Letiltva"
+
+#: faugus/backup.py:800 faugus/backup.py:832
+msgid "Daily"
+msgstr "Naponta"
+
+#: faugus/backup.py:805 faugus/backup.py:826
+msgid "Weekly"
+msgstr "Hetente"
+
+#: faugus/backup.py:811 faugus/backup.py:828
+msgid "Monthly"
+msgstr "Havonta"
+
+#: faugus/backup.py:828
+msgid "Day"
+msgstr "Nap"
+
+#: faugus/backup.py:875
+msgid "Select the backup destination"
+msgstr "Válaszd ki a mentés helyét"
+
+#: faugus/backup.py:918
+msgid "Cancelling..."
+msgstr "Megszakítás..."
+
+#: faugus/backup.py:931 faugus/backup_daemon.py:546
+msgid "Backup failed: not enough disk space ({} needed, {} available)."
+msgstr ""
+"A mentés sikertelen: nincs elegendő lemezterület (szükséges: {}, elérhető: "
+"{})."
+
+#: faugus/backup.py:941 faugus/backup.py:968
+msgid "Cancel backup"
+msgstr "Mentés megszakítása"
+
+#: faugus/backup.py:1017
+msgid "Restore Backup"
+msgstr "Biztonsági mentés visszaállítása"
+
+#: faugus/backup.py:1046
+msgid "Extracting backup..."
+msgstr "Mentés kibontása..."
+
+#: faugus/backup.py:1205
+msgid "Restoring backup..."
+msgstr "Mentés visszaállítása..."
+
+#: faugus/backup.py:1247
+msgid "Failed to restore backup:"
+msgstr "Nem sikerült visszaállítani a mentést:"
+
+#: faugus/backup.py:1259 faugus/launcher.py:7387
+msgid "Are you sure you want to overwrite the settings?"
+msgstr "Biztosan felülírod a beállításokat?"
+
+#: faugus/backup.py:1261 faugus/launcher.py:3779 faugus/launcher.py:5492
+#: faugus/launcher.py:7399 faugus/launcher.py:7703
+msgid "Yes"
+msgstr "Igen"
+
+#: faugus/backup.py:1262 faugus/launcher.py:3780 faugus/launcher.py:5493
+#: faugus/launcher.py:7400 faugus/launcher.py:7699
+msgid "No"
+msgstr "Nem"
+
+#: faugus/backup_daemon.py:205
+msgid "Default Prefix"
+msgstr "Alapértelmezett prefix"
+
+#: faugus/backup_daemon.py:499
+msgid "Backup started"
+msgstr "A mentés elindult"
+
+#: faugus/backup_daemon.py:509
+msgid "Backup cancelled"
+msgstr "A mentés megszakítva"
+
+#: faugus/backup_daemon.py:511
+msgid "Backup completed"
+msgstr "A mentés elkészült"
+
+#: faugus/backup_daemon.py:569 faugus/backup_daemon.py:764
+msgid "Backup failed."
+msgstr "A mentés sikertelen."
+
+#: faugus/launcher.py:1259 faugus/launcher.py:1453 faugus/launcher.py:1854
+#: faugus/launcher.py:1875 faugus/launcher.py:2522 faugus/launcher.py:2657
+#: faugus/launcher.py:2714 faugus/launcher.py:2761 faugus/launcher.py:2783
+msgid "All"
+msgstr "Összes"
+
+#: faugus/launcher.py:1261 faugus/launcher.py:1455 faugus/launcher.py:1868
+#: faugus/launcher.py:2522 faugus/launcher.py:2657 faugus/launcher.py:2714
+msgid "Uncategorized"
+msgstr "Kategória nélkül"
+
+#: faugus/launcher.py:1424
+msgid "Kill all running games"
+msgstr "Minden futó játék kényszerített leállítása"
+
+#: faugus/launcher.py:1430
+msgid "Search..."
+msgstr "Keresés..."
+
+#: faugus/launcher.py:1440
+msgid "Alphabetical"
+msgstr "Ábécé szerint"
+
+#: faugus/launcher.py:1441
+msgid "Playtime"
+msgstr "Játékidő"
+
+#: faugus/launcher.py:1442
+msgid "Last played"
+msgstr "Legutóbb játszott"
+
+#: faugus/launcher.py:1443 faugus/launcher.py:6224 faugus/launcher.py:6236
+#: faugus/launcher.py:6274
+msgid "Custom"
+msgstr "Egyéni"
+
+#: faugus/launcher.py:1869 faugus/launcher.py:1870 faugus/launcher.py:2657
+#: faugus/launcher.py:2714 faugus/launcher.py:2760 faugus/launcher.py:3022
+#: faugus/launcher.py:3033 faugus/launcher.py:3852
+msgid "None"
+msgstr "Nincs"
+
+#: faugus/launcher.py:2544
+msgid "Manage categories..."
+msgstr "Kategóriák kezelése..."
+
+#: faugus/launcher.py:2575
+msgid "Manage Categories"
+msgstr "Kategóriák kezelése"
+
+#: faugus/launcher.py:2621
+msgid "Add"
+msgstr "Hozzáadás"
+
+#: faugus/launcher.py:2622 faugus/launcher.py:3072
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: faugus/launcher.py:2623 faugus/launcher.py:8454 faugus/proton_manager.py:341
+#: faugus/proton_manager.py:367 faugus/proton_manager.py:385
+#: faugus/proton_manager.py:433 faugus/proton_manager.py:460
+#: faugus/proton_manager.py:548
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: faugus/launcher.py:2855
+msgid "Shut down"
+msgstr "Leállítás"
+
+#: faugus/launcher.py:2856
+msgid "Reboot"
+msgstr "Újraindítás"
+
+#: faugus/launcher.py:2857
+msgid "Close Faugus"
+msgstr "Faugus bezárása"
+
+#: faugus/launcher.py:2969 faugus/launcher.py:3705
+msgid "Playtime: {}"
+msgstr "Játékidő: {}"
+
+#: faugus/launcher.py:2977 faugus/launcher.py:3718
+msgid "Playing for: {}"
+msgstr "Játékban töltött idő: {}"
+
+#: faugus/launcher.py:2982 faugus/launcher.py:3726
+msgid "Last played: {}"
+msgstr "Legutóbbi játék: {}"
+
+#: faugus/launcher.py:2983 faugus/launcher.py:3727
+msgid "Never played"
+msgstr "Még nem játszottál vele"
+
+#: faugus/launcher.py:3011
+msgid "Remove from hidden"
+msgstr "Elrejtés megszüntetése"
+
+#: faugus/launcher.py:3011
+msgid "Hide"
+msgstr "Elrejtés"
+
+#: faugus/launcher.py:3014 faugus/utils.py:3148
+msgid "Stop"
+msgstr "Leállítás"
+
+#: faugus/launcher.py:3016
+msgid "Play with logs"
+msgstr "Indítás naplózással"
+
+#: faugus/launcher.py:3018
+msgid "Play"
+msgstr "Indítás"
+
+#: faugus/launcher.py:3073
+msgid "Delete"
+msgstr "Törlés"
+
+#: faugus/launcher.py:3076
+msgid "Repair"
+msgstr "Javítás"
+
+#: faugus/launcher.py:3077
+msgid "Uninstall"
+msgstr "Telepítés eltávolítása"
+
+#: faugus/launcher.py:3080
+msgid "Duplicate"
+msgstr "Másolat készítése"
+
+#: faugus/launcher.py:3083
+msgid "Category"
+msgstr "Kategória"
+
+#: faugus/launcher.py:3085
+msgid "Open game location"
+msgstr "Játék helyének megnyitása"
+
+#: faugus/launcher.py:3088
+msgid "Open prefix location"
+msgstr "Prefix helyének megnyitása"
+
+#: faugus/launcher.py:3091
+msgid "Show logs"
+msgstr "Naplók megjelenítése"
+
+#: faugus/launcher.py:3098
+msgid "Run file in the prefix"
+msgstr "Fájl futtatása a prefixben"
+
+#: faugus/launcher.py:3112
+msgid "Clear recent"
+msgstr "Előzmények törlése"
+
+#: faugus/launcher.py:3115 faugus/launcher.py:3163
+msgid "Recent"
+msgstr "Legutóbbiak"
+
+#: faugus/launcher.py:3231
+msgid "{} hour"
+msgstr "{} óra"
+
+#: faugus/launcher.py:3231
+msgid "{} hours"
+msgstr "{} óra"
+
+#: faugus/launcher.py:3234
+msgid "{} minute"
+msgstr "{} perc"
+
+#: faugus/launcher.py:3234
+msgid "{} minutes"
+msgstr "{} perc"
+
+#: faugus/launcher.py:3241 faugus/launcher.py:3258
+msgid "Less than a minute"
+msgstr "Kevesebb mint egy perc"
+
+#: faugus/launcher.py:3290
+msgid "Just now"
+msgstr "Éppen most"
+
+#: faugus/launcher.py:3295
+msgid "A minute ago"
+msgstr "Egy perce"
+
+#: faugus/launcher.py:3296
+msgid "{} minutes ago"
+msgstr "{} perce"
+
+#: faugus/launcher.py:3301
+msgid "An hour ago"
+msgstr "Egy órája"
+
+#: faugus/launcher.py:3302
+msgid "{} hours ago"
+msgstr "{} órája"
+
+#: faugus/launcher.py:3307
+msgid "Yesterday"
+msgstr "Tegnap"
+
+#: faugus/launcher.py:3308
+msgid "{} days ago"
+msgstr "{} napja"
+
+#: faugus/launcher.py:3313
+msgid "A week ago"
+msgstr "Egy hete"
+
+#: faugus/launcher.py:3314
+msgid "{} weeks ago"
+msgstr "{} hete"
+
+#: faugus/launcher.py:3319
+msgid "A month ago"
+msgstr "Egy hónapja"
+
+#: faugus/launcher.py:3320
+msgid "{} months ago"
+msgstr "{} hónapja"
+
+#: faugus/launcher.py:3324
+msgid "A year ago"
+msgstr "Egy éve"
+
+#: faugus/launcher.py:3325
+msgid "{} years ago"
+msgstr "{} éve"
+
+#: faugus/launcher.py:3777
+#, python-format
+msgid "Uninstall %s?"
+msgstr "Eltávolítod a következőt: %s?"
+
+#: faugus/launcher.py:3788
+#, python-format
+msgid "Failed to uninstall %s"
+msgstr "Nem sikerült eltávolítani: %s"
+
+#: faugus/launcher.py:3948 faugus/launcher.py:7250 faugus/launcher.py:9536
+msgid "Select a file to run in the prefix"
+msgstr "Válaszd ki a prefixben futtatandó fájlt"
+
+#: faugus/launcher.py:3991
+#, python-format
+msgid "%s Logs"
+msgstr "%s naplói"
+
+#: faugus/launcher.py:4069
+msgid "Copy to clipboard"
+msgstr "Másolás a vágólapra"
+
+#: faugus/launcher.py:4073
+msgid "Open file location"
+msgstr "Fájl helyének megnyitása"
+
+#: faugus/launcher.py:4124 faugus/launcher.py:5308
+#, python-format
+msgid "%s already exists"
+msgstr "%s már létezik"
+
+#: faugus/launcher.py:4251 faugus/launcher.py:5149
+#, python-format
+msgid "%s is running"
+msgstr "%s fut"
+
+#: faugus/launcher.py:5082
+#, python-format
+msgid "Edit %s"
+msgstr "%s szerkesztése"
+
+#: faugus/launcher.py:5209
+msgid "Failed to remove prefix"
+msgstr "Nem sikerült eltávolítani a prefixet"
+
+#: faugus/launcher.py:5444
+msgid "No internet connection"
+msgstr "Nincs internetkapcsolat"
+
+#: faugus/launcher.py:5478
+msgid "Do you want to discard these prefixes?"
+msgstr "Elveted ezeket a prefixeket?"
+
+#: faugus/launcher.py:5479
+msgid "Do you want to discard this prefix?"
+msgstr "Elveted ezt a prefixet?"
+
+#: faugus/launcher.py:5549 faugus/runner.py:816 faugus/runner.py:862
+#: faugus/runner.py:869
+msgid "Downloading"
+msgstr "Letöltés"
+
+#: faugus/launcher.py:5620
+#, python-format
+msgid "%s was not installed!"
+msgstr "A(z) %s telepítése nem történt meg!"
+
+#: faugus/launcher.py:5667
+msgid "Download complete"
+msgstr "A letöltés befejeződött"
+
+#: faugus/launcher.py:5670
+#, python-format
+msgid "Error during download: %s"
+msgstr "Hiba a letöltés során: %s"
+
+#: faugus/launcher.py:5673
+#, python-format
+msgid "Installing %s..."
+msgstr "%s telepítése..."
+
+#: faugus/launcher.py:5675 faugus/launcher.py:5678 faugus/launcher.py:5681
+#: faugus/launcher.py:5693
+msgid "Please close the login window and wait."
+msgstr "Zárd be a bejelentkezési ablakot, majd várj."
+
+#: faugus/launcher.py:5692
+msgid "Please don't change the installation path."
+msgstr "Ne módosítsd a telepítési útvonalat."
+
+#: faugus/launcher.py:5699
+msgid "Please close Wargaming to finish the installation."
+msgstr "A telepítés befejezéséhez zárd be a Wargaming alkalmazást."
+
+#: faugus/launcher.py:6085 faugus/launcher.py:8319 faugus/launcher.py:8475
+msgid "Settings"
+msgstr "Beállítások"
+
+#: faugus/launcher.py:6205
+msgid "Language"
+msgstr "Nyelv"
+
+#: faugus/launcher.py:6209
+msgid "Interface Mode"
+msgstr "Felület módja"
+
+#: faugus/launcher.py:6213
+msgid "List"
+msgstr "Lista"
+
+#: faugus/launcher.py:6214
+msgid "Grid"
+msgstr "Rács"
+
+#: faugus/launcher.py:6215
+msgid "Covers"
+msgstr "Borítók"
+
+#: faugus/launcher.py:6216
+msgid "Carrousel"
+msgstr "Lapozó"
+
+#: faugus/launcher.py:6218
+msgid "Background Color"
+msgstr "Háttérszín"
+
+#: faugus/launcher.py:6221 faugus/launcher.py:6233 faugus/launcher.py:6245
+#: faugus/launcher.py:6256 faugus/launcher.py:6265 faugus/launcher.py:6273
+#: faugus/launcher.py:6388 faugus/launcher.py:8230 faugus/launcher.py:9494
+#: faugus/shortcut.py:52 faugus/utils.py:1816 faugus/utils.py:2354
+msgid "Default"
+msgstr "Alapértelmezett"
+
+#: faugus/launcher.py:6222 faugus/launcher.py:6234 faugus/launcher.py:6246
+msgid "Accent color"
+msgstr "Kiemelőszín"
+
+#: faugus/launcher.py:6223 faugus/launcher.py:6235
+msgid "Dominant color"
+msgstr "Domináns szín"
+
+#: faugus/launcher.py:6230
+msgid "Overview Color"
+msgstr "Áttekintőpanel színe"
+
+#: faugus/launcher.py:6242
+msgid "Widget Color"
+msgstr "Felületi elemek színe"
+
+#: faugus/launcher.py:6247
+msgid "Solid color"
+msgstr "Egyszínű"
+
+#: faugus/launcher.py:6250
+msgid "Banner"
+msgstr "Banner"
+
+#: faugus/launcher.py:6251 faugus/launcher.py:6990
+msgid "Displays a banner for the currently selected game"
+msgstr "Megjeleníti a kiválasztott játék bannerét"
+
+#: faugus/launcher.py:6253
+msgid "Theme"
+msgstr "Téma"
+
+#: faugus/launcher.py:6257
+msgid "System Theme"
+msgstr "Rendszertéma"
+
+#: faugus/launcher.py:6262
+msgid "Color Scheme"
+msgstr "Színséma"
+
+#: faugus/launcher.py:6266
+msgid "Light"
+msgstr "Világos"
+
+#: faugus/launcher.py:6267
+msgid "Dark"
+msgstr "Sötét"
+
+#: faugus/launcher.py:6270
+msgid "Accent Color"
+msgstr "Kiemelőszín"
+
+#: faugus/launcher.py:6281
+msgid "Startup Window Size"
+msgstr "Indításkori ablakméret"
+
+#: faugus/launcher.py:6285
+msgid "Default size"
+msgstr "Alapértelmezett méret"
+
+#: faugus/launcher.py:6286
+msgid "Remember size"
+msgstr "Méret megjegyzése"
+
+#: faugus/launcher.py:6287
+msgid "Maximized"
+msgstr "Maximalizált"
+
+#: faugus/launcher.py:6288
+msgid "Fullscreen"
+msgstr "Teljes képernyő"
+
+#: faugus/launcher.py:6289 faugus/launcher.py:6975
+msgid "Alt+Enter toggles fullscreen"
+msgstr "Az Alt+Enter átváltja a teljes képernyős módot"
+
+#: faugus/launcher.py:6291
+msgid "Labels"
+msgstr "Feliratok"
+
+#: faugus/launcher.py:6292 faugus/launcher.py:6935
+msgid "Displays the game title below the cover"
+msgstr "Megjeleníti a játék címét a borító alatt"
+
+#: faugus/launcher.py:6293
+msgid "Platform icons"
+msgstr "Platformikonok"
+
+#: faugus/launcher.py:6294
+msgid "Displays the platform icon on each game"
+msgstr "Megjeleníti a platform ikonját minden játéknál"
+
+#: faugus/launcher.py:6296
+msgid "Zoom"
+msgstr "Nagyítás"
+
+#: faugus/launcher.py:6297 faugus/launcher.py:6936
+msgid "Displays a zoom slider to adjust the size of games"
+msgstr "Csúszkát jelenít meg a játékok méretének beállításához"
+
+#: faugus/launcher.py:6300
+msgid "Auto-hide"
+msgstr "Automatikus elrejtés"
+
+#: faugus/launcher.py:6301
+msgid "Automatically hides widgets"
+msgstr "Automatikusan elrejti a felületi elemeket"
+
+#: faugus/launcher.py:6303
+msgid "Position"
+msgstr "Elhelyezés"
+
+#: faugus/launcher.py:6306 faugus/launcher.py:6951
+msgid "Sets how games are positioned on the screen"
+msgstr "Beállítja a játékok helyét a képernyőn"
+
+#: faugus/launcher.py:6307
+msgid "Top"
+msgstr "Felül"
+
+#: faugus/launcher.py:6308
+msgid "Middle"
+msgstr "Középen"
+
+#: faugus/launcher.py:6309
+msgid "Bottom"
+msgstr "Alul"
+
+#: faugus/launcher.py:6311
+msgid "Orientation"
+msgstr "Tájolás"
+
+#: faugus/launcher.py:6314 faugus/launcher.py:6965
+msgid "Sets how games are scrolled through"
+msgstr "Beállítja a játékok görgetési irányát"
+
+#: faugus/launcher.py:6315
+msgid "Vertical"
+msgstr "Függőleges"
+
+#: faugus/launcher.py:6316
+msgid "Horizontal"
+msgstr "Vízszintes"
+
+#: faugus/launcher.py:6318 faugus/launcher.py:6337
+msgid "Maximum Columns"
+msgstr "Oszlopok maximális száma"
+
+#: faugus/launcher.py:6335
+msgid "Maximum Rows"
+msgstr "Sorok maximális száma"
+
+#: faugus/launcher.py:6341
+msgid "SteamGridDB"
+msgstr "SteamGridDB"
+
+#: faugus/launcher.py:6342
+msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
+msgstr ""
+"Automatikusan letölti a játékok ikonjait, borítóit és bannereit a "
+"SteamGridDB-ről"
+
+#: faugus/launcher.py:6346
+msgid "API Key"
+msgstr "API-kulcs"
+
+#: faugus/launcher.py:6353
+msgid "Default Prefixes Location"
+msgstr "Prefixek alapértelmezett helye"
+
+#: faugus/launcher.py:6357
+msgid "The location where prefixes are created"
+msgstr "A prefixek létrehozásának helye"
+
+#: faugus/launcher.py:6366
+msgid "Default Prefix Tools"
+msgstr "Alapértelmezett prefixeszközök"
+
+#: faugus/launcher.py:6372
+msgid "Default Proton"
+msgstr "Alapértelmezett Proton"
+
+#: faugus/launcher.py:6376 faugus/proton_manager.py:76
+msgid "Proton Manager"
+msgstr "Proton-kezelő"
+
+#: faugus/launcher.py:6379
+msgid "Miscellaneous"
+msgstr "Egyéb"
+
+#: faugus/launcher.py:6382
+msgid "Display"
+msgstr "Megjelenítés"
+
+#: faugus/launcher.py:6385 faugus/launcher.py:8227 faugus/shortcut.py:49
+msgid "GPU"
+msgstr "GPU"
+
+#: faugus/launcher.py:6394
+msgid "Auto-close"
+msgstr "Automatikus bezárás"
+
+#: faugus/launcher.py:6395
+msgid "Automatically closes the application when launching a game"
+msgstr "Játék indításakor automatikusan bezárja az alkalmazást"
+
+#: faugus/launcher.py:6397
+msgid "Autostart"
+msgstr "Automatikus indítás"
+
+#: faugus/launcher.py:6398
+msgid "Automatically starts the application with the system"
+msgstr "Automatikusan elindítja az alkalmazást a rendszerrel együtt"
+
+#: faugus/launcher.py:6400
+msgid "System tray icon"
+msgstr "Rendszertálcaikon"
+
+#: faugus/launcher.py:6401
+msgid "Displays the application icon in the system tray"
+msgstr "Megjeleníti az alkalmazás ikonját a rendszertálcán"
+
+#: faugus/launcher.py:6404
+msgid "Minimized startup"
+msgstr "Indítás kis méretben"
+
+#: faugus/launcher.py:6405
+msgid "Starts the application minimized to the system tray"
+msgstr "Az alkalmazást a rendszertálcára minimalizálva indítja"
+
+#: faugus/launcher.py:6408
+msgid "Monochrome icon"
+msgstr "Egyszínű ikon"
+
+#: faugus/launcher.py:6409
+msgid "Displays a monochrome application icon in the system tray"
+msgstr "Egyszínű alkalmazásikont jelenít meg a rendszertálcán"
+
+#: faugus/launcher.py:6412
+msgid "Splash window"
+msgstr "Indítóablak"
+
+#: faugus/launcher.py:6413
+msgid ""
+"Displays a splash window with information about Proton, Steam Linux Runtime, "
+"and other required components when launching a game"
+msgstr ""
+"Játék indításakor információs ablakot jelenít meg a Protonról, a Steam Linux "
+"Runtime-ról és más szükséges összetevőkről"
+
+#: faugus/launcher.py:6416
+msgid "Automatic updates"
+msgstr "Automatikus frissítések"
+
+#: faugus/launcher.py:6417
+msgid ""
+"Checks for and updates Proton, Steam Linux Runtime, and other required "
+"components when launching a game"
+msgstr ""
+"Játék indításakor ellenőrzi és frissíti a Protont, a Steam Linux Runtime-ot "
+"és más szükséges összetevőket"
+
+#: faugus/launcher.py:6420 faugus/launcher.py:7845
+msgid "What's new"
+msgstr "Újdonságok"
+
+#: faugus/launcher.py:6421
+msgid "Displays the release notes when the application starts"
+msgstr "Megjeleníti a kiadási megjegyzéseket az alkalmazás indításakor"
+
+#: faugus/launcher.py:6424
+msgid "Auto-create shortcuts"
+msgstr "Parancsikonok automatikus létrehozása"
+
+#: faugus/launcher.py:6426
+msgid ""
+"Automatically creates shortcuts when installing something through the file "
+"manager"
+msgstr ""
+"Automatikusan létrehozza a parancsikonokat a fájlkezelőből indított "
+"telepítéseknél"
+
+#: faugus/launcher.py:6429
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: faugus/launcher.py:6430
+msgid "Displays a button to manage game categories"
+msgstr "Megjeleníti a játékkategóriák kezelésére szolgáló gombot"
+
+#: faugus/launcher.py:6432
+msgid "Sort"
+msgstr "Rendezés"
+
+#: faugus/launcher.py:6433
+msgid "Displays a button to change the game sorting order"
+msgstr "Megjeleníti a játékok rendezési sorrendjét módosító gombot"
+
+#: faugus/launcher.py:6435
+msgid "Title Bar"
+msgstr "Címsor"
+
+#: faugus/launcher.py:6438 faugus/utils.py:1822
+msgid "System"
+msgstr "Rendszer"
+
+#: faugus/launcher.py:6440
+msgid "Hidden"
+msgstr "Rejtett"
+
+#: faugus/launcher.py:6442
+msgid "System: title bar drawn by the window manager"
+msgstr "Rendszer: az ablakkezelő által megrajzolt címsor"
+
+#: faugus/launcher.py:6442
+msgid "GTK: default GTK header bar"
+msgstr "GTK: alapértelmezett GTK fejléc"
+
+#: faugus/launcher.py:6442
+msgid ""
+"Hidden: hides the title bar of the main window, keeping only the window "
+"buttons"
+msgstr ""
+"Rejtett: elrejti a főablak címsorát, csak az ablakvezérlő gombokat hagyja meg"
+
+#: faugus/launcher.py:6444
+msgid "Hidden games"
+msgstr "Rejtett játékok"
+
+#: faugus/launcher.py:6445
+msgid "Displays hidden games"
+msgstr "Megjeleníti a rejtett játékokat"
+
+#: faugus/launcher.py:6445
+msgid "Ctrl+H toggles hidden games"
+msgstr "A Ctrl+H átváltja a rejtett játékok megjelenítését"
+
+#: faugus/launcher.py:6447
+msgid "Overview"
+msgstr "Áttekintés"
+
+#: faugus/launcher.py:6448 faugus/launcher.py:6956
+msgid ""
+"Displays a panel with the game title, categories, playtime, and last played "
+"date"
+msgstr ""
+"Megjeleníti a játék címét, kategóriáit, játékidejét és az utolsó játék "
+"dátumát tartalmazó panelt"
+
+#: faugus/launcher.py:6451
+msgid "Gamepad navigation"
+msgstr "Navigáció játékvezérlővel"
+
+#: faugus/launcher.py:6452
+msgid "Allows navigation through the application using a gamepad"
+msgstr "Lehetővé teszi az alkalmazás kezelését játékvezérlővel"
+
+#: faugus/launcher.py:6454 faugus/launcher.py:8246 faugus/shortcut.py:72
+msgid "Wayland driver"
+msgstr "Wayland-meghajtó"
+
+#: faugus/launcher.py:6455 faugus/launcher.py:8247 faugus/shortcut.py:73
+msgid "Runs games using the Wine Wayland driver"
+msgstr "A Wine Wayland-meghajtójával futtatja a játékokat"
+
+#: faugus/launcher.py:6458 faugus/launcher.py:8249 faugus/shortcut.py:75
+msgid "Runs 32-bit games using the 64-bit driver"
+msgstr "64 bites meghajtóval futtatja a 32 bites játékokat"
+
+#: faugus/launcher.py:6468 faugus/launcher.py:8259
+msgid "Run"
+msgstr "Futtatás"
+
+#: faugus/launcher.py:6471 faugus/launcher.py:8262
+msgid "Run a file in the prefix"
+msgstr "Fájl futtatása a prefixben"
+
+#: faugus/launcher.py:6475 faugus/launcher.py:8241 faugus/shortcut.py:67
+msgid "May fix gamepad issues with some games"
+msgstr "Megoldhatja egyes játékok játékvezérlővel kapcsolatos problémáit"
+
+#: faugus/launcher.py:6476 faugus/launcher.py:8242 faugus/shortcut.py:68
+msgid "No Sleep"
+msgstr "Alvó mód tiltása"
+
+#: faugus/launcher.py:6477 faugus/launcher.py:8243 faugus/shortcut.py:69
+msgid "Prevents the system from suspending while gaming"
+msgstr "Megakadályozza a rendszer felfüggesztését játék közben"
+
+#: faugus/launcher.py:6479 faugus/launcher.py:8245 faugus/shortcut.py:71
+msgid "Shows the running game as your Discord activity"
+msgstr "A futó játékot jeleníti meg Discord-tevékenységként"
+
+#: faugus/launcher.py:6481
+msgid "Support the Project"
+msgstr "A projekt támogatása"
+
+#: faugus/launcher.py:6496
+msgid "Backup"
+msgstr "Biztonsági mentés"
+
+#: faugus/launcher.py:6499
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: faugus/launcher.py:6506
+msgid "Global Environment Variables"
+msgstr "Globális környezeti változók"
+
+#: faugus/launcher.py:6766 faugus/launcher.py:8318 faugus/launcher.py:8465
+#: faugus/shortcut.py:149
+msgid "General"
+msgstr "Általános"
+
+#: faugus/launcher.py:6767
+msgid "Interface"
+msgstr "Felület"
+
+#: faugus/launcher.py:6882
+#, python-format
+msgid "Clear Logs (%s)"
+msgstr "Naplók törlése (%s)"
+
+#: faugus/launcher.py:6885
+msgid "Clear Logs"
+msgstr "Naplók törlése"
+
+#: faugus/launcher.py:6932
+msgid "Covers or Carrousel mode"
+msgstr "Borítók vagy lapozó mód"
+
+#: faugus/launcher.py:6947
+msgid "Grid, Covers or Carrousel mode"
+msgstr "Rács, borítók vagy lapozó mód"
+
+#: faugus/launcher.py:6961
+msgid "Grid or Covers mode"
+msgstr "Rács vagy borítók mód"
+
+#: faugus/launcher.py:6991
+msgid "Covers or Carrousel mode with SteamGridDB"
+msgstr "Borítók vagy lapozó mód SteamGridDB-vel"
+
+#: faugus/launcher.py:7083
+msgid "Adwaita theme"
+msgstr "Adwaita téma"
+
+#: faugus/launcher.py:7194
+msgid "Do you want to save the changes?"
+msgstr "Mented a módosításokat?"
+
+#: faugus/launcher.py:7302
+msgid "Select a backup file to restore"
+msgstr "Válaszd ki a visszaállítandó mentésfájlt"
+
+#: faugus/launcher.py:7308
+msgid "Faugus Backup files"
+msgstr "Faugus biztonsági mentések"
+
+#: faugus/launcher.py:7324 faugus/launcher.py:7363
+msgid "This is not a valid Faugus backup file."
+msgstr "Ez nem érvényes Faugus biztonsági mentés."
+
+#: faugus/launcher.py:7407 faugus/launcher.py:9855
+msgid "Select a prefix location"
+msgstr "Válaszd ki a prefix helyét"
+
+#: faugus/launcher.py:7618
+#, python-format
+msgid "Duplicate %s"
+msgstr "%s másolása"
+
+#: faugus/launcher.py:7624 faugus/launcher.py:8095 faugus/launcher.py:8121
+#: faugus/launcher.py:8144 faugus/shortcut.py:42
+msgid "Title"
+msgstr "Cím"
+
+#: faugus/launcher.py:7674
+#, python-format
+msgid "Delete %s"
+msgstr "%s törlése"
+
+#: faugus/launcher.py:7682
+#, python-format
+msgid "Are you sure you want to delete %s?"
+msgstr "Biztosan törlöd ezt: %s?"
+
+#: faugus/launcher.py:7691
+#, python-format
+msgid "WARNING: This prefix is used by %d other games."
+msgstr "FIGYELEM: Ezt a prefixet %d másik játék is használja."
+
+#: faugus/launcher.py:7693
+msgid "WARNING: This prefix is used by 1 other game."
+msgstr "FIGYELEM: Ezt a prefixet 1 másik játék is használja."
+
+#: faugus/launcher.py:7707
+msgid "Also remove the prefix:"
+msgstr "A prefix eltávolítása is:"
+
+#: faugus/launcher.py:7710
+msgid "Also uninstall the game"
+msgstr "A játék eltávolítása is"
+
+#: faugus/launcher.py:7750
+msgid "Sign in to Epic Games"
+msgstr "Bejelentkezés az Epic Games-fiókba"
+
+#: faugus/launcher.py:7823
+msgid "Signing in..."
+msgstr "Bejelentkezés..."
+
+#: faugus/launcher.py:7859
+msgid "Don't show this next time"
+msgstr "Legközelebb ne jelenjen meg"
+
+#: faugus/launcher.py:7952
+msgid "New Game/App"
+msgstr "Új játék/alkalmazás"
+
+#: faugus/launcher.py:8035 faugus/shortcut.py:99
+msgid "Pre-launch"
+msgstr "Indítás előtt"
+
+#: faugus/launcher.py:8035 faugus/shortcut.py:99
+msgid "Command or script to run before the game"
+msgstr "A játék előtt futtatandó parancs vagy szkript"
+
+#: faugus/launcher.py:8037 faugus/shortcut.py:101
+msgid "Post-launch"
+msgstr "Futás után"
+
+#: faugus/launcher.py:8037 faugus/shortcut.py:101
+msgid "Command or script to run after the game"
+msgstr "A játék után futtatandó parancs vagy szkript"
+
+#: faugus/launcher.py:8075
+msgid "Steam User"
+msgstr "Steam-felhasználó"
+
+#: faugus/launcher.py:8092 faugus/launcher.py:8645 faugus/launcher.py:8647
+msgid "No Steam users found"
+msgstr "Nem található Steam-felhasználó"
+
+#: faugus/launcher.py:8108
+msgid "User"
+msgstr "Felhasználó"
+
+#: faugus/launcher.py:8116
+msgid "Loading..."
+msgstr "Betöltés..."
+
+#: faugus/launcher.py:8117 faugus/launcher.py:9351
+msgid "Sign in"
+msgstr "Bejelentkezés"
+
+#: faugus/launcher.py:8170
+msgid "Path to the game executable"
+msgstr "A játék futtatható fájljának elérési útja"
+
+#: faugus/launcher.py:8187
+msgid "Select an executable"
+msgstr "Válassz futtatható fájlt"
+
+#: faugus/launcher.py:8188
+msgid "Run an installer"
+msgstr "Telepítő futtatása"
+
+#: faugus/launcher.py:8205
+msgid "Runtime"
+msgstr "Futtatókörnyezet"
+
+#: faugus/launcher.py:8215
+msgid "Path to the prefix"
+msgstr "A prefix elérési útja"
+
+#: faugus/launcher.py:8223
+msgid "Specific Proton"
+msgstr "Egyedi Proton-verzió"
+
+#: faugus/launcher.py:8234 faugus/shortcut.py:56
+msgid "Game Arguments"
+msgstr "Játék argumentumai"
+
+#: faugus/launcher.py:8264
+msgid "Shortcut"
+msgstr "Parancsikon"
+
+#: faugus/launcher.py:8269
+msgid "Desktop"
+msgstr "Asztal"
+
+#: faugus/launcher.py:8270
+msgid "App Menu"
+msgstr "Alkalmazásmenü"
+
+#: faugus/launcher.py:8271
+msgid "Steam"
+msgstr "Steam"
+
+#: faugus/launcher.py:8445
+msgid "Refresh"
+msgstr "Frissítés"
+
+#: faugus/launcher.py:8448
+msgid "Load from file"
+msgstr "Betöltés fájlból"
+
+#: faugus/launcher.py:8451
+msgid "Load from URL"
+msgstr "Betöltés URL-ről"
+
+#: faugus/launcher.py:8651 faugus/shortcut.py:171
+msgid "Vulkan Layer not found"
+msgstr "Nem található a Vulkan-réteg"
+
+#: faugus/launcher.py:8697
+msgid "Tools"
+msgstr "Eszközök"
+
+#: faugus/launcher.py:8698 faugus/shortcut.py:150 faugus/utils.py:2012
+msgid "Launch Arguments"
+msgstr "Indítási argumentumok"
+
+#: faugus/launcher.py:8700 faugus/shortcut.py:151
+msgid "Additional Application"
+msgstr "További alkalmazás"
+
+#: faugus/launcher.py:8701 faugus/shortcut.py:152
+msgid "Lossless Scaling Frame Generation"
+msgstr "Lossless Scaling képkockagenerálás"
+
+#: faugus/launcher.py:8796
+msgid "Select an image for the cover"
+msgstr "Válassz képet a borítóhoz"
+
+#: faugus/launcher.py:8797
+msgid "Select an image for the banner"
+msgstr "Válassz képet a bannerhez"
+
+#: faugus/launcher.py:8798
+msgid "Select an image for the icon"
+msgstr "Válassz képet az ikonhoz"
+
+#: faugus/launcher.py:8828
+msgid "Enter the image URL"
+msgstr "Add meg a kép URL-jét"
+
+#: faugus/launcher.py:9350
+msgid "Not logged in"
+msgstr "Nincs bejelentkezve"
+
+#: faugus/launcher.py:9351
+msgid "Switch User"
+msgstr "Felhasználóváltás"
+
+#: faugus/launcher.py:9455
+msgid "Already installed in this location"
+msgstr "Már telepítve van erre a helyre"
+
+#: faugus/launcher.py:9465
+msgid "Select an install location"
+msgstr "Telepítési hely kiválasztása"
+
+#: faugus/launcher.py:9481
+msgid "Windows Game"
+msgstr "Windows-játék"
+
+#: faugus/launcher.py:9482
+msgid "Linux Game"
+msgstr "Linux-játék"
+
+#: faugus/launcher.py:9483
+msgid "Steam Game"
+msgstr "Steam-játék"
+
+#: faugus/launcher.py:9587
+msgid "Select the game installer"
+msgstr "Válaszd ki a játék telepítőjét"
+
+#: faugus/launcher.py:9832
+msgid "Select the game executable"
+msgstr "Válaszd ki a játék futtatható fájlját"
+
+#: faugus/proton_manager.py:169
+msgid "Retry"
+msgstr "Újrapróbálkozás"
+
+#: faugus/proton_manager.py:211
+#, python-format
+msgid "GitHub rate limit reached until %s"
+msgstr "A GitHub lekérdezési korlátja elérve, eddig: %s"
+
+#: faugus/proton_manager.py:213
+msgid "GitHub rate limit reached"
+msgstr "A GitHub lekérdezési korlátja elérve"
+
+#: faugus/proton_manager.py:215
+msgid "Set the GITHUB_TOKEN environment variable to raise the limit"
+msgstr "A korlát növeléséhez állítsd be a GITHUB_TOKEN környezeti változót"
+
+#: faugus/proton_manager.py:217
+msgid "Could not reach the server"
+msgstr "Nem sikerült elérni a kiszolgálót"
+
+#: faugus/proton_manager.py:243
+msgid "Could not load releases"
+msgstr "Nem sikerült betölteni a kiadásokat"
+
+#: faugus/proton_manager.py:367 faugus/proton_manager.py:385
+#: faugus/proton_manager.py:400 faugus/proton_manager.py:433
+#: faugus/proton_manager.py:554 faugus/proton_manager.py:558
+#: faugus/proton_manager.py:568
+msgid "Download"
+msgstr "Letöltés"
+
+#: faugus/proton_manager.py:432
+msgid "Download failed"
+msgstr "A letöltés sikertelen"
+
+#: faugus/runner.py:285
+msgid "Starting Steam game..."
+msgstr "Steam-játék indítása..."
+
+#: faugus/runner.py:558
+msgid "Installing"
+msgstr "Telepítés"
+
+#: faugus/runner.py:580
+#, python-format
+msgid "Failed to install %s"
+msgstr "Nem sikerült telepíteni: %s"
+
+#: faugus/runner.py:584
+#, python-format
+msgid "Failed to repair %s"
+msgstr "Nem sikerült javítani: %s"
+
+#: faugus/runner.py:586
+#, python-format
+msgid "%s was repaired"
+msgstr "Sikeresen javítva: %s"
+
+#: faugus/runner.py:590
+msgid "Installed"
+msgstr "Telepítve"
+
+#: faugus/runner.py:610
+#, python-format
+msgid "Failed to launch %s"
+msgstr "Nem sikerült elindítani: %s"
+
+#: faugus/runner.py:657
+#, python-format
+msgid "%s was not found"
+msgstr "Nem található: %s"
+
+#: faugus/runner.py:658
+msgid "Please install it or use another Proton version."
+msgstr "Telepítsd, vagy használj másik Proton-verziót."
+
+#: faugus/runner.py:782
+msgid "Verifying"
+msgstr "Ellenőrzés"
+
+#: faugus/runner.py:812
+#, python-format
+msgid "Time remaining: %s"
+msgstr "Hátralévő idő: %s"
+
+#: faugus/runner.py:859 faugus/runner.py:878
+msgid "is up to date"
+msgstr "naprakész"
+
+#: faugus/runner.py:862 faugus/runner.py:867
+msgid "Updating"
+msgstr "Frissítés"
+
+#: faugus/runner.py:871
+msgid "are up to date"
+msgstr "naprakészek"
+
+#: faugus/runner.py:936
+msgid "The keys and values were successfully added to the registry."
+msgstr "A kulcsok és értékek sikeresen bekerültek a rendszerleíró adatbázisba."
+
+#: faugus/tray_sni.py:264
+msgid "Open Faugus"
+msgstr "Faugus megnyitása"
+
+#: faugus/tray_sni.py:265
+msgid "Quit"
+msgstr "Kilépés"
+
+#: faugus/utils.py:1141 faugus/utils.py:1154
+msgid "Open"
+msgstr "Megnyitás"
+
+#: faugus/utils.py:1204
+msgid "Windows files"
+msgstr "Windows-fájlok"
+
+#: faugus/utils.py:1212
+msgid "All files"
+msgstr "Minden fájl"
+
+#: faugus/utils.py:1391
+msgid "Image files"
+msgstr "Képfájlok"
+
+#: faugus/utils.py:1531
+msgid "The selected file is not a valid image."
+msgstr "A kiválasztott fájl nem érvényes kép."
+
+#: faugus/utils.py:1532
+msgid "Please choose another one."
+msgstr "Válassz másikat."
+
+#: faugus/utils.py:1574 faugus/utils.py:1588
+msgid ""
+"Shows an overlay for monitoring FPS, temperatures, CPU/GPU load and more"
+msgstr ""
+"Átfedő kijelzést jelenít meg az FPS, a hőmérsékletek, a CPU/GPU terhelése és "
+"egyéb adatok figyeléséhez"
+
+#: faugus/utils.py:1575
+msgid "MangoHud not found"
+msgstr "Nem található a MangoHud"
+
+#: faugus/utils.py:1582 faugus/utils.py:1590
+msgid "Tweaks your system to improve performance"
+msgstr "A teljesítmény javításához optimalizálja a rendszert"
+
+#: faugus/utils.py:1582
+msgid "GameMode not found"
+msgstr "Nem található a GameMode"
+
+#: faugus/utils.py:1596
+msgid "Select an icon for the shortcut"
+msgstr "Válassz ikont a parancsikonhoz"
+
+#: faugus/utils.py:1816 faugus/utils.py:1817 faugus/utils.py:1818
+#: faugus/utils.py:1819
+msgid "Latest"
+msgstr "Legújabb"
+
+#: faugus/utils.py:1843 faugus/utils.py:1849
+msgid "Flatpak"
+msgstr "Flatpak"
+
+#: faugus/utils.py:1884
+msgid "Failed to download Legendary"
+msgstr "Nem sikerült letölteni a Legendaryt"
+
+#: faugus/utils.py:1887
+msgid "Sign-in failed"
+msgstr "Sikertelen bejelentkezés"
+
+#: faugus/utils.py:1961
+msgid "Select a command or script"
+msgstr "Válassz parancsot vagy szkriptet"
+
+#: faugus/utils.py:2010
+msgid "Presets"
+msgstr "Előbeállítások"
+
+#: faugus/utils.py:2178 faugus/utils.py:2323
+msgid "Enable"
+msgstr "Engedélyezés"
+
+#: faugus/utils.py:2185
+msgid "Path to the application"
+msgstr "Az alkalmazás elérési útja"
+
+#: faugus/utils.py:2197
+msgid "Select an additional application"
+msgstr "Válassz további alkalmazást"
+
+#: faugus/utils.py:2215
+msgid "Delay (seconds)"
+msgstr "Késleltetés (másodperc)"
+
+#: faugus/utils.py:2224
+msgid "Run the application first"
+msgstr "Először az alkalmazás futtatása"
+
+#: faugus/utils.py:2278
+msgid "Lossless Scaling Location"
+msgstr "Lossless Scaling helye"
+
+#: faugus/utils.py:2286
+msgid "Lossless.dll location"
+msgstr "Lossless.dll helye"
+
+#: faugus/utils.py:2298
+msgid "Select the Lossless.dll file"
+msgstr "Válaszd ki a Lossless.dll fájlt"
+
+#: faugus/utils.py:2326
+msgid "Multiplier"
+msgstr "Szorzó"
+
+#: faugus/utils.py:2331
+msgid "Multiply the FPS"
+msgstr "Az FPS megsokszorozása"
+
+#: faugus/utils.py:2333
+msgid "Flow Scale"
+msgstr "Mozgásbecslés skálázása"
+
+#: faugus/utils.py:2341
+msgid "Lower the internal motion estimation resolution"
+msgstr "Csökkenti a belső mozgásbecslés felbontását"
+
+#: faugus/utils.py:2343
+msgid "Performance Mode"
+msgstr "Teljesítmény mód"
+
+#: faugus/utils.py:2344
+msgid "Massively improve performance at the cost of quality"
+msgstr "Jelentősen javítja a teljesítményt a minőség rovására"
+
+#: faugus/utils.py:2346
+msgid "HDR Mode"
+msgstr "HDR mód"
+
+#: faugus/utils.py:2347
+msgid "Enable special HDR-only behavior"
+msgstr "Speciális, kizárólag HDR-re vonatkozó működés engedélyezése"
+
+#: faugus/utils.py:2349
+msgid "Present Mode (Experimental)"
+msgstr "Képmegjelenítési mód (kísérleti)"
+
+#: faugus/utils.py:2353
+msgid "Override the present mode"
+msgstr "A képmegjelenítési mód felülbírálása"
+
+#: faugus/utils.py:2724
+msgid "No SteamGridDB API key configured."
+msgstr "Nincs beállítva SteamGridDB API-kulcs."
+
+#: faugus/utils.py:2725
+msgid "Add your API key in Settings first."
+msgstr "Először add meg az API-kulcsodat a beállításokban."
+
+#: faugus/utils.py:2738
+msgid "Choose a cover"
+msgstr "Borító kiválasztása"
+
+#: faugus/utils.py:2739
+msgid "Choose a banner"
+msgstr "Banner kiválasztása"
+
+#: faugus/utils.py:2740
+msgid "Choose an icon"
+msgstr "Ikon kiválasztása"
+
+#: faugus/utils.py:2882
+msgid "No results found"
+msgstr "Nincs találat"
+
+#: faugus/utils.py:3252
+msgid "Are you enjoying Faugus?"
+msgstr "Tetszik a Faugus?"
+
+#: faugus/utils.py:3256
+msgid "Please consider donating"
+msgstr "Fontold meg a projekt támogatását"
+
+#: faugus/utils.py:3262
+msgid "Never show this message again"
+msgstr "Ne jelenjen meg többé ez az üzenet"
+
+#: faugus/utils.py:3272
+msgid "Continue"
+msgstr "Folytatás"
