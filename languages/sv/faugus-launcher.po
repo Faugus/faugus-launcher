@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 21:00+0000\n"
-"PO-Revision-Date: 2026-12-09 00:51+0000\n"
+"PO-Revision-Date: 2026-12-10 11:27+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -215,7 +215,7 @@ msgstr "Säkerhetskopiering misslyckades."
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "Virtuellt tangentbord"
 
 #: faugus/launcher.py:1436 faugus/launcher.py:1698 faugus/launcher.py:2097
 #: faugus/launcher.py:2118 faugus/launcher.py:2770 faugus/launcher.py:2902
@@ -229,18 +229,16 @@ msgid "Uncategorized"
 msgstr "Okategoriserade"
 
 #: faugus/launcher.py:1455
-#, fuzzy
-#| msgid "Are you sure you want to delete?"
 msgid "Are you sure you want to quit?"
-msgstr "Är du säker på att du vill ta bort?"
+msgstr "Är du säker på att du vill avsluta?"
 
 #: faugus/launcher.py:1464
 msgid "An installation is in progress."
-msgstr ""
+msgstr "En installation pågår."
 
 #: faugus/launcher.py:1467
 msgid "A backup is in progress."
-msgstr ""
+msgstr "En säkerhetskopiering pågår."
 
 #: faugus/launcher.py:1669
 msgid "Kill all running games"
@@ -273,8 +271,6 @@ msgid "None"
 msgstr "Ingen"
 
 #: faugus/launcher.py:2792
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
 msgstr "Hantera kategorier"
 
@@ -805,10 +801,8 @@ msgid "Carrousel"
 msgstr "Karusell"
 
 #: faugus/launcher.py:7320
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
-msgstr "Anpassat"
+msgstr "Anpassa"
 
 #: faugus/launcher.py:7323
 msgid "Theme"
@@ -1033,7 +1027,7 @@ msgstr "Globala miljövariabler"
 
 #: faugus/launcher.py:7511
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
 #: faugus/launcher.py:7553
 msgid "Default Prefix Tools"
@@ -1041,11 +1035,11 @@ msgstr "Standardverktyg för prefix"
 
 #: faugus/launcher.py:7583
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "En lättviktig och minimalistisk spelstartare"
 
 #: faugus/launcher.py:7592
 msgid "Report a Bug"
-msgstr ""
+msgstr "Rapportera en bugg"
 
 #: faugus/launcher.py:7605 faugus/launcher.py:8764 faugus/launcher.py:8907
 #: faugus/shortcut.py:152
@@ -1062,7 +1056,7 @@ msgstr "Gränssnitt"
 
 #: faugus/launcher.py:7608
 msgid "About"
-msgstr ""
+msgstr "Om"
 
 #: faugus/launcher.py:7616
 msgid "Backup"
@@ -1133,7 +1127,7 @@ msgstr "Visa inte detta nästa gång"
 
 #: faugus/launcher.py:8427
 msgid "New"
-msgstr ""
+msgstr "Ny"
 
 #: faugus/launcher.py:8495 faugus/shortcut.py:93
 msgid "Pre-launch"
@@ -1426,10 +1420,8 @@ msgid "Image files"
 msgstr "Bildfiler"
 
 #: faugus/utils.py:1513
-#, fuzzy
-#| msgid "Confirm"
 msgid "Confirmation"
-msgstr "Bekräfta"
+msgstr "Bekräftelse"
 
 #: faugus/utils.py:1513
 msgid "Warning"
