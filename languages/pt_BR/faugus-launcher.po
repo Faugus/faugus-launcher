@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 01:19+0000\n"
-"PO-Revision-Date: 2026-12-05 01:19+0000\n"
+"PO-Revision-Date: 2026-12-06 02:51+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -334,7 +334,7 @@ msgstr "Excluir"
 
 #: faugus/launcher.py:3076
 msgid "Repair"
-msgstr ""
+msgstr "Reparar"
 
 #: faugus/launcher.py:3077
 msgid "Uninstall"
@@ -1310,15 +1310,14 @@ msgid "Failed to install %s"
 msgstr "Falha ao instalar %s"
 
 #: faugus/runner.py:584
-#, fuzzy, python-format
-#| msgid "Failed to launch %s"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Falha ao executar %s"
+msgstr "Falha ao reparar %s"
 
 #: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%s foi reparado"
 
 #: faugus/runner.py:590
 msgid "Installed"
@@ -1340,7 +1339,7 @@ msgstr "Por favor instale-o ou use outra versão do Proton."
 
 #: faugus/runner.py:782
 msgid "Verifying"
-msgstr ""
+msgstr "Verificando"
 
 #: faugus/runner.py:812
 #, python-format
