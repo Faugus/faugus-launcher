@@ -816,6 +816,8 @@ class IdComboBox(Gtk.DropDown):
     def __init__(self):
         super().__init__()
         self._ids = []
+        self._separators = set()
+        self._first_hidden = False
         self._short_label_map = {}
         self._suppress = False
         self._ellipsize = False
@@ -857,6 +859,32 @@ class IdComboBox(Gtk.DropDown):
     def _on_full_text_list_factory_bind(self, factory, list_item):
         item = list_item.get_item()
         self._bind_label(list_item.get_child(), item.get_string() if item else "")
+        self._style_list_row(list_item)
+
+    def _style_list_row(self, list_item):
+        label = list_item.get_child()
+        position = list_item.get_position()
+        selectable = self.is_item_selectable(position)
+        list_item.set_selectable(selectable)
+        list_item.set_activatable(selectable)
+        label.set_visible(selectable)
+        label.row_classes = (("hidden-combo-row", self._first_hidden and position == 0),
+                             ("separator-combo-row", position in self._separators))
+        if label.get_root():
+            self._apply_row_classes(label)
+        elif not getattr(label, "waiting_root", False):
+            label.waiting_root = True
+            label.connect("notify::root", self._apply_row_classes)
+
+    def _apply_row_classes(self, label, *args):
+        if not label.get_root():
+            return
+        row_widget = label.get_parent()
+        for css_class, active in label.row_classes:
+            if active:
+                row_widget.add_css_class(css_class)
+            else:
+                row_widget.remove_css_class(css_class)
 
     def _on_notify_selected(self, *args):
         if not self._suppress:
@@ -885,19 +913,10 @@ class IdComboBox(Gtk.DropDown):
 
     def _on_list_factory_bind(self, factory, list_item):
         self._on_factory_bind(factory, list_item)
-        label = list_item.get_child()
-        row_widget = label.get_parent()
-        is_first = list_item.get_position() == 0
-        list_item.set_selectable(not is_first)
-        list_item.set_activatable(not is_first)
-        label.set_visible(not is_first)
-        if row_widget:
-            if is_first:
-                row_widget.add_css_class("hidden-combo-row")
-            else:
-                row_widget.remove_css_class("hidden-combo-row")
+        self._style_list_row(list_item)
 
     def disable_first_item_selection(self):
+        self._first_hidden = True
         add_css_once(
             "hidden_combo_row",
             "row.hidden-combo-row { min-height: 0px; padding: 0px; margin: 0px; border: none; }",
@@ -916,6 +935,17 @@ class IdComboBox(Gtk.DropDown):
         self._store.append(text)
         self._suppress = False
 
+    def append_separator(self):
+        add_css_once(
+            "separator_combo_row",
+            "listview > row.separator-combo-row { min-height: 0px; padding: 0px; margin: 6px 0px; border-top: 1px solid alpha(currentColor, 0.15); }",
+        )
+        self._separators.add(len(self._ids))
+        self.append(None, "")
+
+    def is_item_selectable(self, index):
+        return index not in self._separators and not (self._first_hidden and index == 0)
+
     def remove_all(self):
         n = self._store.get_n_items()
         if n:
@@ -923,6 +953,7 @@ class IdComboBox(Gtk.DropDown):
             self._store.splice(0, n, [])
             self._suppress = False
         self._ids = []
+        self._separators = set()
         self._short_label_map = {}
 
     def get_active(self):

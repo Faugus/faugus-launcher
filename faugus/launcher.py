@@ -9901,8 +9901,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
     def populate_combobox_with_launchers(self):
         self.combobox_launcher.append("windows", _("Windows Game"))
         self.combobox_launcher.append("linux", _("Linux Game"))
-        self.combobox_launcher.append("steam", _("Steam Game"))
         self.combobox_launcher.append("egs", "Epic Games")
+        self.combobox_launcher.append("steam", _("Steam Game"))
+        self.combobox_launcher.append_separator()
         self.combobox_launcher.append("amazon", "Amazon Games")
         self.combobox_launcher.append("battle", "Battle.net")
         self.combobox_launcher.append("ea", "EA App")
