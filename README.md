@@ -131,40 +131,21 @@ Translations are managed on [Weblate](https://hosted.weblate.org/projects/faugus
 
 # Screenshots
 
-<details>
-<summary><b>Main window</b></summary>
-<br>
-
-**List**
-<br><img src="screenshots/main-list.png">
-
-**Grid**
-<br><img src="screenshots/main-grid.png">
-
-**Covers**
-<br><img src="screenshots/main-covers.png">
-
-**Carrousel**
-<br><img src="screenshots/main-carrousel.png">
-
-</details>
-
-<details>
-<summary><b>Add/Edit game</b></summary>
-<br>
-<img src="screenshots/add-main.png">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="screenshots/add-tool.png">
-</details>
-
-<details>
-<summary><b>Settings</b></summary>
-<br>
-<img src="screenshots/settings-general.png">
-<br>
-<img src="screenshots/settings-interface.png">
-</details>
-
-<details>
-<summary><b>Proton Manager</b></summary>
-<br>
-<img src="screenshots/proton-manager.png">
-</details>
+<table>
+  <tr>
+    <th>List</th>
+    <th>Grid</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/main-list.png" height="320"></td>
+    <td align="center"><img src="screenshots/main-grid.png" height="320"></td>
+  </tr>
+  <tr>
+    <th>Covers</th>
+    <th>Carrousel</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/main-covers.png" width="100%"></td>
+    <td align="center"><img src="screenshots/main-carrousel.png" width="100%"></td>
+  </tr>
+</table>
