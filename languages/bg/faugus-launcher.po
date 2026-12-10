@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 21:00+0000\n"
-"PO-Revision-Date: 2026-12-09 00:51+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-10 11:27+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -215,7 +215,7 @@ msgstr "Създаването на резервно копие беше неу�
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "Виртуална клавиатура"
 
 #: faugus/launcher.py:1436 faugus/launcher.py:1698 faugus/launcher.py:2097
 #: faugus/launcher.py:2118 faugus/launcher.py:2770 faugus/launcher.py:2902
@@ -229,18 +229,16 @@ msgid "Uncategorized"
 msgstr "Без категория"
 
 #: faugus/launcher.py:1455
-#, fuzzy
-#| msgid "Are you sure you want to delete?"
 msgid "Are you sure you want to quit?"
-msgstr "Наистина ли искате да изтриете?"
+msgstr "Наистина ли искате да излезете?"
 
 #: faugus/launcher.py:1464
 msgid "An installation is in progress."
-msgstr ""
+msgstr "В момента протича инсталация."
 
 #: faugus/launcher.py:1467
 msgid "A backup is in progress."
-msgstr ""
+msgstr "В момента се създава резервно копие."
 
 #: faugus/launcher.py:1669
 msgid "Kill all running games"
@@ -273,8 +271,6 @@ msgid "None"
 msgstr "Нищо"
 
 #: faugus/launcher.py:2792
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
 msgstr "Управление на категориите"
 
@@ -805,10 +801,8 @@ msgid "Carrousel"
 msgstr "Въртележка"
 
 #: faugus/launcher.py:7320
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
-msgstr "Персонализирано"
+msgstr "Персонализиране"
 
 #: faugus/launcher.py:7323
 msgid "Theme"
@@ -1038,7 +1032,7 @@ msgstr "Глобални променливи на средата"
 
 #: faugus/launcher.py:7511
 msgid "Version"
-msgstr ""
+msgstr "Версия"
 
 #: faugus/launcher.py:7553
 msgid "Default Prefix Tools"
@@ -1046,11 +1040,11 @@ msgstr "Инструменти за префиксите по подразбир
 
 #: faugus/launcher.py:7583
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "Лека и минималистична стартираща програма"
 
 #: faugus/launcher.py:7592
 msgid "Report a Bug"
-msgstr ""
+msgstr "Докладване на проблем"
 
 #: faugus/launcher.py:7605 faugus/launcher.py:8764 faugus/launcher.py:8907
 #: faugus/shortcut.py:152
@@ -1067,7 +1061,7 @@ msgstr "Интерфейс"
 
 #: faugus/launcher.py:7608
 msgid "About"
-msgstr ""
+msgstr "Относно"
 
 #: faugus/launcher.py:7616
 msgid "Backup"
@@ -1138,7 +1132,7 @@ msgstr "Това да не се показва следващия път"
 
 #: faugus/launcher.py:8427
 msgid "New"
-msgstr ""
+msgstr "Ново"
 
 #: faugus/launcher.py:8495 faugus/shortcut.py:93
 msgid "Pre-launch"
@@ -1431,10 +1425,8 @@ msgid "Image files"
 msgstr "Файлове с изображения"
 
 #: faugus/utils.py:1513
-#, fuzzy
-#| msgid "Confirm"
 msgid "Confirmation"
-msgstr "Потвърждаване"
+msgstr "Потвърждение"
 
 #: faugus/utils.py:1513
 msgid "Warning"
