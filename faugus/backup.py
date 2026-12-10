@@ -70,6 +70,7 @@ def enable_cursor_cell_highlight(treeview):
         row_path = model.get_path(it)
         is_cursor = (
             tv.has_focus()
+            and tv.get_root().get_focus_visible()
             and cursor_path is not None
             and cursor_path.to_string() == row_path.to_string()
             and cursor_column is col
@@ -83,19 +84,24 @@ def enable_cursor_cell_highlight(treeview):
 
     treeview.connect("cursor-changed", lambda tv: tv.queue_draw())
 
-    focus_controller = Gtk.EventControllerFocus()
-    focus_controller.connect("enter", lambda c: c.get_widget().queue_draw())
-    focus_controller.connect("leave", lambda c: c.get_widget().queue_draw())
-    treeview.add_controller(focus_controller)
+    def on_state_flags_changed(tv, _previous_flags):
+        if tv.get_state_flags() & Gtk.StateFlags.ACTIVE:
+            tv.unset_state_flags(Gtk.StateFlags.ACTIVE)
+        tv.queue_draw()
+
+    treeview.connect("state-flags-changed", on_state_flags_changed)
 
 
 def load_header_focus_css():
     add_css_once(
         "header_focus_highlight",
         """
-        button.header-focus-highlight {
+        button.header-focus-highlight:focus-visible {
             background-color: @theme_selected_bg_color;
             color: @theme_selected_fg_color;
+        }
+        treeview.view check {
+            transition: none;
         }
         """,
         Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
