@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 21:07+0000\n"
-"PO-Revision-Date: 2026-12-06 02:51+0000\n"
+"PO-Revision-Date: 2026-12-09 00:51+0000\n"
 "Last-Translator: Hosted Weblate user 158752 "
 "<mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -296,8 +296,6 @@ msgid "Dominant color"
 msgstr "Dominante Farbe"
 
 #: faugus/launcher.py:3009
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background color"
 msgstr "Hintergrundfarbe"
 
@@ -318,20 +316,16 @@ msgid "Accent Color"
 msgstr "Akzentfarbe"
 
 #: faugus/launcher.py:3025 faugus/launcher.py:3026 faugus/launcher.py:3027
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background"
-msgstr "Hintergrundfarbe"
+msgstr "Hintergrund"
 
 #: faugus/launcher.py:3026
-#, fuzzy
-#| msgid "Widget Color"
 msgid "Widgets"
-msgstr "Widgetfarbe"
+msgstr "Widget"
 
 #: faugus/launcher.py:3026
 msgid "Text/Icon"
-msgstr ""
+msgstr "Text/Icon"
 
 #: faugus/launcher.py:3027 faugus/launcher.py:3068
 msgid "Overview"
@@ -339,7 +333,7 @@ msgstr "Überblick"
 
 #: faugus/launcher.py:3027
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: faugus/launcher.py:3033
 msgid "Top"
@@ -379,7 +373,7 @@ msgstr "Orientierung"
 
 #: faugus/launcher.py:3056
 msgid "Layout"
-msgstr ""
+msgstr "Layout"
 
 #: faugus/launcher.py:3062
 msgid "Labels"
@@ -463,17 +457,15 @@ msgstr "Anzeige"
 
 #: faugus/launcher.py:3102
 msgid "Done"
-msgstr ""
+msgstr "Fertig"
 
 #: faugus/launcher.py:3113
-#, fuzzy
-#| msgid "Restore Backup"
 msgid "Restore Defaults"
-msgstr "Sicherung wiederherstellen"
+msgstr "Standard wiederherstellen"
 
 #: faugus/launcher.py:3251
 msgid "Opacity"
-msgstr ""
+msgstr "Deckkraft"
 
 #: faugus/launcher.py:3377
 msgid "Covers or Carrousel mode with SteamGridDB"
@@ -500,22 +492,16 @@ msgid "Close Faugus"
 msgstr "Schließt Faugus Launcher"
 
 #: faugus/launcher.py:3604
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
-msgstr "Bist du sicher, dass du %s löschen möchtest?"
+msgstr "Bist du sicher, dass du löschen möchtest?"
 
 #: faugus/launcher.py:3606
-#, fuzzy
-#| msgid "Also uninstall the game"
 msgid "Uninstall the game"
-msgstr "Das Spiel ebenfalls deinstallieren"
+msgstr "Das Spiel deinstallieren"
 
 #: faugus/launcher.py:3611
-#, fuzzy
-#| msgid "Also remove the prefix:"
 msgid "Delete the prefix:"
-msgstr "Das Präfix ebenfalls löschen:"
+msgstr "Das Präfix löschen:"
 
 #: faugus/launcher.py:3618
 #, python-format
@@ -803,7 +789,7 @@ msgstr "Karussell"
 
 #: faugus/launcher.py:6974
 msgid "Customize Appearance…"
-msgstr ""
+msgstr "Aussehen anpassen…"
 
 #: faugus/launcher.py:6977
 msgid "Theme"
@@ -850,10 +836,8 @@ msgid "API Key"
 msgstr "API-Schlüssel"
 
 #: faugus/launcher.py:7007
-#, fuzzy
-#| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
-msgstr "Standardort für Präfixe"
+msgstr "Speicherort für Präfixe"
 
 #: faugus/launcher.py:7011
 msgid "The location where prefixes are created"
@@ -1051,10 +1035,8 @@ msgid "General"
 msgstr "Allgemein"
 
 #: faugus/launcher.py:7367
-#, fuzzy
-#| msgid "Default"
 msgid "Defaults"
-msgstr "Standard"
+msgstr "Standards"
 
 #: faugus/launcher.py:7368
 msgid "Interface"
