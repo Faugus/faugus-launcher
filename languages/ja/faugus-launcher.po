@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 21:00+0000\n"
-"PO-Revision-Date: 2026-12-06 02:51+0000\n"
+"PO-Revision-Date: 2026-12-10 01:15+0000\n"
 "Last-Translator: skyhighcaterpie "
 "<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -215,7 +215,7 @@ msgstr "バックアップに失敗しました。"
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "仮想キーボード"
 
 #: faugus/launcher.py:1436 faugus/launcher.py:1698 faugus/launcher.py:2097
 #: faugus/launcher.py:2118 faugus/launcher.py:2770 faugus/launcher.py:2902
@@ -229,18 +229,16 @@ msgid "Uncategorized"
 msgstr "未分類"
 
 #: faugus/launcher.py:1455
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to quit?"
-msgstr "%s を削除してもよろしいですか？"
+msgstr "本当に終了してもよろしいですか？"
 
 #: faugus/launcher.py:1464
 msgid "An installation is in progress."
-msgstr ""
+msgstr "インストールが進行中です。"
 
 #: faugus/launcher.py:1467
 msgid "A backup is in progress."
-msgstr ""
+msgstr "バックアップを実行中です。"
 
 #: faugus/launcher.py:1669
 msgid "Kill all running games"
@@ -273,10 +271,8 @@ msgid "None"
 msgstr "なし"
 
 #: faugus/launcher.py:2792
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
-msgstr "カテゴリの管理"
+msgstr "カテゴリを管理する"
 
 #: faugus/launcher.py:2826
 msgid "Manage Categories"
@@ -313,8 +309,6 @@ msgid "Dominant color"
 msgstr "ドミナントカラー"
 
 #: faugus/launcher.py:3142
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background color"
 msgstr "背景色"
 
@@ -335,20 +329,16 @@ msgid "Accent Color"
 msgstr "アクセントカラー"
 
 #: faugus/launcher.py:3158 faugus/launcher.py:3159 faugus/launcher.py:3160
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background"
-msgstr "背景色"
+msgstr "背景"
 
 #: faugus/launcher.py:3159
-#, fuzzy
-#| msgid "Widget Color"
 msgid "Widgets"
-msgstr "ウィジェットの色"
+msgstr "ウィジェット"
 
 #: faugus/launcher.py:3159
 msgid "Text/Icon"
-msgstr ""
+msgstr "テキスト／アイコン"
 
 #: faugus/launcher.py:3160 faugus/launcher.py:3201
 msgid "Overview"
@@ -356,7 +346,7 @@ msgstr "オーバービュー"
 
 #: faugus/launcher.py:3160
 msgid "Text"
-msgstr ""
+msgstr "テキスト"
 
 #: faugus/launcher.py:3166
 msgid "Top"
@@ -396,7 +386,7 @@ msgstr "並び方"
 
 #: faugus/launcher.py:3189
 msgid "Layout"
-msgstr ""
+msgstr "レイアウト"
 
 #: faugus/launcher.py:3195
 msgid "Labels"
@@ -479,17 +469,15 @@ msgstr "ディスプレー"
 
 #: faugus/launcher.py:3236
 msgid "Done"
-msgstr ""
+msgstr "完了"
 
 #: faugus/launcher.py:3247
-#, fuzzy
-#| msgid "Restore Backup"
 msgid "Restore Defaults"
-msgstr "バックアップを復元する"
+msgstr "デフォルトに戻す"
 
 #: faugus/launcher.py:3372
 msgid "Opacity"
-msgstr ""
+msgstr "不透明度"
 
 #: faugus/launcher.py:3499
 msgid "Covers or Carrousel mode with SteamGridDB"
@@ -516,22 +504,16 @@ msgid "Close Faugus"
 msgstr "Faugusを閉じる"
 
 #: faugus/launcher.py:3783
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
-msgstr "%s を削除してもよろしいですか？"
+msgstr "本当に削除してもよろしいですか？"
 
 #: faugus/launcher.py:3785
-#, fuzzy
-#| msgid "Also uninstall the game"
 msgid "Uninstall the game"
-msgstr "ゲームもアンインストールする"
+msgstr "ゲームをアンインストールする"
 
 #: faugus/launcher.py:3790
-#, fuzzy
-#| msgid "Also remove the prefix:"
 msgid "Delete the prefix:"
-msgstr "Prefixも削除する："
+msgstr "Prefixを削除する："
 
 #: faugus/launcher.py:3797
 #, python-format
@@ -818,10 +800,8 @@ msgid "Carrousel"
 msgstr "カルーセル"
 
 #: faugus/launcher.py:7320
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
-msgstr "カスタム"
+msgstr "カスタマイズ"
 
 #: faugus/launcher.py:7323
 msgid "Theme"
@@ -868,10 +848,8 @@ msgid "API Key"
 msgstr "APIキー"
 
 #: faugus/launcher.py:7353
-#, fuzzy
-#| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
-msgstr "デフォルトのPrefixesの場所（Windows仮想環境）"
+msgstr "Prefixesの場所（Windows仮想環境）"
 
 #: faugus/launcher.py:7357
 msgid "The location where prefixes are created"
@@ -1051,7 +1029,7 @@ msgstr "グローバル環境変数"
 
 #: faugus/launcher.py:7511
 msgid "Version"
-msgstr ""
+msgstr "バージョン"
 
 #: faugus/launcher.py:7553
 msgid "Default Prefix Tools"
@@ -1059,11 +1037,11 @@ msgstr "デフォルトのPrefix設定ツール"
 
 #: faugus/launcher.py:7583
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "軽量でミニマルなゲームランチャー"
 
 #: faugus/launcher.py:7592
 msgid "Report a Bug"
-msgstr ""
+msgstr "バグを報告する"
 
 #: faugus/launcher.py:7605 faugus/launcher.py:8764 faugus/launcher.py:8907
 #: faugus/shortcut.py:152
@@ -1071,8 +1049,6 @@ msgid "General"
 msgstr "一般"
 
 #: faugus/launcher.py:7606
-#, fuzzy
-#| msgid "Default"
 msgid "Defaults"
 msgstr "デフォルト"
 
@@ -1082,7 +1058,7 @@ msgstr "インターフェース"
 
 #: faugus/launcher.py:7608
 msgid "About"
-msgstr ""
+msgstr "概要"
 
 #: faugus/launcher.py:7616
 msgid "Backup"
@@ -1446,8 +1422,6 @@ msgid "Image files"
 msgstr "画像ファイル"
 
 #: faugus/utils.py:1513
-#, fuzzy
-#| msgid "Confirm"
 msgid "Confirmation"
 msgstr "確認"
 
