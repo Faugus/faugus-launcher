@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 21:00+0000\n"
-"PO-Revision-Date: 2026-12-09 00:51+0000\n"
+"PO-Revision-Date: 2026-12-10 11:27+0000\n"
 "Last-Translator: Hosted Weblate user 158752 "
 "<mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -214,7 +214,7 @@ msgstr "Sicherung fehlgeschlagen."
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "Virtuelle Tastatur"
 
 #: faugus/launcher.py:1436 faugus/launcher.py:1698 faugus/launcher.py:2097
 #: faugus/launcher.py:2118 faugus/launcher.py:2770 faugus/launcher.py:2902
@@ -228,18 +228,16 @@ msgid "Uncategorized"
 msgstr "Ohne Kategorie"
 
 #: faugus/launcher.py:1455
-#, fuzzy
-#| msgid "Are you sure you want to delete?"
 msgid "Are you sure you want to quit?"
-msgstr "Bist du sicher, dass du löschen möchtest?"
+msgstr "Bist du sicher, dass du abbrechen möchtest?"
 
 #: faugus/launcher.py:1464
 msgid "An installation is in progress."
-msgstr ""
+msgstr "Eine Installation läuft."
 
 #: faugus/launcher.py:1467
 msgid "A backup is in progress."
-msgstr ""
+msgstr "Eine Datensicherung läuft."
 
 #: faugus/launcher.py:1669
 msgid "Kill all running games"
@@ -272,8 +270,6 @@ msgid "None"
 msgstr "Keine"
 
 #: faugus/launcher.py:2792
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
 msgstr "Kategorien verwalten"
 
@@ -804,10 +800,8 @@ msgid "Carrousel"
 msgstr "Karussell"
 
 #: faugus/launcher.py:7320
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
-msgstr "Benutzerdefiniert"
+msgstr "Anpassen"
 
 #: faugus/launcher.py:7323
 msgid "Theme"
@@ -1037,7 +1031,7 @@ msgstr "Globale Umgebungsvariablen"
 
 #: faugus/launcher.py:7511
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
 #: faugus/launcher.py:7553
 msgid "Default Prefix Tools"
@@ -1045,11 +1039,11 @@ msgstr "Werkzeuge für das Standardpräfix"
 
 #: faugus/launcher.py:7583
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "Ein leichtgewichtiger und minimalistischer Spielstarter"
 
 #: faugus/launcher.py:7592
 msgid "Report a Bug"
-msgstr ""
+msgstr "Einen Fehler melden"
 
 #: faugus/launcher.py:7605 faugus/launcher.py:8764 faugus/launcher.py:8907
 #: faugus/shortcut.py:152
@@ -1066,7 +1060,7 @@ msgstr "Ansicht"
 
 #: faugus/launcher.py:7608
 msgid "About"
-msgstr ""
+msgstr "Über"
 
 #: faugus/launcher.py:7616
 msgid "Backup"
@@ -1137,7 +1131,7 @@ msgstr "Nächstes Mal nicht anzeigen"
 
 #: faugus/launcher.py:8427
 msgid "New"
-msgstr ""
+msgstr "Neu"
 
 #: faugus/launcher.py:8495 faugus/shortcut.py:93
 msgid "Pre-launch"
@@ -1432,10 +1426,8 @@ msgid "Image files"
 msgstr "Bilddateien"
 
 #: faugus/utils.py:1513
-#, fuzzy
-#| msgid "Confirm"
 msgid "Confirmation"
-msgstr "Bestätigen"
+msgstr "Bestätigung"
 
 #: faugus/utils.py:1513
 msgid "Warning"
