@@ -73,13 +73,18 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.6.3" date="2026-12-05">
+    <release version="2.6.4" date="2026-12-09">
       <description>
         <ul>
-          <li>Added Epic Games support, using Legendary: login, game list, install location, Repair and Uninstall, and automatic install and update on launch.</li>
-          <li>Added an option to show platform icons.</li>
-          <li>A window with the release notes now appears on startup after the app is updated. You can turn it off if you'd rather not see it.</li>
-          <li>The AppImage now comes in two versions: Full, which bundles all dependencies, and Light, which relies on the packages installed on your system.</li>
+          <li>Added Epic Games playtime sync.</li>
+          <li>Added an edit mode to customize the appearance, with opacity and color options for widgets, background and overview.</li>
+          <li>Windows were restyled and now open as pages inside the main window.</li>
+          <li>The "Backup now" button now shows the backup progress.</li>
+          <li>Closing the window during a backup or a launcher installation now asks for confirmation.</li>
+          <li>Adjusted the platform icons appearance to match the theme.</li>
+          <li>Reduced resource usage by watching running games without polling and animating size changes without per-frame ticks.</li>
+          <li>Removed the warning sound.</li>
+          <li>Other minor visual improvements.</li>
           <li>Updated translations.</li>
         </ul>
       </description>
