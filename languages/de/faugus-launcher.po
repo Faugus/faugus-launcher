@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 01:19+0000\n"
-"PO-Revision-Date: 2026-12-05 00:30+0000\n"
+"PO-Revision-Date: 2026-12-06 02:51+0000\n"
 "Last-Translator: Hosted Weblate user 158752 "
 "<mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -334,7 +334,7 @@ msgstr "Löschen"
 
 #: faugus/launcher.py:3076
 msgid "Repair"
-msgstr ""
+msgstr "Reparatur"
 
 #: faugus/launcher.py:3077
 msgid "Uninstall"
@@ -840,13 +840,11 @@ msgstr ""
 
 #: faugus/launcher.py:6420 faugus/launcher.py:7845
 msgid "What's new"
-msgstr ""
+msgstr "Was ist neu"
 
 #: faugus/launcher.py:6421
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "Zeigt den Spieltitel unter dem Cover"
+msgstr "Zeigt die Release-Notes bei Start der Anwendung"
 
 #: faugus/launcher.py:6424
 msgid "Auto-create shortcuts"
@@ -1095,7 +1093,7 @@ msgstr "Anmeldung..."
 
 #: faugus/launcher.py:7859
 msgid "Don't show this next time"
-msgstr ""
+msgstr "Nächstes Mal nicht anzeigen"
 
 #: faugus/launcher.py:7952
 msgid "New Game/App"
@@ -1315,15 +1313,14 @@ msgid "Failed to install %s"
 msgstr "Installation von %s fehlgeschlagen"
 
 #: faugus/runner.py:584
-#, fuzzy, python-format
-#| msgid "Failed to launch %s"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Start von %s fehlgeschlagen"
+msgstr "Reparatur von %s fehlgeschlagen"
 
 #: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%s wurde repariert"
 
 #: faugus/runner.py:590
 msgid "Installed"
@@ -1345,7 +1342,7 @@ msgstr "Bitte installiere es oder verwende eine andere Proton-Version."
 
 #: faugus/runner.py:782
 msgid "Verifying"
-msgstr ""
+msgstr "Prüfen"
 
 #: faugus/runner.py:812
 #, python-format
