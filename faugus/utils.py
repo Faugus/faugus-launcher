@@ -1872,6 +1872,20 @@ def load_compact_time_spin_css():
         spinbutton.compact-time-spin text {
             padding: 0 2px;
         }
+        entry.time-field {
+            border-spacing: 0;
+        }
+        entry.time-field spinbutton.compact-time-spin {
+            background: none;
+            border: none;
+            box-shadow: none;
+            outline: none;
+            min-height: 0;
+            border-spacing: 0;
+        }
+        entry.time-field spinbutton.compact-time-spin text {
+            min-width: 0;
+        }
         """,
         Gtk.STYLE_PROVIDER_PRIORITY_USER,
     )

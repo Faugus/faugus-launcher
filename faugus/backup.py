@@ -42,6 +42,13 @@ from faugus.backup_daemon import (
 _ = setup_gettext('faugus-launcher')
 
 
+class TimeField(Gtk.Box):
+    __gtype_name__ = "FaugusTimeField"
+
+
+TimeField.set_css_name("entry")
+
+
 def enable_cursor_cell_highlight(treeview):
     def get_highlight_rgba(tv):
         found, rgba = tv.get_style_context().lookup_color("theme_selected_bg_color")
@@ -699,7 +706,8 @@ class BackupWindow(Gtk.Box):
 
         self.insert_action_group("backupfreq", self.backupfreq_actions)
 
-        self.box_time = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        self.box_time = TimeField(orientation=Gtk.Orientation.HORIZONTAL)
+        self.box_time.add_css_class("time-field")
 
         def format_two_digits(spin):
             spin.set_text(f"{int(spin.get_value()):02d}")
@@ -711,6 +719,7 @@ class BackupWindow(Gtk.Box):
             spin.set_wrap(True)
             spin.set_width_chars(2)
             spin.set_max_width_chars(2)
+            spin.get_delegate().set_max_length(2)
             spin.add_css_class("compact-time-spin")
             spin.set_alignment(0.5)
             for child in widget_children(spin):
@@ -877,8 +886,7 @@ class BackupWindow(Gtk.Box):
     def update_ui_state(self):
         is_active = self.backup_frequency != 'disabled'
 
-        self.spin_hour.set_sensitive(is_active)
-        self.spin_minute.set_sensitive(is_active)
+        self.box_time.set_sensitive(is_active)
 
     def on_browse_clicked(self, widget):
         filechooser = new_file_chooser(
