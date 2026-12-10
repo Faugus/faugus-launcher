@@ -31,9 +31,9 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then
             BEFORE="${{ github.event.before }}"
             if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-              CHANGED=$(git diff --name-only "$(git hash-object -t tree /dev/null)" HEAD -- 'screenshots/**')
+              CHANGED=$(git diff --name-only --diff-filter=d "$(git hash-object -t tree /dev/null)" HEAD -- 'screenshots/**')
             else
-              CHANGED=$(git diff --name-only "$BEFORE" HEAD -- 'screenshots/**')
+              CHANGED=$(git diff --name-only --diff-filter=d "$BEFORE" HEAD -- 'screenshots/**')
             fi
           else
             CHANGED=$(git ls-files 'screenshots/**')
