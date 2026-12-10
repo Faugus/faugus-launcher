@@ -121,7 +121,20 @@ class _RowCapMixin:
 
     def _apply_row_cap(self):
         self.scrolled_window.set_max_content_height(self._max_height_for_rows(10))
+        self._align_toggle_cells()
         return False
+
+    def _align_toggle_cells(self):
+        for column in self.treeview.get_columns():
+            header = column.get_widget()
+            check = header if isinstance(header, Gtk.CheckButton) else header and header.get_first_child()
+            if not isinstance(check, Gtk.CheckButton):
+                continue
+            found, bounds = check.get_first_child().compute_bounds(self.treeview)
+            if found:
+                offset = bounds.get_x() - self.treeview.get_cell_area(Gtk.TreePath.new_first(), column).x
+                column.get_cells()[0].set_property("xpad", max(0, round(offset)))
+        self.treeview.queue_resize()
 
     def cancel(self):
         self.cancelled = True
