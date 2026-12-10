@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 21:07+0000\n"
-"PO-Revision-Date: 2026-12-06 02:51+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-09 00:51+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -295,8 +295,6 @@ msgid "Dominant color"
 msgstr "主色調"
 
 #: faugus/launcher.py:3009
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background color"
 msgstr "背景顏色"
 
@@ -317,20 +315,16 @@ msgid "Accent Color"
 msgstr "強調色"
 
 #: faugus/launcher.py:3025 faugus/launcher.py:3026 faugus/launcher.py:3027
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background"
-msgstr "背景顏色"
+msgstr "背景"
 
 #: faugus/launcher.py:3026
-#, fuzzy
-#| msgid "Widget Color"
 msgid "Widgets"
-msgstr "小工具顏色"
+msgstr "小工具"
 
 #: faugus/launcher.py:3026
 msgid "Text/Icon"
-msgstr ""
+msgstr "文字 / 圖示"
 
 #: faugus/launcher.py:3027 faugus/launcher.py:3068
 msgid "Overview"
@@ -338,7 +332,7 @@ msgstr "概覽"
 
 #: faugus/launcher.py:3027
 msgid "Text"
-msgstr ""
+msgstr "文字"
 
 #: faugus/launcher.py:3033
 msgid "Top"
@@ -378,7 +372,7 @@ msgstr "排列方向"
 
 #: faugus/launcher.py:3056
 msgid "Layout"
-msgstr ""
+msgstr "排列方式"
 
 #: faugus/launcher.py:3062
 msgid "Labels"
@@ -460,17 +454,15 @@ msgstr "顯示"
 
 #: faugus/launcher.py:3102
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: faugus/launcher.py:3113
-#, fuzzy
-#| msgid "Restore Backup"
 msgid "Restore Defaults"
-msgstr "還原備份"
+msgstr "還原預設值"
 
 #: faugus/launcher.py:3251
 msgid "Opacity"
-msgstr ""
+msgstr "不透明度"
 
 #: faugus/launcher.py:3377
 msgid "Covers or Carrousel mode with SteamGridDB"
@@ -497,22 +489,16 @@ msgid "Close Faugus"
 msgstr "關閉 Faugus"
 
 #: faugus/launcher.py:3604
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
-msgstr "確定要刪除「%s」嗎？"
+msgstr "確定要刪除嗎？"
 
 #: faugus/launcher.py:3606
-#, fuzzy
-#| msgid "Also uninstall the game"
 msgid "Uninstall the game"
-msgstr "同時解除安裝遊戲"
+msgstr "解除安裝遊戲"
 
 #: faugus/launcher.py:3611
-#, fuzzy
-#| msgid "Also remove the prefix:"
 msgid "Delete the prefix:"
-msgstr "同時刪除此遊戲的 Prefix 目錄："
+msgstr "刪除 Prefix 目錄："
 
 #: faugus/launcher.py:3618
 #, python-format
@@ -800,7 +786,7 @@ msgstr "輪播展示"
 
 #: faugus/launcher.py:6974
 msgid "Customize Appearance…"
-msgstr ""
+msgstr "自訂外觀…"
 
 #: faugus/launcher.py:6977
 msgid "Theme"
@@ -847,10 +833,8 @@ msgid "API Key"
 msgstr "API 金鑰"
 
 #: faugus/launcher.py:7007
-#, fuzzy
-#| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
-msgstr "預設 Prefix 儲存目錄"
+msgstr "Prefix 儲存目錄"
 
 #: faugus/launcher.py:7011
 msgid "The location where prefixes are created"
@@ -1040,8 +1024,6 @@ msgid "General"
 msgstr "一般"
 
 #: faugus/launcher.py:7367
-#, fuzzy
-#| msgid "Default"
 msgid "Defaults"
 msgstr "預設"
 
