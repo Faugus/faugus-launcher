@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 21:00+0000\n"
-"PO-Revision-Date: 2026-12-09 00:51+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-10 01:15+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -213,7 +213,7 @@ msgstr "備份失敗。"
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "虛擬鍵盤"
 
 #: faugus/launcher.py:1436 faugus/launcher.py:1698 faugus/launcher.py:2097
 #: faugus/launcher.py:2118 faugus/launcher.py:2770 faugus/launcher.py:2902
@@ -227,18 +227,16 @@ msgid "Uncategorized"
 msgstr "未分類"
 
 #: faugus/launcher.py:1455
-#, fuzzy
-#| msgid "Are you sure you want to delete?"
 msgid "Are you sure you want to quit?"
-msgstr "確定要刪除嗎？"
+msgstr "確定要結束嗎？"
 
 #: faugus/launcher.py:1464
 msgid "An installation is in progress."
-msgstr ""
+msgstr "目前正在安裝中。"
 
 #: faugus/launcher.py:1467
 msgid "A backup is in progress."
-msgstr ""
+msgstr "目前正在備份中。"
 
 #: faugus/launcher.py:1669
 msgid "Kill all running games"
@@ -271,8 +269,6 @@ msgid "None"
 msgstr "無"
 
 #: faugus/launcher.py:2792
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
 msgstr "管理分類"
 
@@ -801,8 +797,6 @@ msgid "Carrousel"
 msgstr "輪播展示"
 
 #: faugus/launcher.py:7320
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
 msgstr "自訂"
 
@@ -1026,7 +1020,7 @@ msgstr "全域環境變數"
 
 #: faugus/launcher.py:7511
 msgid "Version"
-msgstr ""
+msgstr "版本"
 
 #: faugus/launcher.py:7553
 msgid "Default Prefix Tools"
@@ -1034,11 +1028,11 @@ msgstr "預設 Prefix 管理工具"
 
 #: faugus/launcher.py:7583
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "輕巧簡約的遊戲啟動器"
 
 #: faugus/launcher.py:7592
 msgid "Report a Bug"
-msgstr ""
+msgstr "回報錯誤"
 
 #: faugus/launcher.py:7605 faugus/launcher.py:8764 faugus/launcher.py:8907
 #: faugus/shortcut.py:152
@@ -1055,7 +1049,7 @@ msgstr "介面"
 
 #: faugus/launcher.py:7608
 msgid "About"
-msgstr ""
+msgstr "關於"
 
 #: faugus/launcher.py:7616
 msgid "Backup"
@@ -1419,8 +1413,6 @@ msgid "Image files"
 msgstr "影像檔案"
 
 #: faugus/utils.py:1513
-#, fuzzy
-#| msgid "Confirm"
 msgid "Confirmation"
 msgstr "確認"
 
