@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 01:19+0000\n"
+"POT-Creation-Date: 2026-12-09 21:00+0000\n"
 "PO-Revision-Date: 2026-09-22 12:31+0000\n"
 "Last-Translator: howoz <howoz@proton.me>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -19,1384 +19,1436 @@ msgstr ""
 "X-Generator: Weblate 2026.10.dev0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: faugus/backup.py:151 faugus/backup.py:299
+#: faugus/backup.py:152 faugus/backup.py:301
 msgid "Calculating..."
 msgstr "Hesaplanıyor..."
 
-#: faugus/backup.py:173
+#: faugus/backup.py:174
 msgid "Game"
 msgstr "Oyun"
 
-#: faugus/backup.py:178 faugus/backup.py:341 faugus/launcher.py:8211
+#: faugus/backup.py:179 faugus/backup.py:343 faugus/launcher.py:8665
 msgid "Prefix"
 msgstr "Ortam"
 
-#: faugus/backup.py:183 faugus/backup.py:367
+#: faugus/backup.py:184 faugus/backup.py:369
 msgid "Size"
 msgstr "Boyut"
 
-#: faugus/backup.py:194 faugus/backup.py:257 faugus/backup.py:378
-#: faugus/backup.py:507
+#: faugus/backup.py:196 faugus/backup.py:259 faugus/backup.py:381
+#: faugus/backup.py:510
 msgid "Total:"
 msgstr "Toplam:"
 
-#: faugus/backup.py:320
+#: faugus/backup.py:322
 msgid "Game/App"
 msgstr "Oyun/Uygulama"
 
-#: faugus/backup.py:352
+#: faugus/backup.py:354
 msgid "Shortcuts"
 msgstr "Kısayollar"
 
-#: faugus/backup.py:533
-msgid "Backup Settings"
-msgstr "Ayarları Yedekle"
-
-#: faugus/backup.py:584 faugus/backup.py:1151
+#: faugus/backup.py:582 faugus/backup.py:1162 faugus/launcher.py:7369
 msgid "Proton"
 msgstr "Proton"
 
-#: faugus/backup.py:584 faugus/backup.py:1151 faugus/launcher.py:8134
-#: faugus/launcher.py:8166 faugus/utils.py:2181
+#: faugus/backup.py:582 faugus/backup.py:1162 faugus/launcher.py:8588
+#: faugus/launcher.py:8620 faugus/utils.py:2370
 msgid "Path"
 msgstr "Konum"
 
-#: faugus/backup.py:618
+#: faugus/backup.py:616
 msgid "Backup Destination"
 msgstr "Yedekleme Konumu"
 
-#: faugus/backup.py:631
+#: faugus/backup.py:629
 msgid "Backup destination path"
 msgstr "Yedekleme konum yolu"
 
-#: faugus/backup.py:644
+#: faugus/backup.py:642
 msgid "No backup yet"
 msgstr "Henüz yedekleme yok"
 
-#: faugus/backup.py:645 faugus/backup.py:960
+#: faugus/backup.py:643 faugus/backup.py:973
 msgid "Last backup:"
 msgstr "Son yedekleme:"
 
-#: faugus/backup.py:649 faugus/backup.py:912
+#: faugus/backup.py:647 faugus/backup.py:910
 msgid "Backup now"
 msgstr "Şimdi yedekle"
 
-#: faugus/backup.py:660
+#: faugus/backup.py:658
 msgid "Automatic Backup"
 msgstr "Otomatik Yedekle"
 
-#: faugus/backup.py:666
+#: faugus/backup.py:664
 msgid "Monday"
 msgstr "Pazartesi"
 
-#: faugus/backup.py:667
+#: faugus/backup.py:665
 msgid "Tuesday"
 msgstr "Salı"
 
-#: faugus/backup.py:668
+#: faugus/backup.py:666
 msgid "Wednesday"
 msgstr "Çarşamba"
 
-#: faugus/backup.py:669
+#: faugus/backup.py:667
 msgid "Thursday"
 msgstr "Perşembe"
 
-#: faugus/backup.py:670
+#: faugus/backup.py:668
 msgid "Friday"
 msgstr "Cuma"
 
-#: faugus/backup.py:671
+#: faugus/backup.py:669
 msgid "Saturday"
 msgstr "Cumartesi"
 
-#: faugus/backup.py:672
+#: faugus/backup.py:670
 msgid "Sunday"
 msgstr "Pazar"
 
-#: faugus/backup.py:755 faugus/backup.py:1056 faugus/launcher.py:6487
-#: faugus/launcher.py:7631 faugus/launcher.py:8295 faugus/launcher.py:8840
-#: faugus/proton_manager.py:408 faugus/proton_manager.py:517
-#: faugus/shortcut.py:77 faugus/utils.py:1142 faugus/utils.py:1153
+#: faugus/backup.py:753 faugus/backup.py:1067 faugus/launcher.py:3233
+#: faugus/launcher.py:7462 faugus/launcher.py:8169 faugus/launcher.py:8749
+#: faugus/launcher.py:9267 faugus/proton_manager.py:401
+#: faugus/proton_manager.py:490 faugus/shortcut.py:77 faugus/utils.py:1223
+#: faugus/utils.py:1234
 msgid "Cancel"
 msgstr "İptal"
 
-#: faugus/backup.py:759 faugus/backup.py:1060 faugus/backup.py:1249
-#: faugus/launcher.py:6491 faugus/launcher.py:7399 faugus/launcher.py:7635
-#: faugus/launcher.py:8299 faugus/launcher.py:8836 faugus/shortcut.py:81
-#: faugus/utils.py:1508
+#: faugus/backup.py:757 faugus/backup.py:1071 faugus/backup.py:1259
+#: faugus/launcher.py:7466 faugus/launcher.py:7984 faugus/launcher.py:8173
+#: faugus/launcher.py:8753 faugus/launcher.py:9263 faugus/shortcut.py:81
+#: faugus/utils.py:1553
 msgid "Ok"
 msgstr "Tamam"
 
-#: faugus/backup.py:799 faugus/backup.py:830 faugus/launcher.py:9498
+#: faugus/backup.py:797 faugus/backup.py:828 faugus/launcher.py:9916
 msgid "Disabled"
 msgstr "Devre Dışı"
 
-#: faugus/backup.py:800 faugus/backup.py:832
+#: faugus/backup.py:798 faugus/backup.py:830
 msgid "Daily"
 msgstr "Günlük"
 
-#: faugus/backup.py:805 faugus/backup.py:826
+#: faugus/backup.py:803 faugus/backup.py:824
 msgid "Weekly"
 msgstr "Haftalık"
 
-#: faugus/backup.py:811 faugus/backup.py:828
+#: faugus/backup.py:809 faugus/backup.py:826
 msgid "Monthly"
 msgstr "Aylık"
 
-#: faugus/backup.py:828
+#: faugus/backup.py:826
 msgid "Day"
 msgstr "Gün"
 
-#: faugus/backup.py:875
+#: faugus/backup.py:873
 msgid "Select the backup destination"
 msgstr "Geri yüklenecek yedek konumunu seç"
 
-#: faugus/backup.py:918
+#: faugus/backup.py:916
 #, fuzzy
 #| msgid "Calculating..."
 msgid "Cancelling..."
 msgstr "Hesaplanıyor..."
 
-#: faugus/backup.py:931 faugus/backup_daemon.py:546
+#: faugus/backup.py:929 faugus/backup_daemon.py:573
 msgid "Backup failed: not enough disk space ({} needed, {} available)."
 msgstr ""
 
-#: faugus/backup.py:941 faugus/backup.py:968
+#: faugus/backup.py:939 faugus/backup.py:981
 #, fuzzy
 #| msgid "Last backup:"
 msgid "Cancel backup"
 msgstr "Son yedekleme:"
 
-#: faugus/backup.py:1017
-msgid "Restore Backup"
-msgstr "Yedeği Geri Yükle"
-
-#: faugus/backup.py:1046
+#: faugus/backup.py:1057
 msgid "Extracting backup..."
 msgstr "Yedek ayıklanıyor..."
 
-#: faugus/backup.py:1205
+#: faugus/backup.py:1214
 msgid "Restoring backup..."
 msgstr "Yedek geri yükleniyor..."
 
-#: faugus/backup.py:1247
+#: faugus/backup.py:1256
 msgid "Failed to restore backup:"
 msgstr "Yedeği geri yükleme başarısız:"
 
-#: faugus/backup.py:1259 faugus/launcher.py:7387
+#: faugus/backup.py:1257 faugus/backup.py:1271 faugus/launcher.py:7925
+msgid "Restore Backup"
+msgstr "Yedeği Geri Yükle"
+
+#: faugus/backup.py:1270 faugus/launcher.py:7971
 msgid "Are you sure you want to overwrite the settings?"
 msgstr "Ayarların üzerine yazmak istediğinize emin misiniz?"
 
-#: faugus/backup.py:1261 faugus/launcher.py:3779 faugus/launcher.py:5492
-#: faugus/launcher.py:7399 faugus/launcher.py:7703
+#: faugus/backup.py:1273 faugus/launcher.py:1457 faugus/launcher.py:3812
+#: faugus/launcher.py:4733 faugus/launcher.py:6624 faugus/launcher.py:7984
 msgid "Yes"
 msgstr "Evet"
 
-#: faugus/backup.py:1262 faugus/launcher.py:3780 faugus/launcher.py:5493
-#: faugus/launcher.py:7400 faugus/launcher.py:7699
+#: faugus/backup.py:1274 faugus/launcher.py:1458 faugus/launcher.py:3812
+#: faugus/launcher.py:4734 faugus/launcher.py:6625 faugus/launcher.py:7985
 msgid "No"
 msgstr "Hayır"
 
-#: faugus/backup_daemon.py:205
+#: faugus/backup_daemon.py:165
 msgid "Default Prefix"
 msgstr "Varsayılan Ortam"
 
-#: faugus/backup_daemon.py:499
+#: faugus/backup_daemon.py:524
 msgid "Backup started"
 msgstr "Yedekleme başladı"
 
-#: faugus/backup_daemon.py:509
+#: faugus/backup_daemon.py:536
 #, fuzzy
 #| msgid "Backup completed"
 msgid "Backup cancelled"
 msgstr "Yedekleme tamamlandı"
 
-#: faugus/backup_daemon.py:511
+#: faugus/backup_daemon.py:538
 msgid "Backup completed"
 msgstr "Yedekleme tamamlandı"
 
-#: faugus/backup_daemon.py:569 faugus/backup_daemon.py:764
+#: faugus/backup_daemon.py:596 faugus/backup_daemon.py:791
 #, fuzzy
 #| msgid "Backup completed"
 msgid "Backup failed."
 msgstr "Yedekleme tamamlandı"
 
-#: faugus/launcher.py:1259 faugus/launcher.py:1453 faugus/launcher.py:1854
-#: faugus/launcher.py:1875 faugus/launcher.py:2522 faugus/launcher.py:2657
-#: faugus/launcher.py:2714 faugus/launcher.py:2761 faugus/launcher.py:2783
+#: faugus/keyboard.py:34
+msgid "Virtual Keyboard"
+msgstr ""
+
+#: faugus/launcher.py:1436 faugus/launcher.py:1698 faugus/launcher.py:2097
+#: faugus/launcher.py:2118 faugus/launcher.py:2770 faugus/launcher.py:2902
+#: faugus/launcher.py:2959 faugus/launcher.py:3006 faugus/launcher.py:3028
 msgid "All"
 msgstr "Tümü"
 
-#: faugus/launcher.py:1261 faugus/launcher.py:1455 faugus/launcher.py:1868
-#: faugus/launcher.py:2522 faugus/launcher.py:2657 faugus/launcher.py:2714
+#: faugus/launcher.py:1438 faugus/launcher.py:1700 faugus/launcher.py:2111
+#: faugus/launcher.py:2770 faugus/launcher.py:2902 faugus/launcher.py:2959
 msgid "Uncategorized"
 msgstr "Kategorisiz"
 
-#: faugus/launcher.py:1424
+#: faugus/launcher.py:1455
+#, fuzzy
+#| msgid "Are you sure you want to delete %s?"
+msgid "Are you sure you want to quit?"
+msgstr "%s'i silmek istediğinizden emin misiniz?"
+
+#: faugus/launcher.py:1464
+msgid "An installation is in progress."
+msgstr ""
+
+#: faugus/launcher.py:1467
+msgid "A backup is in progress."
+msgstr ""
+
+#: faugus/launcher.py:1669
 msgid "Kill all running games"
 msgstr "Yürütülen tüm oyunları zorla kapat"
 
-#: faugus/launcher.py:1430
+#: faugus/launcher.py:1675
 msgid "Search..."
 msgstr "Ara..."
 
-#: faugus/launcher.py:1440
+#: faugus/launcher.py:1685
 msgid "Alphabetical"
 msgstr "Alfabetik"
 
-#: faugus/launcher.py:1441
+#: faugus/launcher.py:1686
 msgid "Playtime"
 msgstr "Oynama süresi"
 
-#: faugus/launcher.py:1442
+#: faugus/launcher.py:1687
 msgid "Last played"
 msgstr "En son oynanan"
 
-#: faugus/launcher.py:1443 faugus/launcher.py:6224 faugus/launcher.py:6236
-#: faugus/launcher.py:6274
+#: faugus/launcher.py:1688 faugus/launcher.py:3140
 msgid "Custom"
 msgstr "Özel"
 
-#: faugus/launcher.py:1869 faugus/launcher.py:1870 faugus/launcher.py:2657
-#: faugus/launcher.py:2714 faugus/launcher.py:2760 faugus/launcher.py:3022
-#: faugus/launcher.py:3033 faugus/launcher.py:3852
+#: faugus/launcher.py:2112 faugus/launcher.py:2113 faugus/launcher.py:2902
+#: faugus/launcher.py:2959 faugus/launcher.py:3005 faugus/launcher.py:3970
+#: faugus/launcher.py:3981 faugus/launcher.py:4806
 msgid "None"
 msgstr "Hiçbiri"
 
-#: faugus/launcher.py:2544
-msgid "Manage categories..."
-msgstr "Kategorileri yönet..."
+#: faugus/launcher.py:2792
+#, fuzzy
+#| msgid "Manage Categories"
+msgid "Manage categories"
+msgstr "Kategorileri Yönet"
 
-#: faugus/launcher.py:2575
+#: faugus/launcher.py:2826
 msgid "Manage Categories"
 msgstr "Kategorileri Yönet"
 
-#: faugus/launcher.py:2621
+#: faugus/launcher.py:2866
 msgid "Add"
 msgstr "Ekle"
 
-#: faugus/launcher.py:2622 faugus/launcher.py:3072
+#: faugus/launcher.py:2867 faugus/launcher.py:4020
 msgid "Edit"
 msgstr "Düzenle"
 
-#: faugus/launcher.py:2623 faugus/launcher.py:8454 faugus/proton_manager.py:341
-#: faugus/proton_manager.py:367 faugus/proton_manager.py:385
-#: faugus/proton_manager.py:433 faugus/proton_manager.py:460
-#: faugus/proton_manager.py:548
+#: faugus/launcher.py:2868 faugus/launcher.py:8896 faugus/proton_manager.py:334
+#: faugus/proton_manager.py:361 faugus/proton_manager.py:379
+#: faugus/proton_manager.py:426 faugus/proton_manager.py:453
+#: faugus/proton_manager.py:521
 msgid "Remove"
 msgstr "Kaldır"
 
-#: faugus/launcher.py:2855
-msgid "Shut down"
-msgstr "Kapat"
-
-#: faugus/launcher.py:2856
-msgid "Reboot"
-msgstr "Yeniden başlat"
-
-#: faugus/launcher.py:2857
-#, fuzzy
-#| msgid "Open Faugus"
-msgid "Close Faugus"
-msgstr "Faugus'u Aç"
-
-#: faugus/launcher.py:2969 faugus/launcher.py:3705
-msgid "Playtime: {}"
-msgstr "Oynama süresi: {}"
-
-#: faugus/launcher.py:2977 faugus/launcher.py:3718
-#, fuzzy
-#| msgid "Playtime: {}"
-msgid "Playing for: {}"
-msgstr "Oynama süresi: {}"
-
-#: faugus/launcher.py:2982 faugus/launcher.py:3726
-msgid "Last played: {}"
-msgstr "En son oynanan: {}"
-
-#: faugus/launcher.py:2983 faugus/launcher.py:3727
-msgid "Never played"
-msgstr "Hiç oynanmadı"
-
-#: faugus/launcher.py:3011
-msgid "Remove from hidden"
-msgstr "Gizlenenlerden kaldır"
-
-#: faugus/launcher.py:3011
-msgid "Hide"
-msgstr "Gizle"
-
-#: faugus/launcher.py:3014 faugus/utils.py:3148
-msgid "Stop"
-msgstr "Durdur"
-
-#: faugus/launcher.py:3016
-msgid "Play with logs"
-msgstr ""
-
-#: faugus/launcher.py:3018
-msgid "Play"
-msgstr "Oyna"
-
-#: faugus/launcher.py:3073
-msgid "Delete"
-msgstr "Kaldır"
-
-#: faugus/launcher.py:3076
-msgid "Repair"
-msgstr ""
-
-#: faugus/launcher.py:3077
-#, fuzzy
-#| msgid "Run an installer"
-msgid "Uninstall"
-msgstr "Bir yükleyici çalıştır"
-
-#: faugus/launcher.py:3080
-msgid "Duplicate"
-msgstr "Çoğalt"
-
-#: faugus/launcher.py:3083
-msgid "Category"
-msgstr "Kategori"
-
-#: faugus/launcher.py:3085
-msgid "Open game location"
-msgstr "Oyun klasörünü aç"
-
-#: faugus/launcher.py:3088
-msgid "Open prefix location"
-msgstr "Ortam klasörünü aç"
-
-#: faugus/launcher.py:3091
-msgid "Show logs"
-msgstr "Kayıtları göster"
-
-#: faugus/launcher.py:3098
-msgid "Run file in the prefix"
-msgstr "Ortam içinde dosya yürüt"
-
-#: faugus/launcher.py:3112
-msgid "Clear recent"
-msgstr "Geçmişi sil"
-
-#: faugus/launcher.py:3115 faugus/launcher.py:3163
-msgid "Recent"
-msgstr "Geçmiş"
-
-#: faugus/launcher.py:3231
-msgid "{} hour"
-msgstr "{} saat"
-
-#: faugus/launcher.py:3231
-msgid "{} hours"
-msgstr "{} saat"
-
-#: faugus/launcher.py:3234
-msgid "{} minute"
-msgstr "{} dakika"
-
-#: faugus/launcher.py:3234
-msgid "{} minutes"
-msgstr "{} dakika"
-
-#: faugus/launcher.py:3241 faugus/launcher.py:3258
-msgid "Less than a minute"
-msgstr ""
-
-#: faugus/launcher.py:3290
-msgid "Just now"
-msgstr "Az önce"
-
-#: faugus/launcher.py:3295
-msgid "A minute ago"
-msgstr "Bir dakika önce"
-
-#: faugus/launcher.py:3296
-msgid "{} minutes ago"
-msgstr "{} dakika önce"
-
-#: faugus/launcher.py:3301
-msgid "An hour ago"
-msgstr "Bir saat önce"
-
-#: faugus/launcher.py:3302
-msgid "{} hours ago"
-msgstr "{} saat önce"
-
-#: faugus/launcher.py:3307
-msgid "Yesterday"
-msgstr "Dün"
-
-#: faugus/launcher.py:3308
-msgid "{} days ago"
-msgstr "{} gün önce"
-
-#: faugus/launcher.py:3313
-msgid "A week ago"
-msgstr "Bir hafta önce"
-
-#: faugus/launcher.py:3314
-msgid "{} weeks ago"
-msgstr "{} hafta önce"
-
-#: faugus/launcher.py:3319
-msgid "A month ago"
-msgstr "Bir ay önce"
-
-#: faugus/launcher.py:3320
-msgid "{} months ago"
-msgstr "{} ay önce"
-
-#: faugus/launcher.py:3324
-msgid "A year ago"
-msgstr "Bir yıl önce"
-
-#: faugus/launcher.py:3325
-msgid "{} years ago"
-msgstr "{} yıl önce"
-
-#: faugus/launcher.py:3777
-#, fuzzy, python-format
-#| msgid "Installing %s..."
-msgid "Uninstall %s?"
-msgstr "%s yükleniyor..."
-
-#: faugus/launcher.py:3788
-#, python-format
-msgid "Failed to uninstall %s"
-msgstr ""
-
-#: faugus/launcher.py:3948 faugus/launcher.py:7250 faugus/launcher.py:9536
-msgid "Select a file to run in the prefix"
-msgstr "Ortam içinde yürütülecek dosyayı seç"
-
-#: faugus/launcher.py:3991
-#, python-format
-msgid "%s Logs"
-msgstr "%s günlüğü"
-
-#: faugus/launcher.py:4069
-msgid "Copy to clipboard"
-msgstr "Panoya kopyala"
-
-#: faugus/launcher.py:4073
-msgid "Open file location"
-msgstr "Dosya konumunu aç"
-
-#: faugus/launcher.py:4124 faugus/launcher.py:5308
-#, python-format
-msgid "%s already exists"
-msgstr "%s zaten mevcut"
-
-#: faugus/launcher.py:4251 faugus/launcher.py:5149
-#, python-format
-msgid "%s is running"
-msgstr "%s zaten yürütülüyor"
-
-#: faugus/launcher.py:5082
-#, python-format
-msgid "Edit %s"
-msgstr "Düzenle %s"
-
-#: faugus/launcher.py:5209
-msgid "Failed to remove prefix"
-msgstr "Ortamı kaldırmak başarısız oldu"
-
-#: faugus/launcher.py:5444
-msgid "No internet connection"
-msgstr "İnternet bağlantısı yok"
-
-#: faugus/launcher.py:5478
-msgid "Do you want to discard these prefixes?"
-msgstr "Bu yürütme ortamlarını silmek istiyor musunuz?"
-
-#: faugus/launcher.py:5479
-msgid "Do you want to discard this prefix?"
-msgstr "Bu yürütme ortamını silmek istiyor musunuz?"
-
-#: faugus/launcher.py:5549 faugus/runner.py:816 faugus/runner.py:862
-#: faugus/runner.py:869
-msgid "Downloading"
-msgstr "İndiriliyor"
-
-#: faugus/launcher.py:5620
-#, python-format
-msgid "%s was not installed!"
-msgstr "%s yüklenmedi!"
-
-#: faugus/launcher.py:5667
-msgid "Download complete"
-msgstr "İndirme tamamlandı"
-
-#: faugus/launcher.py:5670
-#, python-format
-msgid "Error during download: %s"
-msgstr "İndirme sırasında hata oluştu: %s"
-
-#: faugus/launcher.py:5673
-#, python-format
-msgid "Installing %s..."
-msgstr "%s yükleniyor..."
-
-#: faugus/launcher.py:5675 faugus/launcher.py:5678 faugus/launcher.py:5681
-#: faugus/launcher.py:5693
-msgid "Please close the login window and wait."
-msgstr "Lütfen giriş penceresini kapatın ve bekleyin."
-
-#: faugus/launcher.py:5692
-msgid "Please don't change the installation path."
-msgstr "Lütfen kurulum konumunu değiştirmeyin."
-
-#: faugus/launcher.py:5699
-msgid "Please close Wargaming to finish the installation."
-msgstr "Lütfen yüklemeyi bitirmek için Wargaming'i kapatın."
-
-#: faugus/launcher.py:6085 faugus/launcher.py:8319 faugus/launcher.py:8475
-msgid "Settings"
-msgstr "Ayarlar"
-
-#: faugus/launcher.py:6205
-msgid "Language"
-msgstr "Dil"
-
-#: faugus/launcher.py:6209
-msgid "Interface Mode"
-msgstr "Arayüz Modu"
-
-#: faugus/launcher.py:6213
-msgid "List"
-msgstr "Liste"
-
-#: faugus/launcher.py:6214
-msgid "Grid"
-msgstr "Izgara"
-
-#: faugus/launcher.py:6215
-msgid "Covers"
-msgstr "Kapak görseli"
-
-#: faugus/launcher.py:6216
-msgid "Carrousel"
-msgstr "Kayan Kartlar"
-
-#: faugus/launcher.py:6218
-#, fuzzy
-#| msgid "Background"
-msgid "Background Color"
-msgstr "Arka plan"
-
-#: faugus/launcher.py:6221 faugus/launcher.py:6233 faugus/launcher.py:6245
-#: faugus/launcher.py:6256 faugus/launcher.py:6265 faugus/launcher.py:6273
-#: faugus/launcher.py:6388 faugus/launcher.py:8230 faugus/launcher.py:9494
-#: faugus/shortcut.py:52 faugus/utils.py:1816 faugus/utils.py:2354
+#: faugus/launcher.py:3137 faugus/launcher.py:3150 faugus/launcher.py:3157
+#: faugus/launcher.py:7326 faugus/launcher.py:7382 faugus/launcher.py:8684
+#: faugus/launcher.py:9912 faugus/shortcut.py:52 faugus/utils.py:2007
+#: faugus/utils.py:2543
 msgid "Default"
 msgstr "Varsayılan"
 
-#: faugus/launcher.py:6222 faugus/launcher.py:6234 faugus/launcher.py:6246
+#: faugus/launcher.py:3138
 msgid "Accent color"
 msgstr "Vurgu rengi"
 
-#: faugus/launcher.py:6223 faugus/launcher.py:6235
+#: faugus/launcher.py:3139
 msgid "Dominant color"
 msgstr "Ana renk"
 
-#: faugus/launcher.py:6230
-msgid "Overview Color"
-msgstr ""
-
-#: faugus/launcher.py:6242
+#: faugus/launcher.py:3142
 #, fuzzy
-#| msgid "Accent Color"
-msgid "Widget Color"
-msgstr "Vurgu Rengi"
+#| msgid "Background"
+msgid "Background color"
+msgstr "Arka plan"
 
-#: faugus/launcher.py:6247
-#, fuzzy
-#| msgid "Dominant color"
-msgid "Solid color"
-msgstr "Ana renk"
-
-#: faugus/launcher.py:6250
-msgid "Banner"
-msgstr "Pankart"
-
-#: faugus/launcher.py:6251 faugus/launcher.py:6990
-msgid "Displays a banner for the currently selected game"
-msgstr ""
-
-#: faugus/launcher.py:6253
-msgid "Theme"
-msgstr "Tema"
-
-#: faugus/launcher.py:6257
-msgid "System Theme"
-msgstr "Sistem Teması"
-
-#: faugus/launcher.py:6262
-msgid "Color Scheme"
-msgstr "Renk Paleti"
-
-#: faugus/launcher.py:6266
+#: faugus/launcher.py:3151
 msgid "Light"
 msgstr "Açık"
 
-#: faugus/launcher.py:6267
+#: faugus/launcher.py:3152
 msgid "Dark"
 msgstr "Koyu"
 
-#: faugus/launcher.py:6270
+#: faugus/launcher.py:3154
+msgid "Color Scheme"
+msgstr "Renk Paleti"
+
+#: faugus/launcher.py:3157
 msgid "Accent Color"
 msgstr "Vurgu Rengi"
 
-#: faugus/launcher.py:6281
-msgid "Startup Window Size"
-msgstr "Başlangıç Pencere Boyutu"
-
-#: faugus/launcher.py:6285
-msgid "Default size"
-msgstr "Varsayılan boyut"
-
-#: faugus/launcher.py:6286
-msgid "Remember size"
-msgstr "Boyutu hatırla"
-
-#: faugus/launcher.py:6287
-msgid "Maximized"
-msgstr "Büyütülmüş ekranda başlat"
-
-#: faugus/launcher.py:6288
-msgid "Fullscreen"
-msgstr "Tam ekranda başlat"
-
-#: faugus/launcher.py:6289 faugus/launcher.py:6975
-msgid "Alt+Enter toggles fullscreen"
-msgstr "Alt+Enter ile tam ekranı aç/kapat"
-
-#: faugus/launcher.py:6291
-msgid "Labels"
-msgstr "Başlıklar"
-
-#: faugus/launcher.py:6292 faugus/launcher.py:6935
-msgid "Displays the game title below the cover"
-msgstr ""
-
-#: faugus/launcher.py:6293
-msgid "Platform icons"
-msgstr ""
-
-#: faugus/launcher.py:6294
-msgid "Displays the platform icon on each game"
-msgstr ""
-
-#: faugus/launcher.py:6296
-msgid "Zoom"
-msgstr "Yakınlaştırma"
-
-#: faugus/launcher.py:6297 faugus/launcher.py:6936
-msgid "Displays a zoom slider to adjust the size of games"
-msgstr ""
-
-#: faugus/launcher.py:6300
-msgid "Auto-hide"
-msgstr ""
-
-#: faugus/launcher.py:6301
-msgid "Automatically hides widgets"
-msgstr ""
-
-#: faugus/launcher.py:6303
-msgid "Position"
-msgstr "Konum"
-
-#: faugus/launcher.py:6306 faugus/launcher.py:6951
-msgid "Sets how games are positioned on the screen"
-msgstr ""
-
-#: faugus/launcher.py:6307
-msgid "Top"
-msgstr "Üst"
-
-#: faugus/launcher.py:6308
-msgid "Middle"
-msgstr "Orta"
-
-#: faugus/launcher.py:6309
-msgid "Bottom"
-msgstr "Alt"
-
-#: faugus/launcher.py:6311
-msgid "Orientation"
-msgstr "Yön"
-
-#: faugus/launcher.py:6314 faugus/launcher.py:6965
-msgid "Sets how games are scrolled through"
-msgstr ""
-
-#: faugus/launcher.py:6315
-msgid "Vertical"
-msgstr "Dikey"
-
-#: faugus/launcher.py:6316
-msgid "Horizontal"
-msgstr "Yatay"
-
-#: faugus/launcher.py:6318 faugus/launcher.py:6337
-msgid "Maximum Columns"
-msgstr "Maksimum Sütun"
-
-#: faugus/launcher.py:6335
-msgid "Maximum Rows"
-msgstr "Maksimum Satır"
-
-#: faugus/launcher.py:6341
-msgid "SteamGridDB"
-msgstr "SteamGridDB"
-
-#: faugus/launcher.py:6342
-msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
-msgstr ""
-
-#: faugus/launcher.py:6346
-msgid "API Key"
-msgstr "API Anahtarı"
-
-#: faugus/launcher.py:6353
-msgid "Default Prefixes Location"
-msgstr "Varsayılan Ortam Konumu"
-
-#: faugus/launcher.py:6357
-msgid "The location where prefixes are created"
-msgstr "Ortamların oluşturulduğu konum"
-
-#: faugus/launcher.py:6366
-msgid "Default Prefix Tools"
-msgstr "Varsayılan Ortam Araçları"
-
-#: faugus/launcher.py:6372
-msgid "Default Proton"
-msgstr "Varsayılan Proton"
-
-#: faugus/launcher.py:6376 faugus/proton_manager.py:76
-msgid "Proton Manager"
-msgstr "Proton Yöneticisi"
-
-#: faugus/launcher.py:6379
-msgid "Miscellaneous"
-msgstr "Diğer"
-
-#: faugus/launcher.py:6382
-msgid "Display"
-msgstr "Görünüm"
-
-#: faugus/launcher.py:6385 faugus/launcher.py:8227 faugus/shortcut.py:49
-msgid "GPU"
-msgstr ""
-
-#: faugus/launcher.py:6394
+#: faugus/launcher.py:3158 faugus/launcher.py:3159 faugus/launcher.py:3160
 #, fuzzy
-#| msgid "Auto-close on launch"
-msgid "Auto-close"
-msgstr "Oyun başladığında otomatik kapat"
+#| msgid "Background"
+msgid "Background"
+msgstr "Arka plan"
 
-#: faugus/launcher.py:6395
-msgid "Automatically closes the application when launching a game"
-msgstr ""
-
-#: faugus/launcher.py:6397
-msgid "Autostart"
-msgstr "Sistemle birlikte başlat"
-
-#: faugus/launcher.py:6398
-msgid "Automatically starts the application with the system"
-msgstr ""
-
-#: faugus/launcher.py:6400
-msgid "System tray icon"
-msgstr "Sistem tepsi simgesi"
-
-#: faugus/launcher.py:6401
-msgid "Displays the application icon in the system tray"
-msgstr ""
-
-#: faugus/launcher.py:6404
-msgid "Minimized startup"
-msgstr "Arka planda başlat"
-
-#: faugus/launcher.py:6405
+#: faugus/launcher.py:3159
 #, fuzzy
-msgid "Starts the application minimized to the system tray"
-msgstr "Büyütülmüş ekranda başlat"
+#| msgid "Accent Color"
+msgid "Widgets"
+msgstr "Vurgu Rengi"
 
-#: faugus/launcher.py:6408
-msgid "Monochrome icon"
-msgstr "Tek renkli tepsi simgesi"
-
-#: faugus/launcher.py:6409
-msgid "Displays a monochrome application icon in the system tray"
+#: faugus/launcher.py:3159
+msgid "Text/Icon"
 msgstr ""
 
-#: faugus/launcher.py:6412
-msgid "Splash window"
-msgstr "Açılma ekranını göster"
-
-#: faugus/launcher.py:6413
-msgid ""
-"Displays a splash window with information about Proton, Steam Linux Runtime, "
-"and other required components when launching a game"
-msgstr ""
-
-#: faugus/launcher.py:6416
-msgid "Automatic updates"
-msgstr "Otomatik güncelleştirmeler"
-
-#: faugus/launcher.py:6417
-msgid ""
-"Checks for and updates Proton, Steam Linux Runtime, and other required "
-"components when launching a game"
-msgstr ""
-
-#: faugus/launcher.py:6420 faugus/launcher.py:7845
-msgid "What's new"
-msgstr ""
-
-#: faugus/launcher.py:6421
-msgid "Displays the release notes when the application starts"
-msgstr ""
-
-#: faugus/launcher.py:6424
-msgid "Auto-create shortcuts"
-msgstr "Otomatik kısayol oluştur"
-
-#: faugus/launcher.py:6426
-msgid ""
-"Automatically creates shortcuts when installing something through the file "
-"manager"
-msgstr "Dosya yöneticisinden yükleme yaparken otomatik kısayol oluştur"
-
-#: faugus/launcher.py:6429
-msgid "Categories"
-msgstr "Kategoriler"
-
-#: faugus/launcher.py:6430
-msgid "Displays a button to manage game categories"
-msgstr ""
-
-#: faugus/launcher.py:6432
-msgid "Sort"
-msgstr "Sırala"
-
-#: faugus/launcher.py:6433
-msgid "Displays a button to change the game sorting order"
-msgstr ""
-
-#: faugus/launcher.py:6435
-#, fuzzy
-#| msgid "Title"
-msgid "Title Bar"
-msgstr "Başlık"
-
-#: faugus/launcher.py:6438 faugus/utils.py:1822
-msgid "System"
-msgstr "Sistem"
-
-#: faugus/launcher.py:6440
-#, fuzzy
-#| msgid "Hidden games"
-msgid "Hidden"
-msgstr "Gizli oyunları göster"
-
-#: faugus/launcher.py:6442
-msgid "System: title bar drawn by the window manager"
-msgstr ""
-
-#: faugus/launcher.py:6442
-msgid "GTK: default GTK header bar"
-msgstr ""
-
-#: faugus/launcher.py:6442
-msgid ""
-"Hidden: hides the title bar of the main window, keeping only the window "
-"buttons"
-msgstr ""
-
-#: faugus/launcher.py:6444
-msgid "Hidden games"
-msgstr "Gizli oyunları göster"
-
-#: faugus/launcher.py:6445
-#, fuzzy
-#| msgid "Hidden games"
-msgid "Displays hidden games"
-msgstr "Gizli oyunları göster"
-
-#: faugus/launcher.py:6445
-msgid "Ctrl+H toggles hidden games"
-msgstr "Ctrl+H ile gizli oyunları göstermeyi aç/kapat"
-
-#: faugus/launcher.py:6447
+#: faugus/launcher.py:3160 faugus/launcher.py:3201
 msgid "Overview"
 msgstr ""
 
-#: faugus/launcher.py:6448 faugus/launcher.py:6956
+#: faugus/launcher.py:3160
+msgid "Text"
+msgstr ""
+
+#: faugus/launcher.py:3166
+msgid "Top"
+msgstr "Üst"
+
+#: faugus/launcher.py:3166
+msgid "Middle"
+msgstr "Orta"
+
+#: faugus/launcher.py:3166
+msgid "Bottom"
+msgstr "Alt"
+
+#: faugus/launcher.py:3168
+msgid "Sets how games are positioned on the screen"
+msgstr ""
+
+#: faugus/launcher.py:3170
+msgid "Vertical"
+msgstr "Dikey"
+
+#: faugus/launcher.py:3171
+msgid "Horizontal"
+msgstr "Yatay"
+
+#: faugus/launcher.py:3172
+msgid "Sets how games are scrolled through"
+msgstr ""
+
+#: faugus/launcher.py:3184
+msgid "Position"
+msgstr "Konum"
+
+#: faugus/launcher.py:3185
+msgid "Orientation"
+msgstr "Yön"
+
+#: faugus/launcher.py:3189
+msgid "Layout"
+msgstr ""
+
+#: faugus/launcher.py:3195
+msgid "Labels"
+msgstr "Başlıklar"
+
+#: faugus/launcher.py:3195
+msgid "Displays the game title below the cover"
+msgstr ""
+
+#: faugus/launcher.py:3196
+msgid "Platform icons"
+msgstr ""
+
+#: faugus/launcher.py:3196
+msgid "Displays the platform icon on each game"
+msgstr ""
+
+#: faugus/launcher.py:3197
+msgid "Zoom"
+msgstr "Yakınlaştırma"
+
+#: faugus/launcher.py:3197
+msgid "Displays a zoom slider to adjust the size of games"
+msgstr ""
+
+#: faugus/launcher.py:3198
+msgid "Sort"
+msgstr "Sırala"
+
+#: faugus/launcher.py:3198
+msgid "Displays a button to change the game sorting order"
+msgstr ""
+
+#: faugus/launcher.py:3199
+msgid "Categories"
+msgstr "Kategoriler"
+
+#: faugus/launcher.py:3199
+msgid "Displays a button to manage game categories"
+msgstr ""
+
+#: faugus/launcher.py:3200
+msgid "Banner"
+msgstr "Pankart"
+
+#: faugus/launcher.py:3200 faugus/launcher.py:3498
+msgid "Displays a banner for the currently selected game"
+msgstr ""
+
+#: faugus/launcher.py:3201
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
 msgstr ""
 
-#: faugus/launcher.py:6451
+#: faugus/launcher.py:3202
+msgid "Hidden games"
+msgstr "Gizli oyunları göster"
+
+#: faugus/launcher.py:3202
+#, fuzzy
+#| msgid "Hidden games"
+msgid "Displays hidden games"
+msgstr "Gizli oyunları göster"
+
+#: faugus/launcher.py:3202
+msgid "Ctrl+H toggles hidden games"
+msgstr "Ctrl+H ile gizli oyunları göstermeyi aç/kapat"
+
+#: faugus/launcher.py:3203
+msgid "Auto-hide"
+msgstr ""
+
+#: faugus/launcher.py:3203
+msgid "Automatically hides widgets"
+msgstr ""
+
+#: faugus/launcher.py:3209
+msgid "Display"
+msgstr "Görünüm"
+
+#: faugus/launcher.py:3236
+msgid "Done"
+msgstr ""
+
+#: faugus/launcher.py:3247
+#, fuzzy
+#| msgid "Restore Backup"
+msgid "Restore Defaults"
+msgstr "Yedeği Geri Yükle"
+
+#: faugus/launcher.py:3372
+msgid "Opacity"
+msgstr ""
+
+#: faugus/launcher.py:3499
+msgid "Covers or Carrousel mode with SteamGridDB"
+msgstr "Kapak Görseli veya Kayan Kartlar modu ile SteamGridDB"
+
+#: faugus/launcher.py:3507
+msgid "Maximum Rows"
+msgstr "Maksimum Satır"
+
+#: faugus/launcher.py:3507
+msgid "Maximum Columns"
+msgstr "Maksimum Sütun"
+
+#: faugus/launcher.py:3683
+msgid "Shut down"
+msgstr "Kapat"
+
+#: faugus/launcher.py:3684
+msgid "Reboot"
+msgstr "Yeniden başlat"
+
+#: faugus/launcher.py:3685
+#, fuzzy
+#| msgid "Open Faugus"
+msgid "Close Faugus"
+msgstr "Faugus'u Aç"
+
+#: faugus/launcher.py:3783
+#, fuzzy
+#| msgid "Are you sure you want to delete %s?"
+msgid "Are you sure you want to delete?"
+msgstr "%s'i silmek istediğinizden emin misiniz?"
+
+#: faugus/launcher.py:3785
+#, fuzzy
+#| msgid "Run an installer"
+msgid "Uninstall the game"
+msgstr "Bir yükleyici çalıştır"
+
+#: faugus/launcher.py:3790
+#, fuzzy
+#| msgid "Also remove the prefix:"
+msgid "Delete the prefix:"
+msgstr "Aynı zamanda şu ortamı kaldır:"
+
+#: faugus/launcher.py:3797
+#, python-format
+msgid "WARNING: This prefix is used by %d other games."
+msgstr "UYARI: Bu ortam %d diğer oyun tarafından kullanılmakta."
+
+#: faugus/launcher.py:3799
+msgid "WARNING: This prefix is used by 1 other game."
+msgstr "UYARI: Bu ortam başka bir oyun tarafından kullanılmakta."
+
+#: faugus/launcher.py:3917 faugus/launcher.py:4658
+msgid "Playtime: {}"
+msgstr "Oynama süresi: {}"
+
+#: faugus/launcher.py:3925 faugus/launcher.py:4671
+#, fuzzy
+#| msgid "Playtime: {}"
+msgid "Playing for: {}"
+msgstr "Oynama süresi: {}"
+
+#: faugus/launcher.py:3930 faugus/launcher.py:4679
+msgid "Last played: {}"
+msgstr "En son oynanan: {}"
+
+#: faugus/launcher.py:3931 faugus/launcher.py:4680
+msgid "Never played"
+msgstr "Hiç oynanmadı"
+
+#: faugus/launcher.py:3959
+msgid "Remove from hidden"
+msgstr "Gizlenenlerden kaldır"
+
+#: faugus/launcher.py:3959
+msgid "Hide"
+msgstr "Gizle"
+
+#: faugus/launcher.py:3962 faugus/utils.py:3368
+msgid "Stop"
+msgstr "Durdur"
+
+#: faugus/launcher.py:3964
+msgid "Play with logs"
+msgstr ""
+
+#: faugus/launcher.py:3966
+msgid "Play"
+msgstr "Oyna"
+
+#: faugus/launcher.py:4021
+msgid "Delete"
+msgstr "Kaldır"
+
+#: faugus/launcher.py:4024
+msgid "Repair"
+msgstr ""
+
+#: faugus/launcher.py:4025 faugus/launcher.py:4731
+#, fuzzy
+#| msgid "Run an installer"
+msgid "Uninstall"
+msgstr "Bir yükleyici çalıştır"
+
+#: faugus/launcher.py:4028
+msgid "Duplicate"
+msgstr "Çoğalt"
+
+#: faugus/launcher.py:4031
+msgid "Category"
+msgstr "Kategori"
+
+#: faugus/launcher.py:4033
+msgid "Open game location"
+msgstr "Oyun klasörünü aç"
+
+#: faugus/launcher.py:4036
+msgid "Open prefix location"
+msgstr "Ortam klasörünü aç"
+
+#: faugus/launcher.py:4039
+msgid "Show logs"
+msgstr "Kayıtları göster"
+
+#: faugus/launcher.py:4046
+msgid "Run file in the prefix"
+msgstr "Ortam içinde dosya yürüt"
+
+#: faugus/launcher.py:4060
+msgid "Clear recent"
+msgstr "Geçmişi sil"
+
+#: faugus/launcher.py:4063 faugus/launcher.py:4111
+msgid "Recent"
+msgstr "Geçmiş"
+
+#: faugus/launcher.py:4181
+msgid "{} hour"
+msgstr "{} saat"
+
+#: faugus/launcher.py:4181
+msgid "{} hours"
+msgstr "{} saat"
+
+#: faugus/launcher.py:4184
+msgid "{} minute"
+msgstr "{} dakika"
+
+#: faugus/launcher.py:4184
+msgid "{} minutes"
+msgstr "{} dakika"
+
+#: faugus/launcher.py:4191 faugus/launcher.py:4208
+msgid "Less than a minute"
+msgstr ""
+
+#: faugus/launcher.py:4240
+msgid "Just now"
+msgstr "Az önce"
+
+#: faugus/launcher.py:4245
+msgid "A minute ago"
+msgstr "Bir dakika önce"
+
+#: faugus/launcher.py:4246
+msgid "{} minutes ago"
+msgstr "{} dakika önce"
+
+#: faugus/launcher.py:4251
+msgid "An hour ago"
+msgstr "Bir saat önce"
+
+#: faugus/launcher.py:4252
+msgid "{} hours ago"
+msgstr "{} saat önce"
+
+#: faugus/launcher.py:4257
+msgid "Yesterday"
+msgstr "Dün"
+
+#: faugus/launcher.py:4258
+msgid "{} days ago"
+msgstr "{} gün önce"
+
+#: faugus/launcher.py:4263
+msgid "A week ago"
+msgstr "Bir hafta önce"
+
+#: faugus/launcher.py:4264
+msgid "{} weeks ago"
+msgstr "{} hafta önce"
+
+#: faugus/launcher.py:4269
+msgid "A month ago"
+msgstr "Bir ay önce"
+
+#: faugus/launcher.py:4270
+msgid "{} months ago"
+msgstr "{} ay önce"
+
+#: faugus/launcher.py:4274
+msgid "A year ago"
+msgstr "Bir yıl önce"
+
+#: faugus/launcher.py:4275
+msgid "{} years ago"
+msgstr "{} yıl önce"
+
+#: faugus/launcher.py:4730
+#, fuzzy, python-format
+#| msgid "Installing %s..."
+msgid "Uninstall %s?"
+msgstr "%s yükleniyor..."
+
+#: faugus/launcher.py:4742
+#, python-format
+msgid "Failed to uninstall %s"
+msgstr ""
+
+#: faugus/launcher.py:4902 faugus/launcher.py:9957
+msgid "Select a file to run in the prefix"
+msgstr "Ortam içinde yürütülecek dosyayı seç"
+
+#: faugus/launcher.py:4945
+#, python-format
+msgid "%s Logs"
+msgstr "%s günlüğü"
+
+#: faugus/launcher.py:4982
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
+
+#: faugus/launcher.py:4986
+msgid "Open file location"
+msgstr "Dosya konumunu aç"
+
+#: faugus/launcher.py:5036 faugus/launcher.py:6440
+#, python-format
+msgid "%s already exists"
+msgstr "%s zaten mevcut"
+
+#: faugus/launcher.py:5172 faugus/launcher.py:6284
+#, python-format
+msgid "%s is running"
+msgstr "%s zaten yürütülüyor"
+
+#: faugus/launcher.py:5626 faugus/launcher.py:7982
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: faugus/launcher.py:6217
+#, python-format
+msgid "Edit %s"
+msgstr "Düzenle %s"
+
+#: faugus/launcher.py:6341
+msgid "Failed to remove prefix"
+msgstr "Ortamı kaldırmak başarısız oldu"
+
+#: faugus/launcher.py:6576
+msgid "No internet connection"
+msgstr "İnternet bağlantısı yok"
+
+#: faugus/launcher.py:6610
+msgid "Do you want to discard these prefixes?"
+msgstr "Bu yürütme ortamlarını silmek istiyor musunuz?"
+
+#: faugus/launcher.py:6611
+msgid "Do you want to discard this prefix?"
+msgstr "Bu yürütme ortamını silmek istiyor musunuz?"
+
+#: faugus/launcher.py:6681 faugus/runner.py:806 faugus/runner.py:852
+#: faugus/runner.py:859
+msgid "Downloading"
+msgstr "İndiriliyor"
+
+#: faugus/launcher.py:6740
+#, python-format
+msgid "%s was not installed!"
+msgstr "%s yüklenmedi!"
+
+#: faugus/launcher.py:6789
+msgid "Download complete"
+msgstr "İndirme tamamlandı"
+
+#: faugus/launcher.py:6796
+#, python-format
+msgid "Error during download: %s"
+msgstr "İndirme sırasında hata oluştu: %s"
+
+#: faugus/launcher.py:6801
+#, python-format
+msgid "Installing %s..."
+msgstr "%s yükleniyor..."
+
+#: faugus/launcher.py:6803 faugus/launcher.py:6806 faugus/launcher.py:6809
+#: faugus/launcher.py:6821
+msgid "Please close the login window and wait."
+msgstr "Lütfen giriş penceresini kapatın ve bekleyin."
+
+#: faugus/launcher.py:6820
+msgid "Please don't change the installation path."
+msgstr "Lütfen kurulum konumunu değiştirmeyin."
+
+#: faugus/launcher.py:6827
+msgid "Please close Wargaming to finish the installation."
+msgstr "Lütfen yüklemeyi bitirmek için Wargaming'i kapatın."
+
+#: faugus/launcher.py:7307
+msgid "Language"
+msgstr "Dil"
+
+#: faugus/launcher.py:7311
+msgid "Interface Mode"
+msgstr "Arayüz Modu"
+
+#: faugus/launcher.py:7315
+msgid "List"
+msgstr "Liste"
+
+#: faugus/launcher.py:7316
+msgid "Grid"
+msgstr "Izgara"
+
+#: faugus/launcher.py:7317
+msgid "Covers"
+msgstr "Kapak görseli"
+
+#: faugus/launcher.py:7318
+msgid "Carrousel"
+msgstr "Kayan Kartlar"
+
+#: faugus/launcher.py:7320
+#, fuzzy
+#| msgid "Custom"
+msgid "Customize"
+msgstr "Özel"
+
+#: faugus/launcher.py:7323
+msgid "Theme"
+msgstr "Tema"
+
+#: faugus/launcher.py:7327
+msgid "System Theme"
+msgstr "Sistem Teması"
+
+#: faugus/launcher.py:7331
+msgid "Startup Window Size"
+msgstr "Başlangıç Pencere Boyutu"
+
+#: faugus/launcher.py:7335
+msgid "Default size"
+msgstr "Varsayılan boyut"
+
+#: faugus/launcher.py:7336
+msgid "Remember size"
+msgstr "Boyutu hatırla"
+
+#: faugus/launcher.py:7337
+msgid "Maximized"
+msgstr "Büyütülmüş ekranda başlat"
+
+#: faugus/launcher.py:7338
+msgid "Fullscreen"
+msgstr "Tam ekranda başlat"
+
+#: faugus/launcher.py:7339 faugus/launcher.py:7739
+msgid "Alt+Enter toggles fullscreen"
+msgstr "Alt+Enter ile tam ekranı aç/kapat"
+
+#: faugus/launcher.py:7341
+msgid "SteamGridDB"
+msgstr "SteamGridDB"
+
+#: faugus/launcher.py:7342
+msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
+msgstr ""
+
+#: faugus/launcher.py:7346
+msgid "API Key"
+msgstr "API Anahtarı"
+
+#: faugus/launcher.py:7353
+#, fuzzy
+#| msgid "Default Prefixes Location"
+msgid "Prefixes Location"
+msgstr "Varsayılan Ortam Konumu"
+
+#: faugus/launcher.py:7357
+msgid "The location where prefixes are created"
+msgstr "Ortamların oluşturulduğu konum"
+
+#: faugus/launcher.py:7366 faugus/launcher.py:8765
+msgid "Tools"
+msgstr "Araçlar"
+
+#: faugus/launcher.py:7373 faugus/launcher.py:7811
+msgid "Proton Manager"
+msgstr "Proton Yöneticisi"
+
+#: faugus/launcher.py:7376
+msgid "Miscellaneous"
+msgstr "Diğer"
+
+#: faugus/launcher.py:7379 faugus/launcher.py:8681 faugus/shortcut.py:49
+msgid "GPU"
+msgstr ""
+
+#: faugus/launcher.py:7388
+#, fuzzy
+#| msgid "Auto-close on launch"
+msgid "Auto-close"
+msgstr "Oyun başladığında otomatik kapat"
+
+#: faugus/launcher.py:7389
+msgid "Automatically closes the application when launching a game"
+msgstr ""
+
+#: faugus/launcher.py:7391
+msgid "Autostart"
+msgstr "Sistemle birlikte başlat"
+
+#: faugus/launcher.py:7392
+msgid "Automatically starts the application with the system"
+msgstr ""
+
+#: faugus/launcher.py:7394
+msgid "System tray icon"
+msgstr "Sistem tepsi simgesi"
+
+#: faugus/launcher.py:7395
+msgid "Displays the application icon in the system tray"
+msgstr ""
+
+#: faugus/launcher.py:7398
+msgid "Minimized startup"
+msgstr "Arka planda başlat"
+
+#: faugus/launcher.py:7399
+#, fuzzy
+msgid "Starts the application minimized to the system tray"
+msgstr "Büyütülmüş ekranda başlat"
+
+#: faugus/launcher.py:7402
+msgid "Monochrome icon"
+msgstr "Tek renkli tepsi simgesi"
+
+#: faugus/launcher.py:7403
+msgid "Displays a monochrome application icon in the system tray"
+msgstr ""
+
+#: faugus/launcher.py:7406
+msgid "Splash window"
+msgstr "Açılma ekranını göster"
+
+#: faugus/launcher.py:7407
+msgid ""
+"Displays a splash window with information about Proton, Steam Linux Runtime, "
+"and other required components when launching a game"
+msgstr ""
+
+#: faugus/launcher.py:7410
+msgid "Automatic updates"
+msgstr "Otomatik güncelleştirmeler"
+
+#: faugus/launcher.py:7411
+msgid ""
+"Checks for and updates Proton, Steam Linux Runtime, and other required "
+"components when launching a game"
+msgstr ""
+
+#: faugus/launcher.py:7414 faugus/launcher.py:8318
+msgid "What's new"
+msgstr ""
+
+#: faugus/launcher.py:7415
+msgid "Displays the release notes when the application starts"
+msgstr ""
+
+#: faugus/launcher.py:7418
+msgid "Auto-create shortcuts"
+msgstr "Otomatik kısayol oluştur"
+
+#: faugus/launcher.py:7420
+msgid ""
+"Automatically creates shortcuts when installing something through the file "
+"manager"
+msgstr "Dosya yöneticisinden yükleme yaparken otomatik kısayol oluştur"
+
+#: faugus/launcher.py:7423
+#, fuzzy
+#| msgid "Title"
+msgid "Title Bar"
+msgstr "Başlık"
+
+#: faugus/launcher.py:7426 faugus/utils.py:2013
+msgid "System"
+msgstr "Sistem"
+
+#: faugus/launcher.py:7428
+#, fuzzy
+#| msgid "Hidden games"
+msgid "Hidden"
+msgstr "Gizli oyunları göster"
+
+#: faugus/launcher.py:7430
+msgid "System: title bar drawn by the window manager"
+msgstr ""
+
+#: faugus/launcher.py:7430
+msgid "GTK: default GTK header bar"
+msgstr ""
+
+#: faugus/launcher.py:7430
+msgid ""
+"Hidden: hides the title bar of the main window, keeping only the window "
+"buttons"
+msgstr ""
+
+#: faugus/launcher.py:7432
 msgid "Gamepad navigation"
 msgstr "Oyun kumandasıyla gezinme"
 
-#: faugus/launcher.py:6452
+#: faugus/launcher.py:7433
 msgid "Allows navigation through the application using a gamepad"
 msgstr ""
 
-#: faugus/launcher.py:6454 faugus/launcher.py:8246 faugus/shortcut.py:72
+#: faugus/launcher.py:7435 faugus/launcher.py:8700 faugus/shortcut.py:72
 #, fuzzy
 #| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
 msgstr "Wayland sürücüsü kullan (deneysel)"
 
-#: faugus/launcher.py:6455 faugus/launcher.py:8247 faugus/shortcut.py:73
+#: faugus/launcher.py:7436 faugus/launcher.py:8701 faugus/shortcut.py:73
 msgid "Runs games using the Wine Wayland driver"
 msgstr ""
 
-#: faugus/launcher.py:6458 faugus/launcher.py:8249 faugus/shortcut.py:75
+#: faugus/launcher.py:7439 faugus/launcher.py:8703 faugus/shortcut.py:75
 msgid "Runs 32-bit games using the 64-bit driver"
 msgstr ""
 
-#: faugus/launcher.py:6468 faugus/launcher.py:8259
-msgid "Run"
-msgstr "Yürüt"
-
-#: faugus/launcher.py:6471 faugus/launcher.py:8262
-msgid "Run a file in the prefix"
-msgstr "Ortam içinde bir dosya yürüt"
-
-#: faugus/launcher.py:6475 faugus/launcher.py:8241 faugus/shortcut.py:67
+#: faugus/launcher.py:7451 faugus/launcher.py:8695 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
 msgstr "Bazı oyunlarda oyun kumandası sorunlarunı çözebilir"
 
-#: faugus/launcher.py:6476 faugus/launcher.py:8242 faugus/shortcut.py:68
+#: faugus/launcher.py:7452 faugus/launcher.py:8696 faugus/shortcut.py:68
 msgid "No Sleep"
 msgstr "Uyku modunu engelle"
 
-#: faugus/launcher.py:6477 faugus/launcher.py:8243 faugus/shortcut.py:69
+#: faugus/launcher.py:7453 faugus/launcher.py:8697 faugus/shortcut.py:69
 msgid "Prevents the system from suspending while gaming"
 msgstr "Oyun oynarken sistemin uyku moduna girmesini engeller"
 
-#: faugus/launcher.py:6479 faugus/launcher.py:8245 faugus/shortcut.py:71
+#: faugus/launcher.py:7455 faugus/launcher.py:8699 faugus/shortcut.py:71
 msgid "Shows the running game as your Discord activity"
 msgstr ""
 
-#: faugus/launcher.py:6481
+#: faugus/launcher.py:7457
 msgid "Support the Project"
 msgstr "Projeyi Destekle"
 
-#: faugus/launcher.py:6496
-msgid "Backup"
-msgstr "Yedekle"
-
-#: faugus/launcher.py:6499
-msgid "Restore"
-msgstr "Geri Yükle"
-
-#: faugus/launcher.py:6506
+#: faugus/launcher.py:7475
 msgid "Global Environment Variables"
 msgstr "Genel Ortam Değişkenleri"
 
-#: faugus/launcher.py:6766 faugus/launcher.py:8318 faugus/launcher.py:8465
-#: faugus/shortcut.py:149
+#: faugus/launcher.py:7511
+msgid "Version"
+msgstr ""
+
+#: faugus/launcher.py:7553
+msgid "Default Prefix Tools"
+msgstr "Varsayılan Ortam Araçları"
+
+#: faugus/launcher.py:7583
+msgid "A lightweight and minimalist game launcher"
+msgstr ""
+
+#: faugus/launcher.py:7592
+msgid "Report a Bug"
+msgstr ""
+
+#: faugus/launcher.py:7605 faugus/launcher.py:8764 faugus/launcher.py:8907
+#: faugus/shortcut.py:152
 msgid "General"
 msgstr "Genel"
 
-#: faugus/launcher.py:6767
+#: faugus/launcher.py:7606
+#, fuzzy
+#| msgid "Default"
+msgid "Defaults"
+msgstr "Varsayılan"
+
+#: faugus/launcher.py:7607
 msgid "Interface"
 msgstr "Arayüz"
 
-#: faugus/launcher.py:6882
+#: faugus/launcher.py:7608
+msgid "About"
+msgstr ""
+
+#: faugus/launcher.py:7616
+msgid "Backup"
+msgstr "Yedekle"
+
+#: faugus/launcher.py:7616
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#: faugus/launcher.py:7690
 #, python-format
 msgid "Clear Logs (%s)"
 msgstr "(%s) Günlükleri Temizler"
 
-#: faugus/launcher.py:6885
+#: faugus/launcher.py:7693
 msgid "Clear Logs"
 msgstr "Günlükleri Temizle"
 
-#: faugus/launcher.py:6932
-msgid "Covers or Carrousel mode"
-msgstr "Kapak Görseli veya Kayan Kartlar modu"
-
-#: faugus/launcher.py:6947
+#: faugus/launcher.py:7739
 msgid "Grid, Covers or Carrousel mode"
 msgstr "Izgara, Kapak Görseli veya Kayan Kartlar modu"
 
-#: faugus/launcher.py:6961
-msgid "Grid or Covers mode"
-msgstr "Izgara veya Kapak Görseli modu"
-
-#: faugus/launcher.py:6991
-msgid "Covers or Carrousel mode with SteamGridDB"
-msgstr "Kapak Görseli veya Kayan Kartlar modu ile SteamGridDB"
-
-#: faugus/launcher.py:7083
-msgid "Adwaita theme"
-msgstr "Adwaita teması"
-
-#: faugus/launcher.py:7194
+#: faugus/launcher.py:7856
 msgid "Do you want to save the changes?"
 msgstr "Değişiklikleri kaydetmek istiyor musunuz?"
 
-#: faugus/launcher.py:7302
+#: faugus/launcher.py:7886
+msgid "Backup Settings"
+msgstr "Ayarları Yedekle"
+
+#: faugus/launcher.py:7893
 msgid "Select a backup file to restore"
 msgstr "Geri yüklenecek bir yedek dosyası seç"
 
-#: faugus/launcher.py:7308
+#: faugus/launcher.py:7899
 msgid "Faugus Backup files"
 msgstr "Faugus Yedek dosyaları"
 
-#: faugus/launcher.py:7324 faugus/launcher.py:7363
+#: faugus/launcher.py:7914 faugus/launcher.py:7948
 msgid "This is not a valid Faugus backup file."
 msgstr "Bu geçerli bir Faugus yedek dosyası değil."
 
-#: faugus/launcher.py:7407 faugus/launcher.py:9855
+#: faugus/launcher.py:7992 faugus/launcher.py:10241
 msgid "Select a prefix location"
 msgstr "Ortam klasörü seç"
 
-#: faugus/launcher.py:7618
+#: faugus/launcher.py:8160
 #, python-format
 msgid "Duplicate %s"
 msgstr "%s Çoğalt"
 
-#: faugus/launcher.py:7624 faugus/launcher.py:8095 faugus/launcher.py:8121
-#: faugus/launcher.py:8144 faugus/shortcut.py:42
+#: faugus/launcher.py:8162 faugus/launcher.py:8549 faugus/launcher.py:8575
+#: faugus/launcher.py:8598 faugus/shortcut.py:42
 msgid "Title"
 msgstr "Başlık"
 
-#: faugus/launcher.py:7674
-#, python-format
-msgid "Delete %s"
-msgstr "%s Kaldır"
-
-#: faugus/launcher.py:7682
-#, python-format
-msgid "Are you sure you want to delete %s?"
-msgstr "%s'i silmek istediğinizden emin misiniz?"
-
-#: faugus/launcher.py:7691
-#, python-format
-msgid "WARNING: This prefix is used by %d other games."
-msgstr "UYARI: Bu ortam %d diğer oyun tarafından kullanılmakta."
-
-#: faugus/launcher.py:7693
-msgid "WARNING: This prefix is used by 1 other game."
-msgstr "UYARI: Bu ortam başka bir oyun tarafından kullanılmakta."
-
-#: faugus/launcher.py:7707
-msgid "Also remove the prefix:"
-msgstr "Aynı zamanda şu ortamı kaldır:"
-
-#: faugus/launcher.py:7710
-msgid "Also uninstall the game"
-msgstr ""
-
-#: faugus/launcher.py:7750
+#: faugus/launcher.py:8221
 msgid "Sign in to Epic Games"
 msgstr ""
 
-#: faugus/launcher.py:7823
+#: faugus/launcher.py:8296
 msgid "Signing in..."
 msgstr ""
 
-#: faugus/launcher.py:7859
+#: faugus/launcher.py:8332
 msgid "Don't show this next time"
 msgstr ""
 
-#: faugus/launcher.py:7952
-msgid "New Game/App"
-msgstr "Yeni Oyun/Uygulama"
+#: faugus/launcher.py:8427
+msgid "New"
+msgstr ""
 
-#: faugus/launcher.py:8035 faugus/shortcut.py:99
+#: faugus/launcher.py:8495 faugus/shortcut.py:93
 msgid "Pre-launch"
 msgstr "Başlatma öncesi"
 
-#: faugus/launcher.py:8035 faugus/shortcut.py:99
+#: faugus/launcher.py:8495 faugus/shortcut.py:93
 msgid "Command or script to run before the game"
 msgstr "Oyun başlatılmadan önce çalıştırılacak komut veya betik"
 
-#: faugus/launcher.py:8037 faugus/shortcut.py:101
+#: faugus/launcher.py:8497 faugus/shortcut.py:95
 msgid "Post-launch"
 msgstr "Kapanış sonrası"
 
-#: faugus/launcher.py:8037 faugus/shortcut.py:101
+#: faugus/launcher.py:8497 faugus/shortcut.py:95
 msgid "Command or script to run after the game"
 msgstr "Oyun kapandıktan sonra çalıştırılacak komut veya betik"
 
-#: faugus/launcher.py:8075
+#: faugus/launcher.py:8529
 msgid "Steam User"
 msgstr "Steam Hesabı"
 
-#: faugus/launcher.py:8092 faugus/launcher.py:8645 faugus/launcher.py:8647
+#: faugus/launcher.py:8546 faugus/launcher.py:9071 faugus/launcher.py:9073
 msgid "No Steam users found"
 msgstr "Herhangi bir Steam hesabı bulunamadı"
 
-#: faugus/launcher.py:8108
+#: faugus/launcher.py:8562
 msgid "User"
 msgstr ""
 
-#: faugus/launcher.py:8116
+#: faugus/launcher.py:8570
 #, fuzzy
 #| msgid "Downloading..."
 msgid "Loading..."
 msgstr "İndiriliyor..."
 
-#: faugus/launcher.py:8117 faugus/launcher.py:9351
+#: faugus/launcher.py:8571 faugus/launcher.py:9761
 msgid "Sign in"
 msgstr ""
 
-#: faugus/launcher.py:8170
+#: faugus/launcher.py:8624
 msgid "Path to the game executable"
 msgstr "Oyun çalıştırma dosyası yolu"
 
-#: faugus/launcher.py:8187
+#: faugus/launcher.py:8641
 msgid "Select an executable"
 msgstr "Bir çalıştırma dosyası seç"
 
-#: faugus/launcher.py:8188
+#: faugus/launcher.py:8642
 msgid "Run an installer"
 msgstr "Bir yükleyici çalıştır"
 
-#: faugus/launcher.py:8205
+#: faugus/launcher.py:8659
 msgid "Runtime"
 msgstr "Yürütme Ortamı"
 
-#: faugus/launcher.py:8215
+#: faugus/launcher.py:8669
 msgid "Path to the prefix"
 msgstr "Ortam yolu"
 
-#: faugus/launcher.py:8223
+#: faugus/launcher.py:8677
 #, fuzzy
 #| msgid "Default Proton"
 msgid "Specific Proton"
 msgstr "Varsayılan Proton"
 
-#: faugus/launcher.py:8234 faugus/shortcut.py:56
+#: faugus/launcher.py:8688 faugus/shortcut.py:56
 msgid "Game Arguments"
 msgstr "Oyun Parametreleri"
 
-#: faugus/launcher.py:8264
+#: faugus/launcher.py:8713
+msgid "Run"
+msgstr "Yürüt"
+
+#: faugus/launcher.py:8716
+msgid "Run a file in the prefix"
+msgstr "Ortam içinde bir dosya yürüt"
+
+#: faugus/launcher.py:8718
 msgid "Shortcut"
 msgstr "Kısayol"
 
-#: faugus/launcher.py:8269
+#: faugus/launcher.py:8723
 msgid "Desktop"
 msgstr "Masaüstü"
 
-#: faugus/launcher.py:8270
+#: faugus/launcher.py:8724
 msgid "App Menu"
 msgstr "Uygulama Menüsü"
 
-#: faugus/launcher.py:8271
+#: faugus/launcher.py:8725
 msgid "Steam"
 msgstr "Steam"
 
-#: faugus/launcher.py:8445
-msgid "Refresh"
-msgstr "Yenile"
-
-#: faugus/launcher.py:8448
-msgid "Load from file"
-msgstr "Dosyadan yükle"
-
-#: faugus/launcher.py:8451
-msgid "Load from URL"
-msgstr "Bağlantıdan yükle"
-
-#: faugus/launcher.py:8651 faugus/shortcut.py:171
-msgid "Vulkan Layer not found"
-msgstr "Vulkan Katmanı bulunamadı"
-
-#: faugus/launcher.py:8697
-msgid "Tools"
-msgstr "Araçlar"
-
-#: faugus/launcher.py:8698 faugus/shortcut.py:150 faugus/utils.py:2012
+#: faugus/launcher.py:8766 faugus/shortcut.py:153 faugus/utils.py:2200
 msgid "Launch Arguments"
 msgstr "Başlatma Parametreleri"
 
-#: faugus/launcher.py:8700 faugus/shortcut.py:151
+#: faugus/launcher.py:8767 faugus/shortcut.py:154
 msgid "Additional Application"
 msgstr "Ek Uygulama"
 
-#: faugus/launcher.py:8701 faugus/shortcut.py:152
-msgid "Lossless Scaling Frame Generation"
-msgstr "Lossless Scaling Kare Oluşturma"
+#: faugus/launcher.py:8887
+msgid "Refresh"
+msgstr "Yenile"
 
-#: faugus/launcher.py:8796
+#: faugus/launcher.py:8890
+msgid "Load from file"
+msgstr "Dosyadan yükle"
+
+#: faugus/launcher.py:8893
+msgid "Load from URL"
+msgstr "Bağlantıdan yükle"
+
+#: faugus/launcher.py:9077 faugus/shortcut.py:170
+msgid "Vulkan Layer not found"
+msgstr "Vulkan Katmanı bulunamadı"
+
+#: faugus/launcher.py:9227
 msgid "Select an image for the cover"
 msgstr "Kapak için bir görsel seç"
 
-#: faugus/launcher.py:8797
+#: faugus/launcher.py:9228
 msgid "Select an image for the banner"
 msgstr "Pankart için bir görsel seç"
 
-#: faugus/launcher.py:8798
+#: faugus/launcher.py:9229
 msgid "Select an image for the icon"
 msgstr "Simge için bir görsel seç"
 
-#: faugus/launcher.py:8828
+#: faugus/launcher.py:9259
 msgid "Enter the image URL"
 msgstr "Görsel bağlantısı gir"
 
-#: faugus/launcher.py:9350
+#: faugus/launcher.py:9760
 msgid "Not logged in"
 msgstr ""
 
-#: faugus/launcher.py:9351
+#: faugus/launcher.py:9761
 #, fuzzy
 #| msgid "Steam User"
 msgid "Switch User"
 msgstr "Steam Hesabı"
 
-#: faugus/launcher.py:9455
+#: faugus/launcher.py:9873
 msgid "Already installed in this location"
 msgstr ""
 
-#: faugus/launcher.py:9465
+#: faugus/launcher.py:9883
 #, fuzzy
 #| msgid "Select a prefix location"
 msgid "Select an install location"
 msgstr "Ortam klasörü seç"
 
-#: faugus/launcher.py:9481
+#: faugus/launcher.py:9899
 msgid "Windows Game"
 msgstr "Windows Oyunu"
 
-#: faugus/launcher.py:9482
+#: faugus/launcher.py:9900
 msgid "Linux Game"
 msgstr "Linux Oyunu"
 
-#: faugus/launcher.py:9483
+#: faugus/launcher.py:9901
 msgid "Steam Game"
 msgstr "Steam Oyunu"
 
-#: faugus/launcher.py:9587
+#: faugus/launcher.py:10010
 msgid "Select the game installer"
 msgstr "Oyunun yükleme dosyasını seç"
 
-#: faugus/launcher.py:9832
+#: faugus/launcher.py:10218
 msgid "Select the game executable"
 msgstr "Oyunun çalıştırma dosyasını seç"
 
-#: faugus/proton_manager.py:169
+#: faugus/proton_manager.py:161
 msgid "Retry"
 msgstr ""
 
-#: faugus/proton_manager.py:211
+#: faugus/proton_manager.py:203
 #, python-format
 msgid "GitHub rate limit reached until %s"
 msgstr ""
 
-#: faugus/proton_manager.py:213
+#: faugus/proton_manager.py:205
 msgid "GitHub rate limit reached"
 msgstr ""
 
-#: faugus/proton_manager.py:215
+#: faugus/proton_manager.py:207
 msgid "Set the GITHUB_TOKEN environment variable to raise the limit"
 msgstr ""
 
-#: faugus/proton_manager.py:217
+#: faugus/proton_manager.py:209
 msgid "Could not reach the server"
 msgstr ""
 
-#: faugus/proton_manager.py:243
+#: faugus/proton_manager.py:235
 msgid "Could not load releases"
 msgstr ""
 
-#: faugus/proton_manager.py:367 faugus/proton_manager.py:385
-#: faugus/proton_manager.py:400 faugus/proton_manager.py:433
-#: faugus/proton_manager.py:554 faugus/proton_manager.py:558
-#: faugus/proton_manager.py:568
+#: faugus/proton_manager.py:361 faugus/proton_manager.py:379
+#: faugus/proton_manager.py:393 faugus/proton_manager.py:426
+#: faugus/proton_manager.py:527 faugus/proton_manager.py:531
+#: faugus/proton_manager.py:541
 msgid "Download"
 msgstr "İndir"
 
-#: faugus/proton_manager.py:432
+#: faugus/proton_manager.py:425
 #, fuzzy
 #| msgid "Download"
 msgid "Download failed"
 msgstr "İndir"
 
-#: faugus/runner.py:285
+#: faugus/runner.py:281
 msgid "Starting Steam game..."
 msgstr "Steam oyunu başlatılıyor..."
 
-#: faugus/runner.py:558
+#: faugus/runner.py:554
 #, fuzzy
 #| msgid "Installing %s..."
 msgid "Installing"
 msgstr "%s yükleniyor..."
 
-#: faugus/runner.py:580
+#: faugus/runner.py:576
 #, python-format
 msgid "Failed to install %s"
 msgstr ""
 
-#: faugus/runner.py:584
+#: faugus/runner.py:580
 #, fuzzy, python-format
 #| msgid "Failed to remove prefix"
 msgid "Failed to repair %s"
 msgstr "Ortamı kaldırmak başarısız oldu"
 
-#: faugus/runner.py:586
+#: faugus/runner.py:582
 #, python-format
 msgid "%s was repaired"
 msgstr ""
 
-#: faugus/runner.py:590
+#: faugus/runner.py:586
 #, fuzzy
 #| msgid "Installing %s..."
 msgid "Installed"
 msgstr "%s yükleniyor..."
 
-#: faugus/runner.py:610
+#: faugus/runner.py:606
 #, python-format
 msgid "Failed to launch %s"
 msgstr ""
 
-#: faugus/runner.py:657
+#: faugus/runner.py:653
 #, python-format
 msgid "%s was not found"
 msgstr "%s bulunamadı"
 
-#: faugus/runner.py:658
+#: faugus/runner.py:654
 msgid "Please install it or use another Proton version."
 msgstr "Lütfen bunu yükleyin veya başka bir Proton sürümü kullanın."
 
-#: faugus/runner.py:782
+#: faugus/runner.py:772
 msgid "Verifying"
 msgstr ""
 
-#: faugus/runner.py:812
+#: faugus/runner.py:802
 #, python-format
 msgid "Time remaining: %s"
 msgstr ""
 
-#: faugus/runner.py:859 faugus/runner.py:878
+#: faugus/runner.py:849 faugus/runner.py:868
 msgid "is up to date"
 msgstr "güncel"
 
-#: faugus/runner.py:862 faugus/runner.py:867
+#: faugus/runner.py:852 faugus/runner.py:857
 msgid "Updating"
 msgstr "Güncelleniyor"
 
-#: faugus/runner.py:871
+#: faugus/runner.py:861
 #, fuzzy
 #| msgid "is up to date"
 msgid "are up to date"
 msgstr "güncel"
 
-#: faugus/runner.py:936
+#: faugus/runner.py:918
 msgid "The keys and values were successfully added to the registry."
 msgstr "Anahtarlar ve değerler başarıyla kayıt defterine eklendi."
 
@@ -1408,188 +1460,228 @@ msgstr "Faugus'u Aç"
 msgid "Quit"
 msgstr "Çıkış"
 
-#: faugus/utils.py:1141 faugus/utils.py:1154
+#: faugus/utils.py:1222 faugus/utils.py:1235
 msgid "Open"
 msgstr "Aç"
 
-#: faugus/utils.py:1204
+#: faugus/utils.py:1285
 msgid "Windows files"
 msgstr "Windows dosyaları"
 
-#: faugus/utils.py:1212
+#: faugus/utils.py:1293
 msgid "All files"
 msgstr "Tüm dosyalar"
 
-#: faugus/utils.py:1391
+#: faugus/utils.py:1472
 msgid "Image files"
 msgstr "Görsel dosyaları"
 
-#: faugus/utils.py:1531
+#: faugus/utils.py:1513
+#, fuzzy
+#| msgid "Position"
+msgid "Confirmation"
+msgstr "Konum"
+
+#: faugus/utils.py:1513
+msgid "Warning"
+msgstr ""
+
+#: faugus/utils.py:1574
 msgid "The selected file is not a valid image."
 msgstr "Seçilen dosya geçerli bir görsel dosyası değil."
 
-#: faugus/utils.py:1532
+#: faugus/utils.py:1575
 msgid "Please choose another one."
 msgstr "Lütfen başka bir tane seçin."
 
-#: faugus/utils.py:1574 faugus/utils.py:1588
+#: faugus/utils.py:1617 faugus/utils.py:1631
 msgid ""
 "Shows an overlay for monitoring FPS, temperatures, CPU/GPU load and more"
 msgstr ""
 "FPS, sıcaklıklar, CPU/GPU yükü ve daha fazlasını gösteren bir arayüz gösterir"
 
-#: faugus/utils.py:1575
+#: faugus/utils.py:1618
 msgid "MangoHud not found"
 msgstr "MangoHud bulunamadı"
 
-#: faugus/utils.py:1582 faugus/utils.py:1590
+#: faugus/utils.py:1625 faugus/utils.py:1633
 msgid "Tweaks your system to improve performance"
 msgstr "Performans arttırmak için sisteminizde ayarlamalar yapar"
 
-#: faugus/utils.py:1582
+#: faugus/utils.py:1625
 msgid "GameMode not found"
 msgstr "GameMode bulunamadı"
 
-#: faugus/utils.py:1596
+#: faugus/utils.py:1639
 msgid "Select an icon for the shortcut"
 msgstr "Kısayol için bir simge seç"
 
-#: faugus/utils.py:1816 faugus/utils.py:1817 faugus/utils.py:1818
-#: faugus/utils.py:1819
+#: faugus/utils.py:2007 faugus/utils.py:2008 faugus/utils.py:2009
+#: faugus/utils.py:2010
 msgid "Latest"
 msgstr "En son"
 
-#: faugus/utils.py:1843 faugus/utils.py:1849
+#: faugus/utils.py:2034 faugus/utils.py:2040
 msgid "Flatpak"
 msgstr ""
 
-#: faugus/utils.py:1884
+#: faugus/utils.py:2075
 msgid "Failed to download Legendary"
 msgstr ""
 
-#: faugus/utils.py:1887
+#: faugus/utils.py:2078
 msgid "Sign-in failed"
 msgstr ""
 
-#: faugus/utils.py:1961
+#: faugus/utils.py:2149
 msgid "Select a command or script"
 msgstr "Bir komut veya betik seç"
 
-#: faugus/utils.py:2010
+#: faugus/utils.py:2198
 msgid "Presets"
 msgstr "Ön ayarlar"
 
-#: faugus/utils.py:2178 faugus/utils.py:2323
+#: faugus/utils.py:2367 faugus/utils.py:2512
 msgid "Enable"
 msgstr "Etkinleştir"
 
-#: faugus/utils.py:2185
+#: faugus/utils.py:2374
 msgid "Path to the application"
 msgstr "Uygulama yolu"
 
-#: faugus/utils.py:2197
+#: faugus/utils.py:2386
 msgid "Select an additional application"
 msgstr "Ek uygulama seç"
 
-#: faugus/utils.py:2215
+#: faugus/utils.py:2404
 msgid "Delay (seconds)"
 msgstr "Gecikme (saniye)"
 
-#: faugus/utils.py:2224
+#: faugus/utils.py:2413
 msgid "Run the application first"
 msgstr "Önce uygulamayı çalıştır"
 
-#: faugus/utils.py:2278
+#: faugus/utils.py:2469
 msgid "Lossless Scaling Location"
 msgstr "Lossless Scaling Konumu"
 
-#: faugus/utils.py:2286
+#: faugus/utils.py:2475
 msgid "Lossless.dll location"
 msgstr "Lossless.dll Konumu"
 
-#: faugus/utils.py:2298
+#: faugus/utils.py:2487
 msgid "Select the Lossless.dll file"
 msgstr "Lossless.dll dosyasını seç"
 
-#: faugus/utils.py:2326
+#: faugus/utils.py:2515
 msgid "Multiplier"
 msgstr "Çoğaltıcı"
 
-#: faugus/utils.py:2331
+#: faugus/utils.py:2520
 msgid "Multiply the FPS"
 msgstr "FPS'i Çoğalt"
 
-#: faugus/utils.py:2333
+#: faugus/utils.py:2522
 msgid "Flow Scale"
 msgstr "Akış Ölçeği"
 
-#: faugus/utils.py:2341
+#: faugus/utils.py:2530
 msgid "Lower the internal motion estimation resolution"
 msgstr "İç hareket tahmini çözünürlüğünü düşür"
 
-#: faugus/utils.py:2343
+#: faugus/utils.py:2532
 msgid "Performance Mode"
 msgstr "Performans Modu"
 
-#: faugus/utils.py:2344
+#: faugus/utils.py:2533
 msgid "Massively improve performance at the cost of quality"
 msgstr "Kaliteden ödün vererek performansı büyük ölçüde arttır"
 
-#: faugus/utils.py:2346
+#: faugus/utils.py:2535
 msgid "HDR Mode"
 msgstr "HDR Modu"
 
-#: faugus/utils.py:2347
+#: faugus/utils.py:2536
 msgid "Enable special HDR-only behavior"
 msgstr "HDR'a özel davranışları etkinleştir"
 
-#: faugus/utils.py:2349
+#: faugus/utils.py:2538
 msgid "Present Mode (Experimental)"
 msgstr "Sunum Modu (Deneysel)"
 
-#: faugus/utils.py:2353
+#: faugus/utils.py:2542
 msgid "Override the present mode"
 msgstr "Sunum modunu geçersiz kıl"
 
-#: faugus/utils.py:2724
+#: faugus/utils.py:2952
 msgid "No SteamGridDB API key configured."
 msgstr "Herhangi bir SteamGridDB API anahtarı ayarlanmamış."
 
-#: faugus/utils.py:2725
+#: faugus/utils.py:2953
 msgid "Add your API key in Settings first."
 msgstr "Önce Ayarlardan API anaharınızı ekleyiniz."
 
-#: faugus/utils.py:2738
+#: faugus/utils.py:2966
 msgid "Choose a cover"
 msgstr "Bir kapak görseli seç"
 
-#: faugus/utils.py:2739
+#: faugus/utils.py:2967
 msgid "Choose a banner"
 msgstr "Bir pankart seç"
 
-#: faugus/utils.py:2740
+#: faugus/utils.py:2968
 msgid "Choose an icon"
 msgstr "Bir simge seç"
 
-#: faugus/utils.py:2882
+#: faugus/utils.py:3102
 msgid "No results found"
 msgstr "Herhangi bir sonuç bulunamadı"
 
-#: faugus/utils.py:3252
+#: faugus/utils.py:3460
 msgid "Are you enjoying Faugus?"
 msgstr "Faugus'dan memnun musunuz?"
 
-#: faugus/utils.py:3256
+#: faugus/utils.py:3464
 msgid "Please consider donating"
 msgstr "Lütfen bağış yapmayı düşünün"
 
-#: faugus/utils.py:3262
+#: faugus/utils.py:3470
 msgid "Never show this message again"
 msgstr "Bu mesajı bir daha gösterme"
 
-#: faugus/utils.py:3272
+#: faugus/utils.py:3480
 msgid "Continue"
 msgstr "Devam"
+
+#~ msgid "Manage categories..."
+#~ msgstr "Kategorileri yönet..."
+
+#~ msgid "New Game/App"
+#~ msgstr "Yeni Oyun/Uygulama"
+
+#~ msgid "Lossless Scaling Frame Generation"
+#~ msgstr "Lossless Scaling Kare Oluşturma"
+
+#, fuzzy
+#~| msgid "Dominant color"
+#~ msgid "Solid color"
+#~ msgstr "Ana renk"
+
+#~ msgid "Default Proton"
+#~ msgstr "Varsayılan Proton"
+
+#~ msgid "Covers or Carrousel mode"
+#~ msgstr "Kapak Görseli veya Kayan Kartlar modu"
+
+#~ msgid "Grid or Covers mode"
+#~ msgstr "Izgara veya Kapak Görseli modu"
+
+#~ msgid "Adwaita theme"
+#~ msgstr "Adwaita teması"
+
+#, python-format
+#~ msgid "Delete %s"
+#~ msgstr "%s Kaldır"
 
 #~ msgid "Header bar"
 #~ msgstr "Başlık çubuğu"
