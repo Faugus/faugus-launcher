@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 01:19+0000\n"
-"PO-Revision-Date: 2026-12-03 00:20+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-06 02:51+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
@@ -333,13 +333,11 @@ msgstr "刪除"
 
 #: faugus/launcher.py:3076
 msgid "Repair"
-msgstr ""
+msgstr "修復"
 
 #: faugus/launcher.py:3077
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall"
-msgstr "執行遊戲安裝程式"
+msgstr "解除安裝"
 
 #: faugus/launcher.py:3080
 msgid "Duplicate"
@@ -446,15 +444,14 @@ msgid "{} years ago"
 msgstr "{} 年前"
 
 #: faugus/launcher.py:3777
-#, fuzzy, python-format
-#| msgid "Installing %s..."
+#, python-format
 msgid "Uninstall %s?"
-msgstr "正在安裝 %s..."
+msgstr "要解除安裝 %s 嗎？"
 
 #: faugus/launcher.py:3788
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "無法解除安裝 %s"
 
 #: faugus/launcher.py:3948 faugus/launcher.py:7250 faugus/launcher.py:9536
 msgid "Select a file to run in the prefix"
@@ -666,13 +663,11 @@ msgstr "在封面下方顯示遊戲名稱"
 
 #: faugus/launcher.py:6293
 msgid "Platform icons"
-msgstr ""
+msgstr "平台圖示"
 
 #: faugus/launcher.py:6294
-#, fuzzy
-#| msgid "Displays the application icon in the system tray"
 msgid "Displays the platform icon on each game"
-msgstr "在系統匣中顯示應用程式圖示"
+msgstr "在每款遊戲上顯示平台圖示"
 
 #: faugus/launcher.py:6296
 msgid "Zoom"
@@ -842,13 +837,11 @@ msgstr "啟動遊戲時檢查並更新 Proton、Steam Linux Runtime 及其他必
 
 #: faugus/launcher.py:6420 faugus/launcher.py:7845
 msgid "What's new"
-msgstr ""
+msgstr "最新消息"
 
 #: faugus/launcher.py:6421
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "在封面下方顯示遊戲名稱"
+msgstr "啟動應用程式時顯示版本更新說明"
 
 #: faugus/launcher.py:6424
 msgid "Auto-create shortcuts"
@@ -1077,19 +1070,19 @@ msgstr "同時刪除此遊戲的 Prefix 目錄："
 
 #: faugus/launcher.py:7710
 msgid "Also uninstall the game"
-msgstr ""
+msgstr "同時解除安裝遊戲"
 
 #: faugus/launcher.py:7750
 msgid "Sign in to Epic Games"
-msgstr ""
+msgstr "登入 Epic Games"
 
 #: faugus/launcher.py:7823
 msgid "Signing in..."
-msgstr ""
+msgstr "正在登入..."
 
 #: faugus/launcher.py:7859
 msgid "Don't show this next time"
-msgstr ""
+msgstr "下次不再顯示"
 
 #: faugus/launcher.py:7952
 msgid "New Game/App"
@@ -1121,17 +1114,15 @@ msgstr "找不到任何 Steam 使用者"
 
 #: faugus/launcher.py:8108
 msgid "User"
-msgstr ""
+msgstr "使用者"
 
 #: faugus/launcher.py:8116
-#, fuzzy
-#| msgid "Downloading..."
 msgid "Loading..."
-msgstr "正在下載..."
+msgstr "載入中..."
 
 #: faugus/launcher.py:8117 faugus/launcher.py:9351
 msgid "Sign in"
-msgstr ""
+msgstr "登入"
 
 #: faugus/launcher.py:8170
 msgid "Path to the game executable"
@@ -1227,23 +1218,19 @@ msgstr "輸入圖片網址"
 
 #: faugus/launcher.py:9350
 msgid "Not logged in"
-msgstr ""
+msgstr "尚未登入"
 
 #: faugus/launcher.py:9351
-#, fuzzy
-#| msgid "Steam User"
 msgid "Switch User"
-msgstr "Steam 使用者帳號"
+msgstr "切換使用者"
 
 #: faugus/launcher.py:9455
 msgid "Already installed in this location"
-msgstr ""
+msgstr "此位置已安裝遊戲"
 
 #: faugus/launcher.py:9465
-#, fuzzy
-#| msgid "Select a prefix location"
 msgid "Select an install location"
-msgstr "選擇 Prefix 目錄路徑"
+msgstr "選擇安裝位置"
 
 #: faugus/launcher.py:9481
 msgid "Windows Game"
@@ -1306,37 +1293,32 @@ msgid "Starting Steam game..."
 msgstr "正在啟動 Steam 遊戲..."
 
 #: faugus/runner.py:558
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing"
-msgstr "正在安裝 %s..."
+msgstr "安裝中"
 
 #: faugus/runner.py:580
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "無法安裝 %s"
 
 #: faugus/runner.py:584
-#, fuzzy, python-format
-#| msgid "Failed to remove prefix"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "刪除 Prefix 失敗"
+msgstr "無法修復 %s"
 
 #: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "已修復 %s"
 
 #: faugus/runner.py:590
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installed"
-msgstr "正在安裝 %s..."
+msgstr "已安裝"
 
 #: faugus/runner.py:610
 #, python-format
 msgid "Failed to launch %s"
-msgstr ""
+msgstr "無法啟動 %s"
 
 #: faugus/runner.py:657
 #, python-format
@@ -1349,12 +1331,12 @@ msgstr "請先安裝它，或切換至其他 Proton 版本。"
 
 #: faugus/runner.py:782
 msgid "Verifying"
-msgstr ""
+msgstr "驗證中"
 
 #: faugus/runner.py:812
 #, python-format
 msgid "Time remaining: %s"
-msgstr ""
+msgstr "剩餘時間：%s"
 
 #: faugus/runner.py:859 faugus/runner.py:878
 msgid "is up to date"
@@ -1436,11 +1418,11 @@ msgstr "Flatpak"
 
 #: faugus/utils.py:1884
 msgid "Failed to download Legendary"
-msgstr ""
+msgstr "無法下載 Legendary"
 
 #: faugus/utils.py:1887
 msgid "Sign-in failed"
-msgstr ""
+msgstr "登入失敗"
 
 #: faugus/utils.py:1961
 msgid "Select a command or script"
