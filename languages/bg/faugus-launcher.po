@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 01:19+0000\n"
-"PO-Revision-Date: 2026-11-25 00:51+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-06 02:51+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
 msgid "Calculating..."
@@ -290,10 +290,8 @@ msgid "Reboot"
 msgstr "Рестартиране"
 
 #: faugus/launcher.py:2857
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "Отваряне на Faugus"
+msgstr "Затваряне на Faugus"
 
 #: faugus/launcher.py:2969 faugus/launcher.py:3705
 msgid "Playtime: {}"
@@ -337,13 +335,11 @@ msgstr "Изтриване"
 
 #: faugus/launcher.py:3076
 msgid "Repair"
-msgstr ""
+msgstr "Поправяне"
 
 #: faugus/launcher.py:3077
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall"
-msgstr "Стартиране на инсталатор"
+msgstr "Деинсталиране"
 
 #: faugus/launcher.py:3080
 msgid "Duplicate"
@@ -450,15 +446,14 @@ msgid "{} years ago"
 msgstr "Преди {} години"
 
 #: faugus/launcher.py:3777
-#, fuzzy, python-format
-#| msgid "Installing %s..."
+#, python-format
 msgid "Uninstall %s?"
-msgstr "Инсталиране на %s…"
+msgstr "Деинсталиране на %s?"
 
 #: faugus/launcher.py:3788
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "Деинсталирането на %s беше неуспешно"
 
 #: faugus/launcher.py:3948 faugus/launcher.py:7250 faugus/launcher.py:9536
 msgid "Select a file to run in the prefix"
@@ -670,13 +665,11 @@ msgstr "Показва името на играта под курсора"
 
 #: faugus/launcher.py:6293
 msgid "Platform icons"
-msgstr ""
+msgstr "Иконки за системите"
 
 #: faugus/launcher.py:6294
-#, fuzzy
-#| msgid "Displays the application icon in the system tray"
 msgid "Displays the platform icon on each game"
-msgstr "Показване на иконка за приложението в системната област"
+msgstr "Показване на иконка за системата към всяка игра"
 
 #: faugus/launcher.py:6296
 msgid "Zoom"
@@ -850,13 +843,11 @@ msgstr ""
 
 #: faugus/launcher.py:6420 faugus/launcher.py:7845
 msgid "What's new"
-msgstr ""
+msgstr "Какво ново"
 
 #: faugus/launcher.py:6421
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "Показва името на играта под курсора"
+msgstr "Показва бележките за изданието при стартиране на приложението"
 
 #: faugus/launcher.py:6424
 msgid "Auto-create shortcuts"
@@ -887,36 +878,32 @@ msgid "Displays a button to change the game sorting order"
 msgstr "Показване на бутон за промяна на подредбата на игрите"
 
 #: faugus/launcher.py:6435
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "Заглавие"
+msgstr "Заглавна лента"
 
 #: faugus/launcher.py:6438 faugus/utils.py:1822
 msgid "System"
 msgstr "Система"
 
 #: faugus/launcher.py:6440
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "Скрити игри"
+msgstr "Скрита"
 
 #: faugus/launcher.py:6442
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "Система: ползване на заглавната лента от прозоречната система"
 
 #: faugus/launcher.py:6442
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
 msgid "GTK: default GTK header bar"
-msgstr "Показване на стандартната заглавна лента на GTK"
+msgstr "GTK: стандартна заглавна лента на GTK"
 
 #: faugus/launcher.py:6442
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
 msgstr ""
+"Скрита: скрива заглавната лента на главния прозорец, оставяйки само бутоните "
+"на прозореца"
 
 #: faugus/launcher.py:6444
 msgid "Hidden games"
@@ -951,10 +938,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "Позволява навигирането в приложението чрез контролер"
 
 #: faugus/launcher.py:6454 faugus/launcher.py:8246 faugus/shortcut.py:72
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Драйвер за Wayland (експериментално)"
+msgstr "Драйвер за Wayland"
 
 #: faugus/launcher.py:6455 faugus/launcher.py:8247 faugus/shortcut.py:73
 msgid "Runs games using the Wine Wayland driver"
@@ -1097,19 +1082,19 @@ msgstr "Също да се премахне и префикса:"
 
 #: faugus/launcher.py:7710
 msgid "Also uninstall the game"
-msgstr ""
+msgstr "Също да се деинсталира играта"
 
 #: faugus/launcher.py:7750
 msgid "Sign in to Epic Games"
-msgstr ""
+msgstr "Вписване в Epic Games"
 
 #: faugus/launcher.py:7823
 msgid "Signing in..."
-msgstr ""
+msgstr "Вписване…"
 
 #: faugus/launcher.py:7859
 msgid "Don't show this next time"
-msgstr ""
+msgstr "Това да не се показва следващия път"
 
 #: faugus/launcher.py:7952
 msgid "New Game/App"
@@ -1141,17 +1126,15 @@ msgstr "Няма намерени потребители на Steam"
 
 #: faugus/launcher.py:8108
 msgid "User"
-msgstr ""
+msgstr "Потребител"
 
 #: faugus/launcher.py:8116
-#, fuzzy
-#| msgid "Cancelling..."
 msgid "Loading..."
-msgstr "Отказване…"
+msgstr "Зареждане…"
 
 #: faugus/launcher.py:8117 faugus/launcher.py:9351
 msgid "Sign in"
-msgstr ""
+msgstr "Вписване"
 
 #: faugus/launcher.py:8170
 msgid "Path to the game executable"
@@ -1247,23 +1230,19 @@ msgstr "Въведете адреса на изображението"
 
 #: faugus/launcher.py:9350
 msgid "Not logged in"
-msgstr ""
+msgstr "Няма вписан потребител"
 
 #: faugus/launcher.py:9351
-#, fuzzy
-#| msgid "Steam User"
 msgid "Switch User"
-msgstr "Потребител на Steam"
+msgstr "Превключване на потребителя"
 
 #: faugus/launcher.py:9455
 msgid "Already installed in this location"
-msgstr ""
+msgstr "Вече има инсталация на това място"
 
 #: faugus/launcher.py:9465
-#, fuzzy
-#| msgid "Select a prefix location"
 msgid "Select an install location"
-msgstr "Изберете местоположение за префикса"
+msgstr "Изберете място за инсталирането"
 
 #: faugus/launcher.py:9481
 msgid "Windows Game"
@@ -1326,37 +1305,32 @@ msgid "Starting Steam game..."
 msgstr "Стартиране на игра от Steam…"
 
 #: faugus/runner.py:558
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing"
-msgstr "Инсталиране на %s…"
+msgstr "Инсталиране"
 
 #: faugus/runner.py:580
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "Инсталирането на %s беше неуспешно"
 
 #: faugus/runner.py:584
-#, fuzzy, python-format
-#| msgid "Failed to remove prefix"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Префиксът не може да бъде премахнат"
+msgstr "Поправката на %s беше неуспешна"
 
 #: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "Поправката на %s завърши"
 
 #: faugus/runner.py:590
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installed"
-msgstr "Инсталиране на %s…"
+msgstr "Инсталирано"
 
 #: faugus/runner.py:610
 #, python-format
 msgid "Failed to launch %s"
-msgstr ""
+msgstr "Стартирането на %s беше неуспешно"
 
 #: faugus/runner.py:657
 #, python-format
@@ -1369,12 +1343,12 @@ msgstr "Инсталирайте го или използвайте друга �
 
 #: faugus/runner.py:782
 msgid "Verifying"
-msgstr ""
+msgstr "Проверяване"
 
 #: faugus/runner.py:812
 #, python-format
 msgid "Time remaining: %s"
-msgstr ""
+msgstr "Оставащо време: %s"
 
 #: faugus/runner.py:859 faugus/runner.py:878
 msgid "is up to date"
@@ -1385,10 +1359,8 @@ msgid "Updating"
 msgstr "Обновяване…"
 
 #: faugus/runner.py:871
-#, fuzzy
-#| msgid "is up to date"
 msgid "are up to date"
-msgstr "е актуално"
+msgstr "са актуални"
 
 #: faugus/runner.py:936
 msgid "The keys and values were successfully added to the registry."
@@ -1461,11 +1433,11 @@ msgstr "Flatpak"
 
 #: faugus/utils.py:1884
 msgid "Failed to download Legendary"
-msgstr ""
+msgstr "Свалянето на Legendary беше неуспешно"
 
 #: faugus/utils.py:1887
 msgid "Sign-in failed"
-msgstr ""
+msgstr "Вписването беше неуспешно"
 
 #: faugus/utils.py:1961
 msgid "Select a command or script"
