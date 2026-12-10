@@ -110,6 +110,8 @@ def init_gamepad(self):
     self.active_popover = None
     self.gamepad_active_combo = None
     self.gamepad_combo_popover = None
+    self.gamepad_combo_list = None
+    self.gamepad_combo_position = 0
 
     self.gamepad_monitor.connect("device-connected", lambda mon, device: _attach_device(self, device))
     self.gamepad_monitor.connect("device-disconnected", lambda mon, device: _detach_device(self, device))
@@ -578,9 +580,7 @@ def _handle_button_down(self, button, win):
 
     if role == "confirm":
         if active_combo:
-            focused_row = win.get_focus() if win else None
-            if isinstance(focused_row, Gtk.ListBoxRow):
-                active_combo.set_selected(focused_row.get_index())
+            active_combo.set_selected(self.gamepad_combo_position)
             _close_combo(self)
             return
 
@@ -746,6 +746,36 @@ def find_combobox(widget):
     return widget.get_ancestor(IdComboBox) if widget else None
 
 
+def _find_descendant(widget, cls):
+    child = widget.get_first_child()
+    while child:
+        if isinstance(child, cls):
+            return child
+        found = _find_descendant(child, cls)
+        if found:
+            return found
+        child = child.get_next_sibling()
+    return None
+
+
+def _combo_step(combo, position, step):
+    count = combo.get_model().get_n_items()
+    position += step
+    while 0 <= position < count:
+        if combo.is_item_selectable(position):
+            return position
+        position += step
+    return None
+
+
+def _focus_combo_position(self, position):
+    self.gamepad_combo_position = position
+    root = self.gamepad_combo_popover.get_root()
+    if root:
+        root.set_focus_visible(True)
+    self.gamepad_combo_list.scroll_to(position, Gtk.ListScrollFlags.FOCUS, None)
+
+
 def open_combobox(self, combo):
     if self.gamepad_active_combo:
         return
@@ -755,69 +785,50 @@ def open_combobox(self, combo):
     if count == 0:
         return
 
+    popover = _find_descendant(combo, Gtk.Popover)
+    list_view = _find_descendant(popover, Gtk.ListView) if popover else None
+    if not list_view:
+        return
+
     current = combo.get_selected()
-    if current == Gtk.INVALID_LIST_POSITION or current >= count:
-        current = 0
-
-    list_box = Gtk.ListBox()
-    list_box.set_selection_mode(Gtk.SelectionMode.NONE)
-
-    for i in range(count):
-        item = model.get_item(i)
-        text = item.get_string() if item and hasattr(item, "get_string") else ""
-        label = Gtk.Label(label=text, xalign=0)
-        label.set_margin_start(10)
-        label.set_margin_end(10)
-        label.set_margin_top(6)
-        label.set_margin_bottom(6)
-        row = Gtk.ListBoxRow()
-        row.set_child(label)
-        list_box.append(row)
-
-    scrolled = Gtk.ScrolledWindow()
-    scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-    scrolled.set_max_content_height(480)
-    scrolled.set_propagate_natural_height(True)
-    scrolled.set_child(list_box)
-
-    popover = Gtk.Popover()
-    popover.set_parent(combo)
-    popover.set_autohide(True)
-    popover.set_has_arrow(False)
-    popover.add_css_class("menu")
-    popover.set_child(scrolled)
-
-    width = combo.get_width()
-    if width > 0:
-        list_box.set_size_request(width, -1)
+    if current == Gtk.INVALID_LIST_POSITION or current >= count or not combo.is_item_selectable(current):
+        current = _combo_step(combo, -1, 1)
+    if current is None:
+        return
 
     self.gamepad_active_combo = combo
     self.gamepad_combo_popover = popover
+    self.gamepad_combo_list = list_view
+    self.gamepad_combo_position = current
 
-    popover.connect("closed", lambda p: _on_combo_popover_closed(self, combo))
-    popover.popup()
+    def focus_current(widget):
+        if self.gamepad_combo_popover is widget:
+            _focus_combo_position(self, self.gamepad_combo_position)
+        return False
 
-    row = list_box.get_row_at_index(current)
-    if row:
-        row.grab_focus()
+    def on_map(widget):
+        widget.disconnect(map_handler)
+        GLib.idle_add(focus_current, widget)
+
+    def on_closed(widget):
+        widget.disconnect(closed_handler)
+        _on_combo_popover_closed(self, combo)
+
+    map_handler = popover.connect("map", on_map)
+    closed_handler = popover.connect("closed", on_closed)
+    _find_descendant(combo, Gtk.ToggleButton).set_active(True)
 
 
 def _on_combo_popover_closed(self, combo):
     if self.gamepad_active_combo is combo:
-        popover = self.gamepad_combo_popover
         self.gamepad_active_combo = None
         self.gamepad_combo_popover = None
+        self.gamepad_combo_list = None
         combo.grab_focus()
-        if popover:
-            popover.unparent()
 
 
 def _close_combo(self):
-    popover = self.gamepad_combo_popover
-    if popover:
-        popover.popdown()
-    else:
-        self.gamepad_active_combo = None
+    self.gamepad_combo_popover.popdown()
 
 
 def _move_focus_vertical(candidates, current, direction):
@@ -828,29 +839,12 @@ def _move_focus_vertical(candidates, current, direction):
 
 
 def _navigate_combo(self, direction):
-    popover = self.gamepad_combo_popover
-    if not popover or not popover.get_visible():
-        self.gamepad_active_combo = None
-        return
-
     if direction not in (Gtk.DirectionType.UP, Gtk.DirectionType.DOWN):
         return
 
-    root = popover.get_root()
-    if root:
-        root.set_focus_visible(True)
-
-    candidates = []
-    _collect_focusable(popover, candidates)
-    if not candidates:
-        return
-
-    current = next((w for w in candidates if w.has_focus()), None)
-    if current is None:
-        candidates[0].grab_focus()
-        return
-
-    _move_focus_vertical(candidates, current, direction)
+    position = _combo_step(self.gamepad_active_combo, self.gamepad_combo_position, -1 if direction == Gtk.DirectionType.UP else 1)
+    if position is not None:
+        _focus_combo_position(self, position)
 
 
 def _navigate_popover(self, direction):
