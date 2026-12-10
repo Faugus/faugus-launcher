@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 01:19+0000\n"
-"PO-Revision-Date: 2026-12-04 07:51+0000\n"
+"PO-Revision-Date: 2026-12-06 02:51+0000\n"
 "Last-Translator: skyhighcaterpie "
 "<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
@@ -335,13 +335,11 @@ msgstr "削除する"
 
 #: faugus/launcher.py:3076
 msgid "Repair"
-msgstr ""
+msgstr "修理する"
 
 #: faugus/launcher.py:3077
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall"
-msgstr "インストーラーを実行する"
+msgstr "アンインストール"
 
 #: faugus/launcher.py:3080
 msgid "Duplicate"
@@ -448,15 +446,14 @@ msgid "{} years ago"
 msgstr "{}年前"
 
 #: faugus/launcher.py:3777
-#, fuzzy, python-format
-#| msgid "Installing %s..."
+#, python-format
 msgid "Uninstall %s?"
-msgstr "%sをインストールしています..."
+msgstr "%sをアンインストールしますか？"
 
 #: faugus/launcher.py:3788
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "%sのアンインストールに失敗しました"
 
 #: faugus/launcher.py:3948 faugus/launcher.py:7250 faugus/launcher.py:9536
 msgid "Select a file to run in the prefix"
@@ -465,7 +462,7 @@ msgstr "Prefix内で実行するファイルを選択してください"
 #: faugus/launcher.py:3991
 #, python-format
 msgid "%s Logs"
-msgstr "%s ログ"
+msgstr "%sのログ"
 
 #: faugus/launcher.py:4069
 msgid "Copy to clipboard"
@@ -478,17 +475,17 @@ msgstr "ファイルの場所を開く"
 #: faugus/launcher.py:4124 faugus/launcher.py:5308
 #, python-format
 msgid "%s already exists"
-msgstr "%s はすでに存在します"
+msgstr "%sはすでに存在します"
 
 #: faugus/launcher.py:4251 faugus/launcher.py:5149
 #, python-format
 msgid "%s is running"
-msgstr "%s はすでに実行中です"
+msgstr "%sはすでに実行中です"
 
 #: faugus/launcher.py:5082
 #, python-format
 msgid "Edit %s"
-msgstr "%s を編集"
+msgstr "%sを編集"
 
 #: faugus/launcher.py:5209
 msgid "Failed to remove prefix"
@@ -668,13 +665,11 @@ msgstr "カバーの下にゲームタイトルを表示します"
 
 #: faugus/launcher.py:6293
 msgid "Platform icons"
-msgstr ""
+msgstr "プラットフォームのアイコン"
 
 #: faugus/launcher.py:6294
-#, fuzzy
-#| msgid "Displays the application icon in the system tray"
 msgid "Displays the platform icon on each game"
-msgstr "システムトレイにアプリのアイコンを表示します"
+msgstr "各ゲームにプラットフォームのアイコンを表示します"
 
 #: faugus/launcher.py:6296
 msgid "Zoom"
@@ -846,13 +841,11 @@ msgstr ""
 
 #: faugus/launcher.py:6420 faugus/launcher.py:7845
 msgid "What's new"
-msgstr ""
+msgstr "新着情報"
 
 #: faugus/launcher.py:6421
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "カバーの下にゲームタイトルを表示します"
+msgstr "アプリの起動時にリリースノートを表示します"
 
 #: faugus/launcher.py:6424
 msgid "Auto-create shortcuts"
@@ -1086,19 +1079,19 @@ msgstr "Prefixも削除する："
 
 #: faugus/launcher.py:7710
 msgid "Also uninstall the game"
-msgstr ""
+msgstr "ゲームもアンインストールする"
 
 #: faugus/launcher.py:7750
 msgid "Sign in to Epic Games"
-msgstr ""
+msgstr "Epic Gamesにサインイン"
 
 #: faugus/launcher.py:7823
 msgid "Signing in..."
-msgstr ""
+msgstr "サインイン中..."
 
 #: faugus/launcher.py:7859
 msgid "Don't show this next time"
-msgstr ""
+msgstr "次回はこれを表示しない"
 
 #: faugus/launcher.py:7952
 msgid "New Game/App"
@@ -1130,17 +1123,15 @@ msgstr "Steamユーザーが見つかりませんでした"
 
 #: faugus/launcher.py:8108
 msgid "User"
-msgstr ""
+msgstr "ユーザー"
 
 #: faugus/launcher.py:8116
-#, fuzzy
-#| msgid "Downloading..."
 msgid "Loading..."
-msgstr "ダウンロード中..."
+msgstr "読み込み中..."
 
 #: faugus/launcher.py:8117 faugus/launcher.py:9351
 msgid "Sign in"
-msgstr ""
+msgstr "サインイン"
 
 #: faugus/launcher.py:8170
 msgid "Path to the game executable"
@@ -1236,23 +1227,19 @@ msgstr "画像のURLを入力してください"
 
 #: faugus/launcher.py:9350
 msgid "Not logged in"
-msgstr ""
+msgstr "ログインしていません"
 
 #: faugus/launcher.py:9351
-#, fuzzy
-#| msgid "Steam User"
 msgid "Switch User"
-msgstr "Steamユーザー"
+msgstr "ユーザーを切り替える"
 
 #: faugus/launcher.py:9455
 msgid "Already installed in this location"
-msgstr ""
+msgstr "この場所にはすでにインストールされています"
 
 #: faugus/launcher.py:9465
-#, fuzzy
-#| msgid "Select a prefix location"
 msgid "Select an install location"
-msgstr "Prefixの場所を選択してください"
+msgstr "インストール先を選択してください"
 
 #: faugus/launcher.py:9481
 msgid "Windows Game"
@@ -1315,37 +1302,32 @@ msgid "Starting Steam game..."
 msgstr "Steamのゲームを起動しています..."
 
 #: faugus/runner.py:558
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing"
-msgstr "%sをインストールしています..."
+msgstr "インストール中"
 
 #: faugus/runner.py:580
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "%sのインストールに失敗しました"
 
 #: faugus/runner.py:584
-#, fuzzy, python-format
-#| msgid "Failed to remove prefix"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Prefixの削除に失敗しました"
+msgstr "%sの修復に失敗しました"
 
 #: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%sは修理されました"
 
 #: faugus/runner.py:590
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installed"
-msgstr "%sをインストールしています..."
+msgstr "インストール済み"
 
 #: faugus/runner.py:610
 #, python-format
 msgid "Failed to launch %s"
-msgstr ""
+msgstr "%sの起動に失敗しました"
 
 #: faugus/runner.py:657
 #, python-format
@@ -1358,12 +1340,12 @@ msgstr "インストールするか、別のProtonのバージョンを使用し
 
 #: faugus/runner.py:782
 msgid "Verifying"
-msgstr ""
+msgstr "検証中"
 
 #: faugus/runner.py:812
 #, python-format
 msgid "Time remaining: %s"
-msgstr ""
+msgstr "残り時間：%s"
 
 #: faugus/runner.py:859 faugus/runner.py:878
 msgid "is up to date"
@@ -1445,11 +1427,11 @@ msgstr "Flatpak"
 
 #: faugus/utils.py:1884
 msgid "Failed to download Legendary"
-msgstr ""
+msgstr "Legendaryのダウンロードに失敗しました"
 
 #: faugus/utils.py:1887
 msgid "Sign-in failed"
-msgstr ""
+msgstr "サインインに失敗しました"
 
 #: faugus/utils.py:1961
 msgid "Select a command or script"
