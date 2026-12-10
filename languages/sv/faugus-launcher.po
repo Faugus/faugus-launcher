@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 01:19+0000\n"
-"PO-Revision-Date: 2026-12-04 07:51+0000\n"
+"PO-Revision-Date: 2026-12-07 15:59+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: faugus/backup.py:151 faugus/backup.py:299
 msgid "Calculating..."
@@ -335,13 +335,11 @@ msgstr "Ta bort"
 
 #: faugus/launcher.py:3076
 msgid "Repair"
-msgstr ""
+msgstr "Reparera"
 
 #: faugus/launcher.py:3077
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall"
-msgstr "Kör ett installationsprogram"
+msgstr "Avinstallera"
 
 #: faugus/launcher.py:3080
 msgid "Duplicate"
@@ -448,15 +446,14 @@ msgid "{} years ago"
 msgstr "{} år sedan"
 
 #: faugus/launcher.py:3777
-#, fuzzy, python-format
-#| msgid "Installing %s..."
+#, python-format
 msgid "Uninstall %s?"
-msgstr "Installerar %s..."
+msgstr "Avinstallera %s?"
 
 #: faugus/launcher.py:3788
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "Misslyckades med att avinstallera %s"
 
 #: faugus/launcher.py:3948 faugus/launcher.py:7250 faugus/launcher.py:9536
 msgid "Select a file to run in the prefix"
@@ -668,13 +665,11 @@ msgstr "Visar speltitel under omslaget"
 
 #: faugus/launcher.py:6293
 msgid "Platform icons"
-msgstr ""
+msgstr "Plattformsikoner"
 
 #: faugus/launcher.py:6294
-#, fuzzy
-#| msgid "Displays the application icon in the system tray"
 msgid "Displays the platform icon on each game"
-msgstr "Visar programikon i systemfältet"
+msgstr "Visar plattformsikonen för varje spel"
 
 #: faugus/launcher.py:6296
 msgid "Zoom"
@@ -846,13 +841,11 @@ msgstr ""
 
 #: faugus/launcher.py:6420 faugus/launcher.py:7845
 msgid "What's new"
-msgstr ""
+msgstr "Vad är nytt"
 
 #: faugus/launcher.py:6421
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "Visar speltitel under omslaget"
+msgstr "Visar versionsinformationen när programmet startar"
 
 #: faugus/launcher.py:6424
 msgid "Auto-create shortcuts"
@@ -1084,19 +1077,19 @@ msgstr "Ta även bort prefixet:"
 
 #: faugus/launcher.py:7710
 msgid "Also uninstall the game"
-msgstr ""
+msgstr "Avinstallera även spelet"
 
 #: faugus/launcher.py:7750
 msgid "Sign in to Epic Games"
-msgstr ""
+msgstr "Logga in till Epic Games"
 
 #: faugus/launcher.py:7823
 msgid "Signing in..."
-msgstr ""
+msgstr "Loggar in..."
 
 #: faugus/launcher.py:7859
 msgid "Don't show this next time"
-msgstr ""
+msgstr "Visa inte detta nästa gång"
 
 #: faugus/launcher.py:7952
 msgid "New Game/App"
@@ -1128,17 +1121,15 @@ msgstr "Inga Steam-användare hittades"
 
 #: faugus/launcher.py:8108
 msgid "User"
-msgstr ""
+msgstr "Användare"
 
 #: faugus/launcher.py:8116
-#, fuzzy
-#| msgid "Cancelling..."
 msgid "Loading..."
-msgstr "Avbryter..."
+msgstr "Laddar..."
 
 #: faugus/launcher.py:8117 faugus/launcher.py:9351
 msgid "Sign in"
-msgstr ""
+msgstr "Logga in"
 
 #: faugus/launcher.py:8170
 msgid "Path to the game executable"
@@ -1234,23 +1225,19 @@ msgstr "Ange bildens URL"
 
 #: faugus/launcher.py:9350
 msgid "Not logged in"
-msgstr ""
+msgstr "Inte inloggad"
 
 #: faugus/launcher.py:9351
-#, fuzzy
-#| msgid "Steam User"
 msgid "Switch User"
-msgstr "Steam-användare"
+msgstr "Växla användare"
 
 #: faugus/launcher.py:9455
 msgid "Already installed in this location"
-msgstr ""
+msgstr "Redan installerat på denna plats"
 
 #: faugus/launcher.py:9465
-#, fuzzy
-#| msgid "Select a prefix location"
 msgid "Select an install location"
-msgstr "Välj plats för prefixet"
+msgstr "Välj en installationsplats"
 
 #: faugus/launcher.py:9481
 msgid "Windows Game"
@@ -1313,37 +1300,32 @@ msgid "Starting Steam game..."
 msgstr "Startar Steam-spel..."
 
 #: faugus/runner.py:558
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing"
-msgstr "Installerar %s..."
+msgstr "Installerar"
 
 #: faugus/runner.py:580
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "Misslyckades med att installera %s"
 
 #: faugus/runner.py:584
-#, fuzzy, python-format
-#| msgid "Failed to remove prefix"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Det gick inte att ta bort prefixet"
+msgstr "Misslyckades med att reparera %s"
 
 #: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%s har reparerats"
 
 #: faugus/runner.py:590
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installed"
-msgstr "Installerar %s..."
+msgstr "Installerad"
 
 #: faugus/runner.py:610
 #, python-format
 msgid "Failed to launch %s"
-msgstr ""
+msgstr "Misslyckades med att starta %s"
 
 #: faugus/runner.py:657
 #, python-format
@@ -1356,12 +1338,12 @@ msgstr "Installera det eller använd en annan version av Proton."
 
 #: faugus/runner.py:782
 msgid "Verifying"
-msgstr ""
+msgstr "Verifierar"
 
 #: faugus/runner.py:812
 #, python-format
 msgid "Time remaining: %s"
-msgstr ""
+msgstr "Återstående tid: %s"
 
 #: faugus/runner.py:859 faugus/runner.py:878
 msgid "is up to date"
@@ -1445,11 +1427,11 @@ msgstr "Flatpak"
 
 #: faugus/utils.py:1884
 msgid "Failed to download Legendary"
-msgstr ""
+msgstr "Misslyckades med att ladda ner Legendary"
 
 #: faugus/utils.py:1887
 msgid "Sign-in failed"
-msgstr ""
+msgstr "Inloggningen misslyckades"
 
 #: faugus/utils.py:1961
 msgid "Select a command or script"
