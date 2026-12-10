@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 21:07+0000\n"
-"PO-Revision-Date: 2026-12-06 02:51+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-09 00:51+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -297,8 +297,6 @@ msgid "Dominant color"
 msgstr "Преобладаващ цвят"
 
 #: faugus/launcher.py:3009
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background color"
 msgstr "Фонов цвят"
 
@@ -319,20 +317,16 @@ msgid "Accent Color"
 msgstr "Акцентен цвят"
 
 #: faugus/launcher.py:3025 faugus/launcher.py:3026 faugus/launcher.py:3027
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background"
-msgstr "Фонов цвят"
+msgstr "Фон"
 
 #: faugus/launcher.py:3026
-#, fuzzy
-#| msgid "Widget Color"
 msgid "Widgets"
-msgstr "Цвят на елементите"
+msgstr "Елементи"
 
 #: faugus/launcher.py:3026
 msgid "Text/Icon"
-msgstr ""
+msgstr "Текст/иконка"
 
 #: faugus/launcher.py:3027 faugus/launcher.py:3068
 msgid "Overview"
@@ -340,7 +334,7 @@ msgstr "Преглед"
 
 #: faugus/launcher.py:3027
 msgid "Text"
-msgstr ""
+msgstr "Текст"
 
 #: faugus/launcher.py:3033
 msgid "Top"
@@ -380,7 +374,7 @@ msgstr "Ориентация"
 
 #: faugus/launcher.py:3056
 msgid "Layout"
-msgstr ""
+msgstr "Оформление"
 
 #: faugus/launcher.py:3062
 msgid "Labels"
@@ -464,17 +458,15 @@ msgstr "Видими елементи"
 
 #: faugus/launcher.py:3102
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: faugus/launcher.py:3113
-#, fuzzy
-#| msgid "Restore Backup"
 msgid "Restore Defaults"
-msgstr "Възстановяване от резервно копие"
+msgstr "Връщане на стандартните настройки"
 
 #: faugus/launcher.py:3251
 msgid "Opacity"
-msgstr ""
+msgstr "Плътност"
 
 #: faugus/launcher.py:3377
 msgid "Covers or Carrousel mode with SteamGridDB"
@@ -501,22 +493,16 @@ msgid "Close Faugus"
 msgstr "Затваряне на Faugus"
 
 #: faugus/launcher.py:3604
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
-msgstr "Наистина ли искате да изтриете %s?"
+msgstr "Наистина ли искате да изтриете?"
 
 #: faugus/launcher.py:3606
-#, fuzzy
-#| msgid "Also uninstall the game"
 msgid "Uninstall the game"
-msgstr "Също да се деинсталира играта"
+msgstr "Деинсталиране на играта"
 
 #: faugus/launcher.py:3611
-#, fuzzy
-#| msgid "Also remove the prefix:"
 msgid "Delete the prefix:"
-msgstr "Също да се премахне и префикса:"
+msgstr "Изтриване на префикса:"
 
 #: faugus/launcher.py:3618
 #, python-format
@@ -804,7 +790,7 @@ msgstr "Въртележка"
 
 #: faugus/launcher.py:6974
 msgid "Customize Appearance…"
-msgstr ""
+msgstr "Персонализиране на външния вид…"
 
 #: faugus/launcher.py:6977
 msgid "Theme"
@@ -852,10 +838,8 @@ msgid "API Key"
 msgstr "Ключ за API"
 
 #: faugus/launcher.py:7007
-#, fuzzy
-#| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
-msgstr "Местоположение за префиксите по подразбиране"
+msgstr "Местоположение за префиксите"
 
 #: faugus/launcher.py:7011
 msgid "The location where prefixes are created"
@@ -1052,10 +1036,8 @@ msgid "General"
 msgstr "Общи"
 
 #: faugus/launcher.py:7367
-#, fuzzy
-#| msgid "Default"
 msgid "Defaults"
-msgstr "По подразбиране"
+msgstr "Стойности по подразбиране"
 
 #: faugus/launcher.py:7368
 msgid "Interface"
