@@ -1845,7 +1845,7 @@ def build_sidebar(stack, tabs, width):
         entering[0] = False
         active = next((b for b in buttons if b.get_active()), button)
         if active is not button:
-            GLib.idle_add(lambda: active.grab_focus() and GLib.SOURCE_REMOVE)
+            GLib.idle_add(lambda: active.grab_focus() and GLib.SOURCE_REMOVE, priority=GLib.PRIORITY_HIGH_IDLE)
 
     focus = Gtk.EventControllerFocus()
     focus.connect("enter", on_sidebar_enter)
