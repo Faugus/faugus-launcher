@@ -1892,6 +1892,34 @@ def animate(widget, key, step, duration_ms=ANIMATION_MS):
     setattr(widget, key, widget.add_tick_callback(tick))
 
 
+def animate_clip_resize(clip, height=True):
+    if not clip.get_mapped():
+        return
+    cancel_animation(clip, "resize_tick_id")
+    start = (clip.get_width(), clip.get_height() if height else -1)
+    set_clip_size(clip, *start)
+
+    def step(eased):
+        if eased >= 1.0:
+            set_clip_size(clip, -1, -1)
+            return
+        child = clip.get_child()
+        width = child.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+        end = (width, child.measure(Gtk.Orientation.VERTICAL, width)[1] if height else -1)
+        set_clip_size(clip, *(round(a + (b - a) * eased) for a, b in zip(start, end)))
+
+    animate(clip, "resize_tick_id", step)
+
+
+def set_clip_size(clip, width, height):
+    clip.set_min_content_width(-1)
+    clip.set_min_content_height(-1)
+    clip.set_max_content_width(width)
+    clip.set_max_content_height(height)
+    clip.set_min_content_width(width)
+    clip.set_min_content_height(height)
+
+
 def sidebar_layout(sidebar, *children):
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
     for child in children:

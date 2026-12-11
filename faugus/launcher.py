@@ -3723,7 +3723,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.power_overlay.get_child().set_sensitive(False)
         self.power_overlay.get_child().add_css_class("blurred")
         self.power_menu.set_can_target(True)
-        self.power_menu.set_visible_child_name(page)
+        self.power_menu.set_visible_child_full(page, Gtk.StackTransitionType.NONE if page == "pages" else Gtk.StackTransitionType.CROSSFADE)
         focus_widget.grab_focus()
 
     def show_delete_overlay(self, game):
@@ -3840,7 +3840,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if not self.power_menu_visible():
             return
         self.power_menu.set_can_target(False)
-        self.power_menu.set_visible_child_name("hidden")
+        self.power_menu.set_visible_child_full("hidden", Gtk.StackTransitionType.NONE if self.power_menu.get_visible_child_name() == "pages" else Gtk.StackTransitionType.CROSSFADE)
         self.power_overlay.remove_css_class("power-menu-root")
         if self.window_controls is not None:
             self.window_controls.set_visible(self.window_controls_always)
@@ -5618,9 +5618,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         header.add_css_class("page-header")
         header.set_start_widget(back)
         header.set_center_widget(self.page_title)
-        self.page_stack = Gtk.Stack(hhomogeneous=False, vhomogeneous=False, interpolate_size=True)
-        self.page_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        self.page_stack.set_transition_duration(200)
+        self.page_stack = Gtk.Stack(hhomogeneous=False, vhomogeneous=False, halign=Gtk.Align.START)
+        self.page_stack_clip = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.EXTERNAL, vscrollbar_policy=Gtk.PolicyType.EXTERNAL, propagate_natural_width=True, propagate_natural_height=True, child=self.page_stack)
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, vexpand=True)
         card.add_css_class("page-card")
         card.set_halign(Gtk.Align.CENTER)
@@ -5632,7 +5631,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         card.set_overflow(Gtk.Overflow.HIDDEN)
         card.append(header)
         card.append(Gtk.Separator())
-        card.append(self.page_stack)
+        card.append(self.page_stack_clip)
+        self.page_card = card
         backdrop = Gtk.Box()
         backdrop.append(card)
         load_page_css()
@@ -5735,6 +5735,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.page_back.set_visible(getattr(widget, "closable", True) and not has_cancel and buttons != 1)
 
     def reveal_page(self, widget):
+        animate_clip_resize(self.page_stack_clip)
         self.page_stack.set_visible_child(widget.page_clip)
         self.update_page_back(widget)
         self.page_title.set_label(widget.page_title)
@@ -5744,21 +5745,23 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.open_power_overlay("pages", widget)
         self.fit_page()
 
+    def animate_page_resize(self, widget):
+        animate_clip_resize(self.page_stack_clip)
+
     def fit_page(self):
         if self.window_controls is not None:
-            self.page_stack.get_parent().set_margin_top(self.window_controls.measure(Gtk.Orientation.VERTICAL, -1)[1] + 10)
+            self.page_card.set_margin_top(self.window_controls.measure(Gtk.Orientation.VERTICAL, -1)[1] + 10)
         if self.is_maximized() or self.is_fullscreen():
             return
-        backdrop = self.page_stack.get_parent().get_parent()
+        backdrop = self.page_card.get_parent()
         base_width, base_height = self._pages_prev_size
         page = self.page_stack.get_visible_child()
         page_width = page.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
-        stack_width = self.page_stack.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+        stack_width = self.page_stack_clip.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
         backdrop_width = backdrop.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
         width = max(base_width, backdrop_width + page_width - stack_width)
-        if getattr(self, "_page_chrome_height", None) is None or not self.page_stack.get_transition_running():
-            self._page_chrome_height = backdrop.measure(Gtk.Orientation.VERTICAL, backdrop_width)[1] - self.page_stack.measure(Gtk.Orientation.VERTICAL, stack_width)[1]
-        height = page.measure(Gtk.Orientation.VERTICAL, page_width)[1] + self._page_chrome_height
+        chrome_height = backdrop.measure(Gtk.Orientation.VERTICAL, backdrop_width)[1] - self.page_stack_clip.measure(Gtk.Orientation.VERTICAL, stack_width)[1]
+        height = page.measure(Gtk.Orientation.VERTICAL, page_width)[1] + chrome_height
         titlebar = self.get_titlebar()
         if titlebar is not None and titlebar.get_visible():
             height += titlebar.measure(Gtk.Orientation.VERTICAL, width)[1]
@@ -5776,7 +5779,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if not self.pages or self._pages_closing:
             clock.disconnect(self._page_fit_handler)
             self._page_fit_handler = None
-        elif self.power_menu.get_visible_child_name() == "pages" and not self.edit_mode_visible() and not self.page_stack.get_transition_running():
+        elif self.power_menu.get_visible_child_name() == "pages" and not self.edit_mode_visible():
             self.fit_page()
 
     def close_page(self, widget):
@@ -5791,17 +5794,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         if self.pages:
             self.reveal_page(self.pages[-1])
-            if not self.page_stack.get_transition_running():
-                discard()
-                return
-
-            def on_page_transition(stack, _pspec):
-                if stack.get_transition_running():
-                    return
-                stack.disconnect(page_handler)
-                discard()
-
-            page_handler = self.page_stack.connect("notify::transition-running", on_page_transition)
+            discard()
             return
         self.hide_power_menu()
         self._pages_closing = True
@@ -8739,7 +8732,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         self.update_prefix_entry_handler_id = self.entry_title.connect("changed", self.update_prefix_entry)
 
-        self.view_stack = Gtk.Stack()
+        self.view_stack = Gtk.Stack(vhomogeneous=False)
+        self.view_stack.connect("notify::visible-child", lambda _stack, _pspec: self.parent_window.animate_page_resize(self))
 
         tab_buttons = [
             ("page1", _("General")),
@@ -8750,9 +8744,13 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         ]
         self.tab_names = [name for name, _label in tab_buttons]
         sidebar, self.tab_button_widgets = build_sidebar(self.view_stack, tab_buttons, 160)
-        self.tab_switcher = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        self.tab_switcher.append(sidebar)
-        self.tab_switcher.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+        self.sidebar_clip = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.EXTERNAL, vscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_width=True, child=sidebar)
+        tab_switcher_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        tab_switcher_box.append(self.sidebar_clip)
+        tab_switcher_box.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+        self.tab_switcher = Gtk.Revealer(child=tab_switcher_box, reveal_child=True)
+        self.tab_switcher.set_transition_type(Gtk.RevealerTransitionType.SLIDE_RIGHT)
+        self.tab_switcher.set_transition_duration(ANIMATION_MS)
 
         self.view_stack.set_margin_top(10)
         self.view_stack.set_margin_bottom(10)
@@ -9618,6 +9616,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             w.remove_css_class("entry")
 
     def on_combobox_changed(self, combobox, skip_cleanup=False):
+        self.parent_window.animate_page_resize(self)
+        animate_clip_resize(self.sidebar_clip, height=False)
         active_id = combobox.get_active_id()
 
         if active_id == "egs" and not self.epic_account_requested:
@@ -9650,7 +9650,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.combobox_steam_shortcut_user.set_visible(True)
         self.combobox_runtime.set_visible(False)
         self.set_settings_tabs(True, show_addapp=active_id == "windows")
-        self.tab_switcher.set_visible(True)
+        self.tab_switcher.set_reveal_child(True)
         self.button_shortcut_icon.set_visible(True)
 
         if active_id == "windows":
@@ -9680,7 +9680,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.checkbox_shortcut_steam.set_visible(False)
             self.combobox_steam_shortcut_user.set_visible(False)
             self.set_settings_tabs(False)
-            self.tab_switcher.set_visible(False)
+            self.tab_switcher.set_reveal_child(False)
 
         elif active_id == "egs":
             self.grid_epic_user.set_visible(True)
