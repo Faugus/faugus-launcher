@@ -981,19 +981,19 @@ def activate_focused_widget(self):
         fetch_suggestions = None
         on_suggestion_selected = None
         entry_title = getattr(parent, "entry_title", None)
-        entry_epic_title = getattr(parent, "entry_epic_title", None)
+        entry_store_title = getattr(parent, "entry_store_title", None)
         is_steamgriddb_title = (
             entry_title is not None
             and (focused is entry_title or focused.is_ancestor(entry_title))
             and getattr(parent, "steamgriddb_enabled", False)
         )
-        is_epic_title = entry_epic_title is not None and (focused is entry_epic_title or focused.is_ancestor(entry_epic_title))
-        is_title_suggestion_field = is_steamgriddb_title or is_epic_title
+        is_store_title = entry_store_title is not None and (focused is entry_store_title or focused.is_ancestor(entry_store_title))
+        is_title_suggestion_field = is_steamgriddb_title or is_store_title
         if is_title_suggestion_field:
-            if is_epic_title:
-                fetch_suggestions = parent.fetch_epic_suggestions_for_keyboard
-                on_suggestion_selected = parent.on_keyboard_epic_selected
-                popover = parent.popover_epic_title
+            if is_store_title:
+                fetch_suggestions = parent.fetch_store_suggestions_for_keyboard
+                on_suggestion_selected = parent.on_keyboard_store_selected
+                popover = parent.popover_store_title
             else:
                 fetch_suggestions = parent.fetch_title_suggestions_for_keyboard
                 on_suggestion_selected = parent.on_keyboard_suggestion_selected

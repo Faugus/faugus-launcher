@@ -16,7 +16,7 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from faugus.path_manager import FAUGUS_PNG_RASTER, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, GObject, Adw
-from faugus.core import epic_error, epic_installed_game, epic_installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
+from faugus.core import EPIC_INSTALLED, epic_error, epic_installed_game, installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
 
 os.environ.setdefault("VK_LOADER_LAYERS_DISABLE", "VK_LAYER_LSFGVK_frame_generation")
 
@@ -2198,6 +2198,40 @@ def read_epic_library():
         return []
     return sorted(((g["app_name"], g.get("app_title") or g["app_name"]) for g in games if g.get("app_name")),
                   key=lambda game: game[1].lower())
+
+
+def uninstall_epic_app(app_name):
+    result = run_legendary("-y", "uninstall", app_name)
+    if result is None or epic_installed_game(app_name):
+        return epic_error(result.stderr if result else "") or _("Uninstall failed")
+    return ""
+
+
+STORES = {
+    "egs": {
+        "field": "epic_app", "library_field": "epic_library", "ensure": ensure_legendary,
+        "account": read_epic_account, "library": read_epic_library, "logout": logout_epic_account,
+        "installed": epic_installed_game, "uninstall": uninstall_epic_app, "login": "--epic-login",
+    },
+}
+
+
+def game_store(game):
+    return next((store_id for store_id, store in STORES.items() if getattr(game, store["field"], "")), None)
+
+
+def store_app(game):
+    store_id = game_store(game)
+    return getattr(game, STORES[store_id]["field"]) if store_id else ""
+
+
+def store_installed_game(game):
+    store_id = game_store(game)
+    return STORES[store_id]["installed"](store_app(game)) if store_id else None
+
+
+def stores_installed_mtime():
+    return installed_mtime(EPIC_INSTALLED),
 
 
 GAME_FIELDS = [

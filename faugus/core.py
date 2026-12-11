@@ -25,22 +25,28 @@ def umu_game_id(gameid):
     return f"umu-faugus{zlib.crc32(gameid.encode()):08x}"
 
 
-_epic_installed_cache = [None, {}]
+EPIC_INSTALLED = os.path.join(LEGENDARY_CONFIG, "installed.json")
+_installed_cache = {}
 
 
-def epic_installed_mtime():
+def installed_mtime(path):
     try:
-        return os.stat(os.path.join(LEGENDARY_CONFIG, "installed.json")).st_mtime_ns
+        return os.stat(path).st_mtime_ns
     except OSError:
         return None
 
 
+def installed_game(path, app_name):
+    mtime = installed_mtime(path)
+    cached = _installed_cache.get(path)
+    if not cached or mtime != cached[0]:
+        installed = load_json_file(path, {}) if mtime else {}
+        cached = _installed_cache[path] = (mtime, installed if isinstance(installed, dict) else {})
+    return cached[1].get(app_name) if app_name else None
+
+
 def epic_installed_game(app_name):
-    mtime = epic_installed_mtime()
-    if mtime != _epic_installed_cache[0]:
-        installed = load_json_file(os.path.join(LEGENDARY_CONFIG, "installed.json"), {}) if mtime else {}
-        _epic_installed_cache[:] = [mtime, installed if isinstance(installed, dict) else {}]
-    return _epic_installed_cache[1].get(app_name) if app_name else None
+    return installed_game(EPIC_INSTALLED, app_name)
 
 
 def epic_error(output):

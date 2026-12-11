@@ -212,10 +212,10 @@ class FaugusRun:
         self.proton_latest = None
         self.proton_exists = False
         self.epic_app = ""
-        self.epic_progress = None
-        self.epic_process = None
-        self.epic_stopped = False
-        self.epic_repair = False
+        self.store_progress = None
+        self.store_process = None
+        self.store_stopped = False
+        self.store_repair = False
 
         self.load_config()
         GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGUSR1, lambda: self.on_process_exit(None, None))
@@ -395,11 +395,11 @@ class FaugusRun:
 
             process = subprocess.Popen(
                 cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                bufsize=8192, text=True, start_new_session=is_game or self.epic_progress is not None,
+                bufsize=8192, text=True, start_new_session=is_game or self.store_progress is not None,
                 env=child_env()
             )
-            if self.epic_progress is not None:
-                self.epic_process = process
+            if self.store_progress is not None:
+                self.store_process = process
 
             def watch_stream(stream, lf=None):
                 for line in iter(stream.readline, ""):
@@ -535,13 +535,60 @@ class FaugusRun:
             self.cfg.set_value("show-donate", False)
             self.cfg.save_config()
 
-    def prepare_epic_game(self, start_and_watch, force_off):
+    def clear_stop_request(self):
         try:
             os.remove(stop_request_path(self.gameid))
+            return True
         except FileNotFoundError:
-            pass
-        game = load_game_from_json(self.gameid) or {}
-        library = expand_path(game.get("epic_library", ""))
+            return False
+
+    def store_library(self, field):
+        return expand_path((load_game_from_json(self.gameid) or {}).get(field, ""))
+
+    def show_store_status(self, status, progress=True, stoppable=False):
+        def update():
+            self.splash_label(status + "\\n" + self.title)
+            if progress:
+                self.show_progress()
+            else:
+                self.hide_progress()
+            if stoppable:
+                self.splash_send("STOPPABLE")
+            return False
+
+        GLib.idle_add(update)
+
+    def run_store_command(self, start_and_watch, command):
+        self.store_progress = {}
+        process = start_and_watch(command)
+        error = epic_error("\n".join(self.store_progress.get("errors", [])))
+        self.store_progress = None
+        self.store_process = None
+        return process, error
+
+    def store_install_candidates(self, library, folder):
+        candidates = [os.path.join(library, folder)]
+        if os.path.basename(os.path.normpath(library)) == folder:
+            candidates.append(library)
+        return candidates
+
+    def show_repair_result(self, failed, error):
+        if failed:
+            self.show_message(_("Failed to repair %s") % self.title, error)
+        else:
+            self.show_message(_("%s was repaired") % self.title)
+
+    def insert_game_command(self, exe, arguments):
+        self.exe = os.path.basename(exe).lower()
+        tokens = shlex.split(self.message)
+        position = tokens.index(UMU_RUN) + 1 if UMU_RUN in tokens else len(tokens)
+        tokens[position:position] = [exe] + arguments
+        self.message = shlex.join(tokens)
+        return True
+
+    def prepare_epic_game(self, start_and_watch, force_off):
+        self.clear_stop_request()
+        library = self.store_library("epic_library")
         installed = epic_installed_game(self.epic_app) or self.import_epic_game(start_and_watch, library)
         command = None
         if not installed:
@@ -549,45 +596,24 @@ class FaugusRun:
             if library:
                 os.makedirs(library, exist_ok=True)
                 command += ["--base-path", library]
-
-            def show_installing():
-                self.splash_label(_("Installing") + "\\n" + self.title)
-                self.show_progress()
-                return False
-
-            GLib.idle_add(show_installing)
-        elif self.epic_repair:
+            self.show_store_status(_("Installing"))
+        elif self.store_repair:
             command = [LEGENDARY, "-y", "repair", self.epic_app, "--skip-sdl", "--skip-dlcs"]
         elif not force_off:
             command = [LEGENDARY, "-y", "update", self.epic_app, "--skip-sdl", "--skip-dlcs"]
 
         if command:
-            self.epic_progress = {}
-            start_and_watch(command)
-            error = epic_error("\n".join(self.epic_progress.get("errors", [])))
-            self.epic_progress = None
-            self.epic_process = None
-            if self.epic_stopped:
-                return False
-            if os.path.exists(stop_request_path(self.gameid)):
-                os.remove(stop_request_path(self.gameid))
+            error = self.run_store_command(start_and_watch, command)[1]
+            if self.store_stopped or self.clear_stop_request():
                 return False
             if not epic_installed_game(self.epic_app):
                 self.show_message(_("Failed to install %s") % self.title, error)
                 return False
-            if self.epic_repair:
-                if error:
-                    self.show_message(_("Failed to repair %s") % self.title, error)
-                else:
-                    self.show_message(_("%s was repaired") % self.title)
+            if self.store_repair:
+                self.show_repair_result(error, error)
                 return False
             if not installed:
-                def show_installed():
-                    self.splash_label(_("Installed") + "\\n" + self.title)
-                    self.hide_progress()
-                    return False
-
-                GLib.idle_add(show_installed)
+                self.show_store_status(_("Installed"), progress=False)
 
         params = None
         error = ""
@@ -613,28 +639,16 @@ class FaugusRun:
         working_directory = params.get("working_directory") or params.get("game_directory")
         if working_directory and os.path.isdir(working_directory):
             os.chdir(working_directory)
-        self.exe = os.path.basename(exe).lower()
-
-        tokens = shlex.split(self.message)
-        position = tokens.index(UMU_RUN) + 1 if UMU_RUN in tokens else len(tokens)
-        tokens[position:position] = [exe] + arguments
-        self.message = shlex.join(tokens)
-        return True
+        return self.insert_game_command(exe, arguments)
 
     def import_epic_game(self, start_and_watch, library):
         if not library:
             return None
         metadata = load_json_file(os.path.join(LEGENDARY_CONFIG, "metadata", f"{self.epic_app}.json"), {})
         folder = metadata.get("metadata", {}).get("customAttributes", {}).get("FolderName", {}).get("value") or self.epic_app
-        candidates = [os.path.join(library, folder)]
-        if os.path.basename(os.path.normpath(library)) == folder:
-            candidates.append(library)
-        for path in candidates:
+        for path in self.store_install_candidates(library, folder):
             if os.path.isdir(path):
-                self.epic_progress = {}
-                start_and_watch([LEGENDARY, "-y", "import", self.epic_app, path, "--skip-dlcs"])
-                self.epic_progress = None
-                self.epic_process = None
+                self.run_store_command(start_and_watch, [LEGENDARY, "-y", "import", self.epic_app, path, "--skip-dlcs"])
                 installed = epic_installed_game(self.epic_app)
                 if installed:
                     return installed
@@ -713,16 +727,16 @@ class FaugusRun:
 
     def read_splash_output(self, process):
         for line in process.stdout:
-            epic_process = self.epic_process
-            if line.strip() == "STOP" and epic_process and epic_process.poll() is None:
-                self.epic_stopped = True
-                os.killpg(epic_process.pid, signal.SIGINT)
+            store_process = self.store_process
+            if line.strip() == "STOP" and store_process and store_process.poll() is None:
+                self.store_stopped = True
+                os.killpg(store_process.pid, signal.SIGINT)
                 try:
-                    epic_process.wait(timeout=5)
+                    store_process.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     pass
                 try:
-                    os.killpg(epic_process.pid, signal.SIGKILL)
+                    os.killpg(store_process.pid, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
 
@@ -758,8 +772,8 @@ class FaugusRun:
         if self.splash_process:
             self.splash_send("HIDE")
 
-    def check_epic_output(self, clean_line):
-        progress = self.epic_progress
+    def check_store_output(self, clean_line):
+        progress = self.store_progress
         if "ERROR:" in clean_line or "CRITICAL:" in clean_line or "Failure:" in clean_line:
             progress.setdefault("errors", []).append(clean_line)
             return
@@ -812,8 +826,8 @@ class FaugusRun:
         GLib.idle_add(update_progress)
 
     def check_game_output(self, clean_line):
-        if self.epic_progress is not None:
-            self.check_epic_output(clean_line)
+        if self.store_progress is not None:
+            self.check_store_output(clean_line)
             return False
 
         if "Downloading upscaler file" in clean_line:
@@ -1294,7 +1308,7 @@ def main():
 
         launch_options = build_launch_command(game)
         runner = FaugusRun(launch_options, None, game.get("pre_launch", ""), game.get("post_launch", ""), args.game, with_logs=args.logs, title=game.get("title", ""), exe=game.get("path", ""))
-        runner.epic_repair = args.repair
+        runner.store_repair = args.repair
         runner.run()
     else:
         FaugusRun(args.message, args.command, args.pre_launch, args.post_launch, with_logs=args.logs, title=args.title, exe=args.exe).run()
