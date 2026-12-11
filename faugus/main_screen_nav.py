@@ -22,22 +22,28 @@ def _find_ancestor_by_typename(widget, type_name):
     return None
 
 
-def _find_descendant_by_typename(widget, type_name):
-    if type(widget).__name__ == type_name:
+def find_widget(widget, match, skip=None):
+    if skip is not None and skip(widget):
+        return None
+    if match(widget):
         return widget
     child = widget.get_first_child()
     while child:
-        found = _find_descendant_by_typename(child, type_name)
+        found = find_widget(child, match, skip)
         if found:
             return found
         child = child.get_next_sibling()
     return None
 
 
+def _find_descendant_by_typename(widget, type_name):
+    return find_widget(widget, lambda w: type(w).__name__ == type_name, lambda w: not w.get_can_focus())
+
+
 def _collect_focusable(widget, out):
-    if not widget.get_mapped():
+    if not widget.get_mapped() or not widget.get_can_focus():
         return
-    if widget.get_sensitive() and widget.get_focusable() and not isinstance(widget, (Gtk.Label, Gtk.ScrolledWindow)):
+    if widget.is_sensitive() and widget.get_focusable() and not isinstance(widget, (Gtk.Label, Gtk.ScrolledWindow)):
         out.append(widget)
     if isinstance(widget, Gtk.FlowBoxChild):
         return
@@ -110,6 +116,22 @@ def _column_has_toggle(column):
     return any(isinstance(r, Gtk.CellRendererToggle) for r in column.get_cells())
 
 
+def _row_toggle_columns(treeview, path):
+    model = treeview.get_model()
+    it = model.get_iter(path) if model is not None and path is not None else None
+    if it is None:
+        return []
+    columns = []
+    for column in treeview.get_columns():
+        toggles = [r for r in column.get_cells() if isinstance(r, Gtk.CellRendererToggle)]
+        if not column.get_visible() or not toggles:
+            continue
+        column.cell_set_cell_data(model, it, False, False)
+        if any(r.get_visible() for r in toggles):
+            columns.append(column)
+    return columns
+
+
 def _focus_treeview_header(treeview, column):
     columns = treeview.get_columns()
     target_column = column if column in columns else (columns[0] if columns else None)
@@ -123,6 +145,8 @@ def _focus_treeview_header(treeview, column):
 
 
 def _focus_titlebar(window):
+    if getattr(window, "power_menu_visible", lambda: False)():
+        return False
     titlebar = window.get_titlebar()
     if isinstance(titlebar, Gtk.HeaderBar):
         titlebar.child_focus(Gtk.DirectionType.TAB_FORWARD)
@@ -439,6 +463,10 @@ def navigate_main_screen(window, focused, direction):
         return False
 
     if direction in (Gtk.DirectionType.LEFT, Gtk.DirectionType.RIGHT):
+        spin = focused.get_ancestor(Gtk.SpinButton)
+        if spin is not None:
+            adjust_widget_value(spin, "right" if direction == Gtk.DirectionType.RIGHT else "left")
+            return True
         if adjust_widget_value(focused, "right" if direction == Gtk.DirectionType.RIGHT else "left"):
             return True
 
@@ -576,7 +604,7 @@ def navigate_focus(direction):
         path, column = focused.get_cursor()
 
         if is_horizontal:
-            columns = [c for c in focused.get_columns() if c.get_visible() and _column_has_toggle(c)]
+            columns = _row_toggle_columns(focused, path)
             if path and columns:
                 current_column = column if column in columns else columns[0]
                 current_index = columns.index(current_column)
@@ -595,6 +623,9 @@ def navigate_focus(direction):
 
                 if 0 <= new_index < count:
                     new_path = Gtk.TreePath(new_index)
+                    columns = _row_toggle_columns(focused, new_path)
+                    if columns and column not in columns:
+                        column = columns[0]
                     focused.set_cursor(new_path, column, False)
                     focused.scroll_to_cell(new_path, None, False, 0.0, 0.0)
                 elif direction == Gtk.DirectionType.UP and _focus_treeview_header(focused, column):

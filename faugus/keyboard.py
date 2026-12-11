@@ -62,6 +62,7 @@ class VirtualKeyboard(Gtk.Dialog):
             self.listbox_suggestions.connect("row-activated", self.on_suggestion_row_activated)
 
             self.suggestions_scroll = ListScroll()
+            self.suggestions_scroll.set_can_focus(False)
             self.suggestions_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
             self.suggestions_scroll.set_min_content_height(200)
             self.suggestions_scroll.set_max_content_height(200)
@@ -195,6 +196,7 @@ class VirtualKeyboard(Gtk.Dialog):
             return False
 
         self.listbox_suggestions.remove_all()
+        self.suggestions_scroll.set_can_focus(bool(items))
 
         if not items:
             return False

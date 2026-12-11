@@ -139,8 +139,7 @@ class _RowCapMixin:
 
     def _align_toggle_cells(self):
         for column in self.treeview.get_columns():
-            header = column.get_widget()
-            check = header if isinstance(header, Gtk.CheckButton) else header and header.get_first_child()
+            check = column.get_widget()
             if not isinstance(check, Gtk.CheckButton):
                 continue
             found, bounds = check.get_first_child().compute_bounds(self.treeview)
@@ -375,21 +374,20 @@ class PrefixShortcutList(_RowCapMixin):
         self._shortcut_all_handler = self.checkbox_shortcut_all.connect("toggled", self.on_shortcut_all_toggled)
         self.checkbox_shortcut_all.set_sensitive(any_has_shortcut)
 
-        box_shortcut_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        box_shortcut_header.append(self.checkbox_shortcut_all)
-        box_shortcut_header.append(Gtk.Label(label=_("Shortcuts")))
-
         shortcut_renderer = Gtk.CellRendererToggle()
         shortcut_renderer.set_property("xalign", 0.0)
         shortcut_renderer.set_property("xpad", 4)
         shortcut_renderer.connect("toggled", self.on_shortcut_toggled)
         column_shortcut_toggle = Gtk.TreeViewColumn(
             "", shortcut_renderer, active=self.COL_SHORTCUT_ACTIVE, visible=self.COL_HAS_SHORTCUT, activatable=self.COL_HAS_SHORTCUT)
-        column_shortcut_toggle.set_widget(box_shortcut_header)
+        column_shortcut_toggle.set_widget(self.checkbox_shortcut_all)
         column_shortcut_toggle.set_clickable(True)
         column_shortcut_toggle.connect("clicked", self._on_shortcut_header_clicked)
         self.treeview.append_column(column_shortcut_toggle)
         enable_header_focus_highlight(column_shortcut_toggle.get_button())
+
+        column_shortcut = Gtk.TreeViewColumn(_("Shortcuts"), Gtk.CellRendererText())
+        self.treeview.append_column(column_shortcut)
 
         size_renderer = Gtk.CellRendererText()
         column_size = Gtk.TreeViewColumn(_("Size"), size_renderer, text=self.COL_SIZE_TEXT)

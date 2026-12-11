@@ -8,6 +8,7 @@ from faugus.keyboard import VirtualKeyboard
 from faugus.path_manager import PathManager
 from faugus.utils import widget_children, IdComboBox, present_dialog
 from faugus.main_screen_nav import (
+    find_widget,
     navigate_focus,
     get_active_window,
     _collect_focusable,
@@ -112,6 +113,13 @@ def init_gamepad(self):
     self.gamepad_combo_popover = None
     self.gamepad_combo_list = None
     self.gamepad_combo_position = 0
+
+    self.gamepad_input = False
+    self.connect("notify::focus-visible", _keep_focus_visible)
+    click = Gtk.GestureClick(button=0)
+    click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+    click.connect("pressed", lambda *_args: _end_gamepad_input(self))
+    self.add_controller(click)
 
     self.gamepad_monitor.connect("device-connected", lambda mon, device: _attach_device(self, device))
     self.gamepad_monitor.connect("device-disconnected", lambda mon, device: _detach_device(self, device))
@@ -290,9 +298,6 @@ def _set_cursor_hidden(hidden, force=False):
 def _on_device_event(self, event):
     event_type = event.get_event_type()
 
-    if event_type == Manette.EventType.EVENT_BUTTON_PRESS and _is_usable(self)[0]:
-        _set_cursor_hidden(True)
-
     if event_type == Manette.EventType.EVENT_BUTTON_PRESS:
         _on_button_press(self, event)
     elif event_type == Manette.EventType.EVENT_BUTTON_RELEASE:
@@ -316,15 +321,11 @@ def _detach_device(self, device):
     self.can_move_y = True
 
 
-def _is_usable(self):
-    active_win = get_active_window()
-    is_focused = active_win is not None
-
-    if not is_focused:
+def _usable_window(self):
+    win = get_active_window()
+    if win is None:
         self.held_direction = None
-        return False, active_win
-
-    return True, active_win
+    return win
 
 
 def _ensure_tick(self):
@@ -333,9 +334,7 @@ def _ensure_tick(self):
 
 
 def _tick_repeat(self):
-    usable, _ = _is_usable(self)
-
-    if usable and self.held_direction is not None:
+    if _usable_window(self) and self.held_direction is not None:
         now = time.time()
         if now - self.hold_start_time >= self.repeat_delay:
             if now - self.last_repeat_time >= self.repeat_interval:
@@ -374,7 +373,18 @@ def _sync_active_popover(self):
             return
 
 
+def _keep_focus_visible(self, _pspec):
+    if self.gamepad_input and not self.get_focus_visible():
+        self.set_focus_visible(True)
+
+
+def _end_gamepad_input(self):
+    self.gamepad_input = False
+    self.set_focus_visible(False)
+
+
 def _dispatch_navigation(self, direction):
+    self.gamepad_input = True
     combo_popover = self.gamepad_combo_popover
     if self.gamepad_active_combo and combo_popover and combo_popover.get_visible():
         _navigate_combo(self, direction)
@@ -397,7 +407,60 @@ def _dispatch_navigation(self, direction):
             before.grab_focus()
         return
 
+    sidebar = _page_sidebar(self)
+    if sidebar is not None:
+        self.set_focus_visible(True)
+        focus = self.get_focus()
+        if focus is None:
+            _focus_page_region(self, sidebar, True)
+            return
+        if focus.is_ancestor(sidebar):
+            _focus_nearest_in_direction(focus, direction, sidebar)
+            return
+        sidebar.set_can_focus(False)
+        try:
+            navigate_focus(direction)
+        finally:
+            sidebar.set_can_focus(True)
+        if isinstance(self.get_focus(), Gtk.ScrolledWindow):
+            focus.grab_focus()
+        return
+
     navigate_focus(direction)
+
+
+def _page_sidebar(self):
+    pages = self.pages if self.power_menu_visible() else []
+    if not pages or get_active_window() is not self or isinstance(getattr(pages[-1], "dialog", None), VirtualKeyboard):
+        return None
+    focus = self.get_focus()
+    if focus is not None and not focus.is_ancestor(pages[-1]):
+        return None
+    return find_widget(pages[-1], lambda w: w.has_css_class("settings-sidebar"), lambda w: not w.get_mapped())
+
+
+def _focus_page_region(self, sidebar, to_sidebar):
+    page = self.pages[-1]
+    focus = self.get_focus()
+    in_sidebar = focus is not None and focus.is_ancestor(sidebar)
+    if to_sidebar:
+        if focus is not None and not in_sidebar:
+            page.gamepad_content_focus = focus
+        active = next((b for b in widget_children(sidebar) if isinstance(b, Gtk.ToggleButton) and b.get_active()), None)
+        if active is not None:
+            active.grab_focus()
+        return
+    if focus is not None and not in_sidebar:
+        return
+    target = getattr(page, "gamepad_content_focus", None)
+    if target is None or not target.get_mapped() or not target.is_sensitive() or not target.is_ancestor(page):
+        sidebar.set_can_focus(False)
+        candidates = []
+        _collect_focusable(page, candidates)
+        sidebar.set_can_focus(True)
+        target = candidates[0] if candidates else None
+    if target is not None:
+        target.grab_focus()
 
 
 def _in_edit_panel(self, widget):
@@ -420,7 +483,7 @@ def _focus_edit_region(self, panel):
 
 def _on_hat_axis(self, event):
     ok, axis, value = event.get_hat()
-    if not ok or not _is_usable(self)[0]:
+    if not ok or not _usable_window(self):
         return
 
     hat_x, hat_y = RAW_HAT_AXES
@@ -445,7 +508,7 @@ def _on_hat_axis(self, event):
 
 def _on_absolute_axis(self, event):
     ok, axis, value = event.get_absolute()
-    if not ok or axis not in (0, 1, 3, 4) or not _is_usable(self)[0]:
+    if not ok or axis not in (0, 1, 3, 4) or not _usable_window(self):
         return
 
     if axis == 1:
@@ -487,8 +550,8 @@ def _ensure_scroll_tick(self):
     if self._gamepad_scroll_tick is not None or not (self.right_stick_x or self.right_stick_y):
         return
 
-    usable, win = _is_usable(self)
-    if not usable or not win:
+    win = _usable_window(self)
+    if not win:
         return
 
     state = {"time": win.get_frame_clock().get_frame_time()}
@@ -497,7 +560,7 @@ def _ensure_scroll_tick(self):
         now = clock.get_frame_time()
         elapsed = (now - state["time"]) / 1000000
         state["time"] = now
-        if not (self.right_stick_x or self.right_stick_y) or not _is_usable(self)[0]:
+        if not (self.right_stick_x or self.right_stick_y) or not _usable_window(self):
             self._gamepad_scroll_tick = None
             return GLib.SOURCE_REMOVE
         _scroll_active_window(self, elapsed)
@@ -507,14 +570,16 @@ def _ensure_scroll_tick(self):
 
 
 def _scroll_active_window(self, elapsed):
-    usable, win = _is_usable(self)
-    if not usable or not win:
+    win = _usable_window(self)
+    if not win:
         return
 
     focused = win.get_focus()
-    scrolled = _find_parent_scrolled_window(focused) if focused else None
+    parent = focused.get_parent() if focused else None
+    scrolled = parent.get_ancestor(Gtk.ScrolledWindow) if parent else None
     if scrolled is None:
-        scrolled = _find_any_scrolled_window(win)
+        root = self.power_menu if win is self and self.power_menu_visible() else win
+        scrolled = find_widget(root, lambda w: isinstance(w, Gtk.ScrolledWindow), lambda w: not w.get_mapped())
     if scrolled is None:
         return
 
@@ -523,32 +588,16 @@ def _scroll_active_window(self, elapsed):
             adj.set_value(adj.get_value() + delta * abs(delta) * self.scroll_speed * elapsed)
 
 
-def _find_parent_scrolled_window(widget):
-    parent = widget.get_parent() if widget else None
-    return parent.get_ancestor(Gtk.ScrolledWindow) if parent else None
-
-
-def _find_any_scrolled_window(widget):
-    if isinstance(widget, Gtk.ScrolledWindow):
-        return widget
-    child = widget.get_first_child()
-    while child:
-        found = _find_any_scrolled_window(child)
-        if found:
-            return found
-        child = child.get_next_sibling()
-    return None
-
-
 def _on_button_press(self, event):
     ok, button = event.get_button()
     if not ok:
         return
 
-    usable, active_win = _is_usable(self)
-    if not usable:
+    active_win = _usable_window(self)
+    if not active_win:
         return
 
+    _set_cursor_hidden(True)
     direction = DPAD_DIRECTIONS.get(button)
     if direction is not None:
         _set_held_direction(self, direction)
@@ -573,8 +622,10 @@ def _on_button_release(self, event):
 
 
 def _handle_button_down(self, button, win):
-    is_dialog_active = isinstance(win, Gtk.Dialog)
     role = BUTTON_ROLES.get(button)
+    self.gamepad_input = True
+    if win is not None:
+        win.set_focus_visible(True)
     pages = self.pages if self.power_menu_visible() else []
     active_combo = self.gamepad_active_combo
 
@@ -597,7 +648,7 @@ def _handle_button_down(self, button, win):
     elif role == "back":
         if active_combo:
             _close_combo(self)
-        elif is_dialog_active:
+        elif win is not self:
             win.close()
         elif self.edit_mode_visible():
             self.close_edit_mode(False)
@@ -606,10 +657,10 @@ def _handle_button_down(self, button, win):
         elif self.power_menu_visible():
             self.hide_power_menu()
 
-    elif active_combo:
+    elif active_combo or win is not self:
         return
 
-    elif not is_dialog_active and isinstance(getattr(pages[-1] if pages else None, "dialog", None), VirtualKeyboard):
+    elif isinstance(getattr(pages[-1] if pages else None, "dialog", None), VirtualKeyboard):
         keyboard = pages[-1].dialog
         if role == "square":
             keyboard.on_backspace(None)
@@ -618,23 +669,24 @@ def _handle_button_down(self, button, win):
         elif role == "start":
             keyboard.on_enter(None)
 
-    elif not is_dialog_active and pages:
+    elif pages:
         if role in ("square", "triangle"):
             _handle_treeview_action(role, win.get_focus())
+        elif role in ("lb", "rb"):
+            sidebar = _page_sidebar(self)
+            if sidebar is not None:
+                _focus_page_region(self, sidebar, role == "lb")
 
-    elif is_dialog_active and role in ("square", "triangle") and _handle_treeview_action(role, win.get_focus()):
-        return
-
-    elif not is_dialog_active and self.edit_mode_visible():
+    elif self.edit_mode_visible():
         if role in ("lb", "rb"):
             _focus_edit_region(self, role == "lb")
         return
 
-    elif not is_dialog_active and self.power_menu_visible():
+    elif self.power_menu_visible():
         if role == "start":
             self.hide_power_menu()
 
-    elif not is_dialog_active:
+    else:
         if role == "square":
             self.button_kill.emit("clicked")
         elif role == "triangle":
@@ -681,7 +733,9 @@ def _handle_treeview_confirm(treeview):
         None
     )
     if toggle_renderer:
-        toggle_renderer.emit("toggled", path.to_string())
+        column.cell_set_cell_data(treeview.get_model(), treeview.get_model().get_iter(path), False, False)
+        if toggle_renderer.get_visible() and toggle_renderer.get_activatable():
+            toggle_renderer.emit("toggled", path.to_string())
         return
 
     editable_renderer = next(
@@ -698,7 +752,6 @@ def _handle_treeview_confirm(treeview):
 
 
 def _open_keyboard_for_treeview(path, column, renderer, treeview):
-    active_win = get_active_window()
     model = treeview.get_model()
     current_text = model[path][0] if model else ""
 
@@ -709,9 +762,8 @@ def _open_keyboard_for_treeview(path, column, renderer, treeview):
         renderer.emit("edited", path.to_string(), dummy_entry.get_text())
         treeview.grab_focus()
         treeview.set_cursor(path, column, False)
-        active_win.present()
 
-    dialog = VirtualKeyboard(active_win, dummy_entry, on_close=on_keyboard_closed)
+    dialog = VirtualKeyboard(treeview.get_root(), dummy_entry, on_close=on_keyboard_closed)
     present_dialog(dialog)
 
 
@@ -747,15 +799,7 @@ def find_combobox(widget):
 
 
 def _find_descendant(widget, cls):
-    child = widget.get_first_child()
-    while child:
-        if isinstance(child, cls):
-            return child
-        found = _find_descendant(child, cls)
-        if found:
-            return found
-        child = child.get_next_sibling()
-    return None
+    return find_widget(widget, lambda w: isinstance(w, cls))
 
 
 def _combo_step(combo, position, step):
@@ -831,13 +875,6 @@ def _close_combo(self):
     self.gamepad_combo_popover.popdown()
 
 
-def _move_focus_vertical(candidates, current, direction):
-    idx = candidates.index(current)
-    new_idx = idx + (-1 if direction == Gtk.DirectionType.UP else 1)
-    if 0 <= new_idx < len(candidates):
-        candidates[new_idx].grab_focus()
-
-
 def _navigate_combo(self, direction):
     if direction not in (Gtk.DirectionType.UP, Gtk.DirectionType.DOWN):
         return
@@ -867,7 +904,9 @@ def _navigate_popover(self, direction):
         return
 
     if direction in (Gtk.DirectionType.UP, Gtk.DirectionType.DOWN):
-        _move_focus_vertical(candidates, current, direction)
+        index = candidates.index(current) + (-1 if direction == Gtk.DirectionType.UP else 1)
+        if 0 <= index < len(candidates):
+            candidates[index].grab_focus()
         return
 
     if not _focus_nearest_in_direction(current, direction, popover):
@@ -879,40 +918,11 @@ def _find_parent_popover(widget):
     return parent.get_ancestor(Gtk.Popover) if parent else None
 
 
-def _find_stack(widget):
-    if type(widget).__name__ == "Stack":
-        return widget
-    child = widget.get_first_child()
-    while child:
-        found = _find_stack(child)
-        if found:
-            return found
-        child = child.get_next_sibling()
-    return None
-
-
-def _find_label_text(widget):
-    if type(widget).__name__ == "Label":
-        return widget.get_text()
-    child = widget.get_first_child()
-    while child:
-        text = _find_label_text(child)
-        if text is not None:
-            return text
-        child = child.get_next_sibling()
-    return None
-
-
 def _find_row_by_label(widget, target_label):
-    if type(widget).__name__ == "GtkModelButton" and _find_label_text(widget) == target_label:
-        return widget
-    child = widget.get_first_child()
-    while child:
-        found = _find_row_by_label(child, target_label)
-        if found:
-            return found
-        child = child.get_next_sibling()
-    return None
+    def match(w):
+        label = type(w).__name__ == "GtkModelButton" and _find_descendant(w, Gtk.Label)
+        return bool(label) and label.get_text() == target_label
+    return find_widget(widget, match)
 
 
 def _handle_menu_button(self, button):
@@ -926,7 +936,7 @@ def _handle_menu_button(self, button):
         GLib.idle_add(lambda: activate_focused_widget(self))
 
     elif role == "back":
-        stack = _find_stack(popover)
+        stack = _find_descendant(popover, Gtk.Stack)
         if stack and stack.get_visible_child_name() not in (None, "main"):
             page_name = stack.get_visible_child_name()
             stack.set_visible_child_name("main")
@@ -995,7 +1005,6 @@ def activate_focused_widget(self):
         def on_keyboard_closed():
             if is_title_suggestion_field:
                 parent._virtual_keyboard_active_for_title = False
-            window.present()
 
         dialog = VirtualKeyboard(
             window, focused, on_close=on_keyboard_closed,
@@ -1007,26 +1016,7 @@ def activate_focused_widget(self):
         focused.emit("clicked")
 
     elif isinstance(focused, Gtk.Button):
-        label = focused.get_label()
         focused.emit("clicked")
-
-        if label in ("Shift", "Caps", "?123", "ABC"):
-            def restore_focus():
-                win = get_active_window()
-                if not win: return
-                target = {"?123": "ABC", "ABC": "?123"}.get(label, label)
-
-                def find_and_focus(w):
-                    if isinstance(w, Gtk.Button) and w.get_label() == target:
-                        w.grab_focus()
-                        return True
-                    for c in widget_children(w):
-                        if find_and_focus(c): return True
-                    return False
-
-                find_and_focus(win)
-
-            GLib.idle_add(restore_focus)
 
     elif isinstance(focused, Gtk.CheckButton):
         focused.set_active(not focused.get_active())

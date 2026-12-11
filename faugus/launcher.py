@@ -225,7 +225,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 padding: 0;
                 min-height: 0;
             }
-            .category-list row:selected {
+            .category-list:selected {
                 background-color: @theme_selected_bg_color;
                 color: @theme_selected_fg_color;
             }
@@ -2828,7 +2828,85 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         dialog = Gtk.Dialog(title=_("Manage Categories"), transient_for=self)
         dialog.set_default_size(300, 400)
 
-        box = dialog.get_content_area()
+        store = Gtk.ListStore(str)
+
+        def populate():
+            store.clear()
+            for category in self._get_current_categories():
+                store.append([category])
+            store.append([""])
+
+        def refresh_games():
+            if self.carrousel_active():
+                self.render_carrousel()
+            else:
+                self.flowbox.invalidate_filter()
+
+        def on_edited(renderer, path, text):
+            old_cat = store[path][0]
+            new_cat = text.strip()
+            cats = self._get_current_categories()
+            if new_cat and new_cat not in cats and new_cat not in (_("None"), _("All"), _("Uncategorized")):
+                if not old_cat:
+                    cats.append(new_cat)
+                elif old_cat in cats:
+                    cats[cats.index(old_cat)] = new_cat
+                    self._update_games_category(old_cat, new_cat)
+                    if self.current_category == old_cat:
+                        self.current_category = new_cat
+                        self.button_category.set_label(new_cat)
+                    refresh_games()
+                self._save_categories(sorted(cats, key=str.lower))
+            populate()
+
+        def remove_category(category, path):
+            cats = self._get_current_categories()
+            if category in cats:
+                cats.remove(category)
+                self._save_categories(cats)
+                self._remove_games_category(category)
+                if self.current_category == category:
+                    self.current_category = _("None")
+                    self.button_category.set_label(_("All"))
+                refresh_games()
+            populate()
+            treeview.set_cursor(Gtk.TreePath(min(path.get_indices()[0], len(store) - 1)), None, False)
+
+        def on_key_pressed(controller, keyval, keycode, state):
+            if keyval != Gdk.KEY_Delete:
+                return False
+            model, treeiter = treeview.get_selection().get_selected()
+            category = model[treeiter][0] if treeiter is not None else ""
+            if category:
+                path = model.get_path(treeiter)
+                show_message_dialog(
+                    category,
+                    _("Are you sure you want to delete?"),
+                    title=_("Delete"),
+                    parent=self,
+                    confirm_label=_("Yes"),
+                    cancel_label=_("No"),
+                    callback=lambda confirmed: confirmed and remove_category(category, path),
+                )
+            return True
+
+        populate()
+
+        treeview = Gtk.TreeView(model=store)
+        treeview.add_css_class("category-list")
+        treeview.set_has_tooltip(True)
+        treeview.connect("query-tooltip", on_treeview_query_tooltip, store)
+        key_controller = Gtk.EventControllerKey()
+        key_controller.connect("key-pressed", on_key_pressed)
+        treeview.add_controller(key_controller)
+
+        renderer = Gtk.CellRendererText()
+        renderer.set_property("editable", True)
+        renderer.set_property("ellipsize", Pango.EllipsizeMode.END)
+        renderer.connect("edited", on_edited)
+        commit_edit = track_cell_editing(renderer)
+        treeview.append_column(Gtk.TreeViewColumn("", renderer, text=0))
+        treeview.set_headers_visible(False)
 
         scroll = ListScroll()
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
@@ -2837,186 +2915,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         scroll.set_margin_end(10)
         scroll.set_margin_top(10)
         scroll.set_margin_bottom(10)
-
-        listbox = Gtk.ListBox()
-        listbox.add_css_class("category-list")
-        scroll.set_child(listbox)
+        scroll.set_child(treeview)
         style_list(scroll)
+        dialog.get_content_area().append(scroll)
 
-        box.append(scroll)
-
-        def populate_dialog_list():
-            for child in widget_children(listbox):
-                listbox.remove(child)
-
-            for c in self._get_current_categories():
-                row = Gtk.ListBoxRow()
-                row.set_size_request(-1, 40)
-                lbl = Gtk.Label(label=c, xalign=0)
-                lbl.set_margin_start(10)
-                row.set_child(lbl)
-                row.category_name = c
-                listbox.append(row)
-
-        populate_dialog_list()
-
-        btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        btn_box.set_margin_start(10)
-        btn_box.set_margin_end(10)
-        btn_box.set_margin_bottom(10)
-
-        btn_add = Gtk.Button(label=_("Add"))
-        btn_edit = Gtk.Button(label=_("Edit"))
-        btn_remove = Gtk.Button(label=_("Remove"))
-
-        btn_add.set_hexpand(True)
-        btn_edit.set_hexpand(True)
-        btn_remove.set_hexpand(True)
-
-        btn_box.append(btn_add)
-        btn_box.append(btn_edit)
-        btn_box.append(btn_remove)
-
-        box.append(btn_box)
-
-        def on_add(b):
-            row = Gtk.ListBoxRow()
-            row.set_size_request(-1, 40)
-            entry = Gtk.Entry()
-            entry.set_margin_start(10)
-            entry.set_margin_end(10)
-            row.set_child(entry)
-            row.category_name = None
-
-            listbox.append(row)
-            listbox.select_row(row)
-            entry.grab_focus()
-
-            finished = False
-
-            def finish_add():
-                nonlocal finished
-                if finished:
-                    return False
-                finished = True
-
-                new_cat = entry.get_text().strip()
-                reserved_names = [_("None"), _("All"), _("Uncategorized")]
-                cats = self._get_current_categories()
-
-                if not new_cat or new_cat in reserved_names or new_cat in cats:
-                    if row.get_parent():
-                        listbox.remove(row)
-                    return False
-
-                cats.append(new_cat)
-                self._save_categories(sorted(cats, key=str.lower))
-                populate_dialog_list()
-                return False
-
-            entry.connect("activate", lambda e: finish_add())
-            focus_controller = Gtk.EventControllerFocus()
-            focus_controller.connect("leave", lambda c: GLib.idle_add(finish_add))
-            entry.add_controller(focus_controller)
-
-        def on_edit(b):
-            selected_row = listbox.get_selected_row()
-            if not selected_row:
-                return
-
-            old_cat = getattr(selected_row, 'category_name', None)
-            if not old_cat:
-                return
-
-            old_child = selected_row.get_child()
-            if isinstance(old_child, Gtk.Entry):
-                return
-
-            old_label = old_child.get_text()
-
-            entry = Gtk.Entry()
-            entry.set_margin_start(10)
-            entry.set_margin_end(10)
-            entry.set_text(old_label)
-            selected_row.set_child(entry)
-
-            entry.grab_focus()
-            entry.set_position(-1)
-
-            finished = False
-
-            def restore_label(text):
-                lbl = Gtk.Label(label=text, xalign=0)
-                lbl.set_margin_start(10)
-                selected_row.set_child(lbl)
-                selected_row.category_name = text
-
-            def finish_edit():
-                nonlocal finished
-                if finished:
-                    return False
-                finished = True
-
-                new_cat = entry.get_text().strip()
-                reserved_names = [_("None"), _("All"), _("Uncategorized")]
-                cats = self._get_current_categories()
-
-                if not new_cat or new_cat == old_cat or new_cat in reserved_names or new_cat in cats:
-                    restore_label(old_label)
-                    return False
-
-                if old_cat in cats:
-                    idx = cats.index(old_cat)
-                    cats[idx] = new_cat
-                    self._save_categories(sorted(cats, key=str.lower))
-                    self._update_games_category(old_cat, new_cat)
-
-                    if self.current_category == old_cat:
-                        self.current_category = new_cat
-                        self.button_category.set_label(new_cat)
-
-                    if self.carrousel_active():
-                        self.render_carrousel()
-                    else:
-                        self.flowbox.invalidate_filter()
-
-                populate_dialog_list()
-                return False
-
-            entry.connect("activate", lambda e: finish_edit())
-            focus_controller = Gtk.EventControllerFocus()
-            focus_controller.connect("leave", lambda c: GLib.idle_add(finish_edit))
-            entry.add_controller(focus_controller)
-
-        def on_remove(b):
-            selected_row = listbox.get_selected_row()
-            if not selected_row:
-                return
-
-            cat_to_remove = getattr(selected_row, 'category_name', None)
-            if not cat_to_remove:
-                return
-
-            cats = self._get_current_categories()
-            if cat_to_remove in cats:
-                cats.remove(cat_to_remove)
-                self._save_categories(cats)
-                self._remove_games_category(cat_to_remove)
-
-                if self.current_category == cat_to_remove:
-                    self.current_category = _("None")
-                    self.button_category.set_label(_("All"))
-
-                populate_dialog_list()
-                if self.carrousel_active():
-                    self.render_carrousel()
-                else:
-                    self.flowbox.invalidate_filter()
-
-        btn_add.connect("clicked", on_add)
-        btn_edit.connect("clicked", on_edit)
-        btn_remove.connect("clicked", on_remove)
-
+        dialog.connect("close-request", lambda d: commit_edit() and False)
         dialog.connect("response", lambda d, r: destroy_and_release(d))
         present_dialog(dialog)
 
@@ -3723,13 +3626,16 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.set_main_content_blocked(True)
         self.power_menu.set_can_target(True)
         self.power_menu.set_visible_child_full(page, Gtk.StackTransitionType.NONE if page == "pages" else Gtk.StackTransitionType.CROSSFADE)
-        focus_widget.grab_focus()
+        focus_widget.child_focus(Gtk.DirectionType.TAB_FORWARD)
 
     def set_main_content_blocked(self, blocked):
         content = self.power_overlay.get_child()
         content.set_can_target(not blocked)
         content.set_can_focus(not blocked)
         if blocked:
+            focus = self.get_focus()
+            if focus is not None and focus.is_ancestor(content):
+                self.set_focus(None)
             content.add_css_class("blurred")
         else:
             content.remove_css_class("blurred")
@@ -5674,6 +5580,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def show_page(self, widget, title):
         widget.page_title = title
+        if self.pages:
+            self.pages[-1].page_focus = self.get_focus()
         if not hasattr(widget, "tab_button_widgets"):
             for side in ("top", "bottom", "start", "end"):
                 getattr(widget, "set_margin_" + side)(getattr(widget, "get_margin_" + side)() + 10)
@@ -5738,7 +5646,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if isinstance(item, Gtk.Button):
                 buttons += 1
                 has_cancel = has_cancel or item.has_css_class("page-cancel")
-            stack.extend(widget_children(item))
+            if not isinstance(item, Gtk.TreeView):
+                stack.extend(widget_children(item))
         self.page_back.set_visible(getattr(widget, "closable", True) and not has_cancel and buttons != 1)
 
     def reveal_page(self, widget):
@@ -5747,7 +5656,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.update_page_back(widget)
         self.page_title.set_label(widget.page_title)
         if self.power_menu_visible():
-            widget.grab_focus()
+            focus = getattr(widget, "page_focus", None)
+            if focus is None or not focus.is_ancestor(widget) or not focus.grab_focus():
+                current = self.get_focus()
+                if current is None or not current.is_ancestor(widget):
+                    widget.child_focus(Gtk.DirectionType.TAB_FORWARD)
         else:
             self.open_power_overlay("pages", widget)
         self.fit_page()
