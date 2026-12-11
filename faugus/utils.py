@@ -1857,6 +1857,41 @@ def build_sidebar(stack, tabs, width):
     return sidebar, buttons
 
 
+ANIMATION_MS = 200
+FADE_MS = 150
+
+
+def ease_out_cubic(t):
+    return 1 - (1 - t) ** 3
+
+
+def cancel_animation(widget, key):
+    tick_id = getattr(widget, key, None)
+    if tick_id is not None:
+        widget.remove_tick_callback(tick_id)
+        setattr(widget, key, None)
+
+
+def animate(widget, key, step, duration_ms=ANIMATION_MS):
+    cancel_animation(widget, key)
+    if not widget.get_mapped() or not Gtk.Settings.get_default().get_property("gtk-enable-animations"):
+        step(1.0)
+        return
+    start_time = []
+
+    def tick(widget, clock):
+        now = clock.get_frame_time()
+        if not start_time:
+            start_time.append(now)
+        progress = min(1.0, (now - start_time[0]) / (duration_ms * 1000))
+        if progress >= 1.0:
+            setattr(widget, key, None)
+        step(ease_out_cubic(progress))
+        return GLib.SOURCE_CONTINUE if progress < 1.0 else GLib.SOURCE_REMOVE
+
+    setattr(widget, key, widget.add_tick_callback(tick))
+
+
 def sidebar_layout(sidebar, *children):
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
     for child in children:

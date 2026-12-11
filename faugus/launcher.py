@@ -319,12 +319,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             .spinner-dim-overlay {
                 background-color: alpha(black, 0.3);
             }
-            .power-menu-content {
-                transition: filter 150ms;
-            }
-            .power-menu-content.blurred {
-                filter: blur(12px);
-            }
             button.power-menu-option {
                 padding: 20px;
             }
@@ -377,6 +371,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 background-image: none;
                 box-shadow: none;
             }
+        """, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+        add_css_once("power_menu_blur", f"""
+            .power-menu-content {{
+                transition: filter {FADE_MS}ms;
+            }}
+            .power-menu-content.blurred {{
+                filter: blur(12px);
+            }}
         """, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
 
         self.context_menu = None
@@ -777,7 +779,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             window.main-window scale slider,
             popover.widget-color-popover > arrow {{
                 background: {color};
-                transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                transition: all {ANIMATION_MS}ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
             }}
             window.main-window .main-control:hover:not(.flashing),
             window.main-window button.power-menu-option:hover,
@@ -935,7 +937,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.stack_banner = Gtk.Stack()
         self.stack_banner.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        self.stack_banner.set_transition_duration(150)
+        self.stack_banner.set_transition_duration(FADE_MS)
         self.stack_banner.set_hexpand(True)
         self.stack_banner.set_vexpand(True)
 
@@ -1274,12 +1276,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     page.banner_picture.set_paintable(texture)
                 self.load_css_if_changed(
                     self._banner_color_provider,
-                    f".banner-bg-color {{ transition: background-color 150ms; {color_css} }}",
+                    f".banner-bg-color {{ transition: background-color {FADE_MS}ms; {color_css} }}",
                 )
                 if self._banner_fade_provider is not None:
                     transition = ""
                     if getattr(self._banner_fade_provider, "loaded_css", None) is not None:
-                        transition = ".banner-bg-fade { transition: color 150ms; }"
+                        transition = f".banner-bg-fade {{ transition: color {FADE_MS}ms; }}"
                     self.load_css_if_changed(self._banner_fade_provider, fade_css + transition)
                 stack_banner.set_visible_child(page)
                 self._banner_page_index = next_index
@@ -1639,7 +1641,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.stack_main = Gtk.Stack()
         self.stack_main.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        self.stack_main.set_transition_duration(200)
+        self.stack_main.set_transition_duration(ANIMATION_MS)
 
         def create_button(icon_name, callback, tooltip=None):
             btn = Gtk.Button()
@@ -3256,7 +3258,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         revealer = Gtk.Revealer()
         revealer.set_transition_type(Gtk.RevealerTransitionType.SLIDE_RIGHT)
-        revealer.set_transition_duration(200)
+        revealer.set_transition_duration(ANIMATION_MS)
         revealer.set_halign(Gtk.Align.START)
         revealer.set_valign(Gtk.Align.FILL)
         revealer.set_child(panel)
@@ -3517,24 +3519,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self._edit_syncing = False
 
     def set_edit_mode_margin(self, margin):
-        content = self.power_overlay.get_child()
-        start = content.get_margin_start()
-        if start == margin or not Gtk.Settings.get_default().get_property("gtk-enable-animations"):
-            self._edit_margin_target = None
-            self.apply_edit_mode_margin(margin)
-            return
-        duration = self.edit_mode.get_transition_duration() * 1000
-        begin = self.get_frame_clock().get_frame_time()
-        self._edit_margin_target = margin
-
-        def tick(_widget, clock):
-            if self._edit_margin_target != margin:
-                return GLib.SOURCE_REMOVE
-            t = min(1.0, (clock.get_frame_time() - begin) / duration)
-            self.apply_edit_mode_margin(round(start + (margin - start) * (1 - (1 - t) ** 3)))
-            return GLib.SOURCE_CONTINUE if t < 1.0 else GLib.SOURCE_REMOVE
-
-        self.add_tick_callback(tick)
+        start = self.power_overlay.get_child().get_margin_start()
+        animate(self, "_edit_margin_tick", lambda eased: self.apply_edit_mode_margin(round(start + (margin - start) * eased)))
 
     def apply_edit_mode_margin(self, margin):
         content = self.power_overlay.get_child()
@@ -3647,31 +3633,23 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.apply_overview_panel_width(width)
 
     def animate_window_size(self, width, height):
-        if getattr(self, "_window_size_target", None) is not None:
-            start_width, start_height = self.get_default_size()
-        else:
-            start_width, start_height = self.get_width(), self.get_height()
-        animated = Gtk.Settings.get_default().get_property("gtk-enable-animations") and self.get_mapped()
-        if (start_width, start_height) == (width, height) or not animated:
+        if getattr(self, "_window_size_tick", None) is not None:
+            self._window_size_target = (width, height)
+            return
+        start_width, start_height = self.get_width(), self.get_height()
+        if (start_width, start_height) == (width, height):
             self._window_size_target = None
             self.set_default_size(width, height)
             return
-        target = (width, height)
-        self._window_size_target = target
-        begin = self.get_frame_clock().get_frame_time()
+        self._window_size_target = (width, height)
 
-        def tick(_widget, clock):
-            if self._window_size_target is not target:
-                return GLib.SOURCE_REMOVE
-            t = min(1.0, (clock.get_frame_time() - begin) / 200000)
-            eased = 1 - (1 - t) ** 3
-            self.set_default_size(round(start_width + (width - start_width) * eased), round(start_height + (height - start_height) * eased))
-            if t < 1.0:
-                return GLib.SOURCE_CONTINUE
-            self._window_size_target = None
-            return GLib.SOURCE_REMOVE
+        def step(eased):
+            end_width, end_height = self._window_size_target
+            self.set_default_size(round(start_width + (end_width - start_width) * eased), round(start_height + (end_height - start_height) * eased))
+            if eased >= 1.0:
+                self._window_size_target = None
 
-        self.add_tick_callback(tick)
+        animate(self, "_window_size_tick", step)
 
     def build_power_menu(self):
         backdrop = Gtk.Box()
@@ -3702,7 +3680,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         stack = Gtk.Stack(hhomogeneous=False, vhomogeneous=False)
         stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        stack.set_transition_duration(150)
+        stack.set_transition_duration(FADE_MS)
         stack.set_can_target(False)
         stack.add_named(Gtk.Box(), "hidden")
         stack.add_named(backdrop, "menu")
