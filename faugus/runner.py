@@ -83,7 +83,7 @@ def warm_up_gpu():
 
 
 STATUS_LINE = re.compile(
-    "Downloading|Updating|UMU-Launcher|Legendary|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
+    "Downloading|Updating|UMU-Launcher|Legendary|GOGDL|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
     "GE-Proton|Proton-CachyOS|DW-Proton|Proton-Wineland|steamrt3|steamrt4|SteamLinuxRuntime"
 )
 
@@ -212,6 +212,7 @@ class FaugusRun:
         self.proton_latest = None
         self.proton_exists = False
         self.epic_app = ""
+        self.gog_app = ""
         self.store_progress = None
         self.store_process = None
         self.store_stopped = False
@@ -254,6 +255,8 @@ class FaugusRun:
         self.extract_env_from_message()
         self.epic_app = os.environ.pop("EPIC_APP", "")
         _env_set.discard("EPIC_APP")
+        self.gog_app = os.environ.pop("GOG_APP", "")
+        _env_set.discard("GOG_APP")
 
         gpu = next((g for g in get_gpus() if g["slot"] == os.environ.get("FAUGUS_GPU")), None)
         if gpu:
@@ -358,12 +361,14 @@ class FaugusRun:
             "anticheat": [EAC_DIR, BE_DIR],
             "voices": [os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")],
             "legendary": [LEGENDARY],
+            "gogdl": [GOGDL],
         }
         self.components = [name for name, wanted in (
             ("umu", not os.environ.get("DISABLE_UMU")),
             ("anticheat", windows),
             ("voices", windows),
             ("legendary", bool(self.epic_app)),
+            ("gogdl", bool(self.gog_app)),
         ) if wanted]
         self.components_exists = all(os.path.exists(f) for name in self.components for f in component_files[name])
 
@@ -498,7 +503,8 @@ class FaugusRun:
         for cmd in cmds_to_run:
             start_and_watch(cmd)
 
-        if self.epic_app and not self.prepare_epic_game(start_and_watch, force_off):
+        if (self.epic_app and not self.prepare_epic_game(start_and_watch, force_off)) or \
+                (self.gog_app and not self.prepare_gog_game(start_and_watch, force_off)):
             def finish():
                 self.close_splash_window()
                 self.loop.quit()
@@ -654,6 +660,73 @@ class FaugusRun:
                     return installed
         return None
 
+    def prepare_gog_game(self, start_and_watch, force_off):
+        self.clear_stop_request()
+        library = self.store_library("gog_library") or os.path.expanduser("~/Games")
+        gogdl = [GOGDL, "--auth-config-path", GOG_AUTH]
+        installed = gog_installed_game(self.gog_app)
+        imported = False
+        folder = ""
+        if not installed:
+            result = subprocess.run(gogdl + ["info", self.gog_app, "--platform", "windows"],
+                                    capture_output=True, text=True, env=child_env())
+            try:
+                folder = json.loads(result.stdout).get("folder_name", "")
+            except (ValueError, AttributeError):
+                self.show_message(_("Failed to install %s") % self.title, epic_error(result.stderr))
+                return False
+            installed = self.import_gog_game(library, folder)
+            imported = installed is not None
+
+        command = None
+        if not installed:
+            os.makedirs(library, exist_ok=True)
+            command = gogdl + ["download", self.gog_app, "--platform", "windows", "--path", library]
+            self.show_store_status(_("Installing"))
+        elif self.store_repair or imported:
+            command = gogdl + ["repair", self.gog_app, "--platform", "windows", "--path", installed["install_path"]]
+            self.show_store_status(_("Verifying"), stoppable=True)
+        elif not force_off:
+            command = gogdl + ["update", self.gog_app, "--platform", "windows", "--path", installed["install_path"]]
+
+        if command:
+            process, error = self.run_store_command(start_and_watch, command)
+            if self.store_stopped or self.clear_stop_request():
+                return False
+            if not installed:
+                path = os.path.join(library, folder)
+                if process.returncode != 0 or not gog_play_task(path, self.gog_app):
+                    self.show_message(_("Failed to install %s") % self.title, error)
+                    return False
+                installed = set_gog_installed(self.gog_app, path)
+                self.show_store_status(_("Installed"), progress=False)
+            elif self.store_repair:
+                self.show_repair_result(process.returncode != 0, error)
+                return False
+
+        path = installed["install_path"]
+        task = gog_play_task(path, self.gog_app)
+        if not task or not task.get("path"):
+            self.show_message(_("Failed to launch %s") % self.title)
+            return False
+
+        exe = os.path.join(path, task["path"].replace("\\", "/"))
+        arguments = task.get("arguments") or []
+        if isinstance(arguments, str):
+            arguments = shlex.split(arguments.replace("\\", "/"))
+        working_directory = os.path.join(path, (task.get("workingDir") or "").replace("\\", "/"))
+        if os.path.isdir(working_directory):
+            os.chdir(working_directory)
+        return self.insert_game_command(exe, arguments)
+
+    def import_gog_game(self, library, folder):
+        if not folder:
+            return None
+        for path in self.store_install_candidates(library, folder):
+            if gog_play_task(path, self.gog_app):
+                return set_gog_installed(self.gog_app, path)
+        return None
+
     def show_message(self, text, detail=""):
         subprocess.run(
             [sys.executable, "-m", "faugus.runner", "--dialog", text, "--dialog-detail", detail],
@@ -795,10 +868,13 @@ class FaugusRun:
         if match:
             progress["total"] = float(match.group(1))
             return
-        match = re.search(r"= Progress: ([\d.]+)%.*ETA: (\S+)", clean_line)
+        match = re.search(r"= Progress: ([\d.]+)%?(?: (\d+)/(\d+))?.*ETA: (\S+)", clean_line)
         if match:
             progress["percent"] = float(match.group(1))
-            progress["eta"] = match.group(2)
+            if match.group(3):
+                progress["written"] = int(match.group(2))
+                progress["size"] = int(match.group(3))
+            progress["eta"] = match.group(4)
             return
         match = re.search(r"Downloaded: ([\d.]+) MiB", clean_line)
         if match:
@@ -808,9 +884,12 @@ class FaugusRun:
         if not match or "percent" not in progress:
             return
         mib = 1024 * 1024
-        detail = GLib.format_size(int(progress.get("downloaded", 0) * mib))
-        if progress.get("total"):
-            detail += " / " + GLib.format_size(int(progress["total"] * mib))
+        if progress.get("size"):
+            detail = GLib.format_size(progress["written"]) + " / " + GLib.format_size(progress["size"])
+        else:
+            detail = GLib.format_size(int(progress.get("downloaded", 0) * mib))
+            if progress.get("total"):
+                detail += " / " + GLib.format_size(int(progress["total"] * mib))
         detail += f" ({GLib.format_size(int(float(match.group(1)) * mib))}/s)"
         if progress.get("eta"):
             detail += "\\n" + _("Time remaining: %s") % progress["eta"]
@@ -852,7 +931,7 @@ class FaugusRun:
                     self.show_splash()
 
             component = next((c for c in (
-                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Legendary", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
+                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Legendary", "GOGDL", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
                 "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
             ) if c in clean_line), None)
             if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
@@ -1168,6 +1247,7 @@ def build_launch_command(game):
     disable_umu = bool(game.get("disable_umu", "")) and runner == "Linux-Native"
     linux_runtime = game.get("runtime","")
     epic_app = game.get("epic_app", "")
+    gog_app = game.get("gog_app", "")
 
     if gameid == "ea-app":
         path = update_ea_path(prefix)
@@ -1178,6 +1258,8 @@ def build_launch_command(game):
         command_parts.append(f"SPLASHICON={icon}")
     if epic_app:
         command_parts.append(f"EPIC_APP={shlex.quote(epic_app)}")
+    if gog_app:
+        command_parts.append(f"GOG_APP={shlex.quote(gog_app)}")
     if gameid:
         command_parts.append(f"LOG_DIR='{gameid}'")
         command_parts.append(f"FAUGUSID={gameid}")
@@ -1230,7 +1312,7 @@ def build_launch_command(game):
     if runner != "Steam" and not disable_umu:
         command_parts.append(f"'{UMU_RUN}'")
 
-    if addapp_enabled == "addapp_enabled" and not epic_app:
+    if addapp_enabled == "addapp_enabled" and not epic_app and not gog_app:
         command_parts.append(shlex.quote(addapp_bat))
     elif runner == "Steam":
         steam_arguments = "-nobigpicture -nochatui -nofriendsui -silent -applaunch"
@@ -1238,7 +1320,7 @@ def build_launch_command(game):
         if IS_FLATPAK:
             steam_cmd = f"flatpak-spawn --host {steam_cmd}"
         command_parts.append(f"{steam_cmd} {steam_arguments} {path}")
-    elif not epic_app:
+    elif not epic_app and not gog_app:
         command_parts.append(shlex.quote(path))
 
     if game_arguments:
