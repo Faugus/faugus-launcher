@@ -3720,11 +3720,19 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.power_overlay.add_css_class("power-menu-root")
         if self.window_controls is not None:
             self.window_controls.set_visible(True)
-        self.power_overlay.get_child().set_sensitive(False)
-        self.power_overlay.get_child().add_css_class("blurred")
+        self.set_main_content_blocked(True)
         self.power_menu.set_can_target(True)
         self.power_menu.set_visible_child_full(page, Gtk.StackTransitionType.NONE if page == "pages" else Gtk.StackTransitionType.CROSSFADE)
         focus_widget.grab_focus()
+
+    def set_main_content_blocked(self, blocked):
+        content = self.power_overlay.get_child()
+        content.set_can_target(not blocked)
+        content.set_can_focus(not blocked)
+        if blocked:
+            content.add_css_class("blurred")
+        else:
+            content.remove_css_class("blurred")
 
     def show_delete_overlay(self, game):
         is_list = self.interface_mode == "List"
@@ -3844,8 +3852,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.power_overlay.remove_css_class("power-menu-root")
         if self.window_controls is not None:
             self.window_controls.set_visible(self.window_controls_always)
-        self.power_overlay.get_child().set_sensitive(True)
-        self.power_overlay.get_child().remove_css_class("blurred")
+        self.set_main_content_blocked(False)
         prev = getattr(self, "_power_menu_prev_focus", None)
         self._power_menu_prev_focus = None
         if prev is not None and prev.get_root() is self:
