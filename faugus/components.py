@@ -8,7 +8,7 @@ import tarfile
 import shutil
 
 from faugus.proton_downloader import ProgressPrinter
-from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, LEGENDARY, VOICES_DIR
+from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, LEGENDARY, GOGDL, VOICES_DIR
 from faugus.core import github_api_headers
 
 UMU_URL_TEMPLATE = "https://github.com/Faugus/umu-launcher/releases/download/{}/umu-run"
@@ -18,6 +18,10 @@ UMU_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "version.txt")
 LEGENDARY_URL_TEMPLATE = "https://github.com/Heroic-Games-Launcher/legendary/releases/download/{}/legendary_linux_{}"
 LEGENDARY_VERSION_API = "https://api.github.com/repos/Heroic-Games-Launcher/legendary/releases/latest"
 LEGENDARY_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "legendary-version.txt")
+
+GOGDL_URL_TEMPLATE = "https://github.com/Heroic-Games-Launcher/heroic-gogdl/releases/download/{}/gogdl_linux_{}"
+GOGDL_VERSION_API = "https://api.github.com/repos/Heroic-Games-Launcher/heroic-gogdl/releases/latest"
+GOGDL_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "gogdl-version.txt")
 
 BE_URL = "https://github.com/Faugus/components/releases/download/{}/be.tar.gz"
 EAC_URL = "https://github.com/Faugus/components/releases/download/{}/eac.tar.gz"
@@ -101,6 +105,12 @@ def update_legendary():
     update_binary("Legendary", version, LEGENDARY_URL_TEMPLATE.format(version, arch), LEGENDARY, LEGENDARY_VERSION_FILE)
 
 
+def update_gogdl():
+    version = get_latest_tag(GOGDL_VERSION_API)
+    arch = "arm64" if platform.machine() in ("aarch64", "arm64") else "x86_64"
+    update_binary("GOGDL", version, GOGDL_URL_TEMPLATE.format(version, arch), GOGDL, GOGDL_VERSION_FILE)
+
+
 def download_and_extract(url, download_dir):
     try:
         file_name = url.split('/')[-1]
@@ -168,6 +178,7 @@ UPDATERS = {
     "anticheat": check_for_updates,
     "voices": download_voices,
     "legendary": update_legendary,
+    "gogdl": update_gogdl,
 }
 
 

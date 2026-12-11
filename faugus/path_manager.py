@@ -189,6 +189,9 @@ UMU_RUN = PathManager.user_data('faugus-launcher/umu-run')
 LEGENDARY = PathManager.user_data('faugus-launcher/legendary')
 LEGENDARY_CONFIG = PathManager.user_config('faugus-launcher/legendary')
 os.environ['LEGENDARY_CONFIG_PATH'] = LEGENDARY_CONFIG
+GOGDL = PathManager.user_data('faugus-launcher/gogdl')
+GOG_CONFIG = PathManager.user_config('faugus-launcher/gog')
+os.environ['GOGDL_CONFIG_PATH'] = GOG_CONFIG
 COMPATIBILITY_DIR = Path(PathManager.get_compatibilitytools())
 COMPATIBILITY_DIRS = [Path(p) for p in PathManager.get_compatibilitytools_dirs()]
 

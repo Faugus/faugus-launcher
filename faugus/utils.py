@@ -14,9 +14,9 @@ from concurrent.futures import ThreadPoolExecutor
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from faugus.path_manager import FAUGUS_PNG_RASTER, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
+from faugus.path_manager import FAUGUS_PNG_RASTER, GOGDL, GOG_CONFIG, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, GObject, Adw
-from faugus.core import epic_error, epic_installed_game, epic_installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
+from faugus.core import EPIC_INSTALLED, GOG_INSTALLED, GOG_AUTH, epic_error, epic_installed_game, gog_installed_game, set_gog_installed, installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
 
 os.environ.setdefault("VK_LOADER_LAYERS_DISABLE", "VK_LAYER_LSFGVK_frame_generation")
 
@@ -2200,6 +2200,147 @@ def read_epic_library():
                   key=lambda game: game[1].lower())
 
 
+GOG_LOGIN_URL = ("https://auth.gog.com/auth?client_id=46899977096215655"
+                 "&redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient"
+                 "&response_type=code&layout=galaxy")
+GOG_USER = os.path.join(GOG_CONFIG, "user.json")
+
+
+def ensure_gogdl():
+    if not os.path.exists(GOGDL):
+        subprocess.run([sys.executable, "-m", "faugus.components", "gogdl"], capture_output=True, env=subprocess_env())
+    return os.path.exists(GOGDL)
+
+
+def read_gog_account():
+    user = load_json_file(GOG_USER, {})
+    if isinstance(user, dict) and user.get("user_id") and os.path.exists(GOG_AUTH):
+        return {"account_id": user["user_id"], "name": user.get("username") or user["user_id"]}
+    return None
+
+
+def run_gogdl(*args):
+    if not ensure_gogdl():
+        return None
+    os.makedirs(GOG_CONFIG, exist_ok=True)
+    return subprocess.run([GOGDL, "--auth-config-path", GOG_AUTH, *args], capture_output=True, text=True)
+
+
+def gog_credentials(*args):
+    result = run_gogdl("auth", *args)
+    try:
+        data = json.loads(result.stdout) if result else None
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) and data.get("access_token") else None
+
+
+def gog_api(url, token):
+    import requests
+    response = requests.get(url, headers={"Authorization": f"Bearer {token}"}, timeout=15)
+    response.raise_for_status()
+    return response.json()
+
+
+def login_gog_account(code):
+    if not ensure_gogdl():
+        return _("Failed to download GOGDL")
+    credentials = gog_credentials("--code", code)
+    if not credentials:
+        return _("Sign-in failed")
+    try:
+        user = gog_api("https://embed.gog.com/userData.json", credentials["access_token"])
+    except Exception:
+        user = {}
+    save_json_file({"user_id": credentials.get("user_id") or user.get("galaxyUserId"),
+                    "username": user.get("username")}, GOG_USER)
+    return "" if read_gog_account() else _("Sign-in failed")
+
+
+def logout_gog_account():
+    for path in (GOG_AUTH, GOG_USER):
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+
+
+def read_gog_library():
+    credentials = gog_credentials()
+    if not credentials:
+        return []
+    games = {}
+    page = total = 1
+    while page <= total:
+        try:
+            data = gog_api(f"https://embed.gog.com/account/getFilteredProducts?mediaType=1&page={page}",
+                           credentials["access_token"])
+        except Exception:
+            break
+        total = data.get("totalPages") or 1
+        for product in data.get("products", []):
+            if product.get("id") and (product.get("worksOn") or {}).get("Windows"):
+                games[str(product["id"])] = product.get("title") or str(product["id"])
+        page += 1
+    return sorted(games.items(), key=lambda game: game[1].lower())
+
+
+def uninstall_gog_game(app_name):
+    installed = gog_installed_game(app_name)
+    if not installed:
+        return ""
+    path = installed.get("install_path", "")
+    if os.path.isfile(os.path.join(path, f"goggame-{app_name}.info")):
+        shutil.rmtree(path, ignore_errors=True)
+        if os.path.exists(path):
+            return _("Could not remove %s") % path
+    try:
+        os.remove(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", app_name))
+    except FileNotFoundError:
+        pass
+    set_gog_installed(app_name)
+    return ""
+
+
+def uninstall_epic_app(app_name):
+    result = run_legendary("-y", "uninstall", app_name)
+    if result is None or epic_installed_game(app_name):
+        return epic_error(result.stderr if result else "") or _("Uninstall failed")
+    return ""
+
+
+STORES = {
+    "egs": {
+        "field": "epic_app", "library_field": "epic_library", "ensure": ensure_legendary,
+        "account": read_epic_account, "library": read_epic_library, "logout": logout_epic_account,
+        "installed": epic_installed_game, "uninstall": uninstall_epic_app, "login": "--epic-login",
+    },
+    "gog_games": {
+        "field": "gog_app", "library_field": "gog_library", "ensure": ensure_gogdl,
+        "account": read_gog_account, "library": read_gog_library, "logout": logout_gog_account,
+        "installed": gog_installed_game, "uninstall": uninstall_gog_game, "login": "--gog-login",
+    },
+}
+
+
+def game_store(game):
+    return next((store_id for store_id, store in STORES.items() if getattr(game, store["field"], "")), None)
+
+
+def store_app(game):
+    store_id = game_store(game)
+    return getattr(game, STORES[store_id]["field"]) if store_id else ""
+
+
+def store_installed_game(game):
+    store_id = game_store(game)
+    return STORES[store_id]["installed"](store_app(game)) if store_id else None
+
+
+def stores_installed_mtime():
+    return installed_mtime(EPIC_INSTALLED), installed_mtime(GOG_INSTALLED)
+
+
 GAME_FIELDS = [
     "gameid", "title", "path", "prefix",
     "launch_arguments", "game_arguments",
@@ -2212,7 +2353,7 @@ GAME_FIELDS = [
     "playtime", "hidden", "no_sleep", "category", "icon",
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
-    "epic_app", "epic_library",
+    "epic_app", "epic_library", "gog_app", "gog_library",
     "wayland", "wow64", "gpu",
 ]
 

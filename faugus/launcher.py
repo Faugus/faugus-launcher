@@ -39,7 +39,6 @@ LAUNCHER_EXE_PATHS = {
     "amazon": "drive_c/users/steamuser/AppData/Local/Amazon Games/App/Amazon Games.exe",
     "battle": "drive_c/Program Files (x86)/Battle.net/Battle.net.exe",
     "ea": "drive_c/Program Files/Electronic Arts/EA Desktop/EA Desktop/EALauncher.exe",
-    "gog": "drive_c/Program Files/GOG Galaxy/GalaxyClient.exe",
     "rockstar": "drive_c/Program Files/Rockstar Games/Launcher/Launcher.exe",
     "ubisoft": "drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe",
     "wargaming": "drive_c/ProgramData/Wargaming.net/GameCenter/wgc.exe",
@@ -186,7 +185,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     _background_delay_source = None
     _carrousel_scroll_accum = 0.0
     _carrousel_scroll_time = 0
-    _epic_login_open = False
+    _store_login_open = False
 
     def __init__(self, app):
         super().__init__(application=app, title="Faugus")
@@ -514,12 +513,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             import faugus.gamepad as gamepad
             gamepad.init_gamepad(self)
 
-        self._epic_installed_mtime = epic_installed_mtime()
-        self._epic_installed_games = {game.gameid for game in self.games if epic_installed_game(game.epic_app)}
+        self._store_installed_mtime = stores_installed_mtime()
+        self._store_installed_games = {game.gameid for game in self.games if store_installed_game(game)}
         self._running_poll = 0
-        os.makedirs(LEGENDARY_CONFIG, exist_ok=True)
         self.file_monitors = []
-        for path in (RUNNING_GAMES, os.path.join(LEGENDARY_CONFIG, "installed.json")):
+        for path in (RUNNING_GAMES, EPIC_INSTALLED, GOG_INSTALLED):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             monitor = Gio.File.new_for_path(path).monitor_file(Gio.FileMonitorFlags.NONE, None)
             monitor.connect("changed", lambda *_args: self.check_running())
             self.file_monitors.append(monitor)
@@ -818,36 +817,36 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
         )
 
-    def refresh_epic_covers(self):
-        installed = {game.gameid for game in self.games if epic_installed_game(game.epic_app)}
-        previous = self._epic_installed_games
-        self._epic_installed_games = installed
+    def refresh_store_covers(self):
+        installed = {game.gameid for game in self.games if store_installed_game(game)}
+        previous = self._store_installed_games
+        self._store_installed_games = installed
         if not self.steamgriddb_enabled:
             for game in self.games:
                 if game.gameid in installed - previous:
-                    self.extract_epic_icon(game)
+                    self.extract_store_icon(game)
 
         for child in widget_children(self.flowbox):
-            if child.game.epic_app:
+            if game_store(child.game):
                 self.update_game_visual(child)
 
         for slot in getattr(self, 'carrousel_slots', []):
             game = getattr(slot['box'], 'game', None)
-            if game and game.epic_app:
+            if game and game_store(game):
                 self.set_carrousel_slot_content(slot, game)
 
-    def extract_epic_icon(self, game):
-        installed = epic_installed_game(game.epic_app)
+    def extract_store_icon(self, game):
+        installed = store_installed_game(game)
         exe = os.path.join(installed.get("install_path", ""), installed.get("executable", ""))
 
         def worker():
             icon = self.extract_best_icon(exe, game.gameid)
             if icon:
-                GLib.idle_add(self.apply_epic_icon, game, icon)
+                GLib.idle_add(self.apply_store_icon, game, icon)
 
         run_in_background(worker)
 
-    def apply_epic_icon(self, game, icon):
+    def apply_store_icon(self, game, icon):
         game.icon = icon
         self.save_games()
         child = self.find_flowbox_child_for_game(game)
@@ -1307,10 +1306,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def check_running(self):
         changed = False
 
-        epic_mtime = epic_installed_mtime()
-        if epic_mtime != self._epic_installed_mtime:
-            self._epic_installed_mtime = epic_mtime
-            self.refresh_epic_covers()
+        store_mtime = stores_installed_mtime()
+        if store_mtime != self._store_installed_mtime:
+            self._store_installed_mtime = store_mtime
+            self.refresh_store_covers()
 
         try:
             running_mtime = os.stat(RUNNING_GAMES).st_mtime_ns
@@ -3679,7 +3678,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         check_uninstall = Gtk.CheckButton(label=_("Uninstall the game"))
         check_uninstall.set_halign(Gtk.Align.START)
-        if epic_installed_game(game.epic_app) is not None:
+        if store_installed_game(game) is not None:
             info.append(check_uninstall)
 
         check_prefix = Gtk.CheckButton(label=_("Delete the prefix:"))
@@ -3893,9 +3892,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.current_game = os.path.dirname(expand_path(game.path)) or None
             self.current_prefix = game_prefix if os.path.isdir(game_prefix) else None
 
-        epic_install = epic_installed_game(game.epic_app)
-        if game.epic_app:
-            install_path = (epic_install or {}).get("install_path", "")
+        store_install = store_installed_game(game)
+        if game_store(game):
+            install_path = (store_install or {}).get("install_path", "")
             self.current_game = install_path if os.path.isdir(install_path) else None
 
         self.action_context_game_location.set_enabled(self.current_game is not None)
@@ -3914,7 +3913,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         actions_section.append(_("Edit"), "win.context-edit")
         actions_section.append(_("Delete"), "win.context-delete")
 
-        if epic_install:
+        if store_install:
             actions_section.append(_("Repair"), "win.context-repair")
             actions_section.append(_("Uninstall"), "win.context-uninstall")
 
@@ -4438,6 +4437,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def platform_icon_name(self, game):
         if game.epic_app:
             platform = "epic"
+        elif game.gog_app:
+            platform = "gog"
         elif game.runner == "Steam":
             platform = "steam"
         elif game.runner == "Linux-Native":
@@ -4618,7 +4619,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         def on_confirmed(confirmed):
             if confirmed:
-                self.uninstall_epic_game(game)
+                self.uninstall_store_game(game)
 
         show_message_dialog(
             _("Uninstall %s?") % game.title,
@@ -4629,12 +4630,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             callback=on_confirmed,
         )
 
-    def uninstall_epic_game(self, game):
+    def uninstall_store_game(self, game):
         def run_uninstall():
-            result = run_legendary("-y", "uninstall", game.epic_app)
-            if result is None or epic_installed_game(game.epic_app):
-                GLib.idle_add(self.show_warning_dialog_main, self, _("Failed to uninstall %s") % game.title,
-                              epic_error(result.stderr if result else ""))
+            error = STORES[game_store(game)]["uninstall"](store_app(game))
+            if error:
+                GLib.idle_add(self.show_warning_dialog_main, self, _("Failed to uninstall %s") % game.title, error)
 
         run_in_background(run_uninstall)
 
@@ -5485,8 +5485,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             return str(game.path) in entry[1] or game.title.lower() in entry[2]
 
-        if game.epic_app:
-            return epic_installed_game(game.epic_app) is not None
+        if game_store(game):
+            return store_installed_game(game) is not None
 
         return os.path.exists(expand_path(game.path))
 
@@ -5854,8 +5854,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if not game:
             return
 
-        if game.epic_app and game.gameid not in self.running and not read_epic_account():
-            self.show_epic_login(game, with_logs)
+        store_id = game_store(game)
+        if store_id and game.gameid not in self.running and not STORES[store_id]["account"]():
+            self.show_store_login(game, with_logs, store_id)
             return
 
         if self.carrousel_active():
@@ -5919,17 +5920,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return [APPIMAGE_PATH, "--game", gameid], {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
         return [sys.executable, "-m", "faugus.runner", "--game", gameid], subprocess_env()
 
-    def show_epic_login(self, game, with_logs):
-        if self._epic_login_open:
+    def show_store_login(self, game, with_logs, store_id):
+        if self._store_login_open:
             return
 
         def on_exit(status):
-            self._epic_login_open = False
-            if status == 0 and read_epic_account():
+            self._store_login_open = False
+            if status == 0 and STORES[store_id]["account"]():
                 self.on_button_play_clicked(None, game, with_logs)
 
-        self._epic_login_open = True
-        tray_only_spawn(["faugus.launcher", "--epic-login"], on_exit=on_exit)
+        self._store_login_open = True
+        tray_only_spawn(["faugus.launcher", STORES[store_id]["login"]], on_exit=on_exit)
 
     def stop_running_game(self, gameid):
         request_game_stop(gameid)
@@ -6076,13 +6077,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if game_runner == "Steam":
             edit_game_dialog.combobox_launcher.set_active_id_silent("steam")
             edit_game_dialog.on_combobox_changed(edit_game_dialog.combobox_launcher, skip_cleanup=True)
-        if game.epic_app:
-            edit_game_dialog.editing_epic = True
-            edit_game_dialog.combobox_launcher.set_active_id_silent("egs")
+        store_id = game_store(game)
+        if store_id:
+            edit_game_dialog.editing_store = True
+            edit_game_dialog.combobox_launcher.set_active_id_silent(store_id)
             edit_game_dialog.on_combobox_changed(edit_game_dialog.combobox_launcher, skip_cleanup=True)
-            edit_game_dialog.set_epic_title_silently(game.title, game.epic_app)
-            edit_game_dialog.entry_epic_title.set_sensitive(False)
-            edit_game_dialog.update_epic_library(game.epic_app, game.epic_library)
+            edit_game_dialog.set_store_title_silently(game.title, store_app(game))
+            edit_game_dialog.entry_store_title.set_sensitive(False)
+            edit_game_dialog.update_store_library(store_app(game), getattr(game, STORES[store_id]["library_field"]))
 
         if getattr(game, 'steam_user', ''):
             persona_name = dict(edit_game_dialog.steam_users).get(game.steam_user, game.steam_user)
@@ -6218,7 +6220,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.update_icon()
 
         if uninstall:
-            self.uninstall_epic_game(game)
+            self.uninstall_store_game(game)
 
         if remove_prefix:
             prefix_path = expand_path(game.prefix)
@@ -6319,12 +6321,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 return True
             add_game_dialog.lossless_panel.save_location()
             launcher_id = add_game_dialog.combobox_launcher.get_active_id()
+            is_launcher = launcher_id in LAUNCHER_EXE_PATHS
 
             prefix = os.path.normpath(add_game_dialog.entry_prefix.get_text())
-            if launcher_id in ("windows", "linux", "steam", "egs"):
-                title = add_game_dialog.entry_title.get_text()
-            else:
+            if is_launcher:
                 title = add_game_dialog.combobox_launcher.get_active_text()
+            else:
+                title = add_game_dialog.entry_title.get_text()
 
             games = load_json_file(GAMES_JSON, [])
 
@@ -6354,7 +6357,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             hidden = False
             category = False
 
-            if launcher_id in LAUNCHER_EXE_PATHS:
+            if is_launcher:
                 path = f"{prefix}/{LAUNCHER_EXE_PATHS[launcher_id]}"
 
             base_gameid = format_title(title)
@@ -6445,12 +6448,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 disable_umu=disable_umu,
                 discord_rpc=discord_rpc,
                 runtime=add_game_dialog.combobox_runtime.get_active_id(),
-                epic_app=add_game_dialog.epic_app if launcher_id == "egs" else "",
-                epic_library=add_game_dialog.entry_epic_library.get_text() if launcher_id == "egs" else "",
                 wayland=wayland,
                 wow64=wow64,
                 gpu=gpu,
             )
+            if launcher_id in STORES:
+                setattr(game, STORES[launcher_id]["field"], add_game_dialog.store_app)
+                setattr(game, STORES[launcher_id]["library_field"], add_game_dialog.entry_store_library.get_text())
 
             desktop_shortcut_state = add_game_dialog.checkbox_shortcut_desktop.get_active()
             appmenu_shortcut_state = add_game_dialog.checkbox_shortcut_appmenu.get_active()
@@ -6465,7 +6469,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 except socket.gaierror:
                     return False
 
-            if launcher_id not in ("windows", "linux", "steam", "egs"):
+            if is_launcher:
                 if not check_internet_connection():
                     self.show_warning_dialog_main(add_game_dialog, _("No internet connection"), "")
                     return True
@@ -6481,7 +6485,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.games.append(game)
             self.save_games()
 
-            if launcher_id in ("windows", "linux", "steam", "egs"):
+            if not is_launcher:
                 self.add_game_shortcuts(game, desktop_shortcut_state, appmenu_shortcut_state, steam_shortcut_state, icon_temp, icon_final, steam_shortcut_user_selected)
 
                 if addapp_enabled == "addapp_enabled":
@@ -6563,16 +6567,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.label_download2.set_visible(False)
         self.label_download2.set_size_request(256, -1)
 
-        launcher_names = {
-            "amazon": "Amazon Games",
-            "battle": "Battle.net",
-            "ea": "EA App",
-            "gog": "GOG Galaxy",
-            "rockstar": "Rockstar Launcher",
-            "ubisoft": "Ubisoft Connect",
-            "wargaming": "Wargaming Game Center",
-        }
-        self.label_download.set_text(_("Downloading") + f" {launcher_names[launcher]}...")
+        self.label_download.set_text(_("Downloading") + f" {title}...")
         self.download_launcher(launcher, title, title_formatted, runner, prefix, game, desktop_shortcut_state, appmenu_shortcut_state, steam_shortcut_state, icon_temp, icon_final, steam_user)
 
         if self.steamgriddb_enabled and os.path.isfile(icon_temp):
@@ -6648,13 +6643,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             urls = {"amazon": "https://download.amazongames.com/AmazonGamesSetup.exe",
                 "battle": "https://downloader.battle.net/download/getInstaller?os=win&installer=Battle.net-Setup.exe",
                 "ea": "https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe",
-                "gog": "https://github.com/Faugus/components/releases/download/v1.0.1/gog.tar.gz",
                 "rockstar": "https://gamedownloads.rockstargames.com/public/installer/Rockstar-Games-Launcher.exe",
                 "ubisoft": "https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe",
                 "wargaming": "https://redirect.wargaming.net/WGC/Wargaming_Game_Center_Install_NA.exe"}
 
             file_name = {"amazon": "AmazonGamesSetup.exe", "battle": "Battle.net-Setup.exe", "ea": "EAappInstaller.exe",
-                "gog": "gog.tar.gz",
                 "rockstar": "Rockstar-Games-Launcher.exe", "ubisoft": "UbisoftConnectInstaller.exe",
                 "wargaming": "wargaming_game_center_install_na_dgp3m1ci2u7l.exe"}
 
@@ -6702,14 +6695,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 elif launcher == "ea":
                     self.label_download2.set_text(_("Please close the login window and wait."))
                     command = f"PROTON_ENABLE_WAYLAND=0 LOG_DIR='{title_formatted}' WINEPREFIX='{prefix}' {UMU_RUN} '{file_path}' /S"
-                elif launcher == "gog":
-                    self.label_download2.set_text("")
-                    import tarfile
-                    with tarfile.open(file_path, "r:gz") as tar:
-                        tar.extractall(path=FAUGUS_TEMP, filter="fully_trusted")
-
-                    installer_path = os.path.join(FAUGUS_TEMP, "gog", "GalaxySetup.exe")
-                    command = f"LOG_DIR='{title_formatted}' WINEPREFIX='{prefix}' {UMU_RUN} '{installer_path}' /VERYSILENT /NORESTART /SUPPRESSMSGBOXES"
                 elif launcher == "rockstar":
                     self.label_download.set_text(_("Please don't change the installation path."))
                     self.label_download2.set_text(_("Please close the login window and wait."))
@@ -6797,8 +6782,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if edit_game_dialog.combobox_launcher.get_active_id() == "steam":
                 game.runner = "Steam"
                 game.steam_user = edit_game_dialog.combobox_steam_user.get_active_id()
-            if game.epic_app and not epic_installed_game(game.epic_app):
-                game.epic_library = edit_game_dialog.entry_epic_library.get_text()
+            store_id = game_store(game)
+            if store_id and not store_installed_game(game):
+                setattr(game, STORES[store_id]["library_field"], edit_game_dialog.entry_store_library.get_text())
 
             desktop_shortcut_state = edit_game_dialog.checkbox_shortcut_desktop.get_active()
             appmenu_shortcut_state = edit_game_dialog.checkbox_shortcut_appmenu.get_active()
@@ -8003,6 +7989,8 @@ class Game:
         discord_rpc="",
         epic_app="",
         epic_library="",
+        gog_app="",
+        gog_library="",
         wayland="",
         wow64="",
         gpu="",
@@ -8044,6 +8032,8 @@ class Game:
         self.last_played = last_played
         self.epic_app = epic_app
         self.epic_library = epic_library
+        self.gog_app = gog_app
+        self.gog_library = gog_library
         self.wayland = wayland
         self.wow64 = wow64
         self.gpu = gpu
@@ -8111,8 +8101,11 @@ def style_webview_scrollbars(webview):
 
 
 class EpicLoginDialog(Gtk.Dialog):
-    def __init__(self):
-        super().__init__(title=_("Sign in to Epic Games"))
+    login_url = EPIC_LOGIN_URL
+    user_agent = EPIC_USER_AGENT
+
+    def __init__(self, title=None):
+        super().__init__(title=title or _("Sign in to Epic Games"))
         apply_titlebar_preference(self)
         hide_dialog_action_area(self)
         self.closed_event = threading.Event()
@@ -8135,10 +8128,11 @@ class EpicLoginDialog(Gtk.Dialog):
         self.webview = WebKit.WebView(network_session=WebKit.NetworkSession.new_ephemeral())
         self.webview.set_size_request(480, 640)
         self.webview.set_vexpand(True)
-        self.webview.get_settings().set_user_agent(EPIC_USER_AGENT)
+        if self.user_agent:
+            self.webview.get_settings().set_user_agent(self.user_agent)
         self.webview.connect("decide-policy", self.on_webview_decide_policy)
         self.webview.connect("create", self.on_webview_create)
-        self.webview.load_uri(EPIC_LOGIN_URL)
+        self.webview.load_uri(self.login_url)
 
         content_area = self.get_content_area()
         content_area.append(self.label_status)
@@ -8162,13 +8156,19 @@ class EpicLoginDialog(Gtk.Dialog):
         if decision_type != WebKit.PolicyDecisionType.NAVIGATION_ACTION:
             return False
         url = urllib.parse.urlsplit(decision.get_navigation_action().get_request().get_uri() or "")
-        if url.hostname != "localhost":
+        if not self.is_redirect(url):
             return False
         decision.ignore()
         code = urllib.parse.parse_qs(url.query).get("code")
         if code and not self.signing_in:
             self.sign_in(webview, code[0])
         return True
+
+    def is_redirect(self, url):
+        return url.hostname == "localhost"
+
+    def login(self, code):
+        return login_epic_account(code)
 
     def on_webview_create(self, webview, action):
         from gi.repository import WebKit
@@ -8191,7 +8191,7 @@ class EpicLoginDialog(Gtk.Dialog):
         closed_event = self.closed_event
 
         def run():
-            error = login_epic_account(code)
+            error = self.login(code)
             idle_add_while_open(closed_event, self.on_login_finished, error)
 
         run_in_background(run)
@@ -8202,9 +8202,23 @@ class EpicLoginDialog(Gtk.Dialog):
             return False
         self.signing_in = False
         self.webview.set_visible(True)
-        self.webview.load_uri(EPIC_LOGIN_URL)
+        self.webview.load_uri(self.login_url)
         self.show_status(error)
         return False
+
+
+class GogLoginDialog(EpicLoginDialog):
+    login_url = GOG_LOGIN_URL
+    user_agent = None
+
+    def __init__(self):
+        super().__init__(title=_("Sign in to GOG"))
+
+    def is_redirect(self, url):
+        return url.hostname == "embed.gog.com" and url.path == "/on_login_success"
+
+    def login(self, code):
+        return login_gog_account(code)
 
 
 class WhatsNewDialog(Gtk.Dialog):
@@ -8365,11 +8379,11 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         self.grid_steam_title = build_grid(margin_bottom=False)
 
-        self.grid_epic_user = build_grid(margin_bottom=False)
+        self.grid_store_user = build_grid(margin_bottom=False)
 
-        self.grid_epic_title = build_grid(margin_bottom=False)
+        self.grid_store_title = build_grid(margin_bottom=False)
 
-        self.grid_epic_library = build_grid(margin_bottom=False)
+        self.grid_store_library = build_grid(margin_bottom=False)
 
         self.grid_path = build_grid(margin_bottom=False)
 
@@ -8453,41 +8467,41 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         initial_steam_user = self.combobox_steam_user.get_active_id() if steam_users else 'all'
         self.populate_steam_title_combobox(initial_steam_user)
 
-        self.label_epic_user = Gtk.Label(label=_("User"))
-        self.label_epic_user.set_halign(Gtk.Align.START)
-        self.epic_account = None
-        self.epic_account_requested = False
-        self.editing_epic = False
-        self.entry_epic_user = Gtk.Entry()
-        self.entry_epic_user.set_sensitive(False)
-        self.entry_epic_user.set_hexpand(True)
-        self.entry_epic_user.set_text(_("Loading..."))
-        self.button_epic_login = Gtk.Button(label=_("Sign in"))
-        self.button_epic_login.set_size_request(120, -1)
-        self.button_epic_login.connect("clicked", self.on_button_epic_login_clicked)
+        self.label_store_user = Gtk.Label(label=_("User"))
+        self.label_store_user.set_halign(Gtk.Align.START)
+        self.store_accounts = {}
+        self.store_requested = set()
+        self.editing_store = False
+        self.entry_store_user = Gtk.Entry()
+        self.entry_store_user.set_sensitive(False)
+        self.entry_store_user.set_hexpand(True)
+        self.entry_store_user.set_text(_("Loading..."))
+        self.button_store_login = Gtk.Button(label=_("Sign in"))
+        self.button_store_login.set_size_request(120, -1)
+        self.button_store_login.connect("clicked", self.on_button_store_login_clicked)
 
-        self.label_epic_title = Gtk.Label(label=_("Title"))
-        self.label_epic_title.set_halign(Gtk.Align.START)
-        self.entry_epic_title = Gtk.Entry()
-        self.entry_epic_title.set_hexpand(True)
-        self.entry_epic_title.connect("changed", self.on_entry_epic_title_changed)
-        self.popover_epic_title = create_suggestion_popover(self.entry_epic_title, self.on_epic_title_picked)
-        epic_title_click = Gtk.GestureClick()
-        epic_title_click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
-        epic_title_click.connect("pressed", lambda *args: self.show_epic_title_suggestions())
-        self.entry_epic_title.add_controller(epic_title_click)
-        self.epic_app = None
-        self.epic_games = []
+        self.label_store_title = Gtk.Label(label=_("Title"))
+        self.label_store_title.set_halign(Gtk.Align.START)
+        self.entry_store_title = Gtk.Entry()
+        self.entry_store_title.set_hexpand(True)
+        self.entry_store_title.connect("changed", self.on_entry_store_title_changed)
+        self.popover_store_title = create_suggestion_popover(self.entry_store_title, self.on_store_title_picked)
+        store_title_click = Gtk.GestureClick()
+        store_title_click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        store_title_click.connect("pressed", lambda *args: self.show_store_title_suggestions())
+        self.entry_store_title.add_controller(store_title_click)
+        self.store_app = None
+        self.store_games = {}
 
-        self.label_epic_library = Gtk.Label(label=_("Path"))
-        self.label_epic_library.set_halign(Gtk.Align.START)
-        self.entry_epic_library = Gtk.Entry()
-        self.entry_epic_library.set_hexpand(True)
-        self.entry_epic_library.set_text(os.path.expanduser("~/Games"))
-        self.button_epic_library = Gtk.Button()
-        self.button_epic_library.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
-        self.button_epic_library.set_size_request(50, -1)
-        self.button_epic_library.connect("clicked", self.on_button_epic_library_clicked)
+        self.label_store_library = Gtk.Label(label=_("Path"))
+        self.label_store_library.set_halign(Gtk.Align.START)
+        self.entry_store_library = Gtk.Entry()
+        self.entry_store_library.set_hexpand(True)
+        self.entry_store_library.set_text(os.path.expanduser("~/Games"))
+        self.button_store_library = Gtk.Button()
+        self.button_store_library.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_store_library.set_size_request(50, -1)
+        self.button_store_library.connect("clicked", self.on_button_store_library_clicked)
 
         self.label_title = Gtk.Label(label=_("Title"))
         self.label_title.set_halign(Gtk.Align.START)
@@ -8817,16 +8831,16 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_steam_title.attach(self.combobox_steam_title, 0, 1, 4, 1)
         self.combobox_steam_title.set_hexpand(True)
 
-        self.grid_epic_user.attach(self.label_epic_user, 0, 0, 4, 1)
-        self.grid_epic_user.attach(self.entry_epic_user, 0, 1, 3, 1)
-        self.grid_epic_user.attach(self.button_epic_login, 3, 1, 1, 1)
+        self.grid_store_user.attach(self.label_store_user, 0, 0, 4, 1)
+        self.grid_store_user.attach(self.entry_store_user, 0, 1, 3, 1)
+        self.grid_store_user.attach(self.button_store_login, 3, 1, 1, 1)
 
-        self.grid_epic_title.attach(self.label_epic_title, 0, 0, 4, 1)
-        self.grid_epic_title.attach(self.entry_epic_title, 0, 1, 4, 1)
+        self.grid_store_title.attach(self.label_store_title, 0, 0, 4, 1)
+        self.grid_store_title.attach(self.entry_store_title, 0, 1, 4, 1)
 
-        self.grid_epic_library.attach(self.label_epic_library, 0, 0, 1, 1)
-        self.grid_epic_library.attach(self.entry_epic_library, 0, 1, 3, 1)
-        self.grid_epic_library.attach(self.button_epic_library, 3, 1, 1, 1)
+        self.grid_store_library.attach(self.label_store_library, 0, 0, 1, 1)
+        self.grid_store_library.attach(self.entry_store_library, 0, 1, 3, 1)
+        self.grid_store_library.attach(self.button_store_library, 3, 1, 1, 1)
 
         self.grid_title.attach(self.label_title, 0, 0, 4, 1)
         self.grid_title.attach(self.entry_title, 0, 1, 4, 1)
@@ -8865,12 +8879,12 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         page1.append(self.grid_launcher)
         page1.append(self.grid_steam_user)
         page1.append(self.grid_steam_title)
-        page1.append(self.grid_epic_user)
-        page1.append(self.grid_epic_title)
+        page1.append(self.grid_store_user)
+        page1.append(self.grid_store_title)
         page1.append(self.grid_title)
         page1.append(self.grid_path)
         page1.append(self.grid_runtime)
-        page1.append(self.grid_epic_library)
+        page1.append(self.grid_store_library)
         page1.append(self.grid_prefix)
         page1.append(self.grid_runner)
         page1.append(self.label_shortcut)
@@ -8936,8 +8950,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         load_section_css()
         for label in (
-            self.label_steam_user, self.label_steam_title, self.label_epic_user, self.label_epic_title,
-            self.label_epic_library, self.label_title, self.label_path, self.label_runtime, self.label_prefix,
+            self.label_steam_user, self.label_steam_title, self.label_store_user, self.label_store_title,
+            self.label_store_library, self.label_title, self.label_path, self.label_runtime, self.label_prefix,
             self.label_shortcut, self.label_gpu, self.label_game_arguments,
             self.grid_pre_launch.get_child_at(0, 0), self.grid_post_launch.get_child_at(0, 0),
         ):
@@ -8979,9 +8993,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         self.grid_steam_title.set_visible(False)
         self.grid_steam_user.set_visible(False)
-        self.grid_epic_user.set_visible(False)
-        self.grid_epic_title.set_visible(False)
-        self.grid_epic_library.set_visible(False)
+        self.grid_store_user.set_visible(False)
+        self.grid_store_title.set_visible(False)
+        self.grid_store_library.set_visible(False)
         self.update_image_cover()
         if interface_mode not in ("Covers", "Carrousel"):
             self.button_cover.set_visible(False)
@@ -9528,10 +9542,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.update_banner_preview(self.banner_path_temp)
 
         self.combobox_steam_title.set_active(0)
-        self.set_epic_title_silently("", None)
-        self.update_epic_library(None)
+        self.set_store_title_silently("", None)
+        self.update_store_library(None)
 
-        for w in (self.combobox_steam_title, self.entry_epic_title, self.entry_title,
+        for w in (self.combobox_steam_title, self.entry_store_title, self.entry_title,
                   self.entry_prefix, self.entry_path):
             w.remove_css_class("entry")
 
@@ -9540,9 +9554,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         animate_clip_resize(self.sidebar_clip, height=False)
         active_id = combobox.get_active_id()
 
-        if active_id == "egs" and not self.epic_account_requested:
-            self.epic_account_requested = True
-            self.refresh_epic_account()
+        if active_id in STORES and active_id not in self.store_requested:
+            self.store_requested.add(active_id)
+            self.refresh_store_account(active_id)
 
         if not skip_cleanup:
             self.cleanup_fields()
@@ -9550,9 +9564,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_title.set_visible(False)
         self.grid_steam_title.set_visible(False)
         self.grid_steam_user.set_visible(False)
-        self.grid_epic_user.set_visible(False)
-        self.grid_epic_title.set_visible(False)
-        self.grid_epic_library.set_visible(False)
+        self.grid_store_user.set_visible(False)
+        self.grid_store_title.set_visible(False)
+        self.grid_store_library.set_visible(False)
         self.grid_path.set_visible(False)
         self.button_path_action.set_visible(False)
         self.button_search.set_visible(True)
@@ -9602,10 +9616,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.set_settings_tabs(False)
             self.tab_switcher.set_reveal_child(False)
 
-        elif active_id == "egs":
-            self.grid_epic_user.set_visible(True)
-            self.grid_epic_title.set_visible(True)
-            self.grid_epic_library.set_visible(True)
+        elif active_id in STORES:
+            self.grid_store_user.set_visible(True)
+            self.grid_store_title.set_visible(True)
+            self.grid_store_library.set_visible(True)
             self.grid_runner.set_visible(True)
             self.grid_prefix.set_visible(True)
             self.button_winetricks.set_visible(True)
@@ -9644,110 +9658,125 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         if (self.interface_mode in ("Covers", "Carrousel") or self.steamgriddb_enabled) and self.entry_title.get_text():
             self.get_artwork()
 
-        self.update_epic_login_state()
+        self.update_store_login_state()
 
-    def refresh_epic_account(self):
+    def refresh_store_account(self, store_id):
         closed_event = self.closed_event
+        store = STORES[store_id]
 
         def worker():
-            ensure_legendary()
-            idle_add_while_open(closed_event, self.set_epic_account, read_epic_account())
+            store["ensure"]()
+            idle_add_while_open(closed_event, self.set_store_account, store_id, store["account"]())
 
         run_in_background(worker)
 
-    def set_epic_account(self, account):
-        previous = self.epic_account
-        self.epic_account = account
-        self.entry_epic_user.set_text(account["name"] if account else _("Not logged in"))
-        self.button_epic_login.set_label(_("Switch User") if account else _("Sign in"))
-        if account and (account != previous or not self.epic_games) and not self.editing_epic:
-            self.load_epic_games(account)
-        self.update_epic_login_state()
+    def set_store_account(self, store_id, account):
+        previous = self.store_accounts.get(store_id)
+        self.store_accounts[store_id] = account
+        if account and (account != previous or not self.store_games.get(store_id)) and not self.editing_store:
+            self.load_store_games(store_id, account)
+        self.update_store_login_state()
         return False
 
-    def update_epic_login_state(self):
-        unlocked = bool(self.epic_account) or self.editing_epic or self.combobox_launcher.get_active_id() != "egs"
-        for widget in (self.grid_epic_title, self.grid_epic_library, self.grid_prefix, self.grid_runner,
+    def update_store_login_state(self):
+        store_id = self.combobox_launcher.get_active_id()
+        account = self.store_accounts.get(store_id)
+        if store_id in STORES:
+            if store_id not in self.store_accounts:
+                self.entry_store_user.set_text(_("Loading..."))
+            else:
+                self.entry_store_user.set_text(account["name"] if account else _("Not logged in"))
+            self.button_store_login.set_label(_("Switch User") if account else _("Sign in"))
+        unlocked = bool(account) or self.editing_store or store_id not in STORES
+        for widget in (self.grid_store_title, self.grid_store_library, self.grid_prefix, self.grid_runner,
                        self.label_shortcut, self.grid_shortcut, self.button_ok,
                        *(self.tab_button(name) for name in self.tab_names[1:])):
             widget.set_sensitive(unlocked)
 
-    def on_button_epic_login_clicked(self, button):
+    def on_button_store_login_clicked(self, button):
         closed_event = self.closed_event
+        store_id = self.combobox_launcher.get_active_id()
+        store = STORES[store_id]
 
         def on_login_closed():
             button.set_sensitive(True)
-            self.refresh_epic_account()
+            self.refresh_store_account(store_id)
 
         def open_login():
-            tray_only_spawn(["faugus.launcher", "--epic-login"],
+            tray_only_spawn(["faugus.launcher", store["login"]],
                             on_exit=lambda status: idle_add_while_open(closed_event, on_login_closed))
             return False
 
         button.set_sensitive(False)
-        if not self.epic_account:
+        if not self.store_accounts.get(store_id):
             open_login()
             return
 
         def sign_out():
-            logout_epic_account()
+            store["logout"]()
             idle_add_while_open(closed_event, open_login)
 
         run_in_background(sign_out)
 
-    def load_epic_games(self, account):
-        self.epic_games = []
+    def load_store_games(self, store_id, account):
+        self.store_games[store_id] = []
         closed_event = self.closed_event
 
         def worker():
-            library = read_epic_library()
-            idle_add_while_open(closed_event, self.set_epic_games, account, library)
+            library = STORES[store_id]["library"]()
+            idle_add_while_open(closed_event, self.set_store_games, store_id, account, library)
 
         run_in_background(worker)
 
-    def set_epic_games(self, account, library):
-        if account != self.epic_account:
+    def set_store_games(self, store_id, account, library):
+        if account != self.store_accounts.get(store_id):
             return False
-        self.epic_games = library
-        if self.popover_epic_title.get_visible():
-            self.show_epic_title_suggestions()
+        self.store_games[store_id] = library
+        if self.popover_store_title.get_visible():
+            self.show_store_title_suggestions()
         return False
 
-    def show_epic_title_suggestions(self):
-        if not self.entry_epic_title.get_sensitive():
+    def store_installed(self, app):
+        store = STORES.get(self.combobox_launcher.get_active_id())
+        return store["installed"](app) if store and app else None
+
+    def show_store_title_suggestions(self):
+        if not self.entry_store_title.get_sensitive():
             return
-        text = self.entry_epic_title.get_text().strip().lower()
-        self.popover_epic_title.populate(
-            [{"name": name, "id": app} for app, name in self.epic_games if text in name.lower()])
+        text = self.entry_store_title.get_text().strip().lower()
+        games = self.store_games.get(self.combobox_launcher.get_active_id(), [])
+        self.popover_store_title.populate(
+            [{"name": name, "id": app} for app, name in games if text in name.lower()])
 
-    def set_epic_title_silently(self, title, app):
+    def set_store_title_silently(self, title, app):
         self._suggestion_programmatic = True
-        self.entry_epic_title.set_text(title)
+        self.entry_store_title.set_text(title)
         self._suggestion_programmatic = False
-        self.epic_app = app
+        self.store_app = app
 
-    def on_entry_epic_title_changed(self, entry):
+    def on_entry_store_title_changed(self, entry):
         entry.remove_css_class("entry")
         if self._suggestion_programmatic:
             return
-        self.epic_app = None
+        self.store_app = None
         if not self._virtual_keyboard_active_for_title:
-            self.show_epic_title_suggestions()
+            self.show_store_title_suggestions()
 
-    def fetch_epic_suggestions_for_keyboard(self, term):
+    def fetch_store_suggestions_for_keyboard(self, term):
         term = term.lower()
-        return [{"label": name, "value": {"name": name, "id": app}} for app, name in self.epic_games if term in name.lower()]
+        games = self.store_games.get(self.combobox_launcher.get_active_id(), [])
+        return [{"label": name, "value": {"name": name, "id": app}} for app, name in games if term in name.lower()]
 
-    def on_keyboard_epic_selected(self, item):
-        idle_add_while_open(self.closed_event, self.select_epic_game, item["id"], item["name"])
+    def on_keyboard_store_selected(self, item):
+        idle_add_while_open(self.closed_event, self.select_store_game, item["id"], item["name"])
 
-    def on_epic_title_picked(self, item):
-        self.popover_epic_title.popdown()
-        self.entry_epic_title.grab_focus_without_selecting()
-        self.select_epic_game(item["id"], item["name"])
+    def on_store_title_picked(self, item):
+        self.popover_store_title.popdown()
+        self.entry_store_title.grab_focus_without_selecting()
+        self.select_store_game(item["id"], item["name"])
 
-    def select_epic_game(self, app, title):
-        self.set_epic_title_silently(title, app)
+    def select_store_game(self, app, title):
+        self.set_store_title_silently(title, app)
         self.set_title_silently(title)
         self._steamgriddb_suggestion_id = None
         self._steamgriddb_steam_appid = None
@@ -9755,42 +9784,42 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.popover_suggestion.popdown()
 
         self.entry_path.set_text(app)
-        self.update_epic_library(app)
+        self.update_store_library(app)
 
         self.get_artwork()
 
-        shutil.copyfile(FAUGUS_PNG, os.path.expanduser(self.icon_temp))
+        shutil.copyfile(FAUGUS_PNG_RASTER, self.icon_temp)
         self.refresh_icon_preview()
 
-        installed = epic_installed_game(app)
+        installed = self.store_installed(app)
         if installed and not self.steamgriddb_enabled:
             exe = os.path.join(installed.get("install_path", ""), installed.get("executable", ""))
             run_in_background(lambda: idle_add_while_open(self.closed_event, self.apply_shortcut_icon_status, self.extract_shortcut_icon(exe)))
 
-    def update_epic_library(self, app, saved=""):
-        installed = epic_installed_game(app)
+    def update_store_library(self, app, saved=""):
+        installed = self.store_installed(app)
         if installed:
-            self.entry_epic_library.set_text(installed.get("install_path", ""))
-            self.grid_epic_library.set_tooltip_text(_("Already installed in this location"))
+            self.entry_store_library.set_text(installed.get("install_path", ""))
+            self.grid_store_library.set_tooltip_text(_("Already installed in this location"))
         else:
-            self.entry_epic_library.set_text(expand_path(saved) or os.path.expanduser("~/Games"))
-            self.grid_epic_library.set_tooltip_text(None)
-        self.entry_epic_library.set_sensitive(installed is None)
-        self.button_epic_library.set_sensitive(installed is None)
+            self.entry_store_library.set_text(expand_path(saved) or os.path.expanduser("~/Games"))
+            self.grid_store_library.set_tooltip_text(None)
+        self.entry_store_library.set_sensitive(installed is None)
+        self.button_store_library.set_sensitive(installed is None)
 
-    def on_button_epic_library_clicked(self, widget):
+    def on_button_store_library_clicked(self, widget):
         filechooser = new_file_chooser(
             self,
             _("Select an install location"),
             Gtk.FileChooserAction.SELECT_FOLDER,
         )
-        location = expand_path(self.entry_epic_library.get_text())
+        location = expand_path(self.entry_store_library.get_text())
         if os.path.isdir(location):
             filechooser.set_current_folder(Gio.File.new_for_path(location))
 
         def on_response(dialog_fc, response):
             if response == Gtk.ResponseType.ACCEPT:
-                self.entry_epic_library.set_text(dialog_fc.get_file().get_path())
+                self.entry_store_library.set_text(dialog_fc.get_file().get_path())
             destroy_and_release(dialog_fc)
 
         filechooser.connect("response", on_response)
@@ -9799,13 +9828,13 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
     def populate_combobox_with_launchers(self):
         self.combobox_launcher.append("windows", _("Windows Game"))
         self.combobox_launcher.append("linux", _("Linux Game"))
+        self.combobox_launcher.append("gog_games", "GOG")
         self.combobox_launcher.append("egs", "Epic Games")
         self.combobox_launcher.append("steam", _("Steam Game"))
         self.combobox_launcher.append_separator()
         self.combobox_launcher.append("amazon", "Amazon Games")
         self.combobox_launcher.append("battle", "Battle.net")
         self.combobox_launcher.append("ea", "EA App")
-        self.combobox_launcher.append("gog", "GOG Galaxy")
         self.combobox_launcher.append("rockstar", "Rockstar Launcher")
         self.combobox_launcher.append("ubisoft", "Ubisoft Connect")
         self.combobox_launcher.append("wargaming", "Wargaming Game Center")
@@ -10171,8 +10200,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             mark_invalid_widget(self.combobox_steam_title, "combobox")
             self.tab_button_widgets[self.tab_names.index("page1")].set_active(True)
 
-        if self.grid_epic_title.get_visible() and not self.epic_app:
-            mark_invalid_widget(self.entry_epic_title)
+        if self.grid_store_title.get_visible() and not self.store_app:
+            mark_invalid_widget(self.entry_store_title)
             self.tab_button_widgets[self.tab_names.index("page1")].set_active(True)
             return False
 
@@ -10301,11 +10330,10 @@ def run_file(file_path):
 def main():
     suppress_adwaita_theme_warning()
 
-    if "--whats-new" in sys.argv:
-        sys.exit(run_dialog_process(WhatsNewDialog))
-
-    if "--epic-login" in sys.argv:
-        sys.exit(run_dialog_process(EpicLoginDialog))
+    for flag, dialog_class in (("--whats-new", WhatsNewDialog), ("--epic-login", EpicLoginDialog),
+                               ("--gog-login", GogLoginDialog)):
+        if flag in sys.argv:
+            sys.exit(run_dialog_process(dialog_class))
 
     start_hidden = "--hide" in sys.argv
     console_mode = "--console" in sys.argv

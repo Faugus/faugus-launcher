@@ -11,7 +11,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 
-from faugus.path_manager import COMPATIBILITY_DIRS, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS
+from faugus.path_manager import COMPATIBILITY_DIRS, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS
 
 
 def github_api_headers(url):
@@ -25,22 +25,56 @@ def umu_game_id(gameid):
     return f"umu-faugus{zlib.crc32(gameid.encode()):08x}"
 
 
-_epic_installed_cache = [None, {}]
+EPIC_INSTALLED = os.path.join(LEGENDARY_CONFIG, "installed.json")
+GOG_INSTALLED = os.path.join(GOG_CONFIG, "installed.json")
+GOG_AUTH = os.path.join(GOG_CONFIG, "auth.json")
+_installed_cache = {}
 
 
-def epic_installed_mtime():
+def installed_mtime(path):
     try:
-        return os.stat(os.path.join(LEGENDARY_CONFIG, "installed.json")).st_mtime_ns
+        return os.stat(path).st_mtime_ns
     except OSError:
         return None
 
 
+def installed_game(path, app_name):
+    mtime = installed_mtime(path)
+    cached = _installed_cache.get(path)
+    if not cached or mtime != cached[0]:
+        installed = load_json_file(path, {}) if mtime else {}
+        cached = _installed_cache[path] = (mtime, installed if isinstance(installed, dict) else {})
+    return cached[1].get(app_name) if app_name else None
+
+
 def epic_installed_game(app_name):
-    mtime = epic_installed_mtime()
-    if mtime != _epic_installed_cache[0]:
-        installed = load_json_file(os.path.join(LEGENDARY_CONFIG, "installed.json"), {}) if mtime else {}
-        _epic_installed_cache[:] = [mtime, installed if isinstance(installed, dict) else {}]
-    return _epic_installed_cache[1].get(app_name) if app_name else None
+    return installed_game(EPIC_INSTALLED, app_name)
+
+
+def gog_installed_game(app_name):
+    return installed_game(GOG_INSTALLED, app_name)
+
+
+def gog_play_task(install_path, app_name):
+    info = load_json_file(os.path.join(install_path, f"goggame-{app_name}.info"), {})
+    tasks = info.get("playTasks") or [] if isinstance(info, dict) else []
+    return next((task for task in tasks if task.get("isPrimary")), None)
+
+
+def set_gog_installed(app_name, install_path=None):
+    installed = load_json_file(GOG_INSTALLED, {})
+    if not isinstance(installed, dict):
+        installed = {}
+    if install_path:
+        task = gog_play_task(install_path, app_name) or {}
+        installed[app_name] = {
+            "install_path": install_path,
+            "executable": task.get("path", "").replace("\\", "/"),
+        }
+    else:
+        installed.pop(app_name, None)
+    save_json_file(installed, GOG_INSTALLED)
+    return installed.get(app_name)
 
 
 def epic_error(output):
