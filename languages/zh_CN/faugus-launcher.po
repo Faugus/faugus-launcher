@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 21:00+0000\n"
-"PO-Revision-Date: 2026-12-02 15:49+0000\n"
+"PO-Revision-Date: 2026-12-11 13:51+0000\n"
 "Last-Translator: EyKettle <eykettle@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hans/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: faugus/backup.py:152 faugus/backup.py:301
 msgid "Calculating..."
@@ -212,7 +212,7 @@ msgstr "备份失败"
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "虚拟键盘"
 
 #: faugus/launcher.py:1436 faugus/launcher.py:1698 faugus/launcher.py:2097
 #: faugus/launcher.py:2118 faugus/launcher.py:2770 faugus/launcher.py:2902
@@ -226,18 +226,16 @@ msgid "Uncategorized"
 msgstr "未分类"
 
 #: faugus/launcher.py:1455
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to quit?"
-msgstr "确认想删除 %s 吗?"
+msgstr "你确定要退出吗？"
 
 #: faugus/launcher.py:1464
 msgid "An installation is in progress."
-msgstr ""
+msgstr "一项安装已在进行。"
 
 #: faugus/launcher.py:1467
 msgid "A backup is in progress."
-msgstr ""
+msgstr "一项备份已在进行。"
 
 #: faugus/launcher.py:1669
 msgid "Kill all running games"
@@ -270,8 +268,6 @@ msgid "None"
 msgstr "无"
 
 #: faugus/launcher.py:2792
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
 msgstr "管理分类"
 
@@ -310,8 +306,6 @@ msgid "Dominant color"
 msgstr "主题色"
 
 #: faugus/launcher.py:3142
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background color"
 msgstr "背景颜色"
 
@@ -332,20 +326,16 @@ msgid "Accent Color"
 msgstr "强调色"
 
 #: faugus/launcher.py:3158 faugus/launcher.py:3159 faugus/launcher.py:3160
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background"
-msgstr "背景颜色"
+msgstr "背景"
 
 #: faugus/launcher.py:3159
-#, fuzzy
-#| msgid "Widget Color"
 msgid "Widgets"
-msgstr "组件颜色"
+msgstr "组件"
 
 #: faugus/launcher.py:3159
 msgid "Text/Icon"
-msgstr ""
+msgstr "文本/图标"
 
 #: faugus/launcher.py:3160 faugus/launcher.py:3201
 msgid "Overview"
@@ -353,7 +343,7 @@ msgstr "概览"
 
 #: faugus/launcher.py:3160
 msgid "Text"
-msgstr ""
+msgstr "文本"
 
 #: faugus/launcher.py:3166
 msgid "Top"
@@ -393,7 +383,7 @@ msgstr "方向"
 
 #: faugus/launcher.py:3189
 msgid "Layout"
-msgstr ""
+msgstr "布局"
 
 #: faugus/launcher.py:3195
 msgid "Labels"
@@ -405,13 +395,11 @@ msgstr "在封面下显示游戏标题"
 
 #: faugus/launcher.py:3196
 msgid "Platform icons"
-msgstr ""
+msgstr "平台图标"
 
 #: faugus/launcher.py:3196
-#, fuzzy
-#| msgid "Displays the application icon in the system tray"
 msgid "Displays the platform icon on each game"
-msgstr "在系统托盘中显示应用程序图标"
+msgstr "为每个游戏展示所属平台图标"
 
 #: faugus/launcher.py:3197
 msgid "Zoom"
@@ -477,17 +465,15 @@ msgstr "显示"
 
 #: faugus/launcher.py:3236
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: faugus/launcher.py:3247
-#, fuzzy
-#| msgid "Restore Backup"
 msgid "Restore Defaults"
-msgstr "还原备份"
+msgstr "还原回默认"
 
 #: faugus/launcher.py:3372
 msgid "Opacity"
-msgstr ""
+msgstr "透明度"
 
 #: faugus/launcher.py:3499
 msgid "Covers or Carrousel mode with SteamGridDB"
@@ -514,22 +500,16 @@ msgid "Close Faugus"
 msgstr "关闭 Faugus"
 
 #: faugus/launcher.py:3783
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
-msgstr "确认想删除 %s 吗?"
+msgstr "你确定要删除吗？"
 
 #: faugus/launcher.py:3785
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall the game"
-msgstr "运行安装程序"
+msgstr "卸载该游戏"
 
 #: faugus/launcher.py:3790
-#, fuzzy
-#| msgid "Also remove the prefix:"
 msgid "Delete the prefix:"
-msgstr "同时移除 Prefix:"
+msgstr "移除此 Prefix:"
 
 #: faugus/launcher.py:3797
 #, python-format
@@ -582,13 +562,11 @@ msgstr "删除"
 
 #: faugus/launcher.py:4024
 msgid "Repair"
-msgstr ""
+msgstr "修理"
 
 #: faugus/launcher.py:4025 faugus/launcher.py:4731
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall"
-msgstr "运行安装程序"
+msgstr "卸载"
 
 #: faugus/launcher.py:4028
 msgid "Duplicate"
@@ -695,15 +673,14 @@ msgid "{} years ago"
 msgstr "{} 年之前"
 
 #: faugus/launcher.py:4730
-#, fuzzy, python-format
-#| msgid "Installing %s..."
+#, python-format
 msgid "Uninstall %s?"
-msgstr "正在安装 %s……"
+msgstr "卸载 %s？"
 
 #: faugus/launcher.py:4742
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "卸载 %s 失败"
 
 #: faugus/launcher.py:4902 faugus/launcher.py:9957
 msgid "Select a file to run in the prefix"
@@ -819,8 +796,6 @@ msgid "Carrousel"
 msgstr "轮播"
 
 #: faugus/launcher.py:7320
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
 msgstr "自定义"
 
@@ -869,10 +844,8 @@ msgid "API Key"
 msgstr "API 密钥"
 
 #: faugus/launcher.py:7353
-#, fuzzy
-#| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
-msgstr "默认 Prefix 位置"
+msgstr "Prefix 位置"
 
 #: faugus/launcher.py:7357
 msgid "The location where prefixes are created"
@@ -958,13 +931,11 @@ msgstr "在启动游戏时自动检查并更新 Proton、Steam Linux 运行时�
 
 #: faugus/launcher.py:7414 faugus/launcher.py:8318
 msgid "What's new"
-msgstr ""
+msgstr "更新内容"
 
 #: faugus/launcher.py:7415
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "在封面下显示游戏标题"
+msgstr "在程序启动时展示发布说明"
 
 #: faugus/launcher.py:7418
 msgid "Auto-create shortcuts"
@@ -977,39 +948,30 @@ msgid ""
 msgstr "通过文件管理器安装程序时，自动为其创建快捷方式"
 
 #: faugus/launcher.py:7423
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "标题"
+msgstr "标题栏"
 
 #: faugus/launcher.py:7426 faugus/utils.py:2013
 msgid "System"
 msgstr "系统"
 
 #: faugus/launcher.py:7428
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "隐藏的游戏"
+msgstr "隐藏"
 
 #: faugus/launcher.py:7430
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "系统：标题栏由窗口管理器绘制"
 
 #: faugus/launcher.py:7430
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
 msgid "GTK: default GTK header bar"
-msgstr "显示默认的 GTK 标题栏"
+msgstr "GTK：默认 GTK 标题栏"
 
 #: faugus/launcher.py:7430
-#, fuzzy
-#| msgid ""
-#| "Hides the title bar of the main window, keeping only the window buttons"
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
-msgstr "隐藏主窗口的标题栏，只保留窗口按钮"
+msgstr "隐藏：隐藏主窗口的标题栏，只保留窗口按钮"
 
 #: faugus/launcher.py:7432
 msgid "Gamepad navigation"
@@ -1057,7 +1019,7 @@ msgstr "全局环境变量"
 
 #: faugus/launcher.py:7511
 msgid "Version"
-msgstr ""
+msgstr "版本"
 
 #: faugus/launcher.py:7553
 msgid "Default Prefix Tools"
@@ -1065,11 +1027,11 @@ msgstr "默认 Prefix 工具"
 
 #: faugus/launcher.py:7583
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "一个简洁轻量的游戏启动器"
 
 #: faugus/launcher.py:7592
 msgid "Report a Bug"
-msgstr ""
+msgstr "反馈 BUG"
 
 #: faugus/launcher.py:7605 faugus/launcher.py:8764 faugus/launcher.py:8907
 #: faugus/shortcut.py:152
@@ -1077,8 +1039,6 @@ msgid "General"
 msgstr "常规"
 
 #: faugus/launcher.py:7606
-#, fuzzy
-#| msgid "Default"
 msgid "Defaults"
 msgstr "默认"
 
@@ -1088,7 +1048,7 @@ msgstr "界面"
 
 #: faugus/launcher.py:7608
 msgid "About"
-msgstr ""
+msgstr "关于"
 
 #: faugus/launcher.py:7616
 msgid "Backup"
@@ -1146,18 +1106,16 @@ msgid "Title"
 msgstr "标题"
 
 #: faugus/launcher.py:8221
-#, fuzzy
-#| msgid "Downloading Epic Games..."
 msgid "Sign in to Epic Games"
-msgstr "正下载Epic Games……"
+msgstr "登录至 Epic Games"
 
 #: faugus/launcher.py:8296
 msgid "Signing in..."
-msgstr ""
+msgstr "正在登录…"
 
 #: faugus/launcher.py:8332
 msgid "Don't show this next time"
-msgstr ""
+msgstr "下次不再展示"
 
 #: faugus/launcher.py:8427
 msgid "New"
@@ -1189,17 +1147,15 @@ msgstr "未找到任何 Steam 用户"
 
 #: faugus/launcher.py:8562
 msgid "User"
-msgstr ""
+msgstr "用户"
 
 #: faugus/launcher.py:8570
-#, fuzzy
-#| msgid "Downloading..."
 msgid "Loading..."
-msgstr "正在下载……"
+msgstr "加载中…"
 
 #: faugus/launcher.py:8571 faugus/launcher.py:9761
 msgid "Sign in"
-msgstr ""
+msgstr "登录"
 
 #: faugus/launcher.py:8624
 msgid "Path to the game executable"
@@ -1295,23 +1251,19 @@ msgstr "输入图像 URL"
 
 #: faugus/launcher.py:9760
 msgid "Not logged in"
-msgstr ""
+msgstr "未登录"
 
 #: faugus/launcher.py:9761
-#, fuzzy
-#| msgid "Steam User"
 msgid "Switch User"
-msgstr "Steam 用户"
+msgstr "切换用户"
 
 #: faugus/launcher.py:9873
 msgid "Already installed in this location"
-msgstr ""
+msgstr "已在该位置安装"
 
 #: faugus/launcher.py:9883
-#, fuzzy
-#| msgid "Select a prefix location"
 msgid "Select an install location"
-msgstr "选择一个 Prefix 位置"
+msgstr "选择一个安装位置"
 
 #: faugus/launcher.py:9899
 msgid "Windows Game"
@@ -1374,37 +1326,32 @@ msgid "Starting Steam game..."
 msgstr "启动 Steam 游戏……"
 
 #: faugus/runner.py:554
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing"
-msgstr "正在安装 %s……"
+msgstr "正在安装"
 
 #: faugus/runner.py:576
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "安装 %s 失败"
 
 #: faugus/runner.py:580
-#, fuzzy, python-format
-#| msgid "Failed to remove prefix"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Prefix 删除失败"
+msgstr "修复 %s 失败"
 
 #: faugus/runner.py:582
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%s 已被修复"
 
 #: faugus/runner.py:586
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installed"
-msgstr "正在安装 %s……"
+msgstr "已安装"
 
 #: faugus/runner.py:606
 #, python-format
 msgid "Failed to launch %s"
-msgstr ""
+msgstr "启动 %s 失败"
 
 #: faugus/runner.py:653
 #, python-format
@@ -1417,12 +1364,12 @@ msgstr "请安装或使用其他版本的 Proton"
 
 #: faugus/runner.py:772
 msgid "Verifying"
-msgstr ""
+msgstr "验证中"
 
 #: faugus/runner.py:802
 #, python-format
 msgid "Time remaining: %s"
-msgstr ""
+msgstr "剩余时间：%s"
 
 #: faugus/runner.py:849 faugus/runner.py:868
 msgid "is up to date"
@@ -1433,8 +1380,6 @@ msgid "Updating"
 msgstr "更新中"
 
 #: faugus/runner.py:861
-#, fuzzy
-#| msgid "is up to date"
 msgid "are up to date"
 msgstr "是最新的"
 
@@ -1467,8 +1412,6 @@ msgid "Image files"
 msgstr "图像文件"
 
 #: faugus/utils.py:1513
-#, fuzzy
-#| msgid "Confirm"
 msgid "Confirmation"
 msgstr "确认"
 
@@ -1516,11 +1459,11 @@ msgstr "Flatpak"
 
 #: faugus/utils.py:2075
 msgid "Failed to download Legendary"
-msgstr ""
+msgstr "下载 Legendary 失败"
 
 #: faugus/utils.py:2078
 msgid "Sign-in failed"
-msgstr ""
+msgstr "登录失败"
 
 #: faugus/utils.py:2149
 msgid "Select a command or script"
