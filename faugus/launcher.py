@@ -39,7 +39,6 @@ LAUNCHER_EXE_PATHS = {
     "amazon": "drive_c/users/steamuser/AppData/Local/Amazon Games/App/Amazon Games.exe",
     "battle": "drive_c/Program Files (x86)/Battle.net/Battle.net.exe",
     "ea": "drive_c/Program Files/Electronic Arts/EA Desktop/EA Desktop/EALauncher.exe",
-    "gog": "drive_c/Program Files/GOG Galaxy/GalaxyClient.exe",
     "rockstar": "drive_c/Program Files/Rockstar Games/Launcher/Launcher.exe",
     "ubisoft": "drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe",
     "wargaming": "drive_c/ProgramData/Wargaming.net/GameCenter/wgc.exe",
@@ -518,7 +517,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self._store_installed_games = {game.gameid for game in self.games if store_installed_game(game)}
         self._running_poll = 0
         self.file_monitors = []
-        for path in (RUNNING_GAMES, EPIC_INSTALLED):
+        for path in (RUNNING_GAMES, EPIC_INSTALLED, GOG_INSTALLED):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             monitor = Gio.File.new_for_path(path).monitor_file(Gio.FileMonitorFlags.NONE, None)
             monitor.connect("changed", lambda *_args: self.check_running())
@@ -4438,6 +4437,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def platform_icon_name(self, game):
         if game.epic_app:
             platform = "epic"
+        elif game.gog_app:
+            platform = "gog"
         elif game.runner == "Steam":
             platform = "steam"
         elif game.runner == "Linux-Native":
@@ -6642,13 +6643,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             urls = {"amazon": "https://download.amazongames.com/AmazonGamesSetup.exe",
                 "battle": "https://downloader.battle.net/download/getInstaller?os=win&installer=Battle.net-Setup.exe",
                 "ea": "https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe",
-                "gog": "https://github.com/Faugus/components/releases/download/v1.0.1/gog.tar.gz",
                 "rockstar": "https://gamedownloads.rockstargames.com/public/installer/Rockstar-Games-Launcher.exe",
                 "ubisoft": "https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe",
                 "wargaming": "https://redirect.wargaming.net/WGC/Wargaming_Game_Center_Install_NA.exe"}
 
             file_name = {"amazon": "AmazonGamesSetup.exe", "battle": "Battle.net-Setup.exe", "ea": "EAappInstaller.exe",
-                "gog": "gog.tar.gz",
                 "rockstar": "Rockstar-Games-Launcher.exe", "ubisoft": "UbisoftConnectInstaller.exe",
                 "wargaming": "wargaming_game_center_install_na_dgp3m1ci2u7l.exe"}
 
@@ -6696,14 +6695,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 elif launcher == "ea":
                     self.label_download2.set_text(_("Please close the login window and wait."))
                     command = f"PROTON_ENABLE_WAYLAND=0 LOG_DIR='{title_formatted}' WINEPREFIX='{prefix}' {UMU_RUN} '{file_path}' /S"
-                elif launcher == "gog":
-                    self.label_download2.set_text("")
-                    import tarfile
-                    with tarfile.open(file_path, "r:gz") as tar:
-                        tar.extractall(path=FAUGUS_TEMP, filter="fully_trusted")
-
-                    installer_path = os.path.join(FAUGUS_TEMP, "gog", "GalaxySetup.exe")
-                    command = f"LOG_DIR='{title_formatted}' WINEPREFIX='{prefix}' {UMU_RUN} '{installer_path}' /VERYSILENT /NORESTART /SUPPRESSMSGBOXES"
                 elif launcher == "rockstar":
                     self.label_download.set_text(_("Please don't change the installation path."))
                     self.label_download2.set_text(_("Please close the login window and wait."))
@@ -7998,6 +7989,8 @@ class Game:
         discord_rpc="",
         epic_app="",
         epic_library="",
+        gog_app="",
+        gog_library="",
         wayland="",
         wow64="",
         gpu="",
@@ -8039,6 +8032,8 @@ class Game:
         self.last_played = last_played
         self.epic_app = epic_app
         self.epic_library = epic_library
+        self.gog_app = gog_app
+        self.gog_library = gog_library
         self.wayland = wayland
         self.wow64 = wow64
         self.gpu = gpu
@@ -8210,6 +8205,20 @@ class EpicLoginDialog(Gtk.Dialog):
         self.webview.load_uri(self.login_url)
         self.show_status(error)
         return False
+
+
+class GogLoginDialog(EpicLoginDialog):
+    login_url = GOG_LOGIN_URL
+    user_agent = None
+
+    def __init__(self):
+        super().__init__(title=_("Sign in to GOG"))
+
+    def is_redirect(self, url):
+        return url.hostname == "embed.gog.com" and url.path == "/on_login_success"
+
+    def login(self, code):
+        return login_gog_account(code)
 
 
 class WhatsNewDialog(Gtk.Dialog):
@@ -9819,13 +9828,13 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
     def populate_combobox_with_launchers(self):
         self.combobox_launcher.append("windows", _("Windows Game"))
         self.combobox_launcher.append("linux", _("Linux Game"))
+        self.combobox_launcher.append("gog_games", "GOG")
         self.combobox_launcher.append("egs", "Epic Games")
         self.combobox_launcher.append("steam", _("Steam Game"))
         self.combobox_launcher.append_separator()
         self.combobox_launcher.append("amazon", "Amazon Games")
         self.combobox_launcher.append("battle", "Battle.net")
         self.combobox_launcher.append("ea", "EA App")
-        self.combobox_launcher.append("gog", "GOG Galaxy")
         self.combobox_launcher.append("rockstar", "Rockstar Launcher")
         self.combobox_launcher.append("ubisoft", "Ubisoft Connect")
         self.combobox_launcher.append("wargaming", "Wargaming Game Center")
@@ -10321,7 +10330,8 @@ def run_file(file_path):
 def main():
     suppress_adwaita_theme_warning()
 
-    for flag, dialog_class in (("--whats-new", WhatsNewDialog), ("--epic-login", EpicLoginDialog)):
+    for flag, dialog_class in (("--whats-new", WhatsNewDialog), ("--epic-login", EpicLoginDialog),
+                               ("--gog-login", GogLoginDialog)):
         if flag in sys.argv:
             sys.exit(run_dialog_process(dialog_class))
 
