@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 23:35+0000\n"
-"PO-Revision-Date: 2026-12-10 11:27+0000\n"
+"PO-Revision-Date: 2026-12-12 21:58+0000\n"
 "Last-Translator: Hosted Weblate user 158752 "
 "<mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: faugus/backup.py:177 faugus/backup.py:326
@@ -1117,10 +1117,8 @@ msgid "Signing in..."
 msgstr "Anmeldung..."
 
 #: faugus/launcher.py:8215
-#, fuzzy
-#| msgid "Sign in to Epic Games"
 msgid "Sign in to GOG"
-msgstr "Anmeldung bei Epic Games"
+msgstr "Anmeldung bei GOG"
 
 #: faugus/launcher.py:8240
 msgid "Don't show this next time"
@@ -1486,22 +1484,17 @@ msgid "Sign-in failed"
 msgstr "Anmeldung fehlgeschlagen"
 
 #: faugus/utils.py:2247
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download GOGDL"
-msgstr "Download von Lgendary fehlgeschlagen"
+msgstr "Download von GOGDL fehlgeschlagen"
 
 #: faugus/utils.py:2296
-#, fuzzy, python-format
-#| msgid "Could not reach the server"
+#, python-format
 msgid "Could not remove %s"
-msgstr "Kann den Server nicht erreichen"
+msgstr "Kontte %s nicht entfernen"
 
 #: faugus/utils.py:2308
-#, fuzzy
-#| msgid "Uninstall"
 msgid "Uninstall failed"
-msgstr "Deinstallieren"
+msgstr "Deinstallation fehlgeschlagen"
 
 #: faugus/utils.py:2398
 msgid "Select a command or script"
