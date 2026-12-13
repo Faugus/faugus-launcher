@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 23:35+0000\n"
-"PO-Revision-Date: 2026-12-10 11:27+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-12 21:59+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: faugus/backup.py:177 faugus/backup.py:326
 msgid "Calculating..."
@@ -1118,10 +1118,8 @@ msgid "Signing in..."
 msgstr "Вписване…"
 
 #: faugus/launcher.py:8215
-#, fuzzy
-#| msgid "Sign in to Epic Games"
 msgid "Sign in to GOG"
-msgstr "Вписване в Epic Games"
+msgstr "Вписване в GOG"
 
 #: faugus/launcher.py:8240
 msgid "Don't show this next time"
@@ -1486,22 +1484,17 @@ msgid "Sign-in failed"
 msgstr "Вписването беше неуспешно"
 
 #: faugus/utils.py:2247
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download GOGDL"
-msgstr "Свалянето на Legendary беше неуспешно"
+msgstr "Свалянето на GOGDL беше неуспешно"
 
 #: faugus/utils.py:2296
-#, fuzzy, python-format
-#| msgid "Could not reach the server"
+#, python-format
 msgid "Could not remove %s"
-msgstr "Няма връзка със сървъра"
+msgstr "Не може да бъде премахнато: %s"
 
 #: faugus/utils.py:2308
-#, fuzzy
-#| msgid "Uninstall"
 msgid "Uninstall failed"
-msgstr "Деинсталиране"
+msgstr "Деинсталирането беше неуспешно"
 
 #: faugus/utils.py:2398
 msgid "Select a command or script"
