@@ -163,6 +163,12 @@ class FaugusApp(Gtk.Application):
         self.window.present()
 
 
+def remember_store_library(store_id, path):
+    cfg = ConfigManager()
+    cfg.set_value(STORES[store_id]["library_config"], path)
+    cfg.save_config()
+
+
 def umu_tool_command(tool, runner=None, prefix=None, log_dir=None):
     parts = []
     if log_dir:
@@ -6455,6 +6461,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if launcher_id in STORES:
                 setattr(game, STORES[launcher_id]["field"], add_game_dialog.store_app)
                 setattr(game, STORES[launcher_id]["library_field"], add_game_dialog.entry_store_library.get_text())
+                remember_store_library(launcher_id, add_game_dialog.entry_store_library.get_text())
 
             desktop_shortcut_state = add_game_dialog.checkbox_shortcut_desktop.get_active()
             appmenu_shortcut_state = add_game_dialog.checkbox_shortcut_appmenu.get_active()
@@ -6785,6 +6792,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             store_id = game_store(game)
             if store_id and not store_installed_game(game):
                 setattr(game, STORES[store_id]["library_field"], edit_game_dialog.entry_store_library.get_text())
+                remember_store_library(store_id, edit_game_dialog.entry_store_library.get_text())
 
             desktop_shortcut_state = edit_game_dialog.checkbox_shortcut_desktop.get_active()
             appmenu_shortcut_state = edit_game_dialog.checkbox_shortcut_appmenu.get_active()
@@ -9802,7 +9810,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.entry_store_library.set_text(installed.get("install_path", ""))
             self.grid_store_library.set_tooltip_text(_("Already installed in this location"))
         else:
-            self.entry_store_library.set_text(expand_path(saved) or os.path.expanduser("~/Games"))
+            store = STORES.get(self.combobox_launcher.get_active_id())
+            default = ConfigManager().config.get(store["library_config"], "") if store else ""
+            self.entry_store_library.set_text(expand_path(saved) or expand_path(default) or os.path.expanduser("~/Games"))
             self.grid_store_library.set_tooltip_text(None)
         self.entry_store_library.set_sensitive(installed is None)
         self.button_store_library.set_sensitive(installed is None)

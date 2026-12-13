@@ -78,6 +78,8 @@ class ConfigManager:
             'sort': 'alpha',
             'category': 'all',
             'steam-user': 'all',
+            'epic-library': '',
+            'gog-library': '',
         }
 
         self.config = {}

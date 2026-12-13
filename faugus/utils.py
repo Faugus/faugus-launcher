@@ -2311,12 +2311,12 @@ def uninstall_epic_app(app_name):
 
 STORES = {
     "egs": {
-        "field": "epic_app", "library_field": "epic_library", "ensure": ensure_legendary,
+        "field": "epic_app", "library_field": "epic_library", "library_config": "epic-library", "ensure": ensure_legendary,
         "account": read_epic_account, "library": read_epic_library, "logout": logout_epic_account,
         "installed": epic_installed_game, "uninstall": uninstall_epic_app, "login": "--epic-login",
     },
     "gog_games": {
-        "field": "gog_app", "library_field": "gog_library", "ensure": ensure_gogdl,
+        "field": "gog_app", "library_field": "gog_library", "library_config": "gog-library", "ensure": ensure_gogdl,
         "account": read_gog_account, "library": read_gog_library, "logout": logout_gog_account,
         "installed": gog_installed_game, "uninstall": uninstall_gog_game, "login": "--gog-login",
     },
