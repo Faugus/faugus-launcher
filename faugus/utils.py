@@ -3753,6 +3753,29 @@ class FaugusDonate(HiDpiMixin):
         self.loop.run()
 
 
+class FaugusSaveConflict:
+    def __init__(self, title):
+        apply_runner_theme(_load_config())
+        load_frame_css()
+        self.loop = GLib.MainLoop()
+        show_message_dialog(
+            _("The local saves of %s are different from the cloud saves.") % title,
+            _("Which saves do you want to keep?"),
+            confirm_label=_("Keep cloud saves"),
+            cancel_label=_("Keep local saves"),
+            callback=self.on_response,
+            title=_("Save conflict"),
+        )
+
+    def on_response(self, cloud):
+        if cloud:
+            print("cloud", flush=True)
+        self.loop.quit()
+
+    def run(self):
+        self.loop.run()
+
+
 class FaugusMessage:
     def __init__(self, text1, text2=""):
         apply_runner_theme(_load_config())

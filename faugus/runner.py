@@ -217,6 +217,7 @@ class FaugusRun:
         self.store_process = None
         self.store_stopped = False
         self.store_repair = False
+        self.gog_saves = []
 
         self.load_config()
         GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGUSR1, lambda: self.on_process_exit(None, None))
@@ -755,7 +756,74 @@ class FaugusRun:
         working_directory = os.path.join(path, (task.get("workingDir") or "").replace("\\", "/"))
         if os.path.isdir(working_directory):
             os.chdir(working_directory)
+        self.gog_saves = self.gog_save_locations(path)
+        if self.gog_saves:
+            if self.splash_process or self.splash_allowed:
+                self.show_store_status(_("Syncing saves"))
+            self.sync_gog_saves("--skip-upload")
         return self.insert_game_command(exe, arguments)
+
+    def gog_save_locations(self, install_path):
+        prefix = os.environ.get("WINEPREFIX")
+        manifest = load_json_file(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", self.gog_app), {})
+        info = load_json_file(os.path.join(install_path, f"goggame-{self.gog_app}.info"), {})
+        client_id = (manifest.get("version") == 2 and manifest.get("clientId")) or info.get("clientId")
+        if not prefix or not client_id:
+            return []
+        try:
+            import requests
+            response = requests.get(f"https://remote-config.gog.com/components/galaxy_client/clients/{client_id}?component_version=2.0.45", timeout=10)
+            storage = response.json()["content"]["Windows"]["cloudStorage"]
+        except Exception:
+            return []
+        if not storage.get("enabled"):
+            return []
+        user = os.path.join(prefix, "drive_c", "users", "steamuser")
+        folders = {
+            "INSTALL": install_path,
+            "SAVED_GAMES": os.path.join(user, "Saved Games"),
+            "APPLICATION_DATA_LOCAL": os.path.join(user, "AppData", "Local"),
+            "APPLICATION_DATA_LOCAL_LOW": os.path.join(user, "AppData", "LocalLow"),
+            "APPLICATION_DATA_ROAMING": os.path.join(user, "AppData", "Roaming"),
+            "DOCUMENTS": os.path.join(user, "Documents"),
+        }
+        locations = storage.get("locations") or [{
+            "name": "__default",
+            "location": f"<?APPLICATION_DATA_LOCAL?>/GOG.com/Galaxy/Applications/{client_id}/Storage/Shared/Files",
+        }]
+        resolved = []
+        for location in locations:
+            path = location.get("location", "")
+            variables = re.findall(r"<\?(\w+)\?>", path)
+            if not all(name in folders for name in variables):
+                continue
+            for name in variables:
+                path = path.replace(f"<?{name}?>", folders[name])
+            resolved.append((location.get("name", "__default"), os.path.normpath(path.replace("\\", "/"))))
+        return resolved
+
+    def sync_gog_saves(self, action):
+        state = load_json_file(SAVES_STATE, {})
+        for name, path in self.gog_saves:
+            key = f"{self.gog_app}.{name}"
+            command = [GOGDL, "--auth-config-path", GOG_AUTH, "save-sync", path, self.gog_app,
+                       "--os", "windows", "--ts", state.get(key, "0"), "--name", name]
+            result = subprocess.run(command + [action], capture_output=True, text=True, env=child_env())
+            if re.search(r"Files in conflict|Refused to (upload|download) files", result.stderr):
+                result = subprocess.run(command + [self.ask_save_conflict()], capture_output=True, text=True, env=child_env())
+            print(result.stderr, end="")
+            output = result.stdout.split()
+            if result.returncode == 0 and output and re.fullmatch(r"\d+(\.\d+)?", output[-1]) \
+                    and not re.search(r"ERROR|error uploading|failed|Files in conflict|Refused to", result.stderr):
+                state[key] = output[-1]
+        save_json_file(state, SAVES_STATE)
+
+    def ask_save_conflict(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "faugus.runner", "--save-conflict", self.title],
+            stdout=subprocess.PIPE, text=True, env=child_env(),
+        )
+        return "--force-download" if result.stdout.strip() == "cloud" else "--force-upload"
 
     def import_gog_game(self, library, folder):
         if not folder:
@@ -1247,6 +1315,8 @@ class FaugusRun:
                         break
 
         def finish():
+            if self.gog_saves:
+                self.sync_gog_saves("--skip-download")
             self.close_splash_window()
             if not self.show_regedit_confirmation():
                 self.loop.quit()
@@ -1442,6 +1512,7 @@ def main():
     parser.add_argument("--donate", action="store_true")
     parser.add_argument("--dialog")
     parser.add_argument("--dialog-detail", default="")
+    parser.add_argument("--save-conflict")
 
     args = parser.parse_args()
 
@@ -1451,6 +1522,8 @@ def main():
         run_window("FaugusDonate")
     elif args.dialog:
         run_window("FaugusMessage", args.dialog, args.dialog_detail)
+    elif args.save_conflict:
+        run_window("FaugusSaveConflict", args.save_conflict)
     elif args.game:
         game = load_game_from_json(args.game)
         if not game:
