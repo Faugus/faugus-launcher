@@ -3530,7 +3530,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def restore_window_size(self, size):
         self._fit_size = None
-        if not (self.is_maximized() or self.is_fullscreen()):
+        if not (self.get_resizable() and (self.is_maximized() or self.is_fullscreen())):
             width, height = size
             monitor = self.get_display().get_monitor_at_surface(self.get_surface()) if self.get_surface() else None
             if monitor is not None:
@@ -5677,7 +5677,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def fit_page(self):
         if self.window_controls is not None:
             self.page_card.set_margin_top(self.window_controls.measure(Gtk.Orientation.VERTICAL, -1)[1] + 10)
-        if self.is_maximized() or self.is_fullscreen():
+        if self.get_resizable() and (self.is_maximized() or self.is_fullscreen()):
             return
         backdrop = self.page_card.get_parent()
         base_width, base_height = self._pages_prev_size
