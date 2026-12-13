@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:35+0000\n"
+"POT-Creation-Date: 2026-12-13 16:07+0000\n"
 "PO-Revision-Date: 2026-12-09 00:51+0000\n"
 "Last-Translator: grego9 <grego9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -733,8 +733,8 @@ msgstr "¿Quiere descartar estos prefijos?"
 msgid "Do you want to discard this prefix?"
 msgstr "¿Quiere descartar este prefijo?"
 
-#: faugus/launcher.py:6570 faugus/runner.py:899 faugus/runner.py:945
-#: faugus/runner.py:952
+#: faugus/launcher.py:6570 faugus/runner.py:926 faugus/runner.py:972
+#: faugus/runner.py:979
 msgid "Downloading"
 msgstr "Descargando"
 
@@ -1343,69 +1343,75 @@ msgstr "Descargar"
 msgid "Download failed"
 msgstr "Descarga fallida"
 
-#: faugus/runner.py:284
+#: faugus/runner.py:283
 msgid "Starting Steam game..."
 msgstr "Iniciando juego de Steam..."
 
-#: faugus/runner.py:583
+#: faugus/runner.py:584
 #, python-format
 msgid "Failed to repair %s"
 msgstr "No se pudo reparar %s"
 
-#: faugus/runner.py:585
+#: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
 msgstr "%s fue reparado"
 
-#: faugus/runner.py:605 faugus/runner.py:685
+#: faugus/runner.py:606 faugus/runner.py:712
 msgid "Installing"
 msgstr "Instalando"
 
-#: faugus/runner.py:616 faugus/runner.py:676 faugus/runner.py:699
+#: faugus/runner.py:617 faugus/runner.py:703 faugus/runner.py:726
 #, python-format
 msgid "Failed to install %s"
 msgstr "No se pudo instalar %s"
 
-#: faugus/runner.py:622 faugus/runner.py:702
+#: faugus/runner.py:623 faugus/runner.py:729
 msgid "Installed"
 msgstr "Instalado"
 
-#: faugus/runner.py:638 faugus/runner.py:710
+#: faugus/runner.py:641 faugus/runner.py:737
 #, python-format
 msgid "Failed to launch %s"
 msgstr "No se pudo iniciar %s"
 
-#: faugus/runner.py:688 faugus/runner.py:859
+#: faugus/runner.py:667
+#, fuzzy
+#| msgid "Installing %s..."
+msgid "Installing prerequisites"
+msgstr "Instalando %s..."
+
+#: faugus/runner.py:715 faugus/runner.py:886
 msgid "Verifying"
 msgstr "Verificando"
 
-#: faugus/runner.py:740
+#: faugus/runner.py:767
 #, python-format
 msgid "%s was not found"
 msgstr "%s no fue encontrado"
 
-#: faugus/runner.py:741
+#: faugus/runner.py:768
 msgid "Please install it or use another Proton version."
 msgstr "Por favor, instálalo o usa otra versión de Proton."
 
-#: faugus/runner.py:895
+#: faugus/runner.py:922
 #, python-format
 msgid "Time remaining: %s"
 msgstr "Tiempo restante: %s"
 
-#: faugus/runner.py:942 faugus/runner.py:961
+#: faugus/runner.py:969 faugus/runner.py:988
 msgid "is up to date"
 msgstr "está actualizado"
 
-#: faugus/runner.py:945 faugus/runner.py:950
+#: faugus/runner.py:972 faugus/runner.py:977
 msgid "Updating"
 msgstr "Actualizando"
 
-#: faugus/runner.py:954
+#: faugus/runner.py:981
 msgid "are up to date"
 msgstr "están actualizados"
 
-#: faugus/runner.py:1011
+#: faugus/runner.py:1038
 msgid "The keys and values were successfully added to the registry."
 msgstr "Las claves y los valores se agregaron correctamente al registro."
 

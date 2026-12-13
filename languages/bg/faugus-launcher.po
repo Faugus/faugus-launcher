@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:35+0000\n"
+"POT-Creation-Date: 2026-12-13 16:07+0000\n"
 "PO-Revision-Date: 2026-12-12 21:59+0000\n"
-"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Любомир Василев "
+"<lyubomirv@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -730,8 +730,8 @@ msgstr "Искате ли да отхвърлите тези префикси?"
 msgid "Do you want to discard this prefix?"
 msgstr "Искате ли да отхвърлите този префикс?"
 
-#: faugus/launcher.py:6570 faugus/runner.py:899 faugus/runner.py:945
-#: faugus/runner.py:952
+#: faugus/launcher.py:6570 faugus/runner.py:926 faugus/runner.py:972
+#: faugus/runner.py:979
 msgid "Downloading"
 msgstr "Сваляне…"
 
@@ -1336,69 +1336,75 @@ msgstr "Сваляне"
 msgid "Download failed"
 msgstr "Свалянето беше неуспешно"
 
-#: faugus/runner.py:284
+#: faugus/runner.py:283
 msgid "Starting Steam game..."
 msgstr "Стартиране на игра от Steam…"
 
-#: faugus/runner.py:583
+#: faugus/runner.py:584
 #, python-format
 msgid "Failed to repair %s"
 msgstr "Поправката на %s беше неуспешна"
 
-#: faugus/runner.py:585
+#: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
 msgstr "Поправката на %s завърши"
 
-#: faugus/runner.py:605 faugus/runner.py:685
+#: faugus/runner.py:606 faugus/runner.py:712
 msgid "Installing"
 msgstr "Инсталиране"
 
-#: faugus/runner.py:616 faugus/runner.py:676 faugus/runner.py:699
+#: faugus/runner.py:617 faugus/runner.py:703 faugus/runner.py:726
 #, python-format
 msgid "Failed to install %s"
 msgstr "Инсталирането на %s беше неуспешно"
 
-#: faugus/runner.py:622 faugus/runner.py:702
+#: faugus/runner.py:623 faugus/runner.py:729
 msgid "Installed"
 msgstr "Инсталирано"
 
-#: faugus/runner.py:638 faugus/runner.py:710
+#: faugus/runner.py:641 faugus/runner.py:737
 #, python-format
 msgid "Failed to launch %s"
 msgstr "Стартирането на %s беше неуспешно"
 
-#: faugus/runner.py:688 faugus/runner.py:859
+#: faugus/runner.py:667
+#, fuzzy
+#| msgid "Installing %s..."
+msgid "Installing prerequisites"
+msgstr "Инсталиране на %s…"
+
+#: faugus/runner.py:715 faugus/runner.py:886
 msgid "Verifying"
 msgstr "Проверяване"
 
-#: faugus/runner.py:740
+#: faugus/runner.py:767
 #, python-format
 msgid "%s was not found"
 msgstr "%s не е намерен"
 
-#: faugus/runner.py:741
+#: faugus/runner.py:768
 msgid "Please install it or use another Proton version."
 msgstr "Инсталирайте го или използвайте друга версия на Proton."
 
-#: faugus/runner.py:895
+#: faugus/runner.py:922
 #, python-format
 msgid "Time remaining: %s"
 msgstr "Оставащо време: %s"
 
-#: faugus/runner.py:942 faugus/runner.py:961
+#: faugus/runner.py:969 faugus/runner.py:988
 msgid "is up to date"
 msgstr "е актуално"
 
-#: faugus/runner.py:945 faugus/runner.py:950
+#: faugus/runner.py:972 faugus/runner.py:977
 msgid "Updating"
 msgstr "Обновяване…"
 
-#: faugus/runner.py:954
+#: faugus/runner.py:981
 msgid "are up to date"
 msgstr "са актуални"
 
-#: faugus/runner.py:1011
+#: faugus/runner.py:1038
 msgid "The keys and values were successfully added to the registry."
 msgstr "Ключовете и стойностите бяха успешно добавени в регистъра."
 

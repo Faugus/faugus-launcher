@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:35+0000\n"
+"POT-Creation-Date: 2026-12-13 16:07+0000\n"
 "PO-Revision-Date: 2026-12-06 08:30+0000\n"
 "Last-Translator: Zsolt Batki <soth64@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/faugus-"
@@ -747,8 +747,8 @@ msgstr "Elveted ezeket a prefixeket?"
 msgid "Do you want to discard this prefix?"
 msgstr "Elveted ezt a prefixet?"
 
-#: faugus/launcher.py:6570 faugus/runner.py:899 faugus/runner.py:945
-#: faugus/runner.py:952
+#: faugus/launcher.py:6570 faugus/runner.py:926 faugus/runner.py:972
+#: faugus/runner.py:979
 msgid "Downloading"
 msgstr "Letöltés"
 
@@ -1360,69 +1360,75 @@ msgstr "Letöltés"
 msgid "Download failed"
 msgstr "A letöltés sikertelen"
 
-#: faugus/runner.py:284
+#: faugus/runner.py:283
 msgid "Starting Steam game..."
 msgstr "Steam-játék indítása..."
 
-#: faugus/runner.py:583
+#: faugus/runner.py:584
 #, python-format
 msgid "Failed to repair %s"
 msgstr "Nem sikerült javítani: %s"
 
-#: faugus/runner.py:585
+#: faugus/runner.py:586
 #, python-format
 msgid "%s was repaired"
 msgstr "Sikeresen javítva: %s"
 
-#: faugus/runner.py:605 faugus/runner.py:685
+#: faugus/runner.py:606 faugus/runner.py:712
 msgid "Installing"
 msgstr "Telepítés"
 
-#: faugus/runner.py:616 faugus/runner.py:676 faugus/runner.py:699
+#: faugus/runner.py:617 faugus/runner.py:703 faugus/runner.py:726
 #, python-format
 msgid "Failed to install %s"
 msgstr "Nem sikerült telepíteni: %s"
 
-#: faugus/runner.py:622 faugus/runner.py:702
+#: faugus/runner.py:623 faugus/runner.py:729
 msgid "Installed"
 msgstr "Telepítve"
 
-#: faugus/runner.py:638 faugus/runner.py:710
+#: faugus/runner.py:641 faugus/runner.py:737
 #, python-format
 msgid "Failed to launch %s"
 msgstr "Nem sikerült elindítani: %s"
 
-#: faugus/runner.py:688 faugus/runner.py:859
+#: faugus/runner.py:667
+#, fuzzy
+#| msgid "Installing %s..."
+msgid "Installing prerequisites"
+msgstr "%s telepítése..."
+
+#: faugus/runner.py:715 faugus/runner.py:886
 msgid "Verifying"
 msgstr "Ellenőrzés"
 
-#: faugus/runner.py:740
+#: faugus/runner.py:767
 #, python-format
 msgid "%s was not found"
 msgstr "Nem található: %s"
 
-#: faugus/runner.py:741
+#: faugus/runner.py:768
 msgid "Please install it or use another Proton version."
 msgstr "Telepítsd, vagy használj másik Proton-verziót."
 
-#: faugus/runner.py:895
+#: faugus/runner.py:922
 #, python-format
 msgid "Time remaining: %s"
 msgstr "Hátralévő idő: %s"
 
-#: faugus/runner.py:942 faugus/runner.py:961
+#: faugus/runner.py:969 faugus/runner.py:988
 msgid "is up to date"
 msgstr "naprakész"
 
-#: faugus/runner.py:945 faugus/runner.py:950
+#: faugus/runner.py:972 faugus/runner.py:977
 msgid "Updating"
 msgstr "Frissítés"
 
-#: faugus/runner.py:954
+#: faugus/runner.py:981
 msgid "are up to date"
 msgstr "naprakészek"
 
-#: faugus/runner.py:1011
+#: faugus/runner.py:1038
 msgid "The keys and values were successfully added to the registry."
 msgstr "A kulcsok és értékek sikeresen bekerültek a rendszerleíró adatbázisba."
 
