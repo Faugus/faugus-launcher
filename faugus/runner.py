@@ -218,6 +218,7 @@ class FaugusRun:
         self.store_stopped = False
         self.store_repair = False
         self.gog_saves = []
+        self.epic_save = ""
 
         self.load_config()
         GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGUSR1, lambda: self.on_process_exit(None, None))
@@ -632,7 +633,13 @@ class FaugusRun:
             if not installed:
                 self.show_store_status(_("Installed"), progress=False)
 
-        self.setup_epic_prefix(start_and_watch, epic_installed_game(self.epic_app))
+        installed = epic_installed_game(self.epic_app)
+        self.setup_epic_prefix(start_and_watch, installed)
+        self.epic_save = self.epic_save_path(installed)
+        if self.epic_save:
+            if self.splash_process or self.splash_allowed:
+                self.show_store_status(_("Syncing saves"))
+            self.sync_epic_saves("--skip-upload")
 
         params = None
         error = ""
@@ -683,6 +690,43 @@ class FaugusRun:
         os.makedirs(prefix, exist_ok=True)
         with open(marker, "w") as f:
             json.dump(done + [self.epic_app], f)
+
+    def epic_save_path(self, installed):
+        prefix = os.environ.get("WINEPREFIX")
+        metadata = load_json_file(os.path.join(LEGENDARY_CONFIG, "metadata", f"{self.epic_app}.json"), {})
+        path = metadata.get("metadata", {}).get("customAttributes", {}).get("CloudSaveFolder", {}).get("value")
+        if not prefix or not path:
+            return ""
+        user = os.path.join(prefix, "drive_c", "users", "steamuser")
+        variables = {
+            "installdir": installed["install_path"],
+            "epicid": load_json_file(os.path.join(LEGENDARY_CONFIG, "user.json"), {}).get("account_id", ""),
+            "appdata": os.path.join(user, "AppData", "Local"),
+            "userdir": os.path.join(user, "Documents"),
+            "userprofile": user,
+            "usersavedgames": os.path.join(user, "Saved Games"),
+        }
+        path = re.sub(r"\{(\w+)\}", lambda match: variables.get(match.group(1).lower(), match.group(0)), path.replace("\\", "/"))
+        return "" if "{" in path or "%" in path else os.path.normpath(path)
+
+    def sync_epic_saves(self, action):
+        command = [LEGENDARY, "-y", "sync-saves", self.epic_app, "--save-path", self.epic_save]
+        check = subprocess.run(command + ["--skip-upload", "--skip-download"], capture_output=True, text=True, env=child_env())
+        print(check.stderr, end="")
+        cloud_newer = "Cloud save for" in check.stderr
+        local_newer = "Local save for" in check.stderr
+        if check.returncode != 0 or not (cloud_newer or local_newer):
+            return
+        if action == "--skip-download" and local_newer:
+            choice = action
+        elif "save date: N/A" not in check.stderr:
+            choice = self.ask_save_conflict()
+        elif action == "--skip-upload" and cloud_newer:
+            choice = action
+        else:
+            return
+        result = subprocess.run(command + [choice], capture_output=True, text=True, env=child_env())
+        print(result.stderr, end="")
 
     def import_epic_game(self, start_and_watch, library):
         if not library:
@@ -1317,6 +1361,8 @@ class FaugusRun:
         def finish():
             if self.gog_saves:
                 self.sync_gog_saves("--skip-download")
+            if self.epic_save:
+                self.sync_epic_saves("--skip-download")
             self.close_splash_window()
             if not self.show_regedit_confirmation():
                 self.loop.quit()
