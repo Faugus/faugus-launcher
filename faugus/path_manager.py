@@ -190,6 +190,7 @@ LEGENDARY = PathManager.user_data('faugus-launcher/legendary')
 LEGENDARY_CONFIG = PathManager.user_config('faugus-launcher/legendary')
 os.environ['LEGENDARY_CONFIG_PATH'] = LEGENDARY_CONFIG
 GOGDL = PathManager.user_data('faugus-launcher/gogdl')
+FAKE_EPIC_EXE = PathManager.user_data('faugus-launcher/EpicGamesLauncher.exe')
 GOG_CONFIG = PathManager.user_config('faugus-launcher/gog')
 os.environ['GOGDL_CONFIG_PATH'] = GOG_CONFIG
 COMPATIBILITY_DIR = Path(PathManager.get_compatibilitytools())

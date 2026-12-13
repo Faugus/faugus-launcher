@@ -361,6 +361,7 @@ class FaugusRun:
             "voices": [os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")],
             "legendary": [LEGENDARY],
             "gogdl": [GOGDL],
+            "epic-integration": [FAKE_EPIC_EXE],
         }
         self.components = [name for name, wanted in (
             ("umu", not os.environ.get("DISABLE_UMU")),
@@ -368,6 +369,7 @@ class FaugusRun:
             ("voices", windows),
             ("legendary", bool(self.epic_app)),
             ("gogdl", bool(self.gog_app)),
+            ("epic-integration", bool(self.epic_app) and windows),
         ) if wanted]
         self.components_exists = all(os.path.exists(f) for name in self.components for f in component_files[name])
 
@@ -583,11 +585,11 @@ class FaugusRun:
         else:
             self.show_message(_("%s was repaired") % self.title)
 
-    def insert_game_command(self, exe, arguments):
+    def insert_game_command(self, exe, arguments, wrapper=None):
         self.exe = os.path.basename(exe).lower()
         tokens = shlex.split(self.message)
         position = tokens.index(UMU_RUN) + 1 if UMU_RUN in tokens else len(tokens)
-        tokens[position:position] = [exe] + arguments
+        tokens[position:position] = ([wrapper] if wrapper else []) + [exe] + arguments
         self.message = shlex.join(tokens)
         return True
 
@@ -644,7 +646,11 @@ class FaugusRun:
         working_directory = params.get("working_directory") or params.get("game_directory")
         if working_directory and os.path.isdir(working_directory):
             os.chdir(working_directory)
-        return self.insert_game_command(exe, arguments)
+        metadata = load_json_file(os.path.join(LEGENDARY_CONFIG, "metadata", f"{self.epic_app}.json"), {})
+        wrapper = None
+        if metadata.get("metadata", {}).get("developer") == "Rockstar Games" and os.path.exists(FAKE_EPIC_EXE):
+            wrapper = FAKE_EPIC_EXE
+        return self.insert_game_command(exe, arguments, wrapper)
 
     def import_epic_game(self, start_and_watch, library):
         if not library:

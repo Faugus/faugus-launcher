@@ -8,7 +8,7 @@ import tarfile
 import shutil
 
 from faugus.proton_downloader import ProgressPrinter
-from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, LEGENDARY, GOGDL, VOICES_DIR
+from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, LEGENDARY, GOGDL, FAKE_EPIC_EXE, VOICES_DIR
 from faugus.core import github_api_headers
 
 UMU_URL_TEMPLATE = "https://github.com/Faugus/umu-launcher/releases/download/{}/umu-run"
@@ -22,6 +22,10 @@ LEGENDARY_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "legendary-vers
 GOGDL_URL_TEMPLATE = "https://github.com/Heroic-Games-Launcher/heroic-gogdl/releases/download/{}/gogdl_linux_{}"
 GOGDL_VERSION_API = "https://api.github.com/repos/Heroic-Games-Launcher/heroic-gogdl/releases/latest"
 GOGDL_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "gogdl-version.txt")
+
+FAKE_EPIC_URL_TEMPLATE = "https://github.com/BananaWorks07/heroic-epic-integration/releases/download/{}/EpicGamesLauncher.exe"
+FAKE_EPIC_VERSION_API = "https://api.github.com/repos/BananaWorks07/heroic-epic-integration/releases/latest"
+FAKE_EPIC_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "epic-integration-version.txt")
 
 BE_URL = "https://github.com/Faugus/components/releases/download/{}/be.tar.gz"
 EAC_URL = "https://github.com/Faugus/components/releases/download/{}/eac.tar.gz"
@@ -111,6 +115,11 @@ def update_gogdl():
     update_binary("GOGDL", version, GOGDL_URL_TEMPLATE.format(version, arch), GOGDL, GOGDL_VERSION_FILE)
 
 
+def update_fake_epic():
+    version = get_latest_tag(FAKE_EPIC_VERSION_API)
+    update_binary("Epic Integration", version, FAKE_EPIC_URL_TEMPLATE.format(version), FAKE_EPIC_EXE, FAKE_EPIC_VERSION_FILE)
+
+
 def download_and_extract(url, download_dir):
     try:
         file_name = url.split('/')[-1]
@@ -179,6 +188,7 @@ UPDATERS = {
     "voices": download_voices,
     "legendary": update_legendary,
     "gogdl": update_gogdl,
+    "epic-integration": update_fake_epic,
 }
 
 
