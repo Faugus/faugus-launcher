@@ -83,7 +83,7 @@ def warm_up_gpu():
 
 
 STATUS_LINE = re.compile(
-    "Downloading|Updating|UMU-Launcher|Legendary|GOGDL|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
+    "Downloading|Updating|UMU-Launcher|Legendary|GOGDL|Epic Integration|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
     "GE-Proton|Proton-CachyOS|DW-Proton|Proton-Wineland|steamrt3|steamrt4|SteamLinuxRuntime"
 )
 
@@ -622,6 +622,8 @@ class FaugusRun:
             if not installed:
                 self.show_store_status(_("Installed"), progress=False)
 
+        self.setup_epic_prefix(start_and_watch, epic_installed_game(self.epic_app))
+
         params = None
         error = ""
         for offline in ([], ["--offline"]):
@@ -651,6 +653,26 @@ class FaugusRun:
         if metadata.get("metadata", {}).get("developer") == "Rockstar Games" and os.path.exists(FAKE_EPIC_EXE):
             wrapper = FAKE_EPIC_EXE
         return self.insert_game_command(exe, arguments, wrapper)
+
+    def setup_epic_prefix(self, start_and_watch, installed):
+        prefix = os.environ.get("WINEPREFIX")
+        tokens = shlex.split(self.message)
+        if not prefix or UMU_RUN not in tokens:
+            return
+        marker = os.path.join(prefix, "faugus_epic_games.json")
+        done = load_json_file(marker, [])
+        if self.epic_app in done:
+            return
+        runner = tokens[:tokens.index(UMU_RUN) + 1]
+        self.show_store_status(_("Installing prerequisites"))
+        self.run_store_command(start_and_watch, runner + ["reg", "add", "HKEY_CLASSES_ROOT\\com.epicgames.launcher", "/f"])
+        prereq = installed.get("prereq_info") or {}
+        if prereq.get("path"):
+            exe = os.path.join(installed["install_path"], prereq["path"].replace("\\", "/"))
+            self.run_store_command(start_and_watch, runner + [exe] + shlex.split(prereq.get("args") or ""))
+        os.makedirs(prefix, exist_ok=True)
+        with open(marker, "w") as f:
+            json.dump(done + [self.epic_app], f)
 
     def import_epic_game(self, start_and_watch, library):
         if not library:
@@ -936,7 +958,7 @@ class FaugusRun:
                     self.show_splash()
 
             component = next((c for c in (
-                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Legendary", "GOGDL", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
+                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Legendary", "GOGDL", "Epic Integration", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
                 "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
             ) if c in clean_line), None)
             if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
