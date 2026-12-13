@@ -573,6 +573,10 @@ class FaugusRun:
         self.store_process = None
         return process, error
 
+    def installed_in_library(self, installed, library):
+        path = os.path.normpath(installed.get("install_path", ""))
+        return os.path.isdir(path) and (not library or os.path.normpath(library) in (path, os.path.dirname(path)))
+
     def store_install_candidates(self, library, folder):
         candidates = [os.path.join(library, folder)]
         if os.path.basename(os.path.normpath(library)) == folder:
@@ -596,7 +600,12 @@ class FaugusRun:
     def prepare_epic_game(self, start_and_watch, force_off):
         self.clear_stop_request()
         library = self.store_library("epic_library")
-        installed = epic_installed_game(self.epic_app) or self.import_epic_game(start_and_watch, library)
+        installed = epic_installed_game(self.epic_app)
+        if installed and not self.installed_in_library(installed, library):
+            subprocess.run([LEGENDARY, "-y", "uninstall", self.epic_app, "--keep-files", "--skip-uninstaller"],
+                           capture_output=True, env=child_env())
+            installed = None
+        installed = installed or self.import_epic_game(start_and_watch, library)
         command = None
         if not installed:
             command = [LEGENDARY, "-y", "install", self.epic_app, "--skip-sdl", "--skip-dlcs"]
@@ -692,6 +701,8 @@ class FaugusRun:
         library = self.store_library("gog_library") or os.path.expanduser("~/Games")
         gogdl = [GOGDL, "--auth-config-path", GOG_AUTH]
         installed = gog_installed_game(self.gog_app)
+        if installed and not self.installed_in_library(installed, library):
+            installed = set_gog_installed(self.gog_app)
         imported = False
         folder = ""
         if not installed:

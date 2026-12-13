@@ -6790,7 +6790,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 game.runner = "Steam"
                 game.steam_user = edit_game_dialog.combobox_steam_user.get_active_id()
             store_id = game_store(game)
-            if store_id and not store_installed_game(game):
+            if store_id:
                 setattr(game, STORES[store_id]["library_field"], edit_game_dialog.entry_store_library.get_text())
                 remember_store_library(store_id, edit_game_dialog.entry_store_library.get_text())
 
@@ -9806,16 +9806,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
     def update_store_library(self, app, saved=""):
         installed = self.store_installed(app)
-        if installed:
-            self.entry_store_library.set_text(installed.get("install_path", ""))
-            self.grid_store_library.set_tooltip_text(_("Already installed in this location"))
-        else:
-            store = STORES.get(self.combobox_launcher.get_active_id())
-            default = ConfigManager().config.get(store["library_config"], "") if store else ""
-            self.entry_store_library.set_text(expand_path(saved) or expand_path(default) or os.path.expanduser("~/Games"))
-            self.grid_store_library.set_tooltip_text(None)
-        self.entry_store_library.set_sensitive(installed is None)
-        self.button_store_library.set_sensitive(installed is None)
+        installed_dir = os.path.dirname(installed.get("install_path", "")) if installed else ""
+        store = STORES.get(self.combobox_launcher.get_active_id())
+        default = ConfigManager().config.get(store["library_config"], "") if store else ""
+        self.entry_store_library.set_text(expand_path(saved) or installed_dir or expand_path(default) or os.path.expanduser("~/Games"))
 
     def on_button_store_library_clicked(self, widget):
         filechooser = new_file_chooser(
