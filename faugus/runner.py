@@ -1334,6 +1334,36 @@ def build_launch_command(game):
     return " ".join(command_parts)
 
 
+def write_taskbar_desktop_file(game):
+    gameid = game.get("gameid", "")
+    wm_class = game_wm_class(game)
+    icon_path = f"{ICONS_DIR}/{gameid}.png"
+    if not wm_class or wm_class == "steam_app_0" or not os.path.isfile(icon_path) or os.path.isfile(appmenu_shortcut_path(gameid)):
+        return None
+
+    if IS_FLATPAK:
+        exec_line = f"flatpak run --command={LAUNCHER_PATH} {APP_ID} {LAUNCHER_MODULE_ARGS}--game {gameid}"
+    else:
+        exec_line = f"{LAUNCHER_PATH} {LAUNCHER_MODULE_ARGS}--game {gameid}"
+
+    path = appmenu_shortcut_path(wm_class)
+    try:
+        os.makedirs(APP_DIR, exist_ok=True)
+        with open(path, "w") as f:
+            f.write(
+                "[Desktop Entry]\n"
+                f"Name={game.get('title', gameid)}\n"
+                f"Exec={exec_line}\n"
+                f"Icon={icon_path}\n"
+                "Type=Application\n"
+                "NoDisplay=true\n"
+                f"StartupWMClass={wm_class}\n"
+            )
+    except OSError:
+        return None
+    return path
+
+
 def load_game_from_json(gameid):
     for game in load_json_file(GAMES_JSON):
         if game.get("gameid") == gameid:
@@ -1396,7 +1426,12 @@ def main():
         launch_options = build_launch_command(game)
         runner = FaugusRun(launch_options, None, game.get("pre_launch", ""), game.get("post_launch", ""), args.game, with_logs=args.logs, title=game.get("title", ""), exe=game.get("path", ""))
         runner.store_repair = args.repair
-        runner.run()
+        taskbar_desktop_file = write_taskbar_desktop_file(game)
+        try:
+            runner.run()
+        finally:
+            if taskbar_desktop_file and os.path.isfile(taskbar_desktop_file):
+                os.remove(taskbar_desktop_file)
     else:
         FaugusRun(args.message, args.command, args.pre_launch, args.post_launch, with_logs=args.logs, title=args.title, exe=args.exe).run()
 
