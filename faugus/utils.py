@@ -2775,6 +2775,7 @@ class LosslessPanel:
             orientation=Gtk.Orientation.HORIZONTAL,
             adjustment=Gtk.Adjustment(value=100, lower=25, upper=100, step_increment=1))
         self.scale_flow.set_digits(0)
+        self.scale_flow.set_draw_value(True)
         self.scale_flow.set_hexpand(True)
         self.scale_flow.set_value_pos(Gtk.PositionType.RIGHT)
         self.scale_flow.set_tooltip_text(_("Lower the internal motion estimation resolution"))
