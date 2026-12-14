@@ -9710,6 +9710,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
                        self.label_shortcut, self.grid_shortcut, self.button_ok,
                        *(self.tab_button(name) for name in self.tab_names[1:])):
             widget.set_sensitive(unlocked)
+        ready = bool(account) and not self.editing_store
+        loading = ready and self.store_games.get(store_id) is None
+        self.entry_store_title.set_sensitive(ready and not loading)
+        self.entry_store_title.set_placeholder_text(_("Loading...") if loading else None)
 
     def on_button_store_login_clicked(self, button):
         closed_event = self.closed_event
@@ -9737,7 +9741,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         run_in_background(sign_out)
 
     def load_store_games(self, store_id, account):
-        self.store_games[store_id] = []
+        self.store_games[store_id] = None
         closed_event = self.closed_event
 
         def worker():
@@ -9750,6 +9754,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         if account != self.store_accounts.get(store_id):
             return False
         self.store_games[store_id] = library
+        self.update_store_login_state()
         if self.popover_store_title.get_visible():
             self.show_store_title_suggestions()
         return False
@@ -9762,7 +9767,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         if not self.entry_store_title.get_sensitive():
             return
         text = self.entry_store_title.get_text().strip().lower()
-        games = self.store_games.get(self.combobox_launcher.get_active_id(), [])
+        games = self.store_games.get(self.combobox_launcher.get_active_id()) or []
         self.popover_store_title.populate(
             [{"name": name, "id": app} for app, name in games if text in name.lower()])
 
@@ -9782,7 +9787,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
     def fetch_store_suggestions_for_keyboard(self, term):
         term = term.lower()
-        games = self.store_games.get(self.combobox_launcher.get_active_id(), [])
+        games = self.store_games.get(self.combobox_launcher.get_active_id()) or []
         return [{"label": name, "value": {"name": name, "id": app}} for app, name in games if term in name.lower()]
 
     def on_keyboard_store_selected(self, item):
