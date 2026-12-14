@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 14:41+0000\n"
+"POT-Creation-Date: 2026-12-14 18:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1260,11 +1260,11 @@ msgid "Select an install location"
 msgstr ""
 
 #: faugus/launcher.py:9848
-msgid "Add a Game"
+msgid "Add a game"
 msgstr ""
 
 #: faugus/launcher.py:9855
-msgid "Install a Launcher"
+msgid "Install a launcher"
 msgstr ""
 
 #: faugus/launcher.py:9910
