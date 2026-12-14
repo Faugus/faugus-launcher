@@ -817,6 +817,7 @@ class IdComboBox(Gtk.DropDown):
         super().__init__()
         self._ids = []
         self._separators = set()
+        self._headers = set()
         self._first_hidden = False
         self._short_label_map = {}
         self._suppress = False
@@ -867,9 +868,10 @@ class IdComboBox(Gtk.DropDown):
         selectable = self.is_item_selectable(position)
         list_item.set_selectable(selectable)
         list_item.set_activatable(selectable)
-        label.set_visible(selectable)
+        label.set_visible(selectable or position in self._headers)
         label.row_classes = (("hidden-combo-row", self._first_hidden and position == 0),
-                             ("separator-combo-row", position in self._separators))
+                             ("separator-combo-row", position in self._separators),
+                             ("header-combo-row", position in self._headers))
         if label.get_root():
             self._apply_row_classes(label)
         elif not getattr(label, "waiting_root", False):
@@ -943,8 +945,16 @@ class IdComboBox(Gtk.DropDown):
         self._separators.add(len(self._ids))
         self.append(None, "")
 
+    def append_header(self, text):
+        add_css_once(
+            "header_combo_row",
+            "listview > row.header-combo-row { min-height: 0px; padding-top: 4px; padding-bottom: 2px; background: none; font-size: 0.85em; font-weight: bold; opacity: 0.6; }",
+        )
+        self._headers.add(len(self._ids))
+        self.append(None, text)
+
     def is_item_selectable(self, index):
-        return index not in self._separators and not (self._first_hidden and index == 0)
+        return index not in self._separators and index not in self._headers and not (self._first_hidden and index == 0)
 
     def remove_all(self):
         n = self._store.get_n_items()
@@ -954,6 +964,7 @@ class IdComboBox(Gtk.DropDown):
             self._suppress = False
         self._ids = []
         self._separators = set()
+        self._headers = set()
         self._short_label_map = {}
 
     def get_active(self):
