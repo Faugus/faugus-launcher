@@ -258,6 +258,8 @@ class FaugusRun:
         _env_set.discard("EPIC_APP")
         self.gog_app = os.environ.pop("GOG_APP", "")
         _env_set.discard("GOG_APP")
+        self.cloud_saves = os.environ.pop("CLOUD_SAVES", "")
+        _env_set.discard("CLOUD_SAVES")
 
         gpu = next((g for g in get_gpus() if g["slot"] == os.environ.get("FAUGUS_GPU")), None)
         if gpu:
@@ -635,7 +637,7 @@ class FaugusRun:
 
         installed = epic_installed_game(self.epic_app)
         self.setup_epic_prefix(start_and_watch, installed)
-        self.epic_save = self.epic_save_path(installed)
+        self.epic_save = self.epic_save_path(installed) if self.cloud_saves else ""
         if self.epic_save:
             if self.splash_process or self.splash_allowed:
                 self.show_store_status(_("Syncing saves"))
@@ -800,7 +802,7 @@ class FaugusRun:
         working_directory = os.path.join(path, (task.get("workingDir") or "").replace("\\", "/"))
         if os.path.isdir(working_directory):
             os.chdir(working_directory)
-        self.gog_saves = self.gog_save_locations(path)
+        self.gog_saves = self.gog_save_locations(path) if self.cloud_saves else []
         if self.gog_saves:
             if self.splash_process or self.splash_allowed:
                 self.show_store_status(_("Syncing saves"))
@@ -1414,6 +1416,8 @@ def build_launch_command(game):
         command_parts.append(f"EPIC_APP={shlex.quote(epic_app)}")
     if gog_app:
         command_parts.append(f"GOG_APP={shlex.quote(gog_app)}")
+    if (epic_app or gog_app) and game.get("cloud_saves", True):
+        command_parts.append("CLOUD_SAVES=1")
     if gameid:
         command_parts.append(f"LOG_DIR='{gameid}'")
         command_parts.append(f"FAUGUSID={gameid}")

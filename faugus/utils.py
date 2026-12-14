@@ -2354,7 +2354,7 @@ GAME_FIELDS = [
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
     "epic_app", "epic_library", "gog_app", "gog_library",
-    "wayland", "wow64", "gpu",
+    "wayland", "wow64", "gpu", "cloud_saves",
 ]
 
 
@@ -2370,6 +2370,7 @@ def game_to_save_dict(game):
             "discord_rpc": True if game.discord_rpc else "",
             "wayland": True if game.wayland else "",
             "wow64": True if game.wow64 else "",
+            "cloud_saves": True if game.cloud_saves else "",
             "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
             "disable_umu": True if game.disable_umu else ""}
 
@@ -2377,7 +2378,7 @@ def game_to_save_dict(game):
 def prepare_game_kwargs(data):
     defaults = {f: "" for f in GAME_FIELDS}
     defaults.update({"playtime": 0, "hidden": False, "no_sleep": False,
-                     "category": False})
+                     "category": False, "cloud_saves": True})
     return {f: data.get(f, defaults[f]) for f in GAME_FIELDS}
 
 

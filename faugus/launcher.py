@@ -6161,6 +6161,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         edit_game_dialog.checkbox_sdl.set_active(game.sdl_enabled == True)
         edit_game_dialog.checkbox_no_sleep.set_active(game.no_sleep == True)
+        edit_game_dialog.checkbox_cloud_saves.set_active(bool(game.cloud_saves))
         edit_game_dialog.checkbox_discord_rpc.set_active(game.discord_rpc == True)
         edit_game_dialog.checkbox_wayland.set_active(game.wayland == True)
         edit_game_dialog.checkbox_wow64.set_active(game.wow64 == True)
@@ -6457,6 +6458,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 wayland=wayland,
                 wow64=wow64,
                 gpu=gpu,
+                cloud_saves=launcher_id in STORES and add_game_dialog.checkbox_cloud_saves.get_active(),
             )
             if launcher_id in STORES:
                 setattr(game, STORES[launcher_id]["field"], add_game_dialog.store_app)
@@ -6756,6 +6758,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game.lossless_hdr = edit_game_dialog.lossless_hdr
             game.lossless_present = edit_game_dialog.lossless_present
             game.no_sleep = edit_game_dialog.checkbox_no_sleep.get_active()
+            game.cloud_saves = edit_game_dialog.checkbox_cloud_saves.get_active()
             game.discord_rpc = edit_game_dialog.checkbox_discord_rpc.get_active()
             game.steamgriddb_id = edit_game_dialog._steamgriddb_suggestion_id or ""
 
@@ -7075,6 +7078,7 @@ class Settings(Gtk.Box):
         ("discord-rpc-enabled", "checkbox_discord_rpc", False),
         ("sdl-enabled", "checkbox_sdl", False),
         ("no-sleep-enabled", "checkbox_no_sleep", False),
+        ("cloud-saves", "checkbox_cloud_saves", True),
         ("splash-window-enabled", "checkbox_splash_window", True),
         ("automatic-updates", "checkbox_automatic_updates", True),
         ("system-tray", "checkbox_system_tray", False),
@@ -7334,6 +7338,8 @@ class Settings(Gtk.Box):
         self.button_winecfg_default.connect("clicked", self.on_button_winecfg_default_clicked)
         self.button_winecfg_default.set_size_request(120, -1)
 
+        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Saves"))
+        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves of GOG and Epic Games with the cloud"))
         create_mangohud_gamemode_checkboxes(self)
         self.checkbox_sdl = Gtk.CheckButton(label="SDL")
         self.checkbox_sdl.set_tooltip_text(_("May fix gamepad issues with some games"))
@@ -7432,7 +7438,7 @@ class Settings(Gtk.Box):
                 titled_section(self.label_gpu, (self.combobox_gpu,)),
                 titled_section(self.label_tools, (
                     self.checkbox_mangohud, self.checkbox_gamemode, self.checkbox_discord_rpc, self.checkbox_no_sleep,
-                    self.checkbox_sdl, self.checkbox_wayland, self.checkbox_wow64,
+                    self.checkbox_cloud_saves, self.checkbox_sdl, self.checkbox_wayland, self.checkbox_wow64,
                 ), spacing=4),
             ),
             section_column(
@@ -8002,6 +8008,7 @@ class Game:
         wayland="",
         wow64="",
         gpu="",
+        cloud_saves=True,
     ):
         self.gameid = gameid
         self.title = title
@@ -8045,6 +8052,7 @@ class Game:
         self.wayland = wayland
         self.wow64 = wow64
         self.gpu = gpu
+        self.cloud_saves = cloud_saves
 
 
 class DuplicateDialog(Gtk.Dialog):
@@ -8606,6 +8614,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_game_arguments = Gtk.Entry()
         self.entry_game_arguments.set_tooltip_text("-d3d11 -fullscreen")
 
+        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Saves"))
+        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves of GOG and Epic Games with the cloud"))
+        self.checkbox_cloud_saves.set_visible(False)
         create_mangohud_gamemode_checkboxes(self)
         self.checkbox_sdl = Gtk.CheckButton(label="SDL")
         self.checkbox_sdl.set_tooltip_text(_("May fix gamepad issues with some games"))
@@ -8919,6 +8930,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_discord_rpc.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_no_sleep, 0, 3, 1, 1)
         self.checkbox_no_sleep.set_hexpand(True)
+        self.grid_tools.attach(self.checkbox_cloud_saves, 0, 4, 1, 1)
+        self.checkbox_cloud_saves.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
         self.checkbox_sdl.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_wayland, 2, 0, 1, 1)
@@ -8978,6 +8991,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_mangohud.set_active(self.default_mangohud)
         self.checkbox_gamemode.set_active(self.default_gamemode)
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
+        self.checkbox_cloud_saves.set_active(self.default_cloud_saves)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
         self.checkbox_wayland.set_active(self.default_wayland)
@@ -9536,6 +9550,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_gamemode.set_active(self.default_gamemode)
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
+        self.checkbox_cloud_saves.set_active(self.default_cloud_saves)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_wayland.set_active(self.default_wayland)
         self.checkbox_wow64.set_active(self.default_wow64)
@@ -9587,6 +9602,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_wayland.set_visible(False)
         self.checkbox_wow64.set_visible(False)
         self.checkbox_sdl.set_visible(False)
+        self.checkbox_cloud_saves.set_visible(active_id in STORES)
+        self.grid_tools.remove(self.checkbox_sdl)
+        self.grid_tools.attach(self.checkbox_sdl, 0, 5 if active_id in STORES else 4, 1, 1)
         self.checkbox_no_sleep.set_visible(True)
         self.checkbox_shortcut_steam.set_visible(True)
         self.combobox_steam_shortcut_user.set_visible(True)
@@ -9871,6 +9889,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.default_gamemode = cfg.config.get('gamemode') == 'True'
         self.default_sdl_enabled = cfg.config.get('sdl-enabled') == 'True'
         self.default_no_sleep = cfg.config.get('no-sleep-enabled') == 'True'
+        self.default_cloud_saves = cfg.config.get('cloud-saves', 'True') == 'True'
         self.default_discord_rpc = cfg.config.get('discord-rpc-enabled') == 'True'
         self.default_wayland = cfg.config.get('wayland') == 'True'
         self.default_wow64 = cfg.config.get('wow64') == 'True'

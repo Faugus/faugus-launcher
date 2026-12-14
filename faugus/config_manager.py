@@ -12,6 +12,7 @@ class ConfigManager:
             'discord-rpc-enabled': 'False',
             'sdl-enabled': 'False',
             'no-sleep-enabled': 'False',
+            'cloud-saves': 'True',
             'default-runner': 'Proton-CachyOS Latest',
             'lossless-location': '',
             'gpu': '',
