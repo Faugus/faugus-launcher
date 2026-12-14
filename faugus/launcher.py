@@ -8424,7 +8424,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         self.grid_game_arguments = build_grid(margin_bottom=False)
 
-        self.grid_tools = build_grid()
+        self.grid_tools = build_grid(column_homogeneous=True)
 
         add_css_once("addgame_dialog", """
         .add-game-media-button {
@@ -8636,11 +8636,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.button_winetricks = Gtk.Button(label="Winetricks")
         self.button_winetricks.set_size_request(120, -1)
         self.button_winetricks.connect("clicked", self.on_button_winetricks_clicked)
-
-        self.button_run = Gtk.Button(label=_("Run"))
-        self.button_run.set_size_request(120, -1)
-        self.button_run.connect("clicked", self.on_button_run_clicked)
-        self.button_run.set_tooltip_text(_("Run a file in the prefix"))
 
         self.label_shortcut = Gtk.Label(label=_("Shortcut"))
         self.label_shortcut.set_margin_start(10)
@@ -8930,15 +8925,12 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_discord_rpc.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_no_sleep, 0, 3, 1, 1)
         self.checkbox_no_sleep.set_hexpand(True)
-        self.grid_tools.attach(self.checkbox_cloud_saves, 0, 4, 1, 1)
-        self.checkbox_cloud_saves.set_hexpand(True)
-        self.grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
-        self.checkbox_sdl.set_hexpand(True)
-        self.grid_tools.attach(self.checkbox_wayland, 2, 0, 1, 1)
-        self.grid_tools.attach(self.checkbox_wow64, 2, 1, 1, 1)
-        self.grid_tools.attach(self.button_winetricks, 2, 2, 1, 1)
-        self.grid_tools.attach(self.button_winecfg, 2, 3, 1, 1)
-        self.grid_tools.attach(self.button_run, 2, 4, 1, 1)
+        self.grid_tools.attach(self.checkbox_cloud_saves, 1, 0, 1, 1)
+        self.grid_tools.attach(self.checkbox_sdl, 1, 0, 1, 1)
+        self.grid_tools.attach(self.checkbox_wayland, 1, 1, 1, 1)
+        self.grid_tools.attach(self.checkbox_wow64, 1, 2, 1, 1)
+        self.grid_tools.attach(self.button_winetricks, 0, 4, 1, 1)
+        self.grid_tools.attach(self.button_winecfg, 1, 4, 1, 1)
 
         box_tools = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_tools.append(self.grid_gpu)
@@ -9598,13 +9590,16 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_prefix.set_visible(False)
         self.button_winetricks.set_visible(False)
         self.button_winecfg.set_visible(False)
-        self.button_run.set_visible(False)
         self.checkbox_wayland.set_visible(False)
         self.checkbox_wow64.set_visible(False)
         self.checkbox_sdl.set_visible(False)
         self.checkbox_cloud_saves.set_visible(active_id in STORES)
-        self.grid_tools.remove(self.checkbox_sdl)
-        self.grid_tools.attach(self.checkbox_sdl, 0, 5 if active_id in STORES else 4, 1, 1)
+        right_column = [self.checkbox_sdl, self.checkbox_wayland, self.checkbox_wow64]
+        if active_id in STORES:
+            right_column.insert(0, self.checkbox_cloud_saves)
+        for row, widget in enumerate(right_column):
+            self.grid_tools.remove(widget)
+            self.grid_tools.attach(widget, 1, row, 1, 1)
         self.checkbox_no_sleep.set_visible(True)
         self.checkbox_shortcut_steam.set_visible(True)
         self.combobox_steam_shortcut_user.set_visible(True)
@@ -9622,7 +9617,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.grid_prefix.set_visible(True)
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
-            self.button_run.set_visible(True)
             self.checkbox_wayland.set_visible(True)
             self.checkbox_wow64.set_visible(True)
             self.checkbox_sdl.set_visible(True)
@@ -9650,7 +9644,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.grid_prefix.set_visible(True)
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
-            self.button_run.set_visible(True)
             self.checkbox_wayland.set_visible(True)
             self.checkbox_wow64.set_visible(True)
             self.checkbox_sdl.set_visible(True)
@@ -9660,7 +9653,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.grid_prefix.set_visible(True)
             self.button_winetricks.set_visible(True)
             self.button_winecfg.set_visible(True)
-            self.button_run.set_visible(True)
             self.checkbox_wayland.set_visible(True)
             self.checkbox_wow64.set_visible(True)
             self.checkbox_sdl.set_visible(True)
@@ -9901,59 +9893,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
     def record_created_prefix(self, prefix):
         if prefix and os.path.isdir(prefix) and prefix not in self.created_prefixes:
             self.created_prefixes.append(prefix)
-
-    def on_button_run_clicked(self, widget):
-        if not self.validate_fields(entry="prefix"):
-            return
-
-        filechooser = new_file_chooser(
-            self,
-            _("Select a file to run in the prefix"),
-            Gtk.FileChooserAction.OPEN,
-        )
-        set_file_chooser_start_folder(filechooser, "run_in_prefix")
-
-        add_windows_file_filters(filechooser)
-
-        def on_response(dialog_fc, response):
-            if response == Gtk.ResponseType.ACCEPT:
-                file_run = dialog_fc.get_file().get_path()
-                title = self.entry_title.get_text()
-                prefix = expand_path(self.entry_prefix.get_text())
-                title_formatted = format_title(title)
-                runner = self.combobox_runner.get_active_id()
-                game_directory = os.path.dirname(file_run)
-                cwd = game_directory if game_directory and os.path.isdir(game_directory) else None
-                escaped_file_run = file_run.replace("'", "'\\''")
-                command_parts = []
-
-                if title_formatted:
-                    command_parts.append(f"LOG_DIR={title_formatted}")
-                if prefix:
-                    command_parts.append(f"WINEPREFIX='{prefix}'")
-                if runner:
-                    command_parts.append(f"PROTONPATH='{resolve_protonpath(runner)}'")
-                if escaped_file_run.endswith(".reg"):
-                    command_parts.append(f"'{UMU_RUN}' regedit '{escaped_file_run}'")
-                else:
-                    command_parts.append(f"'{UMU_RUN}' '{escaped_file_run}'")
-
-                command = ' '.join(command_parts)
-                cmd = (sys.executable, "-m", "faugus.runner", command)
-
-                closed_event = self.closed_event
-
-                def run_command():
-                    process = subprocess.Popen(cmd, cwd=cwd, env=subprocess_env())
-                    process.wait()
-                    idle_add_while_open(closed_event, self.record_created_prefix, prefix)
-
-                run_in_background(run_command)
-
-            destroy_and_release(dialog_fc)
-
-        filechooser.connect("response", on_response)
-        filechooser.present()
 
     def on_button_installer_clicked(self, widget):
         if not self.validate_fields(entry="prefix"):
