@@ -572,9 +572,10 @@ SETTLE_THRESHOLD = 0.5
 
 
 class SmoothScroll:
-    def __init__(self, window, scroll_box, flowbox):
+    def __init__(self, window, scroll_box, flowbox=None, capture_all=False):
         self.scroll_box = scroll_box
         self.flowbox = flowbox
+        self.capture_all = capture_all
         self.adjustment = None
         self.target = 0.0
         self.last = 0.0
@@ -637,11 +638,14 @@ class SmoothScroll:
             self.tick = self.scroll_box.add_tick_callback(self.on_tick)
 
     def on_wheel(self, controller, dx, dy):
-        if controller.get_unit() != Gdk.ScrollUnit.WHEEL:
-            return False
         adjustment = self.main_adjustment()
+        if controller.get_unit() != Gdk.ScrollUnit.WHEEL:
+            if self.capture_all:
+                self.stop()
+                adjustment.set_value(adjustment.get_value() + (dx + dy if self.horizontal else dy))
+            return self.capture_all
         if adjustment.get_upper() <= adjustment.get_page_size():
-            return False
+            return self.capture_all
 
         delta = dx + dy if self.horizontal else dy
         step = adjustment.get_page_size() ** (2 / 3)
@@ -650,7 +654,7 @@ class SmoothScroll:
 
     def on_focus_changed(self, window, pspec):
         focused = window.get_focus()
-        if isinstance(focused, Gtk.FlowBoxChild) and focused.get_parent() is self.flowbox:
+        if self.flowbox is not None and isinstance(focused, Gtk.FlowBoxChild) and focused.get_parent() is self.flowbox:
             self.show_child(focused)
 
     def show_child(self, child):

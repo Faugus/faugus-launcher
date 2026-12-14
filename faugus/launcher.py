@@ -3136,10 +3136,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         scrolled.set_vexpand(True)
         sections.set_margin_end(16)
         scrolled.set_child(sections)
-        scroll_controller = Gtk.EventControllerScroll.new(Gtk.EventControllerScrollFlags.VERTICAL)
-        scroll_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
-        scroll_controller.connect("scroll", self.on_edit_panel_scroll, scrolled)
-        scrolled.add_controller(scroll_controller)
+        self.edit_smooth_scroll = SmoothScroll(self, scrolled, capture_all=True)
 
         button_cancel = Gtk.Button(label=_("Cancel"))
         button_cancel.set_hexpand(True)
@@ -3225,13 +3222,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.scale_zoom.set_value(values.pop("cover_size"))
         values["grid_max_children_per_line"] = self.grid_max_children_value if self.grid_max_children_enabled else 20
         self.apply_interface_options(**values)
-
-    def on_edit_panel_scroll(self, controller, dx, dy, scrolled):
-        adjustment = scrolled.get_vadjustment()
-        if controller.get_unit() == Gdk.ScrollUnit.WHEEL:
-            dy *= adjustment.get_page_size() ** (2 / 3)
-        adjustment.set_value(adjustment.get_value() + dy)
-        return True
 
     def build_edit_row(self, key, label, modes):
         swatch = Gtk.Box()
