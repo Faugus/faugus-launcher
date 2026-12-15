@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 18:05+0000\n"
-"PO-Revision-Date: 2026-12-14 14:41+0000\n"
+"PO-Revision-Date: 2026-12-14 23:18+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -1273,14 +1273,12 @@ msgid "Select an install location"
 msgstr "Selecione o local de instalação"
 
 #: faugus/launcher.py:9848
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Jogo da Steam"
+msgstr "Adicionar um jogo"
 
 #: faugus/launcher.py:9855
 msgid "Install a launcher"
-msgstr ""
+msgstr "Instalar um lançador"
 
 #: faugus/launcher.py:9910
 msgid "Select the game installer"
