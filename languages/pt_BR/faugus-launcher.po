@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 02:06+0000\n"
-"PO-Revision-Date: 2026-12-09 21:33+0000\n"
+"PO-Revision-Date: 2026-12-14 14:41+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 
 #: faugus/backup.py:177 faugus/backup.py:326
@@ -995,11 +995,11 @@ msgstr "Executa os jogos 32-bit usando o driver 64-bit"
 
 #: faugus/launcher.py:7341 faugus/launcher.py:8617
 msgid "Cloud Saves"
-msgstr ""
+msgstr "Salvamentos na Nuvem"
 
 #: faugus/launcher.py:7342 faugus/launcher.py:8618
 msgid "Syncs the saves of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "Sincroniza os salvamentos da GOG e da Epic Games com a nuvem"
 
 #: faugus/launcher.py:7345 faugus/launcher.py:8622 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1122,10 +1122,8 @@ msgid "Signing in..."
 msgstr "Entrando..."
 
 #: faugus/launcher.py:8231
-#, fuzzy
-#| msgid "Sign in to Epic Games"
 msgid "Sign in to GOG"
-msgstr "Entrar na Epic Games"
+msgstr "Entrar no GOG"
 
 #: faugus/launcher.py:8256
 msgid "Don't show this next time"
@@ -1359,7 +1357,7 @@ msgstr "Instalado"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "Sincronizando salvamentos"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1367,10 +1365,8 @@ msgid "Failed to launch %s"
 msgstr "Falha ao executar %s"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "Instalando %s..."
+msgstr "Instalando pré-requisitos"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
@@ -1486,22 +1482,17 @@ msgid "Sign-in failed"
 msgstr "Falha ao entrar"
 
 #: faugus/utils.py:2247
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download GOGDL"
-msgstr "Falha ao baixar o Legendary"
+msgstr "Falha ao baixar GOGDL"
 
 #: faugus/utils.py:2296
-#, fuzzy, python-format
-#| msgid "Could not reach the server"
+#, python-format
 msgid "Could not remove %s"
-msgstr "Não foi possível conectar ao servidor"
+msgstr "Não foi possível remover %s"
 
 #: faugus/utils.py:2308
-#, fuzzy
-#| msgid "Uninstall"
 msgid "Uninstall failed"
-msgstr "Desinstalar"
+msgstr "Falha ao desinstalar"
 
 #: faugus/utils.py:2399
 msgid "Select a command or script"
@@ -1626,23 +1617,23 @@ msgstr "Continuar"
 #: faugus/utils.py:3764
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "Os salvamentos locais de %s são diferentes dos salvamentos na nuvem."
 
 #: faugus/utils.py:3765
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Quais salvamentos você deseja manter?"
 
 #: faugus/utils.py:3766
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Manter salvamentos na nuvem"
 
 #: faugus/utils.py:3767
 msgid "Keep local saves"
-msgstr ""
+msgstr "Manter salvamentos locais"
 
 #: faugus/utils.py:3769
 msgid "Save conflict"
-msgstr ""
+msgstr "Conflito de salvamento"
 
 #~ msgid "Run"
 #~ msgstr "Executar"
