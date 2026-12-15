@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 18:05+0000\n"
-"PO-Revision-Date: 2026-12-14 14:41+0000\n"
+"PO-Revision-Date: 2026-12-14 23:18+0000\n"
 "Last-Translator: Ricardo Simões "
 "<ricardosimoes@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/faugus-"
@@ -353,7 +353,7 @@ msgstr "Meio"
 
 #: faugus/launcher.py:3076
 msgid "Bottom"
-msgstr "Fundo"
+msgstr "Em baixo"
 
 #: faugus/launcher.py:3078
 msgid "Sets how games are positioned on the screen"
@@ -996,11 +996,11 @@ msgstr "Executa jogos de 32 bits com o controlador de 64 bits"
 
 #: faugus/launcher.py:7341 faugus/launcher.py:8617
 msgid "Cloud Saves"
-msgstr ""
+msgstr "Saves na Cloud"
 
 #: faugus/launcher.py:7342 faugus/launcher.py:8618
 msgid "Syncs the saves of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "Sincroniza os saves do GOG e da Epic Games na cloud"
 
 #: faugus/launcher.py:7345 faugus/launcher.py:8622 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1028,7 +1028,7 @@ msgstr "Variáveis de Ambiente Globais"
 
 #: faugus/launcher.py:7405
 msgid "Version"
-msgstr ""
+msgstr "Versão"
 
 #: faugus/launcher.py:7447
 msgid "Default Prefix Tools"
@@ -1036,11 +1036,11 @@ msgstr "Ferramentas do Prefixo Predefinido"
 
 #: faugus/launcher.py:7477
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "Um launcher de jogos leve e minimalista"
 
 #: faugus/launcher.py:7486
 msgid "Report a Bug"
-msgstr ""
+msgstr "Reportar um bug"
 
 #: faugus/launcher.py:7499 faugus/launcher.py:8687 faugus/launcher.py:8834
 #: faugus/shortcut.py:152
@@ -1048,10 +1048,8 @@ msgid "General"
 msgstr "Geral"
 
 #: faugus/launcher.py:7500
-#, fuzzy
-#| msgid "Default"
 msgid "Defaults"
-msgstr "Predefinido"
+msgstr "Predefinições"
 
 #: faugus/launcher.py:7501
 msgid "Interface"
@@ -1059,7 +1057,7 @@ msgstr "Interface"
 
 #: faugus/launcher.py:7502
 msgid "About"
-msgstr ""
+msgstr "Sobre"
 
 #: faugus/launcher.py:7510
 msgid "Backup"
@@ -1118,23 +1116,23 @@ msgstr "Título"
 
 #: faugus/launcher.py:8124
 msgid "Sign in to Epic Games"
-msgstr ""
+msgstr "Iniciar sessão na Epic Games"
 
 #: faugus/launcher.py:8206
 msgid "Signing in..."
-msgstr ""
+msgstr "A iniciar sessão..."
 
 #: faugus/launcher.py:8231
 msgid "Sign in to GOG"
-msgstr ""
+msgstr "Iniciar sessão no GOG"
 
 #: faugus/launcher.py:8256
 msgid "Don't show this next time"
-msgstr ""
+msgstr "Não mostrar isto da próxima vez"
 
 #: faugus/launcher.py:8351
 msgid "New"
-msgstr ""
+msgstr "Novo"
 
 #: faugus/launcher.py:8419 faugus/shortcut.py:93
 msgid "Pre-launch"
@@ -1162,17 +1160,15 @@ msgstr "Nenhum utilizador do Steam encontrado"
 
 #: faugus/launcher.py:8486
 msgid "User"
-msgstr ""
+msgstr "Utilizador"
 
 #: faugus/launcher.py:8494 faugus/launcher.py:9704 faugus/launcher.py:9716
-#, fuzzy
-#| msgid "Cancelling..."
 msgid "Loading..."
-msgstr "A cancelar..."
+msgstr "A carregar..."
 
 #: faugus/launcher.py:8495 faugus/launcher.py:9707
 msgid "Sign in"
-msgstr ""
+msgstr "Iniciar sessão"
 
 #: faugus/launcher.py:8548
 msgid "Path to the game executable"
@@ -1267,29 +1263,23 @@ msgstr "Introduza o URL da imagem"
 
 #: faugus/launcher.py:9706
 msgid "Not logged in"
-msgstr ""
+msgstr "Sem sessão iniciada"
 
 #: faugus/launcher.py:9707
-#, fuzzy
-#| msgid "Steam User"
 msgid "Switch User"
-msgstr "Utilizador do Steam"
+msgstr "Mudar de utilizador"
 
 #: faugus/launcher.py:9832
-#, fuzzy
-#| msgid "Select a prefix location"
 msgid "Select an install location"
-msgstr "Selecione uma localização para o prefixo"
+msgstr "Selecione uma localização para a instalação"
 
 #: faugus/launcher.py:9848
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Jogo do Steam"
+msgstr "Adicionar um jogo"
 
 #: faugus/launcher.py:9855
 msgid "Install a launcher"
-msgstr ""
+msgstr "Instalar um launcher"
 
 #: faugus/launcher.py:9910
 msgid "Select the game installer"
@@ -1301,28 +1291,28 @@ msgstr "Selecione o executável do jogo"
 
 #: faugus/proton_manager.py:161
 msgid "Retry"
-msgstr ""
+msgstr "Tentar novamente"
 
 #: faugus/proton_manager.py:203
 #, python-format
 msgid "GitHub rate limit reached until %s"
-msgstr ""
+msgstr "Limite de requisições do GitHub atingido até %s"
 
 #: faugus/proton_manager.py:205
 msgid "GitHub rate limit reached"
-msgstr ""
+msgstr "Limite de requisições do GitHub atingido"
 
 #: faugus/proton_manager.py:207
 msgid "Set the GITHUB_TOKEN environment variable to raise the limit"
-msgstr ""
+msgstr "Definir a variável de ambiente GITHUB_TOKEN para aumentar o limite"
 
 #: faugus/proton_manager.py:209
 msgid "Could not reach the server"
-msgstr ""
+msgstr "Não foi possível alcançar o servidor"
 
 #: faugus/proton_manager.py:235
 msgid "Could not load releases"
-msgstr ""
+msgstr "Não foi possível carregar os lançamentos"
 
 #: faugus/proton_manager.py:361 faugus/proton_manager.py:379
 #: faugus/proton_manager.py:393 faugus/proton_manager.py:426
@@ -1332,59 +1322,52 @@ msgid "Download"
 msgstr "Transferir"
 
 #: faugus/proton_manager.py:425
-#, fuzzy
-#| msgid "Download"
 msgid "Download failed"
-msgstr "Transferir"
+msgstr "Falha ao transferir"
 
 #: faugus/runner.py:287
 msgid "Starting Steam game..."
 msgstr "A iniciar jogo do Steam..."
 
 #: faugus/runner.py:592
-#, fuzzy, python-format
-#| msgid "Failed to remove prefix"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Falha ao remover o prefixo"
+msgstr "Falha ao reparar %s"
 
 #: faugus/runner.py:594
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%s foi reparado"
 
 #: faugus/runner.py:619 faugus/runner.py:770
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing"
-msgstr "A instalar %s..."
+msgstr "A instalar"
 
 #: faugus/runner.py:630 faugus/runner.py:761 faugus/runner.py:784
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "Falha ao instalar %s"
 
 #: faugus/runner.py:636 faugus/runner.py:787
 msgid "Installed"
-msgstr ""
+msgstr "Instalado"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "A sincronizar saves"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
 msgid "Failed to launch %s"
-msgstr ""
+msgstr "Falha ao lançar %s"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "A instalar %s..."
+msgstr "A instalar pré-requisitos"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
-msgstr ""
+msgstr "A verificar"
 
 #: faugus/runner.py:892
 #, python-format
@@ -1398,7 +1381,7 @@ msgstr "Por favor instale-o ou utilize outra versão do Proton."
 #: faugus/runner.py:1047
 #, python-format
 msgid "Time remaining: %s"
-msgstr ""
+msgstr "Tempo restante: %s"
 
 #: faugus/runner.py:1094 faugus/runner.py:1113
 msgid "is up to date"
@@ -1409,10 +1392,8 @@ msgid "Updating"
 msgstr "A atualizar"
 
 #: faugus/runner.py:1106
-#, fuzzy
-#| msgid "is up to date"
 msgid "are up to date"
-msgstr "está atualizado"
+msgstr "estão atualizados"
 
 #: faugus/runner.py:1163
 msgid "The keys and values were successfully added to the registry."
@@ -1443,10 +1424,8 @@ msgid "Image files"
 msgstr "Ficheiros de imagem"
 
 #: faugus/utils.py:1555
-#, fuzzy
-#| msgid "Confirm"
 msgid "Confirmation"
-msgstr "Confirmar"
+msgstr "Confirmação"
 
 #: faugus/utils.py:1555
 msgid "Warning"
@@ -1490,30 +1469,28 @@ msgstr "Mais recente"
 
 #: faugus/utils.py:2153 faugus/utils.py:2159
 msgid "Flatpak"
-msgstr ""
+msgstr "Flatpak"
 
 #: faugus/utils.py:2194
 msgid "Failed to download Legendary"
-msgstr ""
+msgstr "Falha ao transferir Legendary"
 
 #: faugus/utils.py:2197 faugus/utils.py:2261 faugus/utils.py:2268
 msgid "Sign-in failed"
-msgstr ""
+msgstr "Falha de início de sessão"
 
 #: faugus/utils.py:2258
 msgid "Failed to download GOGDL"
-msgstr ""
+msgstr "Falha de transferência do GOGDL"
 
 #: faugus/utils.py:2307
 #, python-format
 msgid "Could not remove %s"
-msgstr ""
+msgstr "Não foi possível remover %s"
 
 #: faugus/utils.py:2319
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall failed"
-msgstr "Executar um instalador"
+msgstr "Falha ao desinstalar"
 
 #: faugus/utils.py:2410
 msgid "Select a command or script"
@@ -1638,23 +1615,23 @@ msgstr "Continuar"
 #: faugus/utils.py:3775
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "Os saves locais de %s são diferentes dos saves da cloud."
 
 #: faugus/utils.py:3776
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Quais dos saves quer manter?"
 
 #: faugus/utils.py:3777
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Manter saves da cloud"
 
 #: faugus/utils.py:3778
 msgid "Keep local saves"
-msgstr ""
+msgstr "Manter saves locais"
 
 #: faugus/utils.py:3780
 msgid "Save conflict"
-msgstr ""
+msgstr "Conflito de save"
 
 #~ msgid "Windows Game"
 #~ msgstr "Jogo de Windows"
