@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 16:07+0000\n"
-"PO-Revision-Date: 2026-12-12 21:59+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-14 10:00+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -1357,10 +1357,8 @@ msgid "Failed to launch %s"
 msgstr "無法啟動 %s"
 
 #: faugus/runner.py:667
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "正在安裝 %s..."
+msgstr "正在安裝必要元件"
 
 #: faugus/runner.py:715 faugus/runner.py:886
 msgid "Verifying"
