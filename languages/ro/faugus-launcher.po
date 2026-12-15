@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 02:06+0000\n"
+"POT-Creation-Date: 2026-12-14 18:05+0000\n"
 "PO-Revision-Date: 2026-08-29 01:19+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github-"
 "integration@weblate.org>\n"
@@ -60,7 +60,7 @@ msgid "Proton"
 msgstr "Proton"
 
 #: faugus/backup.py:606 faugus/backup.py:1187 faugus/launcher.py:8512
-#: faugus/launcher.py:8544 faugus/utils.py:2620
+#: faugus/launcher.py:8544 faugus/utils.py:2631
 msgid "Path"
 msgstr "Cale"
 
@@ -120,19 +120,19 @@ msgstr ""
 #: faugus/backup.py:779 faugus/backup.py:1092 faugus/launcher.py:3144
 #: faugus/launcher.py:7356 faugus/launcher.py:8069 faugus/launcher.py:8671
 #: faugus/launcher.py:9194 faugus/proton_manager.py:401
-#: faugus/proton_manager.py:490 faugus/shortcut.py:77 faugus/utils.py:1254
-#: faugus/utils.py:1265
+#: faugus/proton_manager.py:490 faugus/shortcut.py:77 faugus/utils.py:1265
+#: faugus/utils.py:1276
 msgid "Cancel"
 msgstr "Renunță"
 
 #: faugus/backup.py:783 faugus/backup.py:1096 faugus/backup.py:1284
 #: faugus/launcher.py:7360 faugus/launcher.py:7878 faugus/launcher.py:8073
 #: faugus/launcher.py:8675 faugus/launcher.py:9190 faugus/shortcut.py:81
-#: faugus/utils.py:1584
+#: faugus/utils.py:1595
 msgid "Ok"
 msgstr "Bine"
 
-#: faugus/backup.py:823 faugus/backup.py:854 faugus/launcher.py:9861
+#: faugus/backup.py:823 faugus/backup.py:854 faugus/launcher.py:9868
 #, fuzzy
 #| msgid "Disable Hidraw"
 msgid "Disabled"
@@ -319,8 +319,8 @@ msgstr "Șterge"
 
 #: faugus/launcher.py:3047 faugus/launcher.py:3060 faugus/launcher.py:3067
 #: faugus/launcher.py:7218 faugus/launcher.py:7274 faugus/launcher.py:8608
-#: faugus/launcher.py:9857 faugus/shortcut.py:52 faugus/utils.py:2115
-#: faugus/utils.py:2794
+#: faugus/launcher.py:9864 faugus/shortcut.py:52 faugus/utils.py:2126
+#: faugus/utils.py:2805
 #, fuzzy
 msgid "Default"
 msgstr "Proton implicit"
@@ -582,7 +582,7 @@ msgstr "Elimină din ascunse"
 msgid "Hide"
 msgstr "Ascunde"
 
-#: faugus/launcher.py:3861 faugus/utils.py:3620
+#: faugus/launcher.py:3861 faugus/utils.py:3631
 msgid "Stop"
 msgstr "Oprește"
 
@@ -1030,7 +1030,7 @@ msgstr ""
 msgid "Title Bar"
 msgstr "Titlu"
 
-#: faugus/launcher.py:7318 faugus/utils.py:2121
+#: faugus/launcher.py:7318 faugus/utils.py:2132
 msgid "System"
 msgstr ""
 
@@ -1186,7 +1186,7 @@ msgid "This is not a valid Faugus backup file."
 msgstr ""
 "Acest fișier nu conține o copie de rezervă validă pentru Lansatorul Faugus."
 
-#: faugus/launcher.py:7886 faugus/launcher.py:10134
+#: faugus/launcher.py:7886 faugus/launcher.py:10141
 msgid "Select a prefix location"
 msgstr "Alegeți amplasarea prefixului"
 
@@ -1249,7 +1249,7 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: faugus/launcher.py:8494 faugus/launcher.py:9704
+#: faugus/launcher.py:8494 faugus/launcher.py:9704 faugus/launcher.py:9716
 #, fuzzy
 #| msgid "Downloading..."
 msgid "Loading..."
@@ -1309,7 +1309,7 @@ msgstr "Meniu de aplicații"
 msgid "Steam"
 msgstr "Steam"
 
-#: faugus/launcher.py:8689 faugus/shortcut.py:153 faugus/utils.py:2450
+#: faugus/launcher.py:8689 faugus/shortcut.py:153 faugus/utils.py:2461
 msgid "Launch Arguments"
 msgstr "Argumente pentru lansare"
 
@@ -1368,30 +1368,28 @@ msgstr ""
 msgid "Switch User"
 msgstr "Joc Steam"
 
-#: faugus/launcher.py:9827
+#: faugus/launcher.py:9832
 #, fuzzy
 #| msgid "Select a prefix location"
 msgid "Select an install location"
 msgstr "Alegeți amplasarea prefixului"
 
-#: faugus/launcher.py:9843
-msgid "Windows Game"
-msgstr "Joc Windows"
-
-#: faugus/launcher.py:9844
-msgid "Linux Game"
-msgstr "Joc Linux"
-
-#: faugus/launcher.py:9847
-msgid "Steam Game"
+#: faugus/launcher.py:9848
+#, fuzzy
+#| msgid "Steam Game"
+msgid "Add a game"
 msgstr "Joc Steam"
 
-#: faugus/launcher.py:9903
+#: faugus/launcher.py:9855
+msgid "Install a launcher"
+msgstr ""
+
+#: faugus/launcher.py:9910
 #, fuzzy
 msgid "Select the game installer"
 msgstr "Alegeți .exe-ul jocului"
 
-#: faugus/launcher.py:10111
+#: faugus/launcher.py:10118
 #, fuzzy
 msgid "Select the game executable"
 msgstr "Alegeți .exe-ul jocului"
@@ -1525,39 +1523,39 @@ msgstr "Deschide Lansatorul Faugus"
 msgid "Quit"
 msgstr "Termină"
 
-#: faugus/utils.py:1253 faugus/utils.py:1266
+#: faugus/utils.py:1264 faugus/utils.py:1277
 msgid "Open"
 msgstr "Deschide"
 
-#: faugus/utils.py:1316
+#: faugus/utils.py:1327
 msgid "Windows files"
 msgstr "Fișiere Windows"
 
-#: faugus/utils.py:1324
+#: faugus/utils.py:1335
 msgid "All files"
 msgstr "Toate fișierele"
 
-#: faugus/utils.py:1503
+#: faugus/utils.py:1514
 msgid "Image files"
 msgstr "Fișiere cu imagine"
 
-#: faugus/utils.py:1544
+#: faugus/utils.py:1555
 msgid "Confirmation"
 msgstr ""
 
-#: faugus/utils.py:1544
+#: faugus/utils.py:1555
 msgid "Warning"
 msgstr ""
 
-#: faugus/utils.py:1605
+#: faugus/utils.py:1616
 msgid "The selected file is not a valid image."
 msgstr "Fișierul ales nu este o imagine validă."
 
-#: faugus/utils.py:1606
+#: faugus/utils.py:1617
 msgid "Please choose another one."
 msgstr "Alegeți altul."
 
-#: faugus/utils.py:1648 faugus/utils.py:1662
+#: faugus/utils.py:1659 faugus/utils.py:1673
 #, fuzzy
 msgid ""
 "Shows an overlay for monitoring FPS, temperatures, CPU/GPU load and more"
@@ -1565,209 +1563,215 @@ msgstr ""
 "Arată o suprapunere pentru monitorizarea ratei de cadre, temperaturii, "
 "încărcării procesorului și plăcii grafice, și altele."
 
-#: faugus/utils.py:1649
+#: faugus/utils.py:1660
 #, fuzzy
 msgid "MangoHud not found"
 msgstr "%s nu a fost găsit."
 
-#: faugus/utils.py:1656 faugus/utils.py:1664
+#: faugus/utils.py:1667 faugus/utils.py:1675
 #, fuzzy
 msgid "Tweaks your system to improve performance"
 msgstr "Vă ajustează sistemul pentru a-i îmbunătăți performanța."
 
-#: faugus/utils.py:1656
+#: faugus/utils.py:1667
 #, fuzzy
 msgid "GameMode not found"
 msgstr "%s nu a fost găsit."
 
-#: faugus/utils.py:1670
+#: faugus/utils.py:1681
 msgid "Select an icon for the shortcut"
 msgstr "Alegeți o pictogramă pentru scurtătură"
 
-#: faugus/utils.py:2115 faugus/utils.py:2116 faugus/utils.py:2117
-#: faugus/utils.py:2118
+#: faugus/utils.py:2126 faugus/utils.py:2127 faugus/utils.py:2128
+#: faugus/utils.py:2129
 msgid "Latest"
 msgstr ""
 
-#: faugus/utils.py:2142 faugus/utils.py:2148
+#: faugus/utils.py:2153 faugus/utils.py:2159
 msgid "Flatpak"
 msgstr ""
 
-#: faugus/utils.py:2183
+#: faugus/utils.py:2194
 msgid "Failed to download Legendary"
 msgstr ""
 
-#: faugus/utils.py:2186 faugus/utils.py:2250 faugus/utils.py:2257
+#: faugus/utils.py:2197 faugus/utils.py:2261 faugus/utils.py:2268
 msgid "Sign-in failed"
 msgstr ""
 
-#: faugus/utils.py:2247
+#: faugus/utils.py:2258
 msgid "Failed to download GOGDL"
 msgstr ""
 
-#: faugus/utils.py:2296
+#: faugus/utils.py:2307
 #, python-format
 msgid "Could not remove %s"
 msgstr ""
 
-#: faugus/utils.py:2308
+#: faugus/utils.py:2319
 #, fuzzy
 #| msgid "%s was not installed!"
 msgid "Uninstall failed"
 msgstr "%s nu a fost instalat!"
 
-#: faugus/utils.py:2399
+#: faugus/utils.py:2410
 #, fuzzy
 msgid "Select a command or script"
 msgstr "Alegeți o pictogramă pentru scurtătură"
 
-#: faugus/utils.py:2448
+#: faugus/utils.py:2459
 msgid "Presets"
 msgstr ""
 
-#: faugus/utils.py:2617 faugus/utils.py:2762
+#: faugus/utils.py:2628 faugus/utils.py:2773
 msgid "Enable"
 msgstr "Activează"
 
-#: faugus/utils.py:2624
+#: faugus/utils.py:2635
 #, fuzzy
 msgid "Path to the application"
 msgstr "Rulează mai întâi aplicația"
 
-#: faugus/utils.py:2636
+#: faugus/utils.py:2647
 msgid "Select an additional application"
 msgstr "Alegeți o aplicație suplimentară"
 
-#: faugus/utils.py:2654
+#: faugus/utils.py:2665
 msgid "Delay (seconds)"
 msgstr "Întârziere (secunde)"
 
-#: faugus/utils.py:2663
+#: faugus/utils.py:2674
 msgid "Run the application first"
 msgstr "Rulează mai întâi aplicația"
 
-#: faugus/utils.py:2719
+#: faugus/utils.py:2730
 msgid "Lossless Scaling Location"
 msgstr "Amplasarea „Lossless Scaling”"
 
-#: faugus/utils.py:2725
+#: faugus/utils.py:2736
 #, fuzzy
 msgid "Lossless.dll location"
 msgstr "Amplasarea „Lossless Scaling”"
 
-#: faugus/utils.py:2737
+#: faugus/utils.py:2748
 msgid "Select the Lossless.dll file"
 msgstr "Alegeți fișierul Lossless.dll"
 
-#: faugus/utils.py:2765
+#: faugus/utils.py:2776
 msgid "Multiplier"
 msgstr "Multiplicator"
 
-#: faugus/utils.py:2770
+#: faugus/utils.py:2781
 #, fuzzy
 msgid "Multiply the FPS"
 msgstr "Multiplică rata de cadre."
 
-#: faugus/utils.py:2772
+#: faugus/utils.py:2783
 msgid "Flow Scale"
 msgstr "Scara debitului"
 
-#: faugus/utils.py:2781
+#: faugus/utils.py:2792
 #, fuzzy
 msgid "Lower the internal motion estimation resolution"
 msgstr "Scade rezoluția internă a estimării mișcării."
 
-#: faugus/utils.py:2783
+#: faugus/utils.py:2794
 msgid "Performance Mode"
 msgstr "Regim de performanță"
 
-#: faugus/utils.py:2784
+#: faugus/utils.py:2795
 #, fuzzy
 msgid "Massively improve performance at the cost of quality"
 msgstr "Crește masiv performanța în detrimentul calității."
 
-#: faugus/utils.py:2786
+#: faugus/utils.py:2797
 msgid "HDR Mode"
 msgstr "Regim HDR"
 
-#: faugus/utils.py:2787
+#: faugus/utils.py:2798
 #, fuzzy
 msgid "Enable special HDR-only behavior"
 msgstr "Activează comportamentul special pentru HDR exclusiv."
 
-#: faugus/utils.py:2789
+#: faugus/utils.py:2800
 msgid "Present Mode (Experimental)"
 msgstr "Regim de prezentare (experimental)"
 
-#: faugus/utils.py:2793
+#: faugus/utils.py:2804
 #, fuzzy
 msgid "Override the present mode"
 msgstr "Supradefinește regimul de prezentare."
 
-#: faugus/utils.py:3204
+#: faugus/utils.py:3215
 msgid "No SteamGridDB API key configured."
 msgstr ""
 
-#: faugus/utils.py:3205
+#: faugus/utils.py:3216
 msgid "Add your API key in Settings first."
 msgstr ""
 
-#: faugus/utils.py:3218
+#: faugus/utils.py:3229
 #, fuzzy
 msgid "Choose a cover"
 msgstr "Pictogramă în tava de sistem"
 
-#: faugus/utils.py:3219
+#: faugus/utils.py:3230
 #, fuzzy
 msgid "Choose a banner"
 msgstr "Pictogramă în tava de sistem"
 
-#: faugus/utils.py:3220
+#: faugus/utils.py:3231
 #, fuzzy
 msgid "Choose an icon"
 msgstr "Pictogramă în tava de sistem"
 
-#: faugus/utils.py:3354
+#: faugus/utils.py:3365
 msgid "No results found"
 msgstr ""
 
-#: faugus/utils.py:3712
+#: faugus/utils.py:3723
 #, fuzzy
 msgid "Are you enjoying Faugus?"
 msgstr "Vă place Lansatorul Faugus?"
 
-#: faugus/utils.py:3716
+#: faugus/utils.py:3727
 msgid "Please consider donating"
 msgstr "Vă rugăm să donați"
 
-#: faugus/utils.py:3722
+#: faugus/utils.py:3733
 msgid "Never show this message again"
 msgstr "Nu mai arăta acest mesaj niciodată"
 
-#: faugus/utils.py:3732
+#: faugus/utils.py:3743
 msgid "Continue"
 msgstr "Continuă"
 
-#: faugus/utils.py:3764
+#: faugus/utils.py:3775
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
 msgstr ""
 
-#: faugus/utils.py:3765
+#: faugus/utils.py:3776
 msgid "Which saves do you want to keep?"
 msgstr ""
 
-#: faugus/utils.py:3766
+#: faugus/utils.py:3777
 msgid "Keep cloud saves"
 msgstr ""
 
-#: faugus/utils.py:3767
+#: faugus/utils.py:3778
 msgid "Keep local saves"
 msgstr ""
 
-#: faugus/utils.py:3769
+#: faugus/utils.py:3780
 msgid "Save conflict"
 msgstr ""
+
+#~ msgid "Windows Game"
+#~ msgstr "Joc Windows"
+
+#~ msgid "Linux Game"
+#~ msgstr "Joc Linux"
 
 #~ msgid "Run"
 #~ msgstr "Rulează"

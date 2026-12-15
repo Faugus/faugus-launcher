@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 02:06+0000\n"
+"POT-Creation-Date: 2026-12-14 18:05+0000\n"
 "PO-Revision-Date: 2026-12-14 10:00+0000\n"
 "Last-Translator: orange-seele <orange-"
 "seele@users.noreply.hosted.weblate.org>\n"
@@ -54,7 +54,7 @@ msgid "Proton"
 msgstr "Proton"
 
 #: faugus/backup.py:606 faugus/backup.py:1187 faugus/launcher.py:8512
-#: faugus/launcher.py:8544 faugus/utils.py:2620
+#: faugus/launcher.py:8544 faugus/utils.py:2631
 msgid "Path"
 msgstr "路徑"
 
@@ -113,19 +113,19 @@ msgstr "星期日"
 #: faugus/backup.py:779 faugus/backup.py:1092 faugus/launcher.py:3144
 #: faugus/launcher.py:7356 faugus/launcher.py:8069 faugus/launcher.py:8671
 #: faugus/launcher.py:9194 faugus/proton_manager.py:401
-#: faugus/proton_manager.py:490 faugus/shortcut.py:77 faugus/utils.py:1254
-#: faugus/utils.py:1265
+#: faugus/proton_manager.py:490 faugus/shortcut.py:77 faugus/utils.py:1265
+#: faugus/utils.py:1276
 msgid "Cancel"
 msgstr "取消"
 
 #: faugus/backup.py:783 faugus/backup.py:1096 faugus/backup.py:1284
 #: faugus/launcher.py:7360 faugus/launcher.py:7878 faugus/launcher.py:8073
 #: faugus/launcher.py:8675 faugus/launcher.py:9190 faugus/shortcut.py:81
-#: faugus/utils.py:1584
+#: faugus/utils.py:1595
 msgid "Ok"
 msgstr "確定"
 
-#: faugus/backup.py:823 faugus/backup.py:854 faugus/launcher.py:9861
+#: faugus/backup.py:823 faugus/backup.py:854 faugus/launcher.py:9868
 msgid "Disabled"
 msgstr "已停用"
 
@@ -288,8 +288,8 @@ msgstr "刪除"
 
 #: faugus/launcher.py:3047 faugus/launcher.py:3060 faugus/launcher.py:3067
 #: faugus/launcher.py:7218 faugus/launcher.py:7274 faugus/launcher.py:8608
-#: faugus/launcher.py:9857 faugus/shortcut.py:52 faugus/utils.py:2115
-#: faugus/utils.py:2794
+#: faugus/launcher.py:9864 faugus/shortcut.py:52 faugus/utils.py:2126
+#: faugus/utils.py:2805
 msgid "Default"
 msgstr "預設"
 
@@ -536,7 +536,7 @@ msgstr "取消隱藏"
 msgid "Hide"
 msgstr "隱藏"
 
-#: faugus/launcher.py:3861 faugus/utils.py:3620
+#: faugus/launcher.py:3861 faugus/utils.py:3631
 msgid "Stop"
 msgstr "停止"
 
@@ -943,7 +943,7 @@ msgstr "透過檔案管理器進行安裝時，自動建立遊戲捷徑"
 msgid "Title Bar"
 msgstr "標題列"
 
-#: faugus/launcher.py:7318 faugus/utils.py:2121
+#: faugus/launcher.py:7318 faugus/utils.py:2132
 msgid "System"
 msgstr "系統"
 
@@ -1091,7 +1091,7 @@ msgstr "Faugus 備份檔"
 msgid "This is not a valid Faugus backup file."
 msgstr "此檔案不是有效的 Faugus 備份檔。"
 
-#: faugus/launcher.py:7886 faugus/launcher.py:10134
+#: faugus/launcher.py:7886 faugus/launcher.py:10141
 msgid "Select a prefix location"
 msgstr "選擇 Prefix 目錄路徑"
 
@@ -1153,7 +1153,7 @@ msgstr "找不到任何 Steam 使用者"
 msgid "User"
 msgstr "使用者"
 
-#: faugus/launcher.py:8494 faugus/launcher.py:9704
+#: faugus/launcher.py:8494 faugus/launcher.py:9704 faugus/launcher.py:9716
 msgid "Loading..."
 msgstr "載入中..."
 
@@ -1205,7 +1205,7 @@ msgstr "應用程式選單"
 msgid "Steam"
 msgstr "Steam"
 
-#: faugus/launcher.py:8689 faugus/shortcut.py:153 faugus/utils.py:2450
+#: faugus/launcher.py:8689 faugus/shortcut.py:153 faugus/utils.py:2461
 msgid "Launch Arguments"
 msgstr "啟動參數"
 
@@ -1260,27 +1260,25 @@ msgstr "尚未登入"
 msgid "Switch User"
 msgstr "切換使用者"
 
-#: faugus/launcher.py:9827
+#: faugus/launcher.py:9832
 msgid "Select an install location"
 msgstr "選擇安裝位置"
 
-#: faugus/launcher.py:9843
-msgid "Windows Game"
-msgstr "Windows 遊戲"
-
-#: faugus/launcher.py:9844
-msgid "Linux Game"
-msgstr "Linux 原生遊戲"
-
-#: faugus/launcher.py:9847
-msgid "Steam Game"
+#: faugus/launcher.py:9848
+#, fuzzy
+#| msgid "Steam Game"
+msgid "Add a game"
 msgstr "Steam 遊戲"
 
-#: faugus/launcher.py:9903
+#: faugus/launcher.py:9855
+msgid "Install a launcher"
+msgstr ""
+
+#: faugus/launcher.py:9910
 msgid "Select the game installer"
 msgstr "選擇遊戲安裝程式"
 
-#: faugus/launcher.py:10111
+#: faugus/launcher.py:10118
 msgid "Select the game executable"
 msgstr "選擇遊戲主執行檔"
 
@@ -1402,229 +1400,235 @@ msgstr "開啟 Faugus"
 msgid "Quit"
 msgstr "離開"
 
-#: faugus/utils.py:1253 faugus/utils.py:1266
+#: faugus/utils.py:1264 faugus/utils.py:1277
 msgid "Open"
 msgstr "開啟"
 
-#: faugus/utils.py:1316
+#: faugus/utils.py:1327
 msgid "Windows files"
 msgstr "Windows 檔案"
 
-#: faugus/utils.py:1324
+#: faugus/utils.py:1335
 msgid "All files"
 msgstr "所有檔案"
 
-#: faugus/utils.py:1503
+#: faugus/utils.py:1514
 msgid "Image files"
 msgstr "影像檔案"
 
-#: faugus/utils.py:1544
+#: faugus/utils.py:1555
 msgid "Confirmation"
 msgstr "確認"
 
-#: faugus/utils.py:1544
+#: faugus/utils.py:1555
 msgid "Warning"
 msgstr "警告"
 
-#: faugus/utils.py:1605
+#: faugus/utils.py:1616
 msgid "The selected file is not a valid image."
 msgstr "所選檔案不是有效的影像檔。"
 
-#: faugus/utils.py:1606
+#: faugus/utils.py:1617
 msgid "Please choose another one."
 msgstr "請重新選擇其他影像檔。"
 
-#: faugus/utils.py:1648 faugus/utils.py:1662
+#: faugus/utils.py:1659 faugus/utils.py:1673
 msgid ""
 "Shows an overlay for monitoring FPS, temperatures, CPU/GPU load and more"
 msgstr "顯示遊戲效能監控覆蓋層（FPS、硬體溫度、CPU/GPU 負載等）"
 
-#: faugus/utils.py:1649
+#: faugus/utils.py:1660
 msgid "MangoHud not found"
 msgstr "系統未安裝 MangoHud"
 
-#: faugus/utils.py:1656 faugus/utils.py:1664
+#: faugus/utils.py:1667 faugus/utils.py:1675
 msgid "Tweaks your system to improve performance"
 msgstr "啟用系統最佳化以提升遊戲效能"
 
-#: faugus/utils.py:1656
+#: faugus/utils.py:1667
 msgid "GameMode not found"
 msgstr "系統未安裝 GameMode"
 
-#: faugus/utils.py:1670
+#: faugus/utils.py:1681
 msgid "Select an icon for the shortcut"
 msgstr "選擇捷徑圖示"
 
-#: faugus/utils.py:2115 faugus/utils.py:2116 faugus/utils.py:2117
-#: faugus/utils.py:2118
+#: faugus/utils.py:2126 faugus/utils.py:2127 faugus/utils.py:2128
+#: faugus/utils.py:2129
 msgid "Latest"
 msgstr "最新版本"
 
-#: faugus/utils.py:2142 faugus/utils.py:2148
+#: faugus/utils.py:2153 faugus/utils.py:2159
 msgid "Flatpak"
 msgstr "Flatpak"
 
-#: faugus/utils.py:2183
+#: faugus/utils.py:2194
 msgid "Failed to download Legendary"
 msgstr "無法下載 Legendary"
 
-#: faugus/utils.py:2186 faugus/utils.py:2250 faugus/utils.py:2257
+#: faugus/utils.py:2197 faugus/utils.py:2261 faugus/utils.py:2268
 msgid "Sign-in failed"
 msgstr "登入失敗"
 
-#: faugus/utils.py:2247
+#: faugus/utils.py:2258
 msgid "Failed to download GOGDL"
 msgstr "無法下載 GOGDL"
 
-#: faugus/utils.py:2296
+#: faugus/utils.py:2307
 #, python-format
 msgid "Could not remove %s"
 msgstr "無法移除 %s"
 
-#: faugus/utils.py:2308
+#: faugus/utils.py:2319
 msgid "Uninstall failed"
 msgstr "解除安裝失敗"
 
-#: faugus/utils.py:2399
+#: faugus/utils.py:2410
 msgid "Select a command or script"
 msgstr "選擇指令或腳本"
 
-#: faugus/utils.py:2448
+#: faugus/utils.py:2459
 msgid "Presets"
 msgstr "預設設定"
 
-#: faugus/utils.py:2617 faugus/utils.py:2762
+#: faugus/utils.py:2628 faugus/utils.py:2773
 msgid "Enable"
 msgstr "啟用"
 
-#: faugus/utils.py:2624
+#: faugus/utils.py:2635
 msgid "Path to the application"
 msgstr "程式路徑"
 
-#: faugus/utils.py:2636
+#: faugus/utils.py:2647
 msgid "Select an additional application"
 msgstr "選擇要連動啟動的輔助程式"
 
-#: faugus/utils.py:2654
+#: faugus/utils.py:2665
 msgid "Delay (seconds)"
 msgstr "延遲啟動（秒）"
 
-#: faugus/utils.py:2663
+#: faugus/utils.py:2674
 msgid "Run the application first"
 msgstr "優先啟動此輔助程式"
 
-#: faugus/utils.py:2719
+#: faugus/utils.py:2730
 msgid "Lossless Scaling Location"
 msgstr "Lossless Scaling 安裝路徑"
 
-#: faugus/utils.py:2725
+#: faugus/utils.py:2736
 msgid "Lossless.dll location"
 msgstr "Lossless.dll 路徑"
 
-#: faugus/utils.py:2737
+#: faugus/utils.py:2748
 msgid "Select the Lossless.dll file"
 msgstr "選擇 Lossless.dll 檔案"
 
-#: faugus/utils.py:2765
+#: faugus/utils.py:2776
 msgid "Multiplier"
 msgstr "補幀倍率"
 
-#: faugus/utils.py:2770
+#: faugus/utils.py:2781
 msgid "Multiply the FPS"
 msgstr "倍增遊戲輸出影格率 (FPS)"
 
-#: faugus/utils.py:2772
+#: faugus/utils.py:2783
 msgid "Flow Scale"
 msgstr "光流尺度 (Flow Scale)"
 
-#: faugus/utils.py:2781
+#: faugus/utils.py:2792
 msgid "Lower the internal motion estimation resolution"
 msgstr "降低動態向量預估 (Motion Estimation) 的內部解析度"
 
-#: faugus/utils.py:2783
+#: faugus/utils.py:2794
 msgid "Performance Mode"
 msgstr "效能優先模式"
 
-#: faugus/utils.py:2784
+#: faugus/utils.py:2795
 msgid "Massively improve performance at the cost of quality"
 msgstr "犧牲部分補幀畫質以大幅換取流暢度與效能"
 
-#: faugus/utils.py:2786
+#: faugus/utils.py:2797
 msgid "HDR Mode"
 msgstr "HDR 模式"
 
-#: faugus/utils.py:2787
+#: faugus/utils.py:2798
 msgid "Enable special HDR-only behavior"
 msgstr "啟用 HDR 專用功能"
 
-#: faugus/utils.py:2789
+#: faugus/utils.py:2800
 msgid "Present Mode (Experimental)"
 msgstr "畫面呈現模式（實驗性）"
 
-#: faugus/utils.py:2793
+#: faugus/utils.py:2804
 msgid "Override the present mode"
 msgstr "覆寫畫面呈現模式"
 
-#: faugus/utils.py:3204
+#: faugus/utils.py:3215
 msgid "No SteamGridDB API key configured."
 msgstr "尚未設定 SteamGridDB API 金鑰。"
 
-#: faugus/utils.py:3205
+#: faugus/utils.py:3216
 msgid "Add your API key in Settings first."
 msgstr "請先至「設定」中填入您的 API 金鑰。"
 
-#: faugus/utils.py:3218
+#: faugus/utils.py:3229
 msgid "Choose a cover"
 msgstr "選擇遊戲封面"
 
-#: faugus/utils.py:3219
+#: faugus/utils.py:3230
 msgid "Choose a banner"
 msgstr "選擇遊戲橫幅"
 
-#: faugus/utils.py:3220
+#: faugus/utils.py:3231
 msgid "Choose an icon"
 msgstr "選擇遊戲圖示"
 
-#: faugus/utils.py:3354
+#: faugus/utils.py:3365
 msgid "No results found"
 msgstr "查無結果"
 
-#: faugus/utils.py:3712
+#: faugus/utils.py:3723
 msgid "Are you enjoying Faugus?"
 msgstr "喜歡使用 Faugus 嗎？"
 
-#: faugus/utils.py:3716
+#: faugus/utils.py:3727
 msgid "Please consider donating"
 msgstr "歡迎贊助支持開發團隊"
 
-#: faugus/utils.py:3722
+#: faugus/utils.py:3733
 msgid "Never show this message again"
 msgstr "不再顯示此提示"
 
-#: faugus/utils.py:3732
+#: faugus/utils.py:3743
 msgid "Continue"
 msgstr "繼續"
 
-#: faugus/utils.py:3764
+#: faugus/utils.py:3775
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
 msgstr ""
 
-#: faugus/utils.py:3765
+#: faugus/utils.py:3776
 msgid "Which saves do you want to keep?"
 msgstr ""
 
-#: faugus/utils.py:3766
+#: faugus/utils.py:3777
 msgid "Keep cloud saves"
 msgstr ""
 
-#: faugus/utils.py:3767
+#: faugus/utils.py:3778
 msgid "Keep local saves"
 msgstr ""
 
-#: faugus/utils.py:3769
+#: faugus/utils.py:3780
 msgid "Save conflict"
 msgstr ""
+
+#~ msgid "Windows Game"
+#~ msgstr "Windows 遊戲"
+
+#~ msgid "Linux Game"
+#~ msgstr "Linux 原生遊戲"
 
 #~ msgid "Run"
 #~ msgstr "啟動"
