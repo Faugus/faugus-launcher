@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 18:05+0000\n"
-"PO-Revision-Date: 2026-12-14 10:00+0000\n"
+"PO-Revision-Date: 2026-12-15 11:54+0000\n"
 "Last-Translator: cas9 <cas9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
@@ -997,11 +997,11 @@ msgstr "Esegue giochi a 32 bit usando il driver a 64 bit"
 
 #: faugus/launcher.py:7341 faugus/launcher.py:8617
 msgid "Cloud Saves"
-msgstr ""
+msgstr "Salvataggi Online"
 
 #: faugus/launcher.py:7342 faugus/launcher.py:8618
 msgid "Syncs the saves of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "Sincronizza i salvataggi di GOG e Epic Games online"
 
 #: faugus/launcher.py:7345 faugus/launcher.py:8622 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1276,14 +1276,12 @@ msgid "Select an install location"
 msgstr "Selezionare una posizione di installazione"
 
 #: faugus/launcher.py:9848
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Gioco Steam"
+msgstr "Aggiungi un gioco"
 
 #: faugus/launcher.py:9855
 msgid "Install a launcher"
-msgstr ""
+msgstr "Installa un launcher"
 
 #: faugus/launcher.py:9910
 msgid "Select the game installer"
@@ -1358,7 +1356,7 @@ msgstr "Installato"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "Sincronizzando i salvataggi"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1621,23 +1619,23 @@ msgstr "Continua"
 #: faugus/utils.py:3775
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "I salvataggi in locale di %s sono differenti dai salvataggi online."
 
 #: faugus/utils.py:3776
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Quali salvataggi vuoi tenere?"
 
 #: faugus/utils.py:3777
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Conserva salvataggi online"
 
 #: faugus/utils.py:3778
 msgid "Keep local saves"
-msgstr ""
+msgstr "Conserva salvataggi in locale"
 
 #: faugus/utils.py:3780
 msgid "Save conflict"
-msgstr ""
+msgstr "Salva conflitto"
 
 #~ msgid "Windows Game"
 #~ msgstr "Gioco Windows"
