@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 02:06+0000\n"
-"PO-Revision-Date: 2026-11-04 16:51+0000\n"
+"PO-Revision-Date: 2026-12-14 14:41+0000\n"
 "Last-Translator: Ricardo Simões "
 "<ricardosimoes@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/faugus-"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: faugus/backup.py:177 faugus/backup.py:326
 msgid "Calculating..."
@@ -217,7 +217,7 @@ msgstr "Falha na cópia de segurança."
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "Teclado virtual"
 
 #: faugus/launcher.py:1443 faugus/launcher.py:1705 faugus/launcher.py:2104
 #: faugus/launcher.py:2125 faugus/launcher.py:2777 faugus/launcher.py:2854
@@ -231,18 +231,16 @@ msgid "Uncategorized"
 msgstr "Sem categoria"
 
 #: faugus/launcher.py:1462
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to quit?"
-msgstr "Tem a certeza que quer apagar %s?"
+msgstr "Tem a certeza que quer sair?"
 
 #: faugus/launcher.py:1471
 msgid "An installation is in progress."
-msgstr ""
+msgstr "Está uma instalação a decorrer."
 
 #: faugus/launcher.py:1474
 msgid "A backup is in progress."
-msgstr ""
+msgstr "Está a ser feita uma cópia de segurança."
 
 #: faugus/launcher.py:1676
 msgid "Kill all running games"
@@ -275,20 +273,16 @@ msgid "None"
 msgstr "Nenhum"
 
 #: faugus/launcher.py:2799
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
-msgstr "Gerir Categorias"
+msgstr "Gerir categorias"
 
 #: faugus/launcher.py:2833
 msgid "Manage Categories"
 msgstr "Gerir Categorias"
 
 #: faugus/launcher.py:2889 faugus/launcher.py:3683
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
-msgstr "Tem a certeza que quer apagar %s?"
+msgstr "Tem a certeza que quer apagar?"
 
 #: faugus/launcher.py:2890 faugus/launcher.py:3920
 msgid "Delete"
@@ -310,10 +304,8 @@ msgid "Dominant color"
 msgstr "Cor dominante"
 
 #: faugus/launcher.py:3052
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background color"
-msgstr "Cor de Fundo"
+msgstr "Cor de fundo"
 
 #: faugus/launcher.py:3061
 msgid "Light"
@@ -332,20 +324,16 @@ msgid "Accent Color"
 msgstr "Cor de Destaque"
 
 #: faugus/launcher.py:3068 faugus/launcher.py:3069 faugus/launcher.py:3070
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background"
-msgstr "Cor de Fundo"
+msgstr "Fundo"
 
 #: faugus/launcher.py:3069
-#, fuzzy
-#| msgid "Widget Color"
 msgid "Widgets"
-msgstr "Cor do Widget"
+msgstr "Widgets"
 
 #: faugus/launcher.py:3069
 msgid "Text/Icon"
-msgstr ""
+msgstr "Texto/Ícone"
 
 #: faugus/launcher.py:3070 faugus/launcher.py:3111
 msgid "Overview"
@@ -353,7 +341,7 @@ msgstr "Visão geral"
 
 #: faugus/launcher.py:3070
 msgid "Text"
-msgstr ""
+msgstr "Texto"
 
 #: faugus/launcher.py:3076
 msgid "Top"
@@ -393,7 +381,7 @@ msgstr "Orientação"
 
 #: faugus/launcher.py:3099
 msgid "Layout"
-msgstr ""
+msgstr "Disposição"
 
 #: faugus/launcher.py:3105
 msgid "Labels"
@@ -405,13 +393,11 @@ msgstr "Mostra o título do jogo por baixo da capa"
 
 #: faugus/launcher.py:3106
 msgid "Platform icons"
-msgstr ""
+msgstr "Ícones da plataforma"
 
 #: faugus/launcher.py:3106
-#, fuzzy
-#| msgid "Displays the application icon in the system tray"
 msgid "Displays the platform icon on each game"
-msgstr "Mostra o ícone da aplicação na bandeja do sistema"
+msgstr "Mostra o ícone da plataforma em cada jogo"
 
 #: faugus/launcher.py:3107
 msgid "Zoom"
@@ -479,17 +465,15 @@ msgstr "Ecrã"
 
 #: faugus/launcher.py:3147
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #: faugus/launcher.py:3159
-#, fuzzy
-#| msgid "Restore Backup"
 msgid "Restore Defaults"
-msgstr "Restaurar Cópia de Segurança"
+msgstr "Restaurar predefinições"
 
 #: faugus/launcher.py:3285
 msgid "Opacity"
-msgstr ""
+msgstr "Opacidade"
 
 #: faugus/launcher.py:3412
 msgid "Covers or Carrousel mode with SteamGridDB"
@@ -512,22 +496,16 @@ msgid "Reboot"
 msgstr "Reiniciar"
 
 #: faugus/launcher.py:3574
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "Abrir Faugus"
+msgstr "Fechar o Faugus"
 
 #: faugus/launcher.py:3685
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall the game"
-msgstr "Executar um instalador"
+msgstr "Desinstalar o jogo"
 
 #: faugus/launcher.py:3690
-#, fuzzy
-#| msgid "Also remove the prefix:"
 msgid "Delete the prefix:"
-msgstr "Remover também o prefixo:"
+msgstr "Apagar o prefixo:"
 
 #: faugus/launcher.py:3697
 #, python-format
@@ -580,13 +558,11 @@ msgstr "Editar"
 
 #: faugus/launcher.py:3923
 msgid "Repair"
-msgstr ""
+msgstr "Reparar"
 
 #: faugus/launcher.py:3924 faugus/launcher.py:4632
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall"
-msgstr "Executar um instalador"
+msgstr "Desinstalar"
 
 #: faugus/launcher.py:3927
 msgid "Duplicate"
@@ -693,15 +669,14 @@ msgid "{} years ago"
 msgstr "Há {} anos"
 
 #: faugus/launcher.py:4631
-#, fuzzy, python-format
-#| msgid "Installing %s..."
+#, python-format
 msgid "Uninstall %s?"
-msgstr "A instalar %s..."
+msgstr "Desinstalar %s?"
 
 #: faugus/launcher.py:4643
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "Falha ao desinstalar %s"
 
 #: faugus/launcher.py:4802
 msgid "Select a file to run in the prefix"
@@ -817,10 +792,8 @@ msgid "Carrousel"
 msgstr "Carrossel"
 
 #: faugus/launcher.py:7212
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
-msgstr "Personalizado"
+msgstr "Personalizar"
 
 #: faugus/launcher.py:7215
 msgid "Theme"
@@ -867,10 +840,8 @@ msgid "API Key"
 msgstr "Chave de API"
 
 #: faugus/launcher.py:7245
-#, fuzzy
-#| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
-msgstr "Localização dos Prefixos Predefinidos"
+msgstr "Localização dos prefixos"
 
 #: faugus/launcher.py:7249
 msgid "The location where prefixes are created"
@@ -958,13 +929,11 @@ msgstr ""
 
 #: faugus/launcher.py:7306 faugus/launcher.py:8242
 msgid "What's new"
-msgstr ""
+msgstr "O que há de novo"
 
 #: faugus/launcher.py:7307
-#, fuzzy
-#| msgid "Displays the game title below the cover"
 msgid "Displays the release notes when the application starts"
-msgstr "Mostra o título do jogo por baixo da capa"
+msgstr "Mostra as notas de lançamento quando a aplicação inicia"
 
 #: faugus/launcher.py:7310
 msgid "Auto-create shortcuts"
@@ -978,36 +947,32 @@ msgstr ""
 "Cria atalhos automaticamente ao instalar algo através do gestor de ficheiros"
 
 #: faugus/launcher.py:7315
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "Título"
+msgstr "Barra de título"
 
 #: faugus/launcher.py:7318 faugus/utils.py:2121
 msgid "System"
 msgstr "Sistema"
 
 #: faugus/launcher.py:7320
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "Jogos ocultos"
+msgstr "Escondido"
 
 #: faugus/launcher.py:7322
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "Sistema: barra de título desenhada pelo gestor de janelas"
 
 #: faugus/launcher.py:7322
-#, fuzzy
-#| msgid "Displays the default GTK header bar"
 msgid "GTK: default GTK header bar"
-msgstr "Mostra a barra de cabeçalho predefinida do GTK"
+msgstr "GTK: barra de cabeçalho predefinida do GTK"
 
 #: faugus/launcher.py:7322
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
 msgstr ""
+"Escondido: oculta a barra de título da janela principal, mantendo apenas os "
+"botões da janela"
 
 #: faugus/launcher.py:7324
 msgid "Gamepad navigation"
@@ -1018,10 +983,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "Permite navegar na aplicação com um gamepad"
 
 #: faugus/launcher.py:7327 faugus/launcher.py:8627 faugus/shortcut.py:72
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Controlador Wayland (experimental)"
+msgstr "Controlador Wayland"
 
 #: faugus/launcher.py:7328 faugus/launcher.py:8628 faugus/shortcut.py:73
 msgid "Runs games using the Wine Wayland driver"
