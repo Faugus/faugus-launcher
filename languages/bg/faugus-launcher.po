@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 02:06+0000\n"
-"PO-Revision-Date: 2026-12-12 21:59+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-14 14:41+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -999,11 +999,12 @@ msgstr "Стартиране на 32-битовите игри чрез 64-би�
 
 #: faugus/launcher.py:7341 faugus/launcher.py:8617
 msgid "Cloud Saves"
-msgstr ""
+msgstr "Запазване в облака"
 
 #: faugus/launcher.py:7342 faugus/launcher.py:8618
 msgid "Syncs the saves of GOG and Epic Games with the cloud"
 msgstr ""
+"Синхронизиране на файловете на запазените игри за GOG и Epic Games с облака"
 
 #: faugus/launcher.py:7345 faugus/launcher.py:8622 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1361,7 +1362,7 @@ msgstr "Инсталирано"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "Синхронизиране на запазените игри"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1369,10 +1370,8 @@ msgid "Failed to launch %s"
 msgstr "Стартирането на %s беше неуспешно"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "Инсталиране на %s…"
+msgstr "Инсталиране на необходимите неща"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
@@ -1626,22 +1625,23 @@ msgstr "Продължаване"
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
 msgstr ""
+"Локалните файлове на запазените игри на %s се различават от тези в облака."
 
 #: faugus/utils.py:3765
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Кои запазени игри искате да оставите?"
 
 #: faugus/utils.py:3766
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Използване на запазените игри от облака"
 
 #: faugus/utils.py:3767
 msgid "Keep local saves"
-msgstr ""
+msgstr "Използване на локалните запазени игри"
 
 #: faugus/utils.py:3769
 msgid "Save conflict"
-msgstr ""
+msgstr "Конфликт със запазените игри"
 
 #~ msgid "Run"
 #~ msgstr "Изпълнение"
