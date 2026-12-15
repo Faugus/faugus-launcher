@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 18:05+0000\n"
-"PO-Revision-Date: 2026-12-12 21:59+0000\n"
+"PO-Revision-Date: 2026-12-14 23:18+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -994,11 +994,11 @@ msgstr "Kör 32-bitars spel med 64-bitars drivrutinen"
 
 #: faugus/launcher.py:7341 faugus/launcher.py:8617
 msgid "Cloud Saves"
-msgstr ""
+msgstr "Molnsparningar"
 
 #: faugus/launcher.py:7342 faugus/launcher.py:8618
 msgid "Syncs the saves of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "Synkroniserar sparfiler från GOG och Epic Games med molnet"
 
 #: faugus/launcher.py:7345 faugus/launcher.py:8622 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1272,14 +1272,12 @@ msgid "Select an install location"
 msgstr "Välj en installationsplats"
 
 #: faugus/launcher.py:9848
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Steam-spel"
+msgstr "Lägg till ett spel"
 
 #: faugus/launcher.py:9855
 msgid "Install a launcher"
-msgstr ""
+msgstr "Installera en startare"
 
 #: faugus/launcher.py:9910
 msgid "Select the game installer"
@@ -1354,7 +1352,7 @@ msgstr "Installerad"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "Synkroniserar sparfiler"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1362,10 +1360,8 @@ msgid "Failed to launch %s"
 msgstr "Misslyckades med att starta %s"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "Installerar %s..."
+msgstr "Installerar förutsättningar"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
@@ -1617,23 +1613,23 @@ msgstr "Fortsätt"
 #: faugus/utils.py:3775
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "De lokala sparfilerna för %s skiljer sig från sparfilerna i molnet."
 
 #: faugus/utils.py:3776
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Vilka sparfiler vill du behålla?"
 
 #: faugus/utils.py:3777
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Behåll molnsparningar"
 
 #: faugus/utils.py:3778
 msgid "Keep local saves"
-msgstr ""
+msgstr "Behåll lokala sparfiler"
 
 #: faugus/utils.py:3780
 msgid "Save conflict"
-msgstr ""
+msgstr "Sparkonflikt"
 
 #~ msgid "Windows Game"
 #~ msgstr "Windows-spel"
