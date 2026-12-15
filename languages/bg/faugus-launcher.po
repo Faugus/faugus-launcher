@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 18:05+0000\n"
-"PO-Revision-Date: 2026-12-14 14:41+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-15 11:54+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -1278,14 +1278,12 @@ msgid "Select an install location"
 msgstr "Изберете място за инсталирането"
 
 #: faugus/launcher.py:9848
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Игра от Steam"
+msgstr "Добавяне на игра"
 
 #: faugus/launcher.py:9855
 msgid "Install a launcher"
-msgstr ""
+msgstr "Инсталиране на стартираща програма"
 
 #: faugus/launcher.py:9910
 msgid "Select the game installer"
