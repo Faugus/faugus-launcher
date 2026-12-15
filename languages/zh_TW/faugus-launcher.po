@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 18:05+0000\n"
-"PO-Revision-Date: 2026-12-14 10:00+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-14 23:18+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -987,11 +987,11 @@ msgstr "使用 64 位元驅動程式執行 32 位元遊戲"
 
 #: faugus/launcher.py:7341 faugus/launcher.py:8617
 msgid "Cloud Saves"
-msgstr ""
+msgstr "雲端存檔"
 
 #: faugus/launcher.py:7342 faugus/launcher.py:8618
 msgid "Syncs the saves of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "將 GOG 和 Epic Games 的存檔同步至雲端"
 
 #: faugus/launcher.py:7345 faugus/launcher.py:8622 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1265,14 +1265,12 @@ msgid "Select an install location"
 msgstr "選擇安裝位置"
 
 #: faugus/launcher.py:9848
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Steam 遊戲"
+msgstr "新增遊戲"
 
 #: faugus/launcher.py:9855
 msgid "Install a launcher"
-msgstr ""
+msgstr "安裝啟動器"
 
 #: faugus/launcher.py:9910
 msgid "Select the game installer"
@@ -1347,7 +1345,7 @@ msgstr "已安裝"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "正在同步存檔"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1606,23 +1604,23 @@ msgstr "繼續"
 #: faugus/utils.py:3775
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "%s 的本機存檔與雲端存檔不同。"
 
 #: faugus/utils.py:3776
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "你想保留哪一份存檔？"
 
 #: faugus/utils.py:3777
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "保留雲端存檔"
 
 #: faugus/utils.py:3778
 msgid "Keep local saves"
-msgstr ""
+msgstr "保留本機存檔"
 
 #: faugus/utils.py:3780
 msgid "Save conflict"
-msgstr ""
+msgstr "存檔衝突"
 
 #~ msgid "Windows Game"
 #~ msgstr "Windows 遊戲"
