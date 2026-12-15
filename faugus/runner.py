@@ -1336,6 +1336,8 @@ class FaugusRun:
 
         if self.epic_app and self.gameid:
             queue_epic_session(self.epic_app, self.start_time, time.time())
+        if self.gog_app and self.gameid:
+            queue_gog_session(self.gog_app, self.start_time, time.time())
 
         if self.gameid:
             self._mark_running(False)

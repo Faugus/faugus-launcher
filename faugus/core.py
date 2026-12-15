@@ -11,7 +11,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 
-from faugus.path_manager import COMPATIBILITY_DIRS, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS
+from faugus.path_manager import COMPATIBILITY_DIRS, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS
 
 
 def github_api_headers(url):
@@ -178,6 +178,87 @@ def sync_epic_playtime():
     changed = False
     for game in games:
         app_name = game.get("epic_app")
+        if app_name in totals:
+            playtime = max(int(game.get("playtime") or 0), totals[app_name] + pending.get(app_name, 0))
+            if playtime != game.get("playtime"):
+                game["playtime"] = playtime
+                changed = True
+    if changed:
+        save_json_file(games, GAMES_JSON)
+    return changed
+
+
+GOG_PLAYTIME_URL = "https://gameplay.gog.com/games/{}/users/{}/sessions"
+GOG_PLAYTIME_QUEUE = os.path.join(FAUGUS_LAUNCHER_STATE_DIR, "gog-playtime.json")
+
+
+def queue_gog_session(app_name, start, end):
+    if end <= start:
+        return
+    user_id = load_json_file(os.path.join(GOG_CONFIG, "user.json"), {}).get("user_id")
+    if not user_id:
+        return
+    queue = load_json_file(GOG_PLAYTIME_QUEUE, [])
+    queue.append({"user_id": user_id, "app_name": app_name, "start": int(start), "end": int(end)})
+    save_json_file(queue, GOG_PLAYTIME_QUEUE)
+
+
+def sync_gog_playtime():
+    import requests
+
+    games = load_json_file(GAMES_JSON, [])
+    if not any(game.get("gog_app") for game in games):
+        return False
+    try:
+        result = subprocess.run([GOGDL, "--auth-config-path", GOG_AUTH, "auth"],
+                                capture_output=True, text=True, timeout=60)
+        credentials = json.loads(result.stdout)
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return False
+    if not isinstance(credentials, dict) or not credentials.get("access_token") or not credentials.get("user_id"):
+        return False
+    user_id = credentials["user_id"]
+    headers = {"Authorization": f"Bearer {credentials['access_token']}"}
+
+    queue = load_json_file(GOG_PLAYTIME_QUEUE, [])
+    keep = [session for session in queue if session.get("user_id") != user_id]
+    grouped = {}
+    for session in queue:
+        if session.get("user_id") == user_id:
+            grouped.setdefault(session["app_name"], []).append(session)
+    for app_name, sessions in grouped.items():
+        minutes = round(sum(session["end"] - session["start"] for session in sessions) / 60)
+        if minutes < 2:
+            keep.extend(sessions)
+            continue
+        body = {"session_date": min(session["start"] for session in sessions), "time": minutes}
+        try:
+            status = requests.post(GOG_PLAYTIME_URL.format(app_name, user_id),
+                                   json=body, headers=headers, timeout=15).status_code
+        except requests.RequestException:
+            status = None
+        if status is None or status >= 500 or status in (401, 429):
+            keep.extend(sessions)
+    if keep != queue:
+        save_json_file(keep, GOG_PLAYTIME_QUEUE)
+
+    pending = {}
+    for session in keep:
+        if session.get("user_id") == user_id:
+            pending[session["app_name"]] = pending.get(session["app_name"], 0) + session["end"] - session["start"]
+
+    totals = {}
+    for app_name in {game["gog_app"] for game in games if game.get("gog_app")}:
+        try:
+            response = requests.get(GOG_PLAYTIME_URL.format(app_name, user_id), headers=headers, timeout=15)
+            response.raise_for_status()
+            totals[app_name] = int(response.json().get("time_sum", 0)) * 60
+        except (requests.RequestException, ValueError, TypeError, AttributeError):
+            continue
+
+    changed = False
+    for game in games:
+        app_name = game.get("gog_app")
         if app_name in totals:
             playtime = max(int(game.get("playtime") or 0), totals[app_name] + pending.get(app_name, 0))
             if playtime != game.get("playtime"):
@@ -511,4 +592,6 @@ def version_key(v):
 
 
 if __name__ == "__main__":
-    raise SystemExit(0 if sync_epic_playtime() else 1)
+    epic_changed = sync_epic_playtime()
+    gog_changed = sync_gog_playtime()
+    raise SystemExit(0 if epic_changed or gog_changed else 1)

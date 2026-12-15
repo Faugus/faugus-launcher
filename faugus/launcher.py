@@ -530,19 +530,19 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.file_monitors.append(monitor)
         GLib.timeout_add(1000, self.check_running)
 
-        if any(game.epic_app for game in self.games):
-            self.pull_epic_playtime()
+        if any(game.epic_app or game.gog_app for game in self.games):
+            self.pull_store_playtime()
 
-    def pull_epic_playtime(self):
-        if getattr(self, "_epic_playtime_sync", None):
+    def pull_store_playtime(self):
+        if getattr(self, "_store_playtime_sync", None):
             return
         process = subprocess.Popen([sys.executable, "-m", "faugus.core"], env=subprocess_env(),
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        self._epic_playtime_sync = process
-        GLib.child_watch_add(GLib.PRIORITY_DEFAULT, process.pid, self.on_epic_playtime_pulled)
+        self._store_playtime_sync = process
+        GLib.child_watch_add(GLib.PRIORITY_DEFAULT, process.pid, self.on_store_playtime_pulled)
 
-    def on_epic_playtime_pulled(self, pid, status):
-        self._epic_playtime_sync = None
+    def on_store_playtime_pulled(self, pid, status):
+        self._store_playtime_sync = None
         if os.waitstatus_to_exitcode(status) != 0:
             return
         self.reload_playtimes()
@@ -5946,8 +5946,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.reload_playtimes()
         self.sync_last_played_order(game)
-        if any(g.gameid == game and g.epic_app for g in self.games):
-            self.pull_epic_playtime()
+        if any(g.gameid == game and (g.epic_app or g.gog_app) for g in self.games):
+            self.pull_store_playtime()
 
         if self.current_sort_id == "playtime":
             try:
