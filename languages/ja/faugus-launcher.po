@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 18:05+0000\n"
-"PO-Revision-Date: 2026-12-14 10:00+0000\n"
+"PO-Revision-Date: 2026-12-15 11:54+0000\n"
 "Last-Translator: skyhighcaterpie "
 "<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -996,11 +996,11 @@ msgstr "64 ビットドライバーを使って 32 ビットのゲームを実�
 
 #: faugus/launcher.py:7341 faugus/launcher.py:8617
 msgid "Cloud Saves"
-msgstr ""
+msgstr "クラウドセーブ"
 
 #: faugus/launcher.py:7342 faugus/launcher.py:8618
 msgid "Syncs the saves of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "GOGとEpic Gamesのセーブデータをクラウドと同期します"
 
 #: faugus/launcher.py:7345 faugus/launcher.py:8622 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1274,14 +1274,12 @@ msgid "Select an install location"
 msgstr "インストール先を選択してください"
 
 #: faugus/launcher.py:9848
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Steamのゲーム"
+msgstr "ゲームを追加する"
 
 #: faugus/launcher.py:9855
 msgid "Install a launcher"
-msgstr ""
+msgstr "ランチャーをインストールする"
 
 #: faugus/launcher.py:9910
 msgid "Select the game installer"
@@ -1356,7 +1354,7 @@ msgstr "インストール済み"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "セーブデータを同期中"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1364,10 +1362,8 @@ msgid "Failed to launch %s"
 msgstr "%sの起動に失敗しました"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "%sをインストールしています..."
+msgstr "前提条件をインストールしています"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
@@ -1617,23 +1613,23 @@ msgstr "続ける"
 #: faugus/utils.py:3775
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "%s のローカルセーブデータは、クラウド上のセーブデータと異なっています。"
 
 #: faugus/utils.py:3776
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "どのセーブデータを残したいですか？"
 
 #: faugus/utils.py:3777
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "クラウドセーブを保持する"
 
 #: faugus/utils.py:3778
 msgid "Keep local saves"
-msgstr ""
+msgstr "ローカルセーブを保持する"
 
 #: faugus/utils.py:3780
 msgid "Save conflict"
-msgstr ""
+msgstr "競合データを保存する"
 
 #~ msgid "Windows Game"
 #~ msgstr "Windowsのゲーム"
