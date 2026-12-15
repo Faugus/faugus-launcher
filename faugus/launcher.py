@@ -530,7 +530,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.file_monitors.append(monitor)
         GLib.timeout_add(1000, self.check_running)
 
-        if any(game.epic_app or game.gog_app for game in self.games):
+        if any((game.epic_app or game.gog_app) and game.cloud_saves for game in self.games):
             self.pull_store_playtime()
 
     def pull_store_playtime(self):
@@ -5946,7 +5946,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.reload_playtimes()
         self.sync_last_played_order(game)
-        if any(g.gameid == game and (g.epic_app or g.gog_app) for g in self.games):
+        if any(g.gameid == game and (g.epic_app or g.gog_app) and g.cloud_saves for g in self.games):
             self.pull_store_playtime()
 
         if self.current_sort_id == "playtime":

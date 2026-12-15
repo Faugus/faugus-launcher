@@ -1334,9 +1334,9 @@ class FaugusRun:
 
         self._save_progress()
 
-        if self.epic_app and self.gameid:
+        if self.epic_app and self.gameid and self.cloud_saves:
             queue_epic_session(self.epic_app, self.start_time, time.time())
-        if self.gog_app and self.gameid:
+        if self.gog_app and self.gameid and self.cloud_saves:
             queue_gog_session(self.gog_app, self.start_time, time.time())
 
         if self.gameid:

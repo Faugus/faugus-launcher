@@ -178,7 +178,7 @@ def sync_epic_playtime():
     changed = False
     for game in games:
         app_name = game.get("epic_app")
-        if app_name in totals:
+        if app_name in totals and game.get("cloud_saves", True):
             playtime = max(int(game.get("playtime") or 0), totals[app_name] + pending.get(app_name, 0))
             if playtime != game.get("playtime"):
                 game["playtime"] = playtime
@@ -207,7 +207,7 @@ def sync_gog_playtime():
     import requests
 
     games = load_json_file(GAMES_JSON, [])
-    if not any(game.get("gog_app") for game in games):
+    if not any(game.get("gog_app") and game.get("cloud_saves", True) for game in games):
         return False
     try:
         result = subprocess.run([GOGDL, "--auth-config-path", GOG_AUTH, "auth"],
@@ -248,7 +248,7 @@ def sync_gog_playtime():
             pending[session["app_name"]] = pending.get(session["app_name"], 0) + session["end"] - session["start"]
 
     totals = {}
-    for app_name in {game["gog_app"] for game in games if game.get("gog_app")}:
+    for app_name in {game["gog_app"] for game in games if game.get("gog_app") and game.get("cloud_saves", True)}:
         try:
             response = requests.get(GOG_PLAYTIME_URL.format(app_name, user_id), headers=headers, timeout=15)
             response.raise_for_status()
@@ -259,7 +259,7 @@ def sync_gog_playtime():
     changed = False
     for game in games:
         app_name = game.get("gog_app")
-        if app_name in totals:
+        if app_name in totals and game.get("cloud_saves", True):
             playtime = max(int(game.get("playtime") or 0), totals[app_name] + pending.get(app_name, 0))
             if playtime != game.get("playtime"):
                 game["playtime"] = playtime
