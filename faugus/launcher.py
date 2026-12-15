@@ -7328,8 +7328,8 @@ class Settings(Gtk.Box):
         self.button_winecfg_default.connect("clicked", self.on_button_winecfg_default_clicked)
         self.button_winecfg_default.set_size_request(120, -1)
 
-        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Saves"))
-        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves of GOG and Epic Games with the cloud"))
+        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
+        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of GOG and Epic Games with the cloud"))
         create_mangohud_gamemode_checkboxes(self)
         self.checkbox_sdl = Gtk.CheckButton(label="SDL")
         self.checkbox_sdl.set_tooltip_text(_("May fix gamepad issues with some games"))
@@ -8604,8 +8604,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_game_arguments = Gtk.Entry()
         self.entry_game_arguments.set_tooltip_text("-d3d11 -fullscreen")
 
-        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Saves"))
-        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves of GOG and Epic Games with the cloud"))
+        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
+        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of GOG and Epic Games with the cloud"))
         self.checkbox_cloud_saves.set_visible(False)
         create_mangohud_gamemode_checkboxes(self)
         self.checkbox_sdl = Gtk.CheckButton(label="SDL")
