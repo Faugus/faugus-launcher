@@ -4355,6 +4355,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             slot.get_style_context().add_provider(slot.css_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 3)
             self.top_bar_slots[key] = slot
         self.top_row_group = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+        self._top_bar_drag = None
+        drag = Gtk.GestureDrag()
+        drag.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        drag.connect("drag-begin", self.on_top_bar_drag_begin)
+        drag.connect("drag-update", self.on_top_bar_drag_update)
+        drag.connect("drag-end", self.on_top_bar_drag_end)
+        self.top_row_group.add_controller(drag)
         top_bar = Gtk.CenterBox()
         top_bar.set_margin_top(10)
         top_bar.set_margin_start(10)
@@ -4470,11 +4477,76 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             rect.x = round(bounds.get_x() + bounds.get_width() + gap)
         return True
 
+    def on_top_bar_drag_begin(self, gesture, x, y):
+        key = None
+        widget = self.top_row_group.pick(x, y, Gtk.PickFlags.INSENSITIVE | Gtk.PickFlags.NON_TARGETABLE)
+        slots = {slot: item for item, slot in self.top_bar_slots.items()}
+        while widget is not None and widget is not self.top_row_group and key is None:
+            key = slots.get(widget)
+            widget = widget.get_parent()
+        if key is None or not self.edit_mode_visible():
+            gesture.set_state(Gtk.EventSequenceState.DENIED)
+            return
+        order = self.top_bar_order_keys()
+        visible = [item for item in order if self.top_bar_slots[item].get_visible()]
+        boxes = {item: self.top_bar_slots[item].get_allocation() for item in visible}
+        self._top_bar_drag = {
+            "key": key, "x": x, "grab": x - boxes[key].x, "order": order,
+            "visible": visible, "boxes": boxes, "target": visible, "active": False,
+        }
+
     def set_top_bar_slot_transform(self, key, transform, animated):
         transition = f"transform {ANIMATION_MS}ms ease-out" if animated else "none"
         css = f"box.top-bar-slot {{ transform: {transform}; transition: {transition}; }}"
         slot = self.top_bar_slots[key]
         self.load_css_if_changed(slot.css_provider, css)
+
+    def on_top_bar_drag_update(self, gesture, dx, dy):
+        drag = self._top_bar_drag
+        if drag is None:
+            return
+        if not drag["active"]:
+            if abs(dx) < 8 and abs(dy) < 8:
+                return
+            drag["active"] = True
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+            self.top_row_group.set_cursor_from_name("grabbing")
+        key, boxes, visible = drag["key"], drag["boxes"], drag["visible"]
+        left = drag["x"] + dx - drag["grab"]
+        center = left + boxes[key].width / 2
+        others = [item for item in visible if item != key]
+        index = sum(1 for item in others if boxes[item].x + boxes[item].width / 2 < center)
+        target = others[:index] + [key] + others[index:]
+        drag["target"] = target
+        step = boxes[key].width + self.top_row_group.get_spacing()
+        start = visible.index(key)
+        for position, item in enumerate(target):
+            if item == key:
+                continue
+            original = visible.index(item)
+            shift = 0
+            if original > start and position < original:
+                shift = -step
+            elif original < start and position > original:
+                shift = step
+            self.set_top_bar_slot_transform(item, f"translate({shift}px, 0)", True)
+        self.set_top_bar_slot_transform(key, f"translate({left - boxes[key].x:.1f}px, 0) scale(1.1)", False)
+
+    def on_top_bar_drag_end(self, gesture, dx, dy):
+        drag, self._top_bar_drag = self._top_bar_drag, None
+        if drag is None or not drag["active"]:
+            return
+        self.top_row_group.set_cursor(None)
+        target = drag["target"]
+        key = drag["key"]
+        order = [item for item in drag["order"] if item != key]
+        following = target[target.index(key) + 1:]
+        index = order.index(following[0]) if following else len(order)
+        order.insert(index, key)
+        for item in self.top_bar_slots:
+            self.set_top_bar_slot_transform(item, "none", False)
+        self.apply_interface_options(top_bar_order=",".join(order))
+        self.after_edit_interface_change()
 
     def update_clock(self):
         now = GLib.DateTime.new_now_local()
