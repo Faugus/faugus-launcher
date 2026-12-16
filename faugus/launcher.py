@@ -558,6 +558,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def update_icon(self, carrousel_games=None):
         game = self.selected(carrousel_games)
         gameid = game.gameid if game else None
+        self.update_play_badges(gameid)
 
         is_running = gameid in self.running if gameid else False
         icon = "faugus-stop-symbolic" if is_running else "faugus-play-symbolic"
@@ -1073,7 +1074,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             r, g, b = self.get_named_rgb("theme_bg_color")
         add_css_once(
             "platform_badge_background",
-            f"entry.platform-badge {{ background-color: rgb({r}, {g}, {b}); }}",
+            f"entry.platform-badge, window.main-window button.main-control.play-badge:not(.flashing) {{ background-color: rgb({r}, {g}, {b}); }}",
             Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
         )
 
@@ -2115,8 +2116,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         label.set_vexpand(True)
         label.set_valign(Gtk.Align.CENTER)
 
+        play_badge = self.new_play_badge()
+        picture_overlay = Gtk.Overlay(child=picture)
+        picture_overlay.add_overlay(play_badge.revealer)
         hbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        hbox.append(picture)
+        hbox.append(picture_overlay)
         hbox.append(label)
 
         deco_entry = GObject.new(Gtk.Box, css_name="entry")
@@ -2150,6 +2154,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         card.add_css_class("carrousel-cover-box")
         card.set_overflow(Gtk.Overflow.HIDDEN)
         make_descendants_untargetable(card)
+        self.make_targetable_up_to(play_badge, card)
 
         style_provider = Gtk.CssProvider()
         card.get_style_context().add_provider(style_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
@@ -2159,6 +2164,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "picture": picture,
             "label": label,
             "platform_badge": platform_badge,
+            "play_badge": play_badge,
             "anim_box": anim_box,
             "style_provider": style_provider,
             "offset": offset,
@@ -2294,6 +2300,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         slot["label"].set_visible(self.labels_enabled)
         slot["platform_badge"].set_from_icon_name(self.platform_icon_name(game))
         self.size_platform_badge(slot["platform_badge"])
+        self.size_platform_badge(slot["play_badge"])
         slot["platform_badge"].set_visible(self.platform_icons_enabled)
 
     def carrousel_radius_for_count(self, n):
@@ -4754,12 +4761,62 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.size_platform_badge(badge)
         return badge
 
+    def new_play_badge(self):
+        badge = self.create_main_button("faugus-play-symbolic", lambda button: button.game and self.on_button_play_clicked(None, button.game))
+        badge.add_css_class("play-badge")
+        badge.set_focusable(False)
+        badge.game = None
+        badge.icon = "faugus-play-symbolic"
+        self.size_platform_badge(badge)
+        badge.revealer = Gtk.Revealer(child=badge, reveal_child=False)
+        badge.revealer.set_transition_type(Gtk.RevealerTransitionType.CROSSFADE)
+        badge.revealer.set_transition_duration(ANIMATION_MS)
+        badge.revealer.set_halign(Gtk.Align.END)
+        badge.revealer.set_valign(Gtk.Align.END)
+        return badge
+
+    def set_play_badge_state(self, badge, game, selected_id):
+        visible = game is not None and (game.gameid == selected_id or game.gameid in self.running)
+        badge.revealer.set_reveal_child(visible)
+        if not visible:
+            return
+        badge.game = game
+        icon = "faugus-stop-symbolic" if game.gameid in self.running else "faugus-play-symbolic"
+        if badge.icon != icon:
+            badge.icon = icon
+            badge.set_child(new_icon_image(f"{icon}.svg"))
+        badge.get_child().set_pixel_size(round(badge.pixel_size * 2 / 3))
+        badge.remove_css_class("play-badge")
+        badge.add_css_class("play-badge")
+
+    def make_targetable_up_to(self, widget, root):
+        while widget is not None:
+            widget.set_can_target(True)
+            if widget is root:
+                return
+            widget = widget.get_parent()
+
+    def update_play_badges(self, selected_id):
+        if self.interface_mode == "List":
+            return
+        for child in self.flowbox:
+            badge = getattr(child, "play_badge", None)
+            if badge is not None:
+                self.set_play_badge_state(badge, child.game, selected_id)
+        for slot in getattr(self, "carrousel_slots", []):
+            game = getattr(slot["box"], "game", None) if slot["gameid"] is not None else None
+            self.set_play_badge_state(slot["play_badge"], game, selected_id)
+
     def size_platform_badge(self, badge):
         scale = self.cover_size / 100 if self.interface_mode in ("Covers", "Carrousel") else 1
-        badge.set_pixel_size(round(24 * scale))
+        badge.pixel_size = round(24 * scale)
+        if isinstance(badge, Gtk.Image):
+            badge.set_pixel_size(badge.pixel_size)
         badge.set_size_request(round(40 * scale), round(40 * scale))
         if self.interface_mode != "List":
             badge.set_margin_top(round(10 * scale))
+            badge.set_margin_bottom(round(10 * scale))
+            badge.set_margin_start(round(10 * scale))
             badge.set_margin_end(round(10 * scale))
 
     def apply_labels_visibility(self):
@@ -5615,7 +5672,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             image2.set_paintable(self.get_cover_placeholder(zoom_width, zoom_height))
 
-            hbox.append(image2)
+            child.play_badge = self.new_play_badge()
+            cover_overlay = Gtk.Overlay(child=image2)
+            cover_overlay.add_overlay(child.play_badge.revealer)
+            hbox.append(cover_overlay)
 
             child.set_overflow(Gtk.Overflow.HIDDEN)
 
@@ -5637,11 +5697,18 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         overlay.set_measure_overlay(hbox, True)
         if self.interface_mode != "List":
             overlay.add_overlay(child.platform_badge)
+        if self.interface_mode == "Grid":
+            child.platform_badge.set_halign(Gtk.Align.START)
+            child.play_badge = self.new_play_badge()
+            child.play_badge.revealer.set_valign(Gtk.Align.START)
+            overlay.add_overlay(child.play_badge.revealer)
         overlay.add_overlay(anim_box)
         anim_box.set_can_target(False)
         child.set_child(overlay)
 
         make_descendants_untargetable(child)
+        if hasattr(child, "play_badge"):
+            self.make_targetable_up_to(child.play_badge, child)
         self.flowbox.append(child)
         self.setup_dnd_for_widget(child)
 
@@ -5651,6 +5718,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.lazy_images.mark_loaded(flowbox_child)
         flowbox_child.platform_badge.set_from_icon_name(self.platform_icon_name(game))
         self.size_platform_badge(flowbox_child.platform_badge)
+        if hasattr(flowbox_child, "play_badge"):
+            self.size_platform_badge(flowbox_child.play_badge)
 
         if hasattr(flowbox_child, "image"):
             size = 40 if self.interface_mode == "List" else 100
