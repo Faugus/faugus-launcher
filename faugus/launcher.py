@@ -5626,7 +5626,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             child.set_margin_end(5)
             child.set_margin_bottom(5)
 
-            block_size = 100
+            block_size = 90
 
             image = Gtk.Image()
             image.set_pixel_size(block_size)
@@ -5722,7 +5722,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.size_platform_badge(flowbox_child.play_badge)
 
         if hasattr(flowbox_child, "image"):
-            size = 40 if self.interface_mode == "List" else 100
+            size = 40 if self.interface_mode == "List" else 90
             flowbox_child.image.set_from_paintable(self.get_game_artwork(game, size, size))
 
         if hasattr(flowbox_child, "cover"):
@@ -5791,7 +5791,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             width, height = self.cover_dimensions(self.cover_size)
             self.set_cover_async(child.cover, child.game, width, height)
         else:
-            self.set_icon_async(child, 40 if self.interface_mode == "List" else 100)
+            self.set_icon_async(child, 40 if self.interface_mode == "List" else 90)
 
     def unload_child_image(self, child):
         if getattr(child, "cover", None) is not None:
