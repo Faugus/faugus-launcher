@@ -1741,6 +1741,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 btn = Gtk.Button(label=s_label)
                 if s_id == self.current_sort_id:
                     focus_btn = btn
+                    self.mark_active_menu_item(btn)
 
                 def set_sort(btn_widget, target_id=s_id, target_label=s_label):
                     self.current_sort_id = target_id
@@ -2754,6 +2755,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             btn = Gtk.Button(label=f"{cat_name} ({count})")
             if cat_name == current_label:
                 focus_btn = btn
+                self.mark_active_menu_item(btn)
             btn.set_has_frame(False)
 
             def set_category(btn_widget, cat=cat_name):
@@ -4261,6 +4263,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         controls.set_halign(Gtk.Align.START if side == Gtk.PackType.START else Gtk.Align.END)
         self.bind_property("fullscreened", controls, "visible", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
         return controls
+
+    def mark_active_menu_item(self, button):
+        add_css_once(
+            "active_menu_item",
+            "button.active-menu-item { background-color: alpha(currentColor, 0.15); }",
+            Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
+        )
+        button.add_css_class("active-menu-item")
 
     def set_action_text(self, button, text):
         button.text = text
