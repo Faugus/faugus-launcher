@@ -349,8 +349,7 @@ def _focus_top_bar(window):
 
 
 def _focus_bottom_bar_by_column(window, focused_flowbox_child):
-    scale_zoom = getattr(window, "scale_zoom", None)
-    bottom_bar = scale_zoom.get_parent() if scale_zoom is not None else None
+    bottom_bar = getattr(window, "bottom_bar", None)
     if not isinstance(bottom_bar, Gtk.CenterBox):
         box_bottom = getattr(window, "box_bottom", None)
         if box_bottom is None:

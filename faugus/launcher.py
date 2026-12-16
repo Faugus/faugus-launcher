@@ -35,6 +35,8 @@ os.makedirs(COMPATIBILITY_DIR, exist_ok=True)
 
 faugus_backup = False
 
+TOP_BAR_ORDER = "search,categories,add,clock,settings,sort,kill"
+
 LAUNCHER_EXE_PATHS = {
     "amazon": "drive_c/users/steamuser/AppData/Local/Amazon Games/App/Amazon Games.exe",
     "battle": "drive_c/Program Files (x86)/Battle.net/Battle.net.exe",
@@ -1648,33 +1650,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.stack_main.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         self.stack_main.set_transition_duration(ANIMATION_MS)
 
-        def create_button(icon_name, callback, tooltip=None):
-            btn = Gtk.Button()
-            btn.add_css_class("flash-btn")
-            btn.add_css_class("main-control")
-
-            def trigger_flash(widget):
-                widget.add_css_class("flashing")
-
-                def remove_flash():
-                    widget.remove_css_class("flashing")
-                    return False
-
-                GLib.timeout_add(50, remove_flash)
-
-            btn.connect("clicked", trigger_flash)
-            btn.connect("clicked", callback)
-
-            btn.set_size_request(50, 50)
-            btn.set_child(new_icon_image(f"{icon_name}.svg"))
-            if tooltip:
-                btn.set_tooltip_text(tooltip)
-            return btn
-
-        self.button_add = create_button("faugus-add-symbolic", self.on_button_add_clicked)
-        self.button_settings = create_button("faugus-settings-symbolic", self.on_button_settings_clicked)
-        self.button_kill = create_button("faugus-kill-symbolic", self.on_button_kill_clicked, _("Kill all running games"))
-        self.button_play = create_button("faugus-play-symbolic", self.on_button_play_clicked)
+        self.button_add = self.create_main_button("faugus-add-symbolic", self.on_button_add_clicked)
+        self.button_settings = self.create_main_button("faugus-settings-symbolic", self.on_button_settings_clicked)
+        self.button_kill = self.create_main_button("faugus-kill-symbolic", self.on_button_kill_clicked, _("Kill all running games"))
+        self.button_play = self.create_main_button("faugus-play-symbolic", self.on_button_play_clicked)
         self.play_icon = "faugus-play-symbolic"
 
         self.entry_search = Gtk.Entry()
@@ -1712,14 +1691,20 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.latest_games_order = {}
         self.custom_order_data = {}
 
-        self.button_category = Gtk.Button(label=self.current_category)
+        self.button_category = Gtk.Button()
         self.button_category.add_css_class("main-control")
         self.button_category.set_size_request(110, -1)
         self.button_category.connect("clicked", self.on_category_button_clicked)
 
-        self.button_sort = Gtk.Button(label=self.sort_map[self.current_sort_id])
+        self.button_sort = Gtk.Button()
         self.button_sort.add_css_class("main-control")
         self.button_sort.set_size_request(110, -1)
+        if is_big:
+            for button, icon in ((self.button_category, "faugus-categories-symbolic"), (self.button_sort, "faugus-sort-symbolic")):
+                button.set_child(new_icon_image(f"{icon}.svg"))
+                button.set_size_request(40, 40)
+        self.set_action_text(self.button_category, self.current_category)
+        self.set_action_text(self.button_sort, self.sort_map[self.current_sort_id])
 
         def update_sort_data():
             self.playtime_data.clear()
@@ -1759,7 +1744,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
                 def set_sort(btn_widget, target_id=s_id, target_label=s_label):
                     self.current_sort_id = target_id
-                    self.button_sort.set_label(target_label)
+                    self.set_action_text(self.button_sort, target_label)
                     update_sort_data()
                     if self.carrousel_active():
                         self.render_carrousel()
@@ -1784,11 +1769,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         adjustment = Gtk.Adjustment(value=self.cover_size, lower=50, upper=100, step_increment=10, page_increment=10, page_size=0)
         self.scale_zoom = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=adjustment)
-        self.scale_zoom.set_size_request(150, -1)
+        self.scale_zoom.set_hexpand(True)
         self.scale_zoom.set_draw_value(True)
-        self.scale_zoom.set_value_pos(Gtk.PositionType.LEFT)
+        self.scale_zoom.set_value_pos(Gtk.PositionType.RIGHT)
         self.scale_zoom.set_digits(0)
-        self.scale_zoom.set_margin_end(10)
+        self.scale_zoom.add_css_class("edit-mode-opacity")
 
         def on_zoom_changed(widget):
             val = widget.get_value()
@@ -1957,7 +1942,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.main_hbox.append(self.build_background_container(right_vbox))
 
             self.right_vbox = right_vbox
-            self.scale_zoom.set_visible(self.interface_mode in ("Covers", "Carrousel") and self.zoom_enabled)
 
             bottom_bar = Gtk.CenterBox(orientation=Gtk.Orientation.HORIZONTAL)
             self.bottom_bar = bottom_bar
@@ -1968,22 +1952,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             bottom_bar.add_controller(bottom_bar_key_controller)
 
-            bottom_bar.set_start_widget(self.scale_zoom)
-
-            center_grid = Gtk.Grid()
-            center_grid.set_column_spacing(10)
-            center_grid.attach(self.button_add, 0, 0, 1, 1)
-            center_grid.attach(self.button_settings, 1, 0, 1, 1)
-            center_grid.attach(self.entry_search, 2, 0, 1, 1)
-            center_grid.attach(self.button_kill, 3, 0, 1, 1)
-            center_grid.attach(self.button_play, 4, 0, 1, 1)
-            center_grid.set_valign(Gtk.Align.CENTER)
-            center_grid.set_vexpand(False)
-
-            bottom_bar.set_center_widget(center_grid)
+            bottom_bar.set_visible(False)
             self.bottom_bar_wrapper = self.auto_hide.wrap(bottom_bar, "bottom")
-            self.scale_zoom.set_valign(Gtk.Align.CENTER)
-            self.scale_zoom.set_vexpand(False)
+            self.build_big_top_bar()
 
             self.arrange_main_content()
 
@@ -2040,9 +2011,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 controls = self.build_window_controls(side)
                 controls.set_hexpand(True)
                 box_controls.append(controls)
-            window_controls = Gtk.WindowHandle(child=box_controls, visible=is_big)
+            window_controls = Gtk.WindowHandle(child=box_controls, visible=False)
             window_controls.set_valign(Gtk.Align.START)
-            self.window_controls_always = is_big
+            self.window_controls_always = False
         root = self.stack_main
 
         root.add_css_class("power-menu-content")
@@ -2775,7 +2746,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         vbox.set_margin_end(10)
 
         categories = [_("All"), _("Uncategorized")] + self._get_current_categories()
-        current_label = self.button_category.get_label()
+        current_label = self.button_category.text
         focus_btn = None
 
         for cat_name in categories:
@@ -2816,7 +2787,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             focus_btn.grab_focus()
 
     def on_category_menu_item_selected(self, menu_item, category_name):
-        self.button_category.set_label(category_name)
+        self.set_action_text(self.button_category, category_name)
         self.current_category = category_name
 
         if self.carrousel_active():
@@ -2859,7 +2830,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     self._update_games_category(old_cat, new_cat)
                     if self.current_category == old_cat:
                         self.current_category = new_cat
-                        self.button_category.set_label(new_cat)
+                        self.set_action_text(self.button_category, new_cat)
                     refresh_games()
                 self._save_categories(sorted(cats, key=str.lower))
             populate()
@@ -2872,7 +2843,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self._remove_games_category(category)
                 if self.current_category == category:
                     self.current_category = _("None")
-                    self.button_category.set_label(_("All"))
+                    self.set_action_text(self.button_category, _("All"))
                 refresh_games()
             populate()
             treeview.set_cursor(Gtk.TreePath(min(path.get_indices()[0], len(store) - 1)), None, False)
@@ -3019,15 +2990,18 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     INTERFACE_KEYS = (
         ("labels_enabled", "labels-enabled"),
         ("platform_icons_enabled", "platform-icons-enabled"),
-        ("zoom_enabled", "zoom-enabled"),
         ("sort_enabled", "sort-enabled"),
         ("categories_enabled", "categories-enabled"),
         ("banner_enabled", "banner-enabled"),
         ("overview_enabled", "overview-enabled"),
         ("show_hidden", "show-hidden"),
         ("auto_hide_enabled", "auto-hide-enabled"),
+        ("search_enabled", "search-enabled"),
+        ("kill_enabled", "kill-enabled"),
+        ("clock_enabled", "clock-enabled"),
         ("grid_position", "grid-position"),
         ("grid_orientation", "grid-orientation"),
+        ("top_bar_order", "top-bar-order"),
         ("grid_max_children_enabled", "grid-max-children-enabled"),
         ("grid_max_children_value", "grid-max-children-per-line"),
         ("cover_size", "cover-size"),
@@ -3093,24 +3067,27 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_max_children.connect("value-changed", self.on_edit_layout_changed)
         self.edit_position_row = self.labeled_edit_row(_("Position"), self.edit_position)
         self.edit_orientation_row = self.labeled_edit_row(_("Orientation"), self.edit_orientation)
+        self.edit_zoom_row = self.labeled_edit_row(_("Zoom"), self.scale_zoom)
         self.edit_max_children_row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.edit_max_children_row.append(self.edit_max_children_check)
         self.edit_max_children_row.append(self.edit_max_children)
         self.add_edit_section(sections, "layout", _("Layout"), (
-            self.edit_position_row, self.edit_orientation_row, self.edit_max_children_row,
+            self.edit_position_row, self.edit_orientation_row, self.edit_max_children_row, self.edit_zoom_row,
         ))
 
         self.edit_display_checks = {}
         for attr, label, tooltip in (
             ("labels_enabled", _("Labels"), _("Displays the game title below the cover")),
             ("platform_icons_enabled", _("Platform icons"), _("Displays the platform icon on each game")),
-            ("zoom_enabled", _("Zoom"), _("Displays a zoom slider to adjust the size of games")),
-            ("sort_enabled", _("Sort"), _("Displays a button to change the game sorting order")),
-            ("categories_enabled", _("Categories"), _("Displays a button to manage game categories")),
             ("banner_enabled", _("Banner"), _("Displays a banner for the currently selected game")),
             ("overview_enabled", _("Overview"), _("Displays a panel with the game title, categories, playtime, and last played date")),
             ("show_hidden", _("Hidden games"), _("Displays hidden games") + "\n" + _("Ctrl+H toggles hidden games")),
             ("auto_hide_enabled", _("Auto-hide"), _("Automatically hides widgets")),
+            ("search_enabled", _("Search"), _("Displays a button to search games") + "\n" + _("Ctrl+F opens the search")),
+            ("categories_enabled", _("Categories"), _("Displays a button to manage game categories")),
+            ("clock_enabled", _("Clock"), _("Displays a clock")),
+            ("sort_enabled", _("Sort"), _("Displays a button to change the game sorting order")),
+            ("kill_enabled", _("Kill"), _("Displays a button to kill all running games")),
         ):
             check = Gtk.CheckButton(label=label)
             check.set_tooltip_text(tooltip)
@@ -3392,9 +3369,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_sections["layout"].set_visible(mode != "List")
         self.edit_orientation_row.set_visible(grid_or_covers)
         self.edit_max_children_row.set_visible(grid_or_covers)
-        for attr in ("labels_enabled", "zoom_enabled", "banner_enabled"):
+        self.edit_zoom_row.set_visible(covers_or_carrousel)
+        for attr in ("labels_enabled", "banner_enabled"):
             self.edit_display_checks[attr].set_visible(covers_or_carrousel)
         self.edit_display_checks["overview_enabled"].set_visible(mode != "List")
+        for attr in ("search_enabled", "kill_enabled", "clock_enabled"):
+            self.edit_display_checks[attr].set_visible(mode != "List")
         banner_check = self.edit_display_checks["banner_enabled"]
         banner_check.set_sensitive(self.steamgriddb_enabled)
         banner_check.set_tooltip_text(
@@ -3439,7 +3419,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 widgets.append(widget)
                 continue
             pending.extend(widget_children(widget))
-        allowed = (getattr(self, "button_category", None), getattr(self, "button_sort", None))
+        allowed = (getattr(self, "button_category", None), getattr(self, "button_sort", None), getattr(self, "label_clock", None))
         for widget in widgets:
             if widget in allowed:
                 continue
@@ -4282,7 +4262,243 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.bind_property("fullscreened", controls, "visible", GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN)
         return controls
 
+    def set_action_text(self, button, text):
+        button.text = text
+        if self.interface_mode == "List":
+            button.set_label(text)
+        else:
+            button.set_tooltip_text(text)
+
+    def create_main_button(self, icon_name, callback, tooltip=None):
+        btn = Gtk.Button()
+        btn.add_css_class("flash-btn")
+        btn.add_css_class("main-control")
+
+        def trigger_flash(widget):
+            if not widget.has_css_class("flash-btn"):
+                return
+            widget.add_css_class("flashing")
+
+            def remove_flash():
+                widget.remove_css_class("flashing")
+                return False
+
+            GLib.timeout_add(50, remove_flash)
+
+        btn.connect("clicked", trigger_flash)
+        btn.connect("clicked", callback)
+
+        btn.set_size_request(50, 50)
+        btn.set_child(new_icon_image(f"{icon_name}.svg"))
+        if tooltip:
+            btn.set_tooltip_text(tooltip)
+        return btn
+
+    def build_big_top_bar(self):
+        self.button_search = self.create_main_button("faugus-search-symbolic", self.on_button_search_clicked)
+        self.button_search.set_focus_on_click(False)
+        self.button_search.remove_css_class("flash-btn")
+        self.search_revealer = Gtk.Revealer()
+        search_focus = Gtk.EventControllerFocus()
+        search_focus.connect("leave", lambda c: GLib.idle_add(self.collapse_search))
+        self.entry_search.add_controller(search_focus)
+
+        add_css_once(
+            "top_bar_clock",
+            """
+            button.top-bar-clock { padding-left: 12px; padding-right: 12px; }
+            button.top-bar-clock label { font-weight: bold; font-size: 18px; }
+            """,
+            Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
+        )
+        self.label_clock = Gtk.Button(label="")
+        self.label_clock.add_css_class("main-control")
+        self.label_clock.add_css_class("top-bar-clock")
+        self.label_clock.set_can_target(False)
+        self.label_clock.set_focusable(False)
+        self.label_clock.set_size_request(-1, 40)
+        self._clock_source = None
+
+        self.entry_search.set_size_request(170, 40)
+        for widget in (self.search_revealer, self.button_search, self.button_category, self.button_add,
+                       self.label_clock, self.button_settings, self.button_sort, self.button_kill):
+            widget.set_valign(Gtk.Align.CENTER)
+        for button in (self.button_search, self.button_kill, self.button_settings, self.button_add):
+            button.set_size_request(40, 40)
+
+        self.top_bar_items = {
+            "search": self.button_search,
+            "categories": self.button_category,
+            "add": self.button_add,
+            "clock": self.label_clock,
+            "settings": self.button_settings,
+            "sort": self.button_sort,
+            "kill": self.button_kill,
+        }
+        self.top_bar_slots = {}
+        for key, widget in self.top_bar_items.items():
+            slot = Gtk.Box()
+            slot.set_valign(Gtk.Align.CENTER)
+            widget.bind_property("visible", slot, "visible", GObject.BindingFlags.SYNC_CREATE)
+            slot.add_css_class("top-bar-slot")
+            slot.css_provider = Gtk.CssProvider()
+            slot.get_style_context().add_provider(slot.css_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 3)
+            self.top_bar_slots[key] = slot
+        self.top_row_group = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+        top_bar = Gtk.CenterBox()
+        top_bar.set_margin_top(10)
+        top_bar.set_margin_start(10)
+        top_bar.set_margin_end(10)
+        top_bar.set_center_widget(self.top_row_group)
+        top_bar_start = Gtk.Box()
+        top_bar_end = Gtk.Box()
+        top_bar.set_start_widget(top_bar_start)
+        top_bar.set_end_widget(top_bar_end)
+        for side, box in ((Gtk.PackType.START, top_bar_start), (Gtk.PackType.END, top_bar_end)):
+            if self.titlebar_hidden():
+                controls = self.build_window_controls(side)
+                controls.set_valign(Gtk.Align.CENTER)
+                box.append(controls)
+        self.top_bar = top_bar
+        top_bar_overlay = Gtk.Overlay(child=top_bar)
+        self.search_clip = Gtk.Fixed()
+        self.search_clip.set_overflow(Gtk.Overflow.HIDDEN)
+        self.search_clip.put(self.entry_search, 0, 0)
+        self.entry_search.set_visible(False)
+        self.search_progress = 0.0
+        top_bar_overlay.add_overlay(self.search_clip)
+        top_bar_overlay.connect("get-child-position", self.on_top_bar_child_position)
+        self.search_revealer.bind_property("reveal-child", self.search_clip, "can-target", GObject.BindingFlags.SYNC_CREATE)
+        self.search_revealer.connect("notify::reveal-child", lambda revealer, pspec: self.animate_search())
+        self.top_bar_overlay = top_bar_overlay
+        self.top_bar_content = Gtk.WindowHandle(child=top_bar_overlay) if self.titlebar_hidden() else top_bar_overlay
+        self.top_bar_wrapper = None
+        self.apply_top_bar_options()
+
+    def apply_top_bar_options(self):
+        if getattr(self, "button_search", None) is None:
+            return
+        self.button_search.set_visible(self.search_enabled)
+        self.button_kill.set_visible(self.kill_enabled)
+        self.label_clock.set_visible(self.clock_enabled)
+        self.arrange_top_row()
+        if self.clock_enabled and self._clock_source is None:
+            self.update_clock()
+        elif not self.clock_enabled and self._clock_source is not None:
+            GLib.source_remove(self._clock_source)
+            self._clock_source = None
+
+    def top_bar_order_keys(self):
+        keys = [key for key in self.top_bar_order.split(",") if key in self.top_bar_items]
+        keys = list(dict.fromkeys(keys))
+        return keys + [key for key in self.top_bar_items if key not in keys]
+
+    def arrange_top_row(self):
+        if getattr(self, "top_bar_slots", None) is None:
+            return
+        order = self.top_bar_order_keys()
+        for key in order:
+            slot = self.top_bar_slots[key]
+            widget = self.top_bar_items[key]
+            parent = widget.get_parent()
+            if parent is not slot:
+                if parent is not None:
+                    parent.remove(widget)
+                slot.append(widget)
+        previous = None
+        for key in order:
+            slot = self.top_bar_slots[key]
+            if slot.get_parent() is None:
+                self.top_row_group.append(slot)
+            self.top_row_group.reorder_child_after(slot, previous)
+            previous = slot
+        visible = [key for key in order if self.top_bar_items[key].get_visible()]
+        self.search_on_left = "search" in visible and visible.index("search") * 2 < len(visible) - 1
+        self.set_search_progress(self.search_progress)
+
+    def animate_search(self):
+        start = self.search_progress
+        target = 1.0 if self.search_revealer.get_reveal_child() else 0.0
+        if target:
+            self.entry_search.set_visible(True)
+        animate(self, "_search_anim_tick", lambda eased: self.set_search_progress(start + (target - start) * eased))
+
+    def set_search_progress(self, progress):
+        self.search_progress = progress
+        order = [key for key in self.top_bar_order_keys() if self.top_bar_items[key].get_visible()]
+        width = self.entry_search.get_preferred_size()[1].width
+        shift = 0
+        pushed = ()
+        if "search" in order and progress > 0:
+            index = order.index("search")
+            pushed = order[:index] if self.search_on_left else order[index + 1:]
+            shift = round((width + self.top_row_group.get_spacing()) * progress)
+            if self.search_on_left:
+                shift = -shift
+        for key in self.top_bar_slots:
+            self.set_top_bar_slot_transform(key, f"translate({shift}px, 0)" if key in pushed else "none", False)
+        self.search_clip.move(self.entry_search, 0 if self.search_on_left else round(width * progress) - width, 0)
+        if progress <= 0 and not self.search_revealer.get_reveal_child():
+            self.entry_search.set_visible(False)
+        self.top_bar_overlay.queue_allocate()
+
+    def on_top_bar_child_position(self, overlay, widget, rect):
+        if widget is not self.search_clip:
+            return False
+        ok, bounds = self.top_bar_slots["search"].compute_bounds(overlay)
+        if not ok:
+            return False
+        natural = self.entry_search.get_preferred_size()[1]
+        gap = self.top_row_group.get_spacing()
+        width = round(natural.width * self.search_progress)
+        rect.width = width
+        rect.height = natural.height
+        rect.y = round(bounds.get_y() + (bounds.get_height() - natural.height) / 2)
+        if self.search_on_left:
+            rect.x = round(bounds.get_x() - gap - width)
+        else:
+            rect.x = round(bounds.get_x() + bounds.get_width() + gap)
+        return True
+
+    def set_top_bar_slot_transform(self, key, transform, animated):
+        transition = f"transform {ANIMATION_MS}ms ease-out" if animated else "none"
+        css = f"box.top-bar-slot {{ transform: {transform}; transition: {transition}; }}"
+        slot = self.top_bar_slots[key]
+        self.load_css_if_changed(slot.css_provider, css)
+
+    def update_clock(self):
+        now = GLib.DateTime.new_now_local()
+        period = now.format("%p")
+        uses_12h = bool(period) and period in now.format("%X")
+        self.label_clock.set_label(now.format("%l:%M %p").strip() if uses_12h else now.format("%H:%M"))
+        self._clock_source = GLib.timeout_add_seconds(60 - now.get_second(), self.update_clock)
+        return False
+
+    def on_button_search_clicked(self, button):
+        if not self.search_revealer.get_reveal_child():
+            self.open_search()
+            return
+        self.leave_search()
+        self.search_revealer.set_reveal_child(False)
+
+    def open_search(self):
+        self.search_revealer.set_reveal_child(True)
+        self.entry_search.grab_focus()
+
+    def collapse_search(self):
+        focus = self.get_focus()
+        if focus is not None and (focus is self.entry_search or focus.is_ancestor(self.entry_search)):
+            return False
+        if not self.entry_search.get_text():
+            self.search_revealer.set_reveal_child(False)
+        return False
+
     def arrange_action_buttons(self):
+        if self.interface_mode != "List":
+            self.button_sort.set_visible(self.sort_enabled)
+            self.button_category.set_visible(self.categories_enabled)
+            return
+
         for button in (self.button_sort, self.button_category):
             parent = button.get_parent()
             if parent is not None:
@@ -4293,21 +4509,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             buttons.append(self.button_sort)
         if self.categories_enabled:
             buttons.append(self.button_category)
-
-        if self.interface_mode != "List":
-            box_actions = None
-            if buttons:
-                box_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-                box_actions.set_margin_start(10)
-                for button in buttons:
-                    button.set_size_request(50, 50)
-                    box_actions.append(button)
-                box_actions.set_halign(Gtk.Align.END)
-                box_actions.set_valign(Gtk.Align.CENTER)
-                box_actions.set_hexpand(True)
-                box_actions.set_vexpand(False)
-            self.bottom_bar.set_end_widget(box_actions)
-            return
 
         old_top_bar = getattr(self, "top_bar", None)
         if old_top_bar is not None:
@@ -4385,6 +4586,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.right_vbox.append(scroll_box)
             scroll_box.set_vexpand(True)
         self.right_vbox.append(self.bottom_bar_wrapper)
+        if self.top_bar_wrapper is None:
+            self.top_bar_wrapper = self.auto_hide.wrap(self.top_bar_content, "top")
+        self.right_vbox.prepend(self.top_bar_wrapper)
 
     def apply_interface_options(self, **new_options):
         changed = {key for key, value in new_options.items() if getattr(self, key) != value}
@@ -4398,8 +4602,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                                                         "grid_max_children_per_line", "overview_enabled"}:
             self.arrange_main_content()
 
-        if changed & {"labels_enabled", "zoom_enabled"}:
-            self.apply_labels_and_zoom_visibility()
+        if "labels_enabled" in changed:
+            self.apply_labels_visibility()
 
         if "platform_icons_enabled" in changed:
             for child in self.flowbox:
@@ -4409,6 +4613,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         if "auto_hide_enabled" in changed:
             self.auto_hide.apply()
+
+        if changed & {"search_enabled", "kill_enabled", "clock_enabled", "top_bar_order",
+                       "categories_enabled", "sort_enabled"}:
+            self.apply_top_bar_options()
 
         if "show_hidden" in changed:
             self.apply_show_hidden_change()
@@ -4472,14 +4680,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             badge.set_margin_top(round(10 * scale))
             badge.set_margin_end(round(10 * scale))
 
-    def apply_labels_and_zoom_visibility(self):
+    def apply_labels_visibility(self):
         if self.interface_mode in ("Covers", "Carrousel"):
             for child in self.flowbox:
                 child.label.set_visible(self.labels_enabled)
             for slot in getattr(self, "carrousel_slots", []):
                 if slot["gameid"] is not None:
                     slot["label"].set_visible(self.labels_enabled)
-            self.scale_zoom.set_visible(self.zoom_enabled)
 
     def apply_overview_panel_width(self, width=None):
         panel = getattr(self, 'overview_panel', None)
@@ -5011,6 +5218,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return False
 
         if keyval == Gdk.KEY_f and state & Gdk.ModifierType.CONTROL_MASK:
+            if getattr(self, "search_revealer", None) is not None:
+                self.open_search()
+                return True
             self.entry_search.grab_focus()
             return True
 
@@ -5098,12 +5308,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.steamgriddb_enabled = cfg.config.get('steamgriddb-enabled', 'False') == 'True'
         self.labels_enabled = cfg.config.get('labels-enabled', 'False') == 'True'
         self.platform_icons_enabled = cfg.config.get('platform-icons-enabled', 'False') == 'True'
-        self.zoom_enabled = cfg.config.get('zoom-enabled', 'True') == 'True'
         self.auto_hide_enabled = cfg.config.get('auto-hide-enabled', 'False') == 'True'
         self.gamepad_navigation = cfg.config.get('gamepad-navigation', 'False') == 'True'
         self.language = cfg.config.get('language', '')
         self.show_hidden = cfg.config.get('show-hidden', 'False') == 'True'
         self.categories_enabled = cfg.config.get('categories-enabled', 'False') == 'True'
+        self.search_enabled = cfg.config.get('search-enabled', 'True') == 'True'
+        self.kill_enabled = cfg.config.get('kill-enabled', 'True') == 'True'
+        self.clock_enabled = cfg.config.get('clock-enabled', 'False') == 'True'
         self.sort_enabled = cfg.config.get('sort-enabled', 'False') == 'True'
         self.header_bar = cfg.config.get('header-bar', 'False') == 'True'
         self.hide_title_bar = cfg.config.get('hide-title-bar', 'False') == 'True'
@@ -5113,6 +5325,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.cover_size = int(cfg.config.get('cover-size', 100))
         self.grid_position = cfg.config.get('grid-position', 'Middle').strip('"')
         self.grid_orientation = cfg.config.get('grid-orientation', 'Vertical').strip('"')
+        self.top_bar_order = cfg.config.get('top-bar-order', TOP_BAR_ORDER)
         self.grid_max_children_enabled = cfg.config.get('grid-max-children-enabled', 'False') == 'True'
         self.grid_max_children_value = int(cfg.config.get('grid-max-children-per-line', 20))
         self.grid_max_children_per_line = self.grid_max_children_value if self.grid_max_children_enabled else 20
