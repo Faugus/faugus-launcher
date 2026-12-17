@@ -2058,6 +2058,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.window_controls = window_controls
         if window_controls is not None:
             self.power_overlay.add_overlay(window_controls)
+        self.launch_ghost_layer = Gtk.Fixed()
+        self.launch_ghost_layer.set_can_target(False)
+        self.power_overlay.add_overlay(self.launch_ghost_layer)
         self.set_child(self.power_overlay)
 
         def on_first_map(*args):
@@ -6279,6 +6282,50 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if os.path.exists(autostart_path):
                 os.remove(autostart_path)
 
+    def launch_card(self, gameid):
+        if self.carousel_active():
+            for slot in getattr(self, 'carousel_slots', []):
+                if slot["gameid"] == gameid and slot.get("anim_box"):
+                    return slot["anim_box"].get_parent()
+            return None
+        for child in self.flowbox:
+            if getattr(child, 'game', None) is not None and child.game.gameid == gameid:
+                self.update_game_visual(child)
+                return child
+        return None
+
+    def play_launch_ghost(self, gameid, reverse=False):
+        card = self.launch_card(gameid)
+        if card is None or not card.get_mapped():
+            return False
+        layer = self.launch_ghost_layer
+        ok, bounds = card.compute_bounds(self.power_overlay)
+        if not ok:
+            return False
+        width, height = card.get_width(), card.get_height()
+        base = bounds.get_width() / width if width else 1
+        center = bounds.get_center()
+        ghost = Gtk.Picture.new_for_paintable(Gtk.WidgetPaintable.new(card))
+        ghost.set_can_shrink(True)
+        ghost.set_content_fit(Gtk.ContentFit.FILL)
+        ghost.set_size_request(width, height)
+        ghost.set_can_target(False)
+        layer.put(ghost, 0, 0)
+
+        def step(progress):
+            amount = 1 - progress if reverse else progress
+            scale = base * (1 + 0.4 * amount)
+            transform = Gsk.Transform().translate(center)
+            transform = transform.scale(scale, scale).translate(Graphene.Point().init(-width / 2, -height / 2))
+            layer.set_child_transform(ghost, transform)
+            ghost.set_opacity(0.4 * (1 - amount))
+            if progress >= 1 and ghost.get_parent() is layer:
+                layer.remove(ghost)
+
+        step(0)
+        animate(layer, f"ghost_tick_{id(ghost)}", step, 300)
+        return False
+
     def on_button_play_clicked(self, widget=None, game=None, with_logs=False):
         if self.edit_mode_visible():
             return
@@ -6300,23 +6347,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.show_store_login(game, with_logs, store_id)
             return
 
-        if self.carousel_active():
-            center_slot = self.get_carousel_center_slot() if hasattr(self, 'carousel_slots') else None
-            anim_box = center_slot.get("anim_box") if center_slot else None
-        else:
-            anim_box = None
-            selected = self.flowbox.get_selected_children()
-            if selected:
-                self.update_game_visual(selected[0])
-                anim_box = getattr(selected[0], 'anim_box', None)
-
-        if anim_box:
-            anim_box.add_css_class("playing")
-
-            def remove_anim():
-                anim_box.remove_css_class("playing")
-                return False
-            GLib.timeout_add(150, remove_anim)
+        self.play_launch_ghost(game.gameid, reverse=game.gameid in self.running)
 
         gameid = game.gameid
         game_directory = os.path.dirname(expand_path(game.path))
@@ -6384,7 +6415,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.update_last_played(gameid, playtime=session[1] + int(elapsed))
 
     def on_exit(self, pid, status, game):
-        self.running.pop(game, None)
+        if self.running.pop(game, None) is not None:
+            GLib.idle_add(self.play_launch_ghost, game, True)
         self.processes.pop(game, None)
         self.play_sessions.pop(game, None)
         self.save_running()
