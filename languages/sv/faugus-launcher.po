@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 22:36+0000\n"
-"PO-Revision-Date: 2026-12-14 23:18+0000\n"
+"PO-Revision-Date: 2026-12-16 22:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -993,16 +993,12 @@ msgid "Runs 32-bit games using the 64-bit driver"
 msgstr "Kör 32-bitars spel med 64-bitars drivrutinen"
 
 #: faugus/launcher.py:7331 faugus/launcher.py:8607
-#, fuzzy
-#| msgid "Cloud Saves"
 msgid "Cloud Sync"
-msgstr "Molnsparningar"
+msgstr "Molnsynkronisering"
 
 #: faugus/launcher.py:7332 faugus/launcher.py:8608
-#, fuzzy
-#| msgid "Syncs the saves of GOG and Epic Games with the cloud"
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
-msgstr "Synkroniserar sparfiler från GOG och Epic Games med molnet"
+msgstr "Synkroniserar sparfiler och speltid från GOG och Epic Games med molnet"
 
 #: faugus/launcher.py:7335 faugus/launcher.py:8612 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
