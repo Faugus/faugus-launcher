@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 22:36+0000\n"
-"PO-Revision-Date: 2026-12-14 23:18+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-17 19:44+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -986,16 +986,12 @@ msgid "Runs 32-bit games using the 64-bit driver"
 msgstr "使用 64 位元驅動程式執行 32 位元遊戲"
 
 #: faugus/launcher.py:7331 faugus/launcher.py:8607
-#, fuzzy
-#| msgid "Cloud Saves"
 msgid "Cloud Sync"
-msgstr "雲端存檔"
+msgstr "雲端同步"
 
 #: faugus/launcher.py:7332 faugus/launcher.py:8608
-#, fuzzy
-#| msgid "Syncs the saves of GOG and Epic Games with the cloud"
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
-msgstr "將 GOG 和 Epic Games 的存檔同步至雲端"
+msgstr "將 GOG 和 Epic Games 的存檔與遊玩時間同步至雲端"
 
 #: faugus/launcher.py:7335 faugus/launcher.py:8612 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
