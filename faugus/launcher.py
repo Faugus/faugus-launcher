@@ -1692,7 +1692,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.entry_search = Gtk.Entry()
         self.entry_search.add_css_class("main-control")
-        self.entry_search.set_placeholder_text(_("Search..."))
+        self.entry_search.set_placeholder_text(_("Filter..."))
         self.entry_search.connect("changed", self.on_search_changed)
         self.entry_search.connect("activate", self.on_search_activate)
         self.entry_search.set_size_request(170, 50)
@@ -3162,7 +3162,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             ("overview_enabled", _("Overview"), _("Displays a panel with the game title, categories, playtime, and last played date")),
             ("show_hidden", _("Hidden games"), _("Displays hidden games") + "\n" + _("Ctrl+H toggles hidden games")),
             ("auto_hide_enabled", _("Auto-hide"), _("Automatically hides widgets")),
-            ("search_enabled", _("Search"), _("Displays a button to search games") + "\n" + _("Ctrl+F opens the search")),
+            ("search_enabled", _("Filter"), _("Displays a button to filter games") + "\n" + _("Ctrl+F opens the filter")),
             ("categories_enabled", _("Categories"), _("Displays a button to manage game categories")),
             ("clock_enabled", _("Clock"), _("Displays a clock")),
             ("sort_enabled", _("Sort"), _("Displays a button to change the game sorting order")),
