@@ -2154,7 +2154,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         play_badge = self.new_play_badge()
         picture_overlay = Gtk.Overlay(child=picture)
-        picture_overlay.add_overlay(play_badge.revealer)
+        picture_overlay.add_overlay(play_badge)
         hbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         hbox.append(picture_overlay)
         hbox.append(label)
@@ -4849,16 +4849,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         badge.game = None
         badge.icon = "faugus-play-symbolic"
         self.size_platform_badge(badge)
-        badge.revealer = Gtk.Revealer(child=badge, reveal_child=False)
-        badge.revealer.set_transition_type(Gtk.RevealerTransitionType.CROSSFADE)
-        badge.revealer.set_transition_duration(ANIMATION_MS)
-        badge.revealer.set_halign(Gtk.Align.END)
-        badge.revealer.set_valign(Gtk.Align.END)
+        badge.set_visible(False)
+        badge.set_halign(Gtk.Align.END)
+        badge.set_valign(Gtk.Align.END)
         return badge
 
     def set_play_badge_state(self, badge, game, selected_id):
         visible = game is not None and (game.gameid == selected_id or game.gameid in self.running)
-        badge.revealer.set_reveal_child(visible)
+        self.fade_play_badge(badge, visible)
         if not visible:
             return
         badge.game = game
@@ -4867,8 +4865,27 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             badge.icon = icon
             badge.set_child(new_icon_image(f"{icon}.svg"))
         badge.get_child().set_pixel_size(round(badge.pixel_size * 2 / 3))
-        badge.remove_css_class("play-badge")
-        badge.add_css_class("play-badge")
+
+    def fade_play_badge(self, badge, visible):
+        if getattr(badge, "shown", False) == visible:
+            return
+        badge.shown = visible
+        if self.interface_mode == "Grid":
+            badge.set_opacity(1)
+            badge.set_visible(visible)
+            return
+        if visible and not badge.get_visible():
+            badge.set_opacity(0)
+            badge.set_visible(True)
+        start = badge.get_opacity()
+        end = 1 if visible else 0
+
+        def step(progress):
+            badge.set_opacity(start + (end - start) * progress)
+            if progress >= 1 and not visible:
+                badge.set_visible(False)
+
+        animate(badge, "fade_tick_id", step, 150, lambda progress: progress)
 
     def make_targetable_up_to(self, widget, root):
         while widget is not None:
@@ -5758,7 +5775,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             child.play_badge = self.new_play_badge()
             cover_overlay = Gtk.Overlay(child=image2)
-            cover_overlay.add_overlay(child.play_badge.revealer)
+            cover_overlay.add_overlay(child.play_badge)
             hbox.append(cover_overlay)
 
             child.set_overflow(Gtk.Overflow.HIDDEN)
@@ -5784,8 +5801,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.interface_mode == "Grid":
             child.platform_badge.set_halign(Gtk.Align.START)
             child.play_badge = self.new_play_badge()
-            child.play_badge.revealer.set_valign(Gtk.Align.START)
-            overlay.add_overlay(child.play_badge.revealer)
+            child.play_badge.set_valign(Gtk.Align.START)
+            overlay.add_overlay(child.play_badge)
         overlay.add_overlay(anim_box)
         anim_box.set_can_target(False)
         child.set_child(overlay)

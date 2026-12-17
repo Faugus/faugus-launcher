@@ -1887,7 +1887,7 @@ def cancel_animation(widget, key):
         setattr(widget, key, None)
 
 
-def animate(widget, key, step, duration_ms=ANIMATION_MS):
+def animate(widget, key, step, duration_ms=ANIMATION_MS, easing=None):
     cancel_animation(widget, key)
     if not widget.get_mapped() or not Gtk.Settings.get_default().get_property("gtk-enable-animations"):
         step(1.0)
@@ -1901,7 +1901,7 @@ def animate(widget, key, step, duration_ms=ANIMATION_MS):
         progress = min(1.0, (now - start_time[0]) / (duration_ms * 1000))
         if progress >= 1.0:
             setattr(widget, key, None)
-        step(ease_out_cubic(progress))
+        step((easing or ease_out_cubic)(progress))
         return GLib.SOURCE_CONTINUE if progress < 1.0 else GLib.SOURCE_REMOVE
 
     setattr(widget, key, widget.add_tick_callback(tick))
