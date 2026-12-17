@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 22:36+0000\n"
-"PO-Revision-Date: 2026-12-11 13:51+0000\n"
+"PO-Revision-Date: 2026-12-17 19:44+0000\n"
 "Last-Translator: EyKettle <eykettle@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hans/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: faugus/backup.py:177 faugus/backup.py:326
 msgid "Calculating..."
@@ -986,11 +986,11 @@ msgstr "使用 64 位驱动程序运行 32 位游戏"
 
 #: faugus/launcher.py:7331 faugus/launcher.py:8607
 msgid "Cloud Sync"
-msgstr ""
+msgstr "云端同步"
 
 #: faugus/launcher.py:7332 faugus/launcher.py:8608
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "将 GOG 和 Epic Games 的存档及游玩时长与云端同步"
 
 #: faugus/launcher.py:7335 faugus/launcher.py:8612 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1113,10 +1113,8 @@ msgid "Signing in..."
 msgstr "正在登录…"
 
 #: faugus/launcher.py:8221
-#, fuzzy
-#| msgid "Sign in to Epic Games"
 msgid "Sign in to GOG"
-msgstr "登录至 Epic Games"
+msgstr "登录至 GOG"
 
 #: faugus/launcher.py:8246
 msgid "Don't show this next time"
@@ -1266,14 +1264,12 @@ msgid "Select an install location"
 msgstr "选择一个安装位置"
 
 #: faugus/launcher.py:9838
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Steam 游戏"
+msgstr "添加游戏"
 
 #: faugus/launcher.py:9845
 msgid "Install a launcher"
-msgstr ""
+msgstr "安装启动器"
 
 #: faugus/launcher.py:9900
 msgid "Select the game installer"
@@ -1348,7 +1344,7 @@ msgstr "已安装"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "正在同步存档"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1356,10 +1352,8 @@ msgid "Failed to launch %s"
 msgstr "启动 %s 失败"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "正在安装 %s……"
+msgstr "正在安装前置组件"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
@@ -1474,22 +1468,17 @@ msgid "Sign-in failed"
 msgstr "登录失败"
 
 #: faugus/utils.py:2262
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download GOGDL"
-msgstr "下载 Legendary 失败"
+msgstr "下载 GOGDL 失败"
 
 #: faugus/utils.py:2311
-#, fuzzy, python-format
-#| msgid "Could not reach the server"
+#, python-format
 msgid "Could not remove %s"
-msgstr "无法连接至服务器"
+msgstr "无法移除 %s"
 
 #: faugus/utils.py:2323
-#, fuzzy
-#| msgid "Uninstall"
 msgid "Uninstall failed"
-msgstr "卸载"
+msgstr "卸载失败"
 
 #: faugus/utils.py:2414
 msgid "Select a command or script"
@@ -1614,23 +1603,23 @@ msgstr "继续"
 #: faugus/utils.py:3779
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "%s 的本地存档与云端存档不一致。"
 
 #: faugus/utils.py:3780
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "你想要保留哪一份存档？"
 
 #: faugus/utils.py:3781
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "保留云端存档"
 
 #: faugus/utils.py:3782
 msgid "Keep local saves"
-msgstr ""
+msgstr "保留本地存档"
 
 #: faugus/utils.py:3784
 msgid "Save conflict"
-msgstr ""
+msgstr "存档冲突"
 
 #~ msgid "Windows Game"
 #~ msgstr "Windows 游戏"
