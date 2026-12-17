@@ -16,8 +16,10 @@ from datetime import datetime
 warnings.filterwarnings('ignore', category=DeprecationWarning)
 
 gi.require_version('Gtk', '4.0')
+gi.require_version('Gsk', '4.0')
+gi.require_version('Graphene', '1.0')
 
-from gi.repository import Gtk, Gdk, GLib, Gio, GObject, Pango
+from gi.repository import Gtk, Gdk, GLib, Gio, GObject, Pango, Gsk, Graphene
 from faugus.config_manager import *
 from faugus.utils import *
 from faugus.steam_setup import *
@@ -35,6 +37,10 @@ os.makedirs(COMPATIBILITY_DIR, exist_ok=True)
 
 faugus_backup = False
 
+SHELF_PADDING = 120
+SHELF_FADE_START = 140
+SHELF_FADE_END = 140
+SHELF_ZOOM = 1.1
 TOP_BAR_ORDER = "search,categories,add,clock,settings,sort,kill"
 
 LAUNCHER_EXE_PATHS = {
@@ -102,6 +108,30 @@ def section_columns(*columns):
     for index, column in enumerate(columns):
         grid.attach(column, index, 0, 1, 1)
     return grid
+
+
+class ShelfFixed(Gtk.Fixed):
+    def do_snapshot(self, snapshot):
+        width, height = self.get_width(), self.get_height()
+        if width <= SHELF_FADE_START + SHELF_FADE_END:
+            Gtk.Fixed.do_snapshot(self, snapshot)
+            return
+        stops = []
+        for offset, alpha in ((0, 0), (SHELF_FADE_START, 1), (width - SHELF_FADE_END, 1), (width, 0)):
+            stop = Gsk.ColorStop()
+            stop.offset = offset / width
+            stop.color = Gdk.RGBA(red=0, green=0, blue=0, alpha=alpha)
+            stops.append(stop)
+        snapshot.push_mask(Gsk.MaskMode.ALPHA)
+        snapshot.append_linear_gradient(
+            Graphene.Rect().init(0, 0, width, height),
+            Graphene.Point().init(0, 0),
+            Graphene.Point().init(width, 0),
+            stops,
+        )
+        snapshot.pop()
+        Gtk.Fixed.do_snapshot(self, snapshot)
+        snapshot.pop()
 
 
 class FaugusApp(Gtk.Application):
@@ -589,6 +619,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def carrousel_active(self):
         return self.interface_mode == "Carrousel"
+
+    def shelf_active(self):
+        return self.interface_mode == "Carrousel" and self.carrousel_style == "Shelf"
 
     def grid_position_valign(self):
         position = self.grid_position
@@ -2314,7 +2347,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return max(1, min(max_radius, fit))
 
     def carrousel_fan_center(self, extent, align):
-        if align == Gtk.Align.CENTER:
+        if self.shelf_active() or align == Gtk.Align.CENTER:
             return extent / 2
         margin = min(extent / 2, self.carrousel_radius * self.carrousel_step + self.carrousel_step / 2)
         if align == Gtk.Align.START:
@@ -2372,16 +2405,25 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             slot["box"].set_opacity(0.0)
             return
 
-        scale, opacity = self.carrousel_scale_opacity(offset)
-        radius = getattr(self, 'carrousel_radius', 3)
         d = abs(offset)
-        if d > radius:
-            opacity *= max(0.0, radius + 1 - d)
+        if self.shelf_active():
+            t = max(0.0, 1.0 - d)
+            scale = 1.0 + (SHELF_ZOOM - 1.0) * t
+            extra = self.carrousel_slot_size()[0] * (SHELF_ZOOM - 1.0)
+            translate_x = offset * self.carrousel_step + extra / 2 * max(-1.0, min(offset, 1.0))
+            half = (self.carrousel_layout_extent() or self.carrousel_step * 3) / 2
+            can_target = abs(translate_x) - self.carrousel_slot_size()[0] / 2 < half
+            opacity = 1.0 if can_target else 0.0
+        else:
+            scale, opacity = self.carrousel_scale_opacity(offset)
+            radius = getattr(self, 'carrousel_radius', 3)
+            if d > radius:
+                opacity *= max(0.0, radius + 1 - d)
+            translate_x = offset * self.carrousel_step
+            can_target = d <= radius + 0.5
         scale = (int(scale * 400) + 0.5) / 400
-        translate_x = offset * self.carrousel_step
         slot["box"].set_opacity(opacity)
 
-        can_target = d <= radius + 0.5
         if slot.get("_can_target") != can_target:
             slot["box"].set_can_target(can_target)
             slot["_can_target"] = can_target
@@ -2422,7 +2464,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         slot["visual_offset"] = offset
 
     def build_carrousel_widget(self):
-        outer = Gtk.Fixed()
+        outer = ShelfFixed() if self.shelf_active() else Gtk.Fixed()
+        if self.shelf_active():
+            outer.set_margin_start(SHELF_PADDING)
+            outer.set_margin_end(SHELF_PADDING)
         outer.set_focusable(True)
         outer.set_halign(Gtk.Align.FILL)
         outer.set_valign(self.grid_position_valign())
@@ -2441,8 +2486,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.carrousel_index = 0
         self.carrousel_fixed = outer
-        self.carrousel_min_offset = -4
-        self.carrousel_max_offset = 4
+        self.carrousel_min_offset = -8 if self.shelf_active() else -4
+        self.carrousel_max_offset = 8 if self.shelf_active() else 4
         self.carrousel_radius = 3
         self._carrousel_anim_id = None
         self._carrousel_dnd_pending = None
@@ -2461,9 +2506,21 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         return outer
 
+    def rebuild_carrousel(self):
+        index = getattr(self, "carrousel_index", 0)
+        if hasattr(self, "carrousel_box"):
+            del self.carrousel_box
+        self.arrange_main_content()
+        self.carrousel_index = index
+        self.render_carrousel()
+        self.apply_overview_panel_width()
+
     def connect_carrousel_resize(self):
+        if getattr(self, "_carrousel_resize_connected", False):
+            return
         surface = self.get_surface()
         if surface is not None:
+            self._carrousel_resize_connected = True
             surface.connect("notify::width", lambda s, p: self.update_carrousel_layout())
             surface.connect("notify::height", lambda s, p: self.update_carrousel_layout())
         else:
@@ -2478,9 +2535,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self._carrousel_anim_id = None
 
         max_width, max_height = self.carrousel_slot_size()
-        glow_margin = 70
         self.carrousel_step = max_width + 20
-        cross_size = max_height + 50 + glow_margin * 2
+        glow_margin = 70
+        if self.shelf_active():
+            label_space = 50 if self.labels_enabled else 0
+            cross_size = round((max_height + label_space) * SHELF_ZOOM) + glow_margin * 2
+        else:
+            cross_size = max_height + 50 + glow_margin * 2
         self.carrousel_fixed.set_size_request(self.carrousel_step * 3, cross_size)
 
         extent = self.carrousel_layout_extent() or self.carrousel_step * 3
@@ -3010,6 +3071,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         ("clock_enabled", "clock-enabled"),
         ("grid_position", "grid-position"),
         ("grid_orientation", "grid-orientation"),
+        ("carrousel_style", "carrousel-style"),
         ("top_bar_order", "top-bar-order"),
         ("grid_max_children_enabled", "grid-max-children-enabled"),
         ("grid_max_children_value", "grid-max-children-per-line"),
@@ -3063,6 +3125,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_orientation.append("Vertical", _("Vertical"))
         self.edit_orientation.append("Horizontal", _("Horizontal"))
         self.edit_orientation.set_tooltip_text(_("Sets how games are scrolled through"))
+        self.edit_carrousel_style = IdComboBox()
+        self.edit_carrousel_style.append("Fan", _("Carrousel"))
+        self.edit_carrousel_style.append("Shelf", _("Shelf"))
+        self.edit_carrousel_style.connect("changed", self.on_edit_carrousel_style_changed)
         self.edit_max_children_check = Gtk.CheckButton()
         self.edit_max_children = Gtk.SpinButton(
             adjustment=Gtk.Adjustment(value=20, lower=1, upper=50, step_increment=1, page_increment=5, page_size=0),
@@ -3077,11 +3143,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_position_row = self.labeled_edit_row(_("Position"), self.edit_position)
         self.edit_orientation_row = self.labeled_edit_row(_("Orientation"), self.edit_orientation)
         self.edit_zoom_row = self.labeled_edit_row(_("Zoom"), self.scale_zoom)
+        self.edit_carrousel_style_row = self.labeled_edit_row(_("Style"), self.edit_carrousel_style)
         self.edit_max_children_row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.edit_max_children_row.append(self.edit_max_children_check)
         self.edit_max_children_row.append(self.edit_max_children)
         self.add_edit_section(sections, "layout", _("Layout"), (
-            self.edit_position_row, self.edit_orientation_row, self.edit_max_children_row, self.edit_zoom_row,
+            self.edit_carrousel_style_row, self.edit_position_row, self.edit_orientation_row, self.edit_max_children_row, self.edit_zoom_row,
         ))
 
         self.edit_display_checks = {}
@@ -3189,6 +3256,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             grid_orientation=self.edit_orientation.get_active_id(),
             grid_max_children_per_line=self.grid_max_children_value if self.grid_max_children_enabled else 20,
         )
+        self.after_edit_interface_change()
+
+    def on_edit_carrousel_style_changed(self, combobox):
+        if self._edit_syncing or combobox.get_active_id() is None:
+            return
+        self.apply_interface_options(carrousel_style=combobox.get_active_id())
         self.after_edit_interface_change()
 
     def on_edit_display_toggled(self, check, attr):
@@ -3379,6 +3452,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_orientation_row.set_visible(grid_or_covers)
         self.edit_max_children_row.set_visible(grid_or_covers)
         self.edit_zoom_row.set_visible(covers_or_carrousel)
+        self.edit_carrousel_style_row.set_visible(mode == "Carrousel")
         for attr in ("labels_enabled", "banner_enabled"):
             self.edit_display_checks[attr].set_visible(covers_or_carrousel)
         self.edit_display_checks["overview_enabled"].set_visible(mode != "List")
@@ -3395,6 +3469,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_scheme.set_active_id(self.interface_theme)
         self.edit_position.set_active_id(self.grid_position)
         self.edit_orientation.set_active_id(self.grid_orientation)
+        self.edit_carrousel_style.set_active_id(self.carrousel_style)
         self.edit_max_children_check.set_label(
             _("Maximum Rows") if self.grid_orientation == "Horizontal" else _("Maximum Columns")
         )
@@ -4687,6 +4762,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if changed & {"categories_enabled", "sort_enabled"}:
             self.arrange_action_buttons()
 
+        if "carrousel_style" in changed and self.carrousel_active():
+            self.rebuild_carrousel()
+
         if self.interface_mode != "List" and changed & {"grid_position", "grid_orientation",
                                                         "grid_max_children_per_line", "overview_enabled"}:
             self.arrange_main_content()
@@ -4826,6 +4904,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             for slot in getattr(self, "carrousel_slots", []):
                 if slot["gameid"] is not None:
                     slot["label"].set_visible(self.labels_enabled)
+            if self.shelf_active():
+                self.render_carrousel()
 
     def apply_overview_panel_width(self, width=None):
         panel = getattr(self, 'overview_panel', None)
@@ -5464,6 +5544,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.cover_size = int(cfg.config.get('cover-size', 100))
         self.grid_position = cfg.config.get('grid-position', 'Middle').strip('"')
         self.grid_orientation = cfg.config.get('grid-orientation', 'Vertical').strip('"')
+        self.carrousel_style = cfg.config.get('carrousel-style', 'Fan')
         self.top_bar_order = cfg.config.get('top-bar-order', TOP_BAR_ORDER)
         self.grid_max_children_enabled = cfg.config.get('grid-max-children-enabled', 'False') == 'True'
         self.grid_max_children_value = int(cfg.config.get('grid-max-children-per-line', 20))

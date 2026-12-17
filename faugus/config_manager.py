@@ -72,6 +72,7 @@ class ConfigManager:
             'banner-enabled': 'True',
             'grid-position': 'Middle',
             'grid-orientation': 'Vertical',
+            'carrousel-style': 'Fan',
             'top-bar-order': 'search,categories,add,clock,settings,sort,kill',
             'grid-max-children-enabled': 'False',
             'grid-max-children-per-line': '20',
