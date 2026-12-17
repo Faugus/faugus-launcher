@@ -2406,7 +2406,7 @@ def build_hook_command_grid(parent, title, key, tooltip):
     entry.set_tooltip_text(tooltip)
 
     button_search = Gtk.Button()
-    button_search.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+    button_search.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
     button_search.set_size_request(50, -1)
     button_search.set_tooltip_text(tooltip)
 
@@ -2642,7 +2642,7 @@ class AddAppPanel:
         self.entry_path.set_hexpand(True)
 
         self.button_search = Gtk.Button()
-        self.button_search.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_search.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_search.set_size_request(50, -1)
 
         def on_search_clicked(w):
@@ -2743,7 +2743,7 @@ class LosslessPanel:
         self.entry_location.connect("changed", on_entry_changed)
 
         self.button_search_location = Gtk.Button()
-        self.button_search_location.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_search_location.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_search_location.set_size_request(50, -1)
 
         def on_search_location_clicked(widget):

@@ -454,7 +454,7 @@ def _prompt_backup_destination():
     entry_dest.set_text(default_dir)
     entry_dest.set_hexpand(True)
     button_browse = Gtk.Button()
-    button_browse.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+    button_browse.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
     button_browse.set_size_request(50, -1)
     box_dest.append(entry_dest)
     box_dest.append(button_browse)

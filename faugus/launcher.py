@@ -7673,7 +7673,7 @@ class Settings(Gtk.Box):
         self.entry_steamgriddb_key.set_placeholder_text(_("API Key"))
 
         self.button_steamgriddb_key = Gtk.Button()
-        self.button_steamgriddb_key.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_steamgriddb_key.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_steamgriddb_key.connect("clicked", self.on_button_steamgriddb_key_clicked)
         self.button_steamgriddb_key.set_size_request(50, -1)
 
@@ -7686,7 +7686,7 @@ class Settings(Gtk.Box):
         self.entry_default_prefix.connect("changed", on_entry_changed)
 
         self.button_search_prefix = Gtk.Button()
-        self.button_search_prefix.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_search_prefix.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_search_prefix.connect("clicked", self.on_button_search_prefix_clicked)
         self.button_search_prefix.set_size_request(50, -1)
 
@@ -8950,7 +8950,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_store_library.set_hexpand(True)
         self.entry_store_library.set_text(os.path.expanduser("~/Games"))
         self.button_store_library = Gtk.Button()
-        self.button_store_library.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_store_library.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_store_library.set_size_request(50, -1)
         self.button_store_library.connect("clicked", self.on_button_store_library_clicked)
 
@@ -9001,12 +9001,12 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         path_action_menu.append(_("Run an installer"), "pathaction.installer")
 
         self.button_path_action = Gtk.MenuButton()
-        self.button_path_action.set_icon_name("system-search-symbolic")
+        self.button_path_action.set_icon_name("faugus-find-symbolic")
         self.button_path_action.set_size_request(50, -1)
         self.button_path_action.set_menu_model(path_action_menu)
 
         self.button_search = Gtk.Button()
-        self.button_search.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_search.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_search.connect("clicked", self.on_button_search_clicked)
         self.button_search.set_size_request(50, -1)
         self.button_search.set_visible(False)
@@ -9029,7 +9029,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_prefix.set_has_tooltip(True)
         self.entry_prefix.connect("query-tooltip", on_entry_query_tooltip)
         self.button_search_prefix = Gtk.Button()
-        self.button_search_prefix.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_search_prefix.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_search_prefix.connect("clicked", self.on_button_search_prefix_clicked)
         self.button_search_prefix.set_size_request(50, -1)
 

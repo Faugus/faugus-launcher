@@ -654,7 +654,7 @@ class BackupWindow(Gtk.Box):
         self.entry_dest.set_has_tooltip(True)
         self.entry_dest.connect("query-tooltip", on_entry_query_tooltip)
         self.button_browse = Gtk.Button()
-        self.button_browse.set_child(Gtk.Image.new_from_icon_name("system-search-symbolic"))
+        self.button_browse.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_browse.connect("clicked", self.on_browse_clicked)
         self.button_browse.set_size_request(50, -1)
         self.box_dest.append(self.entry_dest)

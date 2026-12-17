@@ -8,6 +8,7 @@ install_data(
   'faugus-categories-symbolic.svg',
   'faugus-close-symbolic.svg',
   'faugus-epic-symbolic.svg',
+  'faugus-find-symbolic.svg',
   'faugus-gog-symbolic.svg',
   'faugus-kill-symbolic.svg',
   'faugus-linux-symbolic.svg',
