@@ -3462,7 +3462,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         banner_check.set_sensitive(self.steamgriddb_enabled)
         banner_check.set_tooltip_text(
             _("Displays a banner for the currently selected game") if self.steamgriddb_enabled
-            else _("Covers or Carrousel mode with SteamGridDB")
+            else _("Covers or Showcase mode with SteamGridDB")
         )
 
         self._edit_syncing = True
@@ -7642,7 +7642,7 @@ class Settings(Gtk.Box):
         self.combobox_interface.append("List", _("List"))
         self.combobox_interface.append("Grid", _("Grid"))
         self.combobox_interface.append("Covers", _("Covers"))
-        self.combobox_interface.append("Carrousel", _("Carrousel"))
+        self.combobox_interface.append("Carrousel", _("Showcase"))
 
         self.button_customize_appearance = Gtk.Button(label=_("Customize"))
         self.button_customize_appearance.connect("clicked", self.on_customize_appearance_clicked)
@@ -8065,7 +8065,7 @@ class Settings(Gtk.Box):
         self.label_startup_window_size.set_sensitive(not_list)
         self.combobox_startup_window_size.set_sensitive(not_list)
         self.combobox_startup_window_size.set_tooltip_text(
-            _("Alt+Enter toggles fullscreen") if not_list else _("Grid, Covers or Carrousel mode")
+            _("Alt+Enter toggles fullscreen") if not_list else _("Grid, Covers or Showcase mode")
         )
 
     def on_checkbox_steamgriddb_toggled(self, checkbox):
