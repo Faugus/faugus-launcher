@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 22:36+0000\n"
-"PO-Revision-Date: 2026-12-12 21:59+0000\n"
-"Last-Translator: Loïc "
-"<loc637d4b91fab64b58@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-16 22:51+0000\n"
+"Last-Translator: Loïc <loc637d4b91fab64b58@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: French <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/fr/>\n"
 "Language: fr\n"
@@ -999,11 +999,13 @@ msgstr "Lance les jeux 32 bits en utilisant le driver 64 bits"
 
 #: faugus/launcher.py:7331 faugus/launcher.py:8607
 msgid "Cloud Sync"
-msgstr ""
+msgstr "Synchronisation dans le cloud"
 
 #: faugus/launcher.py:7332 faugus/launcher.py:8608
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgstr ""
+"Synchronise les sauvegardes et temps de jeu de GOG et Epic Games dans le "
+"cloud"
 
 #: faugus/launcher.py:7335 faugus/launcher.py:8612 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1278,14 +1280,12 @@ msgid "Select an install location"
 msgstr "Sélectionner l'emplacement d'installation"
 
 #: faugus/launcher.py:9838
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Jeu Steam"
+msgstr "Ajouter un jeu"
 
 #: faugus/launcher.py:9845
 msgid "Install a launcher"
-msgstr ""
+msgstr "Installer un lanceur"
 
 #: faugus/launcher.py:9900
 msgid "Select the game installer"
@@ -1362,7 +1362,7 @@ msgstr "Installé"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "Synchronisation des sauvegardes"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1370,10 +1370,8 @@ msgid "Failed to launch %s"
 msgstr "Le lancement de %s a échoué"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "Installation de %s..."
+msgstr "Installation des prérequis"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
@@ -1625,23 +1623,23 @@ msgstr "Continuer"
 #: faugus/utils.py:3779
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "La sauvegarde locale de %s est différente de la sauvegarde distante."
 
 #: faugus/utils.py:3780
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Quelle sauvegarde souhaitez-vous conserver ?"
 
 #: faugus/utils.py:3781
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Conserver la sauvegarde distante"
 
 #: faugus/utils.py:3782
 msgid "Keep local saves"
-msgstr ""
+msgstr "Conserver la sauvegarde locale"
 
 #: faugus/utils.py:3784
 msgid "Save conflict"
-msgstr ""
+msgstr "Conserver le conflit"
 
 #~ msgid "Windows Game"
 #~ msgstr "Jeu Windows"
