@@ -6556,7 +6556,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             edit_game_dialog.combobox_launcher.set_active_id_silent(store_id)
             edit_game_dialog.on_combobox_changed(edit_game_dialog.combobox_launcher, skip_cleanup=True)
             edit_game_dialog.set_store_title_silently(game.title, store_app(game))
-            edit_game_dialog.entry_store_title.set_sensitive(False)
             edit_game_dialog.update_store_library(store_app(game), getattr(game, STORES[store_id]["library_field"]))
 
         if getattr(game, 'steam_user', ''):
@@ -10179,7 +10178,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             widget.set_sensitive(unlocked)
         ready = bool(account) and not self.editing_store
         loading = ready and self.store_games.get(store_id) is None
-        self.entry_store_title.set_sensitive(ready and not loading)
+        self.entry_store_title.set_sensitive(self.editing_store or (ready and not loading))
         self.entry_store_title.set_placeholder_text(_("Loading...") if loading else None)
 
     def on_button_store_login_clicked(self, button):
@@ -10231,7 +10230,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         return store["installed"](app) if store and app else None
 
     def show_store_title_suggestions(self):
-        if not self.entry_store_title.get_sensitive():
+        if self.editing_store or not self.entry_store_title.get_sensitive():
             return
         text = self.entry_store_title.get_text().strip().lower()
         games = self.store_games.get(self.combobox_launcher.get_active_id()) or []
@@ -10247,6 +10246,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
     def on_entry_store_title_changed(self, entry):
         entry.remove_css_class("entry")
         if self._suggestion_programmatic:
+            return
+        if self.editing_store:
+            self.set_title_silently(entry.get_text())
             return
         self.store_app = None
         if not self._virtual_keyboard_active_for_title:
@@ -10636,7 +10638,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             mark_invalid_widget(self.combobox_steam_title, "combobox")
             self.tab_button_widgets[self.tab_names.index("page1")].set_active(True)
 
-        if self.grid_store_title.get_visible() and not self.store_app:
+        if self.grid_store_title.get_visible() and not (self.store_app and format_title(title)):
             mark_invalid_widget(self.entry_store_title)
             self.tab_button_widgets[self.tab_names.index("page1")].set_active(True)
             return False
