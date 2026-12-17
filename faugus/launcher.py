@@ -1873,7 +1873,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             def on_drag_begin(source, drag):
                 fb_child = source.get_widget()
-                self.set_drag_icon(source, fb_child.game, fb_child)
+                source.set_icon(Gdk.Paintable.new_empty(1, 1), 0, 0)
 
             def on_drag_end(source, drag, delete_data):
                 self._drag_source_id = None
@@ -2227,7 +2227,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return Gdk.ContentProvider.new_for_value(g.gameid)
 
         def on_drag_begin(source, drag, slot=slot):
-            self.set_drag_icon(source, getattr(slot["box"], "game", None), slot["box"])
+            source.set_icon(Gdk.Paintable.new_empty(1, 1), 0, 0)
 
         def on_drag_end(source, drag, delete_data):
             self._drag_source_id = None
@@ -2268,22 +2268,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         card.add_controller(drop_target)
 
         return slot
-
-    def set_drag_icon(self, source, game, widget):
-        try:
-            if game and game.icon:
-                if os.path.isfile(game.icon):
-                    scale = self.device_scale()
-                    texture = texture_from_pixbuf(load_resized_pixbuf(game.icon, 48 * scale, 48 * scale), True)
-                    source.set_icon(HiDpiPaintable(texture, 48, 48), 24, 24)
-                else:
-                    theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
-                    icon_paintable = theme.lookup_icon(
-                        game.icon, None, 48, widget.get_scale_factor(),
-                        Gtk.TextDirection.NONE, 0)
-                    source.set_icon(icon_paintable, 24, 24)
-        except Exception:
-            pass
 
     def move_custom_order(self, ordered, source_id, target_id):
         try:
