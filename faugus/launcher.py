@@ -3072,6 +3072,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         ("search_enabled", "search-enabled"),
         ("kill_enabled", "kill-enabled"),
         ("clock_enabled", "clock-enabled"),
+        ("clock_format", "clock-format"),
         ("grid_position", "grid-position"),
         ("grid_orientation", "grid-orientation"),
         ("carousel_style", "carousel-style"),
@@ -4619,7 +4620,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def on_top_bar_drag_end(self, gesture, dx, dy):
         drag, self._top_bar_drag = self._top_bar_drag, None
-        if drag is None or not drag["active"]:
+        if drag is None:
+            return
+        if not drag["active"]:
+            if drag["key"] == "clock":
+                self.apply_interface_options(clock_format="24h" if self.clock_uses_12h() else "12h")
+                self.after_edit_interface_change()
             return
         self.top_row_group.set_cursor(None)
         target = drag["target"]
@@ -4633,11 +4639,20 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.apply_interface_options(top_bar_order=",".join(order))
         self.after_edit_interface_change()
 
-    def update_clock(self):
+    def clock_uses_12h(self):
+        if self.clock_format:
+            return self.clock_format == "12h"
         now = GLib.DateTime.new_now_local()
         period = now.format("%p")
-        uses_12h = bool(period) and period in now.format("%X")
-        self.label_clock.set_label(now.format("%l:%M %p").strip() if uses_12h else now.format("%H:%M"))
+        return bool(period) and period in now.format("%X")
+
+    def set_clock_label(self):
+        now = GLib.DateTime.new_now_local()
+        self.label_clock.set_label(now.format("%l:%M %p").strip() if self.clock_uses_12h() else now.format("%H:%M"))
+
+    def update_clock(self):
+        now = GLib.DateTime.new_now_local()
+        self.set_clock_label()
         self._clock_source = GLib.timeout_add_seconds(60 - now.get_second(), self.update_clock)
         return False
 
@@ -4783,6 +4798,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         if "auto_hide_enabled" in changed:
             self.auto_hide.apply()
+
+        if "clock_format" in changed:
+            self.set_clock_label()
 
         if changed & {"search_enabled", "kill_enabled", "clock_enabled", "top_bar_order",
                        "categories_enabled", "sort_enabled"}:
@@ -5555,6 +5573,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.search_enabled = cfg.config.get('search-enabled', 'True') == 'True'
         self.kill_enabled = cfg.config.get('kill-enabled', 'True') == 'True'
         self.clock_enabled = cfg.config.get('clock-enabled', 'False') == 'True'
+        self.clock_format = cfg.config.get('clock-format', '')
         self.sort_enabled = cfg.config.get('sort-enabled', 'False') == 'True'
         self.header_bar = cfg.config.get('header-bar', 'False') == 'True'
         self.hide_title_bar = cfg.config.get('hide-title-bar', 'False') == 'True'

@@ -41,6 +41,7 @@ class ConfigManager:
             'search-enabled': 'True',
             'kill-enabled': 'True',
             'clock-enabled': 'False',
+            'clock-format': '',
             'sort-enabled': 'False',
             'header-bar': 'False',
             'hide-title-bar': 'False',
