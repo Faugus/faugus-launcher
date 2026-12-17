@@ -395,13 +395,13 @@ def focus_flowbox_child(flowbox, child):
 
 
 def _focus_games_area(window):
-    if getattr(window, "carrousel_active", lambda: False)():
-        carrousel_fixed = getattr(window, "carrousel_fixed", None)
-        if carrousel_fixed is not None:
-            carrousel_fixed.grab_focus()
-            refresh = getattr(window, "on_carrousel_focus_changed", None)
+    if getattr(window, "carousel_active", lambda: False)():
+        carousel_fixed = getattr(window, "carousel_fixed", None)
+        if carousel_fixed is not None:
+            carousel_fixed.grab_focus()
+            refresh = getattr(window, "on_carousel_focus_changed", None)
             if refresh:
-                refresh(carrousel_fixed, None)
+                refresh(carousel_fixed, None)
             return True
         return False
 
@@ -420,44 +420,44 @@ def _focus_games_area(window):
     return True
 
 
-def carrousel_move_coalesced(window, delta):
-    if getattr(window, "_carrousel_anim_id", None) is None:
-        window.carrousel_move(delta)
+def carousel_move_coalesced(window, delta):
+    if getattr(window, "_carousel_anim_id", None) is None:
+        window.carousel_move(delta)
         return
 
-    window._carrousel_pending_delta = getattr(window, "_carrousel_pending_delta", 0) + delta
+    window._carousel_pending_delta = getattr(window, "_carousel_pending_delta", 0) + delta
 
-    if getattr(window, "_carrousel_pending_timeout_id", None) is not None:
+    if getattr(window, "_carousel_pending_timeout_id", None) is not None:
         return
 
     def flush():
-        window._carrousel_pending_timeout_id = None
-        pending = window._carrousel_pending_delta
-        window._carrousel_pending_delta = 0
+        window._carousel_pending_timeout_id = None
+        pending = window._carousel_pending_delta
+        window._carousel_pending_delta = 0
         if pending != 0:
-            window.carrousel_move(1 if pending > 0 else -1)
+            window.carousel_move(1 if pending > 0 else -1)
         return False
 
-    window._carrousel_pending_timeout_id = GLib.timeout_add(70, flush)
+    window._carousel_pending_timeout_id = GLib.timeout_add(70, flush)
 
 
 def navigate_main_screen(window, focused, direction):
-    carrousel_fixed = getattr(window, "carrousel_fixed", None)
-    if carrousel_fixed is not None and getattr(window, "carrousel_active", lambda: False)() \
-            and (focused is carrousel_fixed or focused.is_ancestor(carrousel_fixed)):
+    carousel_fixed = getattr(window, "carousel_fixed", None)
+    if carousel_fixed is not None and getattr(window, "carousel_active", lambda: False)() \
+            and (focused is carousel_fixed or focused.is_ancestor(carousel_fixed)):
         if direction == Gtk.DirectionType.LEFT:
-            carrousel_move_coalesced(window, -1)
+            carousel_move_coalesced(window, -1)
             return True
         if direction == Gtk.DirectionType.RIGHT:
-            carrousel_move_coalesced(window, 1)
+            carousel_move_coalesced(window, 1)
             return True
         if direction in (Gtk.DirectionType.UP, Gtk.DirectionType.DOWN):
             if direction == Gtk.DirectionType.DOWN and window.auto_hide_enabled:
                 return focus_bottom_bar_by_column(window, None)
-            result = escape_focus(window, carrousel_fixed, direction)
-            refresh = getattr(window, "on_carrousel_focus_changed", None)
+            result = escape_focus(window, carousel_fixed, direction)
+            refresh = getattr(window, "on_carousel_focus_changed", None)
             if refresh:
-                refresh(carrousel_fixed, None)
+                refresh(carousel_fixed, None)
             return result
         return False
 

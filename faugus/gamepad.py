@@ -791,10 +791,10 @@ def _open_context_menu(self):
         self.on_item_right_click(focused, None)
         active_menu = getattr(self, "context_menu", None)
 
-    elif focused is getattr(self, "carrousel_fixed", None):
-        slot = self.get_carrousel_center_slot()
+    elif focused is getattr(self, "carousel_fixed", None):
+        slot = self.get_carousel_center_slot()
         if slot:
-            self.on_carrousel_slot_right_click(slot)
+            self.on_carousel_slot_right_click(slot)
             active_menu = getattr(self, "context_menu", None)
 
     if not active_menu:
@@ -1043,7 +1043,7 @@ def activate_focused_widget(self):
     elif isinstance(focused, Gtk.FlowBoxChild) and hasattr(focused, "gamepad_activate"):
         focused.gamepad_activate()
 
-    elif isinstance(focused, Gtk.FlowBoxChild) or focused is getattr(active_window, "carrousel_fixed", None):
+    elif isinstance(focused, Gtk.FlowBoxChild) or focused is getattr(active_window, "carousel_fixed", None):
         game = self.selected()
         if game:
             if game.gameid in self.running:

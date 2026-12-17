@@ -142,10 +142,10 @@ Translations are managed on [Weblate](https://hosted.weblate.org/projects/faugus
   </tr>
   <tr>
     <th>Covers</th>
-    <th>Carrousel</th>
+    <th>Carousel</th>
   </tr>
   <tr>
     <td align="center"><img src="screenshots/main-covers.png" width="100%"></td>
-    <td align="center"><img src="screenshots/main-carrousel.png" width="100%"></td>
+    <td align="center"><img src="screenshots/main-carousel.png" width="100%"></td>
   </tr>
 </table>

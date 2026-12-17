@@ -196,20 +196,20 @@ def _migrate_config_json_values():
 
     changed = False
 
-    mode_renames = {"Blocks": "Grid", "Banners": "Covers"}
+    mode_renames = {"Blocks": "Grid", "Banners": "Covers", "Carrousel": "Carousel"}
     mode = config.get('interface-mode')
     if mode in mode_renames:
         config['interface-mode'] = mode_renames[mode]
         changed = True
 
     mode = config.get('interface-mode')
-    carrousel_was_enabled = config.get('carrousel-enabled') == 'True'
+    carousel_was_enabled = config.get('carrousel-enabled') == 'True'
     if mode == 'SteamGridDB':
-        config['interface-mode'] = 'Carrousel' if carrousel_was_enabled else 'Covers'
+        config['interface-mode'] = 'Carousel' if carousel_was_enabled else 'Covers'
         config['steamgriddb-enabled'] = 'True'
         changed = True
-    elif mode == 'Covers' and carrousel_was_enabled:
-        config['interface-mode'] = 'Carrousel'
+    elif mode == 'Covers' and carousel_was_enabled:
+        config['interface-mode'] = 'Carousel'
         changed = True
     if 'carrousel-enabled' in config:
         config.pop('carrousel-enabled')
@@ -227,6 +227,7 @@ def _migrate_config_json_values():
         "show-categories": "categories-and-sort-enabled",
         "enable-wow64": "wow64-enabled",
         "window-behavior": "startup-window-size",
+        "carrousel-style": "carousel-style",
     }
     for old_key, new_key in key_renames.items():
         if old_key in config:

@@ -25,7 +25,7 @@ from faugus.utils import *
 from faugus.steam_setup import *
 from faugus.ea_fix import *
 from faugus.migration import fix_legacy_shortcut_icons
-from faugus.main_screen_nav import adjust_widget_value, carrousel_move_coalesced, focus_bottom_bar_by_column, focus_flowbox_child, focus_top_bar, navigate_focus
+from faugus.main_screen_nav import adjust_widget_value, carousel_move_coalesced, focus_bottom_bar_by_column, focus_flowbox_child, focus_top_bar, navigate_focus
 from faugus.tray_only import spawn as tray_only_spawn
 
 VERSION = "2.6.5"
@@ -221,8 +221,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     _background_time = 0
     _background_source = None
     _background_delay_source = None
-    _carrousel_scroll_accum = 0.0
-    _carrousel_scroll_time = 0
+    _carousel_scroll_accum = 0.0
+    _carousel_scroll_time = 0
     _store_login_open = False
 
     def __init__(self, app):
@@ -299,7 +299,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             entry.flowbox-entry.cover-container .game {
                 border: none;
             }
-            entry.flowbox-entry.cover-container:hover:not(:selected):not(.carrousel-cover-box) {
+            entry.flowbox-entry.cover-container:hover:not(:selected):not(.carousel-cover-box) {
                 transform: scale(1.02);
                 box-shadow: 0 6px 14px alpha(black, 0.65),
                             0 0 0 2px @theme_selected_bg_color;
@@ -312,12 +312,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                             0 0 30px 10px alpha(@theme_selected_bg_color, 0.25);
             }
             entry.flowbox-entry.cover-container:selected .game,
-            entry.flowbox-entry.carrousel-current .game {
+            entry.flowbox-entry.carousel-current .game {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.5);
                 color: @theme_selected_fg_color;
             }
             entry.flowbox-entry.cover-container:selected .game-label,
-            entry.flowbox-entry.carrousel-current .game-label {
+            entry.flowbox-entry.carousel-current .game-label {
                 color: @theme_selected_fg_color;
             }
             entry.flowbox-entry.cover-container:selected:focus {
@@ -327,7 +327,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                             0 0 30px 10px alpha(@theme_selected_bg_color, 0.5);
             }
             entry.flowbox-entry.cover-container:selected:focus .game,
-            entry.flowbox-entry.carrousel-current.carrousel-focused .game {
+            entry.flowbox-entry.carousel-current.carousel-focused .game {
                 background-color: @theme_selected_bg_color;
             }
             entry.flowbox-entry.cover-container:selected:backdrop {
@@ -335,22 +335,22 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 box-shadow: 0 6px 14px alpha(black, 0.65);
             }
             entry.flowbox-entry.cover-container:selected:backdrop .game,
-            entry.flowbox-entry.carrousel-current:backdrop .game {
+            entry.flowbox-entry.carousel-current:backdrop .game {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.25);
             }
-            entry.flowbox-entry.carrousel-current {
+            entry.flowbox-entry.carousel-current {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.5);
             }
-            entry.flowbox-entry.carrousel-current.carrousel-focused {
+            entry.flowbox-entry.carousel-current.carousel-focused {
                 background-color: @theme_selected_bg_color;
             }
-            entry.flowbox-entry.carrousel-current:backdrop {
+            entry.flowbox-entry.carousel-current:backdrop {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.25);
             }
-            entry.flowbox-entry.carrousel-cover-box .game {
+            entry.flowbox-entry.carousel-cover-box .game {
                 transition: background-color 150ms, color 150ms;
             }
-            entry.flowbox-entry.carrousel-cover-box .game-label {
+            entry.flowbox-entry.carousel-cover-box .game-label {
                 transition: color 150ms;
             }
             .spinner-dim-overlay {
@@ -482,7 +482,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             run_in_background(get_translation_completions, LOCALE_DIR, "faugus-launcher")
 
         if app.console_mode:
-            self.interface_mode = "Carrousel"
+            self.interface_mode = "Carousel"
             self.gamepad_navigation = True
             self.startup_window_size = "Fullscreen"
 
@@ -512,7 +512,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
             )
 
-        if self.interface_mode not in ("List", "Grid", "Covers", "Carrousel"):
+        if self.interface_mode not in ("List", "Grid", "Covers", "Carousel"):
             self.interface_mode = "List"
 
         if self.interface_mode == "List":
@@ -585,8 +585,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.update_overview_panel()
         return False
 
-    def update_icon(self, carrousel_games=None):
-        game = self.selected(carrousel_games)
+    def update_icon(self, carousel_games=None):
+        game = self.selected(carousel_games)
         gameid = game.gameid if game else None
         self.update_play_badges(gameid)
 
@@ -598,12 +598,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.play_icon = icon
         self.button_play.set_child(new_icon_image(f"{icon}.svg"))
 
-    def selected(self, carrousel_games=None):
-        if self.carrousel_active():
-            games = carrousel_games if carrousel_games is not None else self.carrousel_visible_games()
+    def selected(self, carousel_games=None):
+        if self.carousel_active():
+            games = carousel_games if carousel_games is not None else self.carousel_visible_games()
             if not games:
                 return None
-            return games[self.carrousel_index % len(games)]
+            return games[self.carousel_index % len(games)]
 
         selected_items = self.flowbox.get_selected_children()
         if not selected_items:
@@ -611,17 +611,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return getattr(selected_items[0], 'game', None)
 
     def banner_overlay_enabled(self):
-        return self.interface_mode in ("Covers", "Carrousel") and self.banner_enabled
+        return self.interface_mode in ("Covers", "Carousel") and self.banner_enabled
 
     def on_scale_factor_changed(self, window, pspec):
         self.lazy_images.reset()
-        self.render_carrousel()
+        self.render_carousel()
 
-    def carrousel_active(self):
-        return self.interface_mode == "Carrousel"
+    def carousel_active(self):
+        return self.interface_mode == "Carousel"
 
     def shelf_active(self):
-        return self.interface_mode == "Carrousel" and self.carrousel_style == "Shelf"
+        return self.interface_mode == "Carousel" and self.carousel_style == "Shelf"
 
     def grid_position_valign(self):
         position = self.grid_position
@@ -677,7 +677,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return tuple(int(w * (1 - amount) + c * amount) for w, c in zip(window_rgb, rgb))
 
     def dominant_color_source(self, game):
-        if self.interface_mode in ("Covers", "Carrousel"):
+        if self.interface_mode in ("Covers", "Carousel"):
             return f"{COVERS_DIR}/{game.gameid}.png"
         return f"{ICONS_DIR}/{game.gameid}.png"
 
@@ -780,7 +780,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "popover.widget-color-popover > contents",
         )
         targets = ",\n".join(
-            ["entry.flowbox-entry:not(:selected):not(.carrousel-current) .game"]
+            ["entry.flowbox-entry:not(:selected):not(.carousel-current) .game"]
             + [controls if base == control_buttons else base for base in bases]
         )
 
@@ -791,7 +791,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             r, g, b = text_rgb
             text_targets = ",\n".join(
                 [f"{base} {node}" for base in bases for node in ("label", "image", "text")]
-                + ["entry.flowbox-entry:not(:selected):not(.carrousel-current) .game-label"]
+                + ["entry.flowbox-entry:not(:selected):not(.carousel-current) .game-label"]
             )
             text_css = f"""{text_targets} {{
                 color: rgb({r}, {g}, {b});
@@ -872,10 +872,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if game_store(child.game):
                 self.update_game_visual(child)
 
-        for slot in getattr(self, 'carrousel_slots', []):
+        for slot in getattr(self, 'carousel_slots', []):
             game = getattr(slot['box'], 'game', None)
             if game and game_store(game):
-                self.set_carrousel_slot_content(slot, game)
+                self.set_carousel_slot_content(slot, game)
 
     def extract_store_icon(self, game):
         installed = store_installed_game(game)
@@ -902,10 +902,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if not os.path.isfile(game.cover):
                 self.update_game_visual(child)
 
-        for slot in getattr(self, 'carrousel_slots', []):
+        for slot in getattr(self, 'carousel_slots', []):
             game = getattr(slot['box'], 'game', None)
             if game and not os.path.isfile(game.cover):
-                self.set_carrousel_slot_content(slot, game)
+                self.set_carousel_slot_content(slot, game)
 
     def apply_popover_background_mode(self, popover, game=None):
         if self.widget_color_mode != "default":
@@ -1122,7 +1122,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         if base_mode == "dominant_color":
             dominant = getattr(self, 'launcher_banner_dominant_rgb', None)
-            if dominant is None and self.interface_mode in ("Covers", "Carrousel"):
+            if dominant is None and self.interface_mode in ("Covers", "Carousel"):
                 color_source = f"{COVERS_DIR}/cover_temp.png"
                 if os.path.isfile(color_source):
                     dominant = self.dominant_rgb(color_source)
@@ -1586,11 +1586,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.flowbox.select_child(child)
 
     def select_first_child(self):
-        if self.carrousel_active():
-            self.carrousel_index = 0
-            self.render_carrousel()
-            if hasattr(self, 'carrousel_fixed'):
-                self.carrousel_fixed.grab_focus()
+        if self.carousel_active():
+            self.carousel_index = 0
+            self.render_carousel()
+            if hasattr(self, 'carousel_fixed'):
+                self.carousel_fixed.grab_focus()
             return
 
         child = self.first_visible_child()
@@ -1598,9 +1598,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self._focus_flowbox_child(child)
 
     def select_first_child_when_ready(self):
-        if self.carrousel_active():
-            self.carrousel_index = 0
-            self.render_carrousel()
+        if self.carousel_active():
+            self.carousel_index = 0
+            self.render_carousel()
             return
 
         attempts = {"n": 0}
@@ -1618,19 +1618,19 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         GLib.timeout_add(50, try_select)
 
     def select_game_by_title(self, title):
-        if self.carrousel_active():
-            games = self.carrousel_visible_games()
+        if self.carousel_active():
+            games = self.carousel_visible_games()
             for i, g in enumerate(games):
                 if g.title == title:
-                    self.carrousel_index = i
-                    self.render_carrousel()
+                    self.carousel_index = i
+                    self.render_carousel()
 
-                    def grab_carrousel_focus():
-                        if hasattr(self, 'carrousel_fixed'):
-                            self.carrousel_fixed.grab_focus()
+                    def grab_carousel_focus():
+                        if hasattr(self, 'carousel_fixed'):
+                            self.carousel_fixed.grab_focus()
                         return False
 
-                    GLib.idle_add(grab_carrousel_focus)
+                    GLib.idle_add(grab_carousel_focus)
                     return
             return
 
@@ -1781,8 +1781,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     self.current_sort_id = target_id
                     self.set_action_text(self.button_sort, target_label)
                     update_sort_data()
-                    if self.carrousel_active():
-                        self.render_carrousel()
+                    if self.carousel_active():
+                        self.render_carousel()
                     else:
                         self.flowbox.invalidate_sort()
                     popover.popdown()
@@ -2074,7 +2074,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
                 self.select_first_child()
 
-                if self.carrousel_active():
+                if self.carousel_active():
                     return False
 
                 target = self.first_visible_child()
@@ -2093,7 +2093,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         key_controller.connect("key-pressed", self.on_key_press_event)
         self.add_controller(key_controller)
 
-    def carrousel_visible_games(self):
+    def carousel_visible_games(self):
         search_text = self.entry_search.get_text().lower() if hasattr(self, 'entry_search') else ''
 
         if self.current_sort_id == "playtime":
@@ -2132,7 +2132,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return self.game_in_category(game, self.current_category)
         return True
 
-    def build_carrousel_slot(self, offset):
+    def build_carousel_slot(self, offset):
         picture = new_picture()
         picture.set_can_shrink(True)
 
@@ -2184,7 +2184,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         card.append(card_overlay)
         card.add_css_class("flowbox-entry")
         card.add_css_class("cover-container")
-        card.add_css_class("carrousel-cover-box")
+        card.add_css_class("carousel-cover-box")
         card.set_overflow(Gtk.Overflow.HIDDEN)
         make_descendants_untargetable(card)
         self.make_targetable_up_to(play_badge, card)
@@ -2206,12 +2206,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         click = Gtk.GestureClick()
         click.set_button(Gdk.BUTTON_PRIMARY)
-        click.connect("released", lambda g, n, x, y, slot=slot: self.on_carrousel_slot_click(slot, n))
+        click.connect("released", lambda g, n, x, y, slot=slot: self.on_carousel_slot_click(slot, n))
         card.add_controller(click)
 
         right_click = Gtk.GestureClick()
         right_click.set_button(Gdk.BUTTON_SECONDARY)
-        right_click.connect("released", lambda g, n, x, y, slot=slot: self.on_carrousel_slot_right_click(slot, x, y))
+        right_click.connect("released", lambda g, n, x, y, slot=slot: self.on_carousel_slot_right_click(slot, x, y))
         card.add_controller(right_click)
 
         def on_prepare(source, x, y, slot=slot):
@@ -2228,10 +2228,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         def on_drag_end(source, drag, delete_data):
             self._drag_source_id = None
-            if self._carrousel_dnd_timeout_id is not None:
-                GLib.source_remove(self._carrousel_dnd_timeout_id)
-                self._carrousel_dnd_timeout_id = None
-                self.apply_pending_carrousel_reorder()
+            if self._carousel_dnd_timeout_id is not None:
+                GLib.source_remove(self._carousel_dnd_timeout_id)
+                self._carousel_dnd_timeout_id = None
+                self.apply_pending_carousel_reorder()
             if self.current_sort_id == "custom":
                 save_json_file(self.custom_order_data, CUSTOM_ORDER)
 
@@ -2253,9 +2253,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             source_id = self._drag_source_id
             target_id = target_g.gameid
             if source_id != target_id:
-                self._carrousel_dnd_pending = (source_id, target_id)
-                if self._carrousel_dnd_timeout_id is None:
-                    self._carrousel_dnd_timeout_id = GLib.timeout_add(500, self.apply_pending_carrousel_reorder)
+                self._carousel_dnd_pending = (source_id, target_id)
+                if self._carousel_dnd_timeout_id is None:
+                    self._carousel_dnd_timeout_id = GLib.timeout_add(500, self.apply_pending_carousel_reorder)
 
             return Gdk.DragAction.MOVE
 
@@ -2298,13 +2298,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.custom_order_data[gid] = idx
         return True
 
-    def carrousel_slot_size(self):
+    def carousel_slot_size(self):
         zoom_pct = self.cover_size
         max_width = max(1, int(230 * (zoom_pct / 100.0)))
         max_height = int(max_width * 1.5)
         return max_width, max_height
 
-    def carrousel_scale_opacity(self, offset):
+    def carousel_scale_opacity(self, offset):
         anchors = (
             (0.0, 1.05, 1.0),
             (1.0, 0.82, 0.75),
@@ -2319,11 +2319,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 return s0 + (s1 - s0) * t, o0 + (o1 - o0) * t
         return anchors[-1][1], anchors[-1][2]
 
-    def carrousel_glow_alpha(self, offset):
+    def carousel_glow_alpha(self, offset):
         return max(0.0, 1.0 - abs(offset))
 
-    def set_carrousel_slot_content(self, slot, game):
-        max_width, max_height = self.carrousel_slot_size()
+    def set_carousel_slot_content(self, slot, game):
+        max_width, max_height = self.carousel_slot_size()
         surface = self.get_cover_paintable(game, max_width, max_height)
         slot["picture"].set_paintable(surface)
         slot["picture"].set_size_request(max_width, max_height)
@@ -2336,71 +2336,71 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.size_platform_badge(slot["play_badge"])
         slot["platform_badge"].set_visible(self.platform_icons_enabled)
 
-    def carrousel_radius_for_count(self, n):
+    def carousel_radius_for_count(self, n):
         return min(3, n // 2)
 
-    def carrousel_fit_radius(self, n, width):
-        max_radius = self.carrousel_radius_for_count(n)
-        if max_radius <= 1 or not width or not self.carrousel_step:
+    def carousel_fit_radius(self, n, width):
+        max_radius = self.carousel_radius_for_count(n)
+        if max_radius <= 1 or not width or not self.carousel_step:
             return max_radius
-        fit = int((width / self.carrousel_step - 1) / 2)
+        fit = int((width / self.carousel_step - 1) / 2)
         return max(1, min(max_radius, fit))
 
-    def carrousel_fan_center(self, extent, align):
+    def carousel_fan_center(self, extent, align):
         if self.shelf_active() or align == Gtk.Align.CENTER:
             return extent / 2
-        margin = min(extent / 2, self.carrousel_radius * self.carrousel_step + self.carrousel_step / 2)
+        margin = min(extent / 2, self.carousel_radius * self.carousel_step + self.carousel_step / 2)
         if align == Gtk.Align.START:
             return margin
         return extent - margin
 
-    def place_carrousel_slot_base(self, slot):
+    def place_carousel_slot_base(self, slot):
         _, natural_w, _, _ = slot["box"].measure(Gtk.Orientation.HORIZONTAL, -1)
         _, natural_h, _, _ = slot["box"].measure(Gtk.Orientation.VERTICAL, natural_w)
-        base_x = self.carrousel_center_x - natural_w / 2
-        base_y = self.carrousel_center_y - natural_h / 2
-        self.carrousel_fixed.move(slot["box"], base_x, base_y)
+        base_x = self.carousel_center_x - natural_w / 2
+        base_y = self.carousel_center_y - natural_h / 2
+        self.carousel_fixed.move(slot["box"], base_x, base_y)
 
-    def carrousel_layout_extent(self):
-        fixed = getattr(self, 'carrousel_fixed', None)
+    def carousel_layout_extent(self):
+        fixed = getattr(self, 'carousel_fixed', None)
         if fixed is not None:
             allocated = fixed.get_width()
             if allocated:
                 return allocated
         return self.get_width() or 0
 
-    def update_carrousel_layout(self, *_args):
-        if not self.carrousel_step or not getattr(self, 'carrousel_slots', None):
+    def update_carousel_layout(self, *_args):
+        if not self.carousel_step or not getattr(self, 'carousel_slots', None):
             return
-        if getattr(self, '_carrousel_layout_tick_id', None) is not None:
+        if getattr(self, '_carousel_layout_tick_id', None) is not None:
             return
 
         def do_layout(_widget, _frame_clock):
-            if not self.carrousel_fixed.get_width():
+            if not self.carousel_fixed.get_width():
                 return GLib.SOURCE_CONTINUE
-            self._carrousel_layout_tick_id = None
-            self.apply_carrousel_layout()
+            self._carousel_layout_tick_id = None
+            self.apply_carousel_layout()
             return GLib.SOURCE_REMOVE
 
-        self._carrousel_layout_tick_id = self.add_tick_callback(do_layout)
+        self._carousel_layout_tick_id = self.add_tick_callback(do_layout)
 
-    def apply_carrousel_layout(self, extent=None):
-        if not self.carrousel_step or not getattr(self, 'carrousel_slots', None):
+    def apply_carousel_layout(self, extent=None):
+        if not self.carousel_step or not getattr(self, 'carousel_slots', None):
             return
-        extent = extent or self.carrousel_layout_extent() or self.carrousel_step * 3
-        n = len(self.carrousel_visible_games())
-        self.carrousel_radius = self.carrousel_fit_radius(n, extent)
-        self.carrousel_center_x = self.carrousel_fan_center(extent, self.grid_position_halign())
-        for slot in self.carrousel_slots:
-            self.place_carrousel_slot_base(slot)
-            self.layout_carrousel_slot(slot, slot.get("visual_offset", slot["offset"]))
-        self.carrousel_fixed.set_opacity(1.0)
+        extent = extent or self.carousel_layout_extent() or self.carousel_step * 3
+        n = len(self.carousel_visible_games())
+        self.carousel_radius = self.carousel_fit_radius(n, extent)
+        self.carousel_center_x = self.carousel_fan_center(extent, self.grid_position_halign())
+        for slot in self.carousel_slots:
+            self.place_carousel_slot_base(slot)
+            self.layout_carousel_slot(slot, slot.get("visual_offset", slot["offset"]))
+        self.carousel_fixed.set_opacity(1.0)
 
-    def on_carrousel_focus_changed(self, widget, pspec):
-        for slot in getattr(self, 'carrousel_slots', []):
-            self.layout_carrousel_slot(slot, slot.get("visual_offset", slot["offset"]))
+    def on_carousel_focus_changed(self, widget, pspec):
+        for slot in getattr(self, 'carousel_slots', []):
+            self.layout_carousel_slot(slot, slot.get("visual_offset", slot["offset"]))
 
-    def layout_carrousel_slot(self, slot, offset):
+    def layout_carousel_slot(self, slot, offset):
         if getattr(slot["box"], "game", None) is None:
             slot["box"].set_opacity(0.0)
             return
@@ -2409,17 +2409,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.shelf_active():
             t = max(0.0, 1.0 - d)
             scale = 1.0 + (SHELF_ZOOM - 1.0) * t
-            extra = self.carrousel_slot_size()[0] * (SHELF_ZOOM - 1.0)
-            translate_x = offset * self.carrousel_step + extra / 2 * max(-1.0, min(offset, 1.0))
-            half = (self.carrousel_layout_extent() or self.carrousel_step * 3) / 2
-            can_target = abs(translate_x) - self.carrousel_slot_size()[0] / 2 < half
+            extra = self.carousel_slot_size()[0] * (SHELF_ZOOM - 1.0)
+            translate_x = offset * self.carousel_step + extra / 2 * max(-1.0, min(offset, 1.0))
+            half = (self.carousel_layout_extent() or self.carousel_step * 3) / 2
+            can_target = abs(translate_x) - self.carousel_slot_size()[0] / 2 < half
             opacity = 1.0 if can_target else 0.0
         else:
-            scale, opacity = self.carrousel_scale_opacity(offset)
-            radius = getattr(self, 'carrousel_radius', 3)
+            scale, opacity = self.carousel_scale_opacity(offset)
+            radius = getattr(self, 'carousel_radius', 3)
             if d > radius:
                 opacity *= max(0.0, radius + 1 - d)
-            translate_x = offset * self.carrousel_step
+            translate_x = offset * self.carousel_step
             can_target = d <= radius + 0.5
         scale = (int(scale * 400) + 0.5) / 400
         slot["box"].set_opacity(opacity)
@@ -2428,19 +2428,19 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             slot["box"].set_can_target(can_target)
             slot["_can_target"] = can_target
 
-        carrousel_fixed = getattr(self, 'carrousel_fixed', None)
-        is_focused = carrousel_fixed is not None and carrousel_fixed.get_property("has-focus")
+        carousel_fixed = getattr(self, 'carousel_fixed', None)
+        is_focused = carousel_fixed is not None and carousel_fixed.get_property("has-focus")
 
         classes = (d < 0.5, is_focused)
         if slot.get("_classes") != classes:
             slot["_classes"] = classes
-            for css_class, active in zip(("carrousel-current", "carrousel-focused"), classes):
+            for css_class, active in zip(("carousel-current", "carousel-focused"), classes):
                 if active:
                     slot["box"].add_css_class(css_class)
                 else:
                     slot["box"].remove_css_class(css_class)
 
-        glow_t = self.carrousel_glow_alpha(offset)
+        glow_t = self.carousel_glow_alpha(offset)
         if not is_focused:
             glow_t *= 0.5
         box_shadow = "0 6px 14px alpha(black, 0.65)"
@@ -2449,10 +2449,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 f", 0 0 8px 2px alpha(@theme_selected_bg_color, {glow_t:.3f}), "
                 f"0 0 30px 10px alpha(@theme_selected_bg_color, {glow_t * 0.5:.3f})"
             )
-        sliding = self._carrousel_anim_id is not None
+        sliding = self._carousel_anim_id is not None
         transition = "background-color 150ms" if sliding else "transform 150ms steps(32, end), background-color 150ms"
         css = (
-            f"entry.flowbox-entry.cover-container.carrousel-cover-box {{ "
+            f"entry.flowbox-entry.cover-container.carousel-cover-box {{ "
             f"transition: {transition}; "
             f"transform: translate({translate_x:.3f}px, 0.000px) scale({scale:.4f}); "
             f"box-shadow: {box_shadow}; }}"
@@ -2463,7 +2463,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         slot["visual_offset"] = offset
 
-    def build_carrousel_widget(self):
+    def build_carousel_widget(self):
         outer = ShelfFixed() if self.shelf_active() else Gtk.Fixed()
         if self.shelf_active():
             outer.set_margin_start(SHELF_PADDING)
@@ -2474,146 +2474,146 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         outer.set_hexpand(True)
         outer.set_overflow(Gtk.Overflow.HIDDEN)
 
-        carrousel_key = Gtk.EventControllerKey()
-        carrousel_key.connect("key-pressed", self.on_carrousel_key)
-        outer.add_controller(carrousel_key)
-        outer.connect("notify::has-focus", self.on_carrousel_focus_changed)
+        carousel_key = Gtk.EventControllerKey()
+        carousel_key.connect("key-pressed", self.on_carousel_key)
+        outer.add_controller(carousel_key)
+        outer.connect("notify::has-focus", self.on_carousel_focus_changed)
 
-        carrousel_scroll = Gtk.EventControllerScroll()
-        carrousel_scroll.set_flags(Gtk.EventControllerScrollFlags.BOTH_AXES)
-        carrousel_scroll.connect("scroll", self.on_carrousel_scroll)
-        outer.add_controller(carrousel_scroll)
+        carousel_scroll = Gtk.EventControllerScroll()
+        carousel_scroll.set_flags(Gtk.EventControllerScrollFlags.BOTH_AXES)
+        carousel_scroll.connect("scroll", self.on_carousel_scroll)
+        outer.add_controller(carousel_scroll)
 
-        self.carrousel_index = 0
-        self.carrousel_fixed = outer
-        self.carrousel_min_offset = -8 if self.shelf_active() else -4
-        self.carrousel_max_offset = 8 if self.shelf_active() else 4
-        self.carrousel_radius = 3
-        self._carrousel_anim_id = None
-        self._carrousel_dnd_pending = None
-        self._carrousel_dnd_timeout_id = None
-        self.carrousel_step = 0
-        self.carrousel_center_x = 0
-        self.carrousel_center_y = 0
-        self.carrousel_slots = [
-            self.build_carrousel_slot(offset)
-            for offset in range(self.carrousel_min_offset, self.carrousel_max_offset + 1)
+        self.carousel_index = 0
+        self.carousel_fixed = outer
+        self.carousel_min_offset = -8 if self.shelf_active() else -4
+        self.carousel_max_offset = 8 if self.shelf_active() else 4
+        self.carousel_radius = 3
+        self._carousel_anim_id = None
+        self._carousel_dnd_pending = None
+        self._carousel_dnd_timeout_id = None
+        self.carousel_step = 0
+        self.carousel_center_x = 0
+        self.carousel_center_y = 0
+        self.carousel_slots = [
+            self.build_carousel_slot(offset)
+            for offset in range(self.carousel_min_offset, self.carousel_max_offset + 1)
         ]
-        for slot in self.carrousel_slots:
+        for slot in self.carousel_slots:
             outer.put(slot["box"], 0, 0)
 
-        self.connect_carrousel_resize()
+        self.connect_carousel_resize()
 
         return outer
 
-    def rebuild_carrousel(self):
-        index = getattr(self, "carrousel_index", 0)
-        if hasattr(self, "carrousel_box"):
-            del self.carrousel_box
+    def rebuild_carousel(self):
+        index = getattr(self, "carousel_index", 0)
+        if hasattr(self, "carousel_box"):
+            del self.carousel_box
         self.arrange_main_content()
-        self.carrousel_index = index
-        self.render_carrousel()
+        self.carousel_index = index
+        self.render_carousel()
         self.apply_overview_panel_width()
 
-    def connect_carrousel_resize(self):
-        if getattr(self, "_carrousel_resize_connected", False):
+    def connect_carousel_resize(self):
+        if getattr(self, "_carousel_resize_connected", False):
             return
         surface = self.get_surface()
         if surface is not None:
-            self._carrousel_resize_connected = True
-            surface.connect("notify::width", lambda s, p: self.update_carrousel_layout())
-            surface.connect("notify::height", lambda s, p: self.update_carrousel_layout())
+            self._carousel_resize_connected = True
+            surface.connect("notify::width", lambda s, p: self.update_carousel_layout())
+            surface.connect("notify::height", lambda s, p: self.update_carousel_layout())
         else:
-            self.connect("realize", lambda w: self.connect_carrousel_resize())
+            self.connect("realize", lambda w: self.connect_carousel_resize())
 
-    def render_carrousel(self):
-        if not hasattr(self, 'carrousel_slots'):
+    def render_carousel(self):
+        if not hasattr(self, 'carousel_slots'):
             return
 
-        if self._carrousel_anim_id is not None:
-            self.carrousel_fixed.remove_tick_callback(self._carrousel_anim_id)
-            self._carrousel_anim_id = None
+        if self._carousel_anim_id is not None:
+            self.carousel_fixed.remove_tick_callback(self._carousel_anim_id)
+            self._carousel_anim_id = None
 
-        max_width, max_height = self.carrousel_slot_size()
-        self.carrousel_step = max_width + 20
+        max_width, max_height = self.carousel_slot_size()
+        self.carousel_step = max_width + 20
         glow_margin = 70
         if self.shelf_active():
             label_space = 50 if self.labels_enabled else 0
             cross_size = round((max_height + label_space) * SHELF_ZOOM) + glow_margin * 2
         else:
             cross_size = max_height + 50 + glow_margin * 2
-        self.carrousel_fixed.set_size_request(self.carrousel_step * 3, cross_size)
+        self.carousel_fixed.set_size_request(self.carousel_step * 3, cross_size)
 
-        extent = self.carrousel_layout_extent() or self.carrousel_step * 3
-        if not self.carrousel_fixed.get_width():
-            self.carrousel_fixed.set_opacity(0.0)
-            self.update_carrousel_layout()
+        extent = self.carousel_layout_extent() or self.carousel_step * 3
+        if not self.carousel_fixed.get_width():
+            self.carousel_fixed.set_opacity(0.0)
+            self.update_carousel_layout()
 
-        games = self.carrousel_visible_games()
+        games = self.carousel_visible_games()
         n = len(games)
-        self.carrousel_radius = self.carrousel_fit_radius(n, extent)
-        self.carrousel_center_x = self.carrousel_fan_center(extent, self.grid_position_halign())
-        self.carrousel_center_y = cross_size / 2
+        self.carousel_radius = self.carousel_fit_radius(n, extent)
+        self.carousel_center_x = self.carousel_fan_center(extent, self.grid_position_halign())
+        self.carousel_center_y = cross_size / 2
 
         if n == 0:
-            for slot in self.carrousel_slots:
+            for slot in self.carousel_slots:
                 slot["picture"].set_paintable(None)
                 slot["gameid"] = None
                 slot["label"].set_text("")
                 slot["platform_badge"].set_visible(False)
                 slot["box"].game = None
-                self.place_carrousel_slot_base(slot)
+                self.place_carousel_slot_base(slot)
                 slot["box"].set_opacity(0.0)
                 slot["box"].set_can_target(False)
                 slot["_can_target"] = False
                 slot["_css"] = None
                 slot["style_provider"].load_from_data(
-                    b"entry.flowbox-entry.cover-container.carrousel-cover-box { transition: none; box-shadow: none; }"
+                    b"entry.flowbox-entry.cover-container.carousel-cover-box { transition: none; box-shadow: none; }"
                 )
             self.schedule_background_update()
             self.update_icon()
             return
 
-        self.carrousel_index %= n
-        for slot in self.carrousel_slots:
-            idx = (self.carrousel_index + slot["offset"]) % n
-            self.set_carrousel_slot_content(slot, games[idx])
-            self.place_carrousel_slot_base(slot)
-            self.layout_carrousel_slot(slot, slot["offset"])
-        self.prefetch_carrousel_covers(games)
+        self.carousel_index %= n
+        for slot in self.carousel_slots:
+            idx = (self.carousel_index + slot["offset"]) % n
+            self.set_carousel_slot_content(slot, games[idx])
+            self.place_carousel_slot_base(slot)
+            self.layout_carousel_slot(slot, slot["offset"])
+        self.prefetch_carousel_covers(games)
 
         self.schedule_background_update()
         self.update_icon()
 
-    def carrousel_move(self, delta):
-        games = self.carrousel_visible_games()
+    def carousel_move(self, delta):
+        games = self.carousel_visible_games()
         n = len(games)
         if not games:
             return
 
-        interrupted = self._carrousel_anim_id is not None
+        interrupted = self._carousel_anim_id is not None
         if interrupted:
-            self.carrousel_fixed.remove_tick_callback(self._carrousel_anim_id)
-            self._carrousel_anim_id = None
-            for slot in self.carrousel_slots:
+            self.carousel_fixed.remove_tick_callback(self._carousel_anim_id)
+            self._carousel_anim_id = None
+            for slot in self.carousel_slots:
                 settle_offset = slot.pop("_settle_offset", None)
                 if settle_offset is not None:
-                    self.layout_carrousel_slot(slot, settle_offset)
+                    self.layout_carousel_slot(slot, settle_offset)
 
-        self.carrousel_radius = self.carrousel_fit_radius(n, self.carrousel_layout_extent())
-        self.carrousel_index = (self.carrousel_index + delta) % n
+        self.carousel_radius = self.carousel_fit_radius(n, self.carousel_layout_extent())
+        self.carousel_index = (self.carousel_index + delta) % n
 
-        span = self.carrousel_max_offset - self.carrousel_min_offset + 1
+        span = self.carousel_max_offset - self.carousel_min_offset + 1
 
-        for slot in self.carrousel_slots:
+        for slot in self.carousel_slots:
             old_offset = slot["offset"]
             raw_offset = old_offset - delta
 
-            if raw_offset < self.carrousel_min_offset or raw_offset > self.carrousel_max_offset:
-                new_offset = self.carrousel_min_offset + (raw_offset - self.carrousel_min_offset) % span
-                edge = self.carrousel_max_offset if raw_offset > self.carrousel_max_offset else self.carrousel_min_offset
-                idx = (self.carrousel_index + new_offset) % n
-                self.set_carrousel_slot_content(slot, games[idx])
+            if raw_offset < self.carousel_min_offset or raw_offset > self.carousel_max_offset:
+                new_offset = self.carousel_min_offset + (raw_offset - self.carousel_min_offset) % span
+                edge = self.carousel_max_offset if raw_offset > self.carousel_max_offset else self.carousel_min_offset
+                idx = (self.carousel_index + new_offset) % n
+                self.set_carousel_slot_content(slot, games[idx])
                 slot["anim_from"] = edge
                 slot["anim_to"] = edge
                 slot["_settle_offset"] = new_offset
@@ -2626,48 +2626,48 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             slot["offset"] = new_offset
 
         self._background_dirty = True
-        self.carrousel_start_animation(interrupted)
+        self.carousel_start_animation(interrupted)
         self.update_icon(games)
-        self.prefetch_carrousel_covers(games)
+        self.prefetch_carousel_covers(games)
 
-    def apply_pending_carrousel_reorder(self):
-        self._carrousel_dnd_timeout_id = None
-        pending = self._carrousel_dnd_pending
-        self._carrousel_dnd_pending = None
+    def apply_pending_carousel_reorder(self):
+        self._carousel_dnd_timeout_id = None
+        pending = self._carousel_dnd_pending
+        self._carousel_dnd_pending = None
         if not pending:
             return False
 
         source_id, target_id = pending
-        ordered = [g.gameid for g in self.carrousel_visible_games()]
+        ordered = [g.gameid for g in self.carousel_visible_games()]
 
         if self.move_custom_order(ordered, source_id, target_id):
-            self.carrousel_resync_after_reorder(source_id)
+            self.carousel_resync_after_reorder(source_id)
 
         return False
 
-    def carrousel_resync_after_reorder(self, anchor_gameid):
-        games = self.carrousel_visible_games()
+    def carousel_resync_after_reorder(self, anchor_gameid):
+        games = self.carousel_visible_games()
         n = len(games)
         if n == 0:
             return
 
         for idx, g in enumerate(games):
             if g.gameid == anchor_gameid:
-                self.carrousel_index = idx
+                self.carousel_index = idx
                 break
 
-        for slot in self.carrousel_slots:
-            idx = (self.carrousel_index + round(slot["offset"])) % n
+        for slot in self.carousel_slots:
+            idx = (self.carousel_index + round(slot["offset"])) % n
             game = games[idx]
             if slot.get("gameid") != game.gameid:
-                self.set_carrousel_slot_content(slot, game)
+                self.set_carousel_slot_content(slot, game)
 
         self.schedule_background_update()
         self.update_icon()
 
-    def carrousel_start_animation(self, interrupted=False):
-        if self._carrousel_anim_id is not None:
-            self.carrousel_fixed.remove_tick_callback(self._carrousel_anim_id)
+    def carousel_start_animation(self, interrupted=False):
+        if self._carousel_anim_id is not None:
+            self.carousel_fixed.remove_tick_callback(self._carousel_anim_id)
 
         start = GLib.get_monotonic_time()
         duration = 260000
@@ -2676,25 +2676,25 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             elapsed = GLib.get_monotonic_time() - start
             t = min(1.0, elapsed / duration)
             eased = 1.0 - (1.0 - t) ** 3 if interrupted else t * t * (3.0 - 2.0 * t)
-            for slot in self.carrousel_slots:
+            for slot in self.carousel_slots:
                 current = slot["anim_from"] + (slot["anim_to"] - slot["anim_from"]) * eased
-                self.layout_carrousel_slot(slot, current)
+                self.layout_carousel_slot(slot, current)
             if elapsed >= duration - 60000:
                 self.sync_background()
             if t >= 1.0:
-                for slot in self.carrousel_slots:
+                for slot in self.carousel_slots:
                     settle_offset = slot.pop("_settle_offset", None)
                     if settle_offset is not None:
-                        self.layout_carrousel_slot(slot, settle_offset)
-                self._carrousel_anim_id = None
+                        self.layout_carousel_slot(slot, settle_offset)
+                self._carousel_anim_id = None
                 self.sync_background(True)
                 return False
             return True
 
-        self._carrousel_anim_id = self.carrousel_fixed.add_tick_callback(step)
+        self._carousel_anim_id = self.carousel_fixed.add_tick_callback(step)
 
-    def get_carrousel_center_slot(self):
-        for slot in self.carrousel_slots:
+    def get_carousel_center_slot(self):
+        for slot in self.carousel_slots:
             if abs(slot["offset"]) < 0.5:
                 return slot
         return None
@@ -2729,8 +2729,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         direction = Gtk.DirectionType.LEFT if keyval == Gdk.KEY_Left else Gtk.DirectionType.RIGHT
         return navigate_focus(direction)
 
-    def on_carrousel_key(self, controller, keyval, keycode, state):
-        if not self.carrousel_active():
+    def on_carousel_key(self, controller, keyval, keycode, state):
+        if not self.carousel_active():
             return False
         direction = {
             Gdk.KEY_Right: Gtk.DirectionType.RIGHT,
@@ -2742,8 +2742,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return False
         return navigate_focus(direction)
 
-    def on_carrousel_scroll(self, controller, dx, dy):
-        if not self.carrousel_active():
+    def on_carousel_scroll(self, controller, dx, dy):
+        if not self.carousel_active():
             return False
 
         delta = dy if dy != 0 else dx
@@ -2751,29 +2751,29 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return False
 
         now = GLib.get_monotonic_time()
-        if now - self._carrousel_scroll_time < 40000:
+        if now - self._carousel_scroll_time < 40000:
             return True
 
-        if self._carrousel_scroll_accum * delta < 0:
-            self._carrousel_scroll_accum = 0.0
-        self._carrousel_scroll_accum += delta
-        if abs(self._carrousel_scroll_accum) < 0.999:
+        if self._carousel_scroll_accum * delta < 0:
+            self._carousel_scroll_accum = 0.0
+        self._carousel_scroll_accum += delta
+        if abs(self._carousel_scroll_accum) < 0.999:
             return True
 
-        self._carrousel_scroll_accum = 0.0
-        self._carrousel_scroll_time = now
-        self.carrousel_fixed.grab_focus()
-        self.on_carrousel_focus_changed(self.carrousel_fixed, None)
-        carrousel_move_coalesced(self, 1 if delta > 0 else -1)
+        self._carousel_scroll_accum = 0.0
+        self._carousel_scroll_time = now
+        self.carousel_fixed.grab_focus()
+        self.on_carousel_focus_changed(self.carousel_fixed, None)
+        carousel_move_coalesced(self, 1 if delta > 0 else -1)
         return True
 
-    def on_carrousel_slot_click(self, slot, n_press):
-        self.carrousel_fixed.grab_focus()
-        self.on_carrousel_focus_changed(self.carrousel_fixed, None)
+    def on_carousel_slot_click(self, slot, n_press):
+        self.carousel_fixed.grab_focus()
+        self.on_carousel_focus_changed(self.carousel_fixed, None)
 
         offset = round(slot["offset"])
         if offset != 0:
-            self.carrousel_move(offset)
+            self.carousel_move(offset)
             return
         if n_press == 2:
             game = self.selected()
@@ -2781,10 +2781,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 return
             self.play_or_notify(game)
 
-    def on_carrousel_slot_right_click(self, slot, x=None, y=None):
+    def on_carousel_slot_right_click(self, slot, x=None, y=None):
         offset = round(slot["offset"])
         if offset != 0:
-            self.carrousel_move(offset)
+            self.carousel_move(offset)
 
         game = self.selected()
         if not game:
@@ -2797,8 +2797,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.open_context_menu(game, slot["box"], rect)
 
         def on_menu_closed(popover):
-            self.carrousel_fixed.grab_focus()
-            self.on_carrousel_focus_changed(self.carrousel_fixed, None)
+            self.carousel_fixed.grab_focus()
+            self.on_carousel_focus_changed(self.carousel_fixed, None)
 
         self.context_menu.connect("closed", on_menu_closed)
         self.context_menu.popup()
@@ -2860,9 +2860,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.set_action_text(self.button_category, category_name)
         self.current_category = category_name
 
-        if self.carrousel_active():
-            self.carrousel_index = 0
-            self.render_carrousel()
+        if self.carousel_active():
+            self.carousel_index = 0
+            self.render_carousel()
             return
 
         self.flowbox.invalidate_filter()
@@ -2883,8 +2883,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             store.append([""])
 
         def refresh_games():
-            if self.carrousel_active():
-                self.render_carrousel()
+            if self.carousel_active():
+                self.render_carousel()
             else:
                 self.flowbox.invalidate_filter()
 
@@ -3071,7 +3071,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         ("clock_enabled", "clock-enabled"),
         ("grid_position", "grid-position"),
         ("grid_orientation", "grid-orientation"),
-        ("carrousel_style", "carrousel-style"),
+        ("carousel_style", "carousel-style"),
         ("top_bar_order", "top-bar-order"),
         ("grid_max_children_enabled", "grid-max-children-enabled"),
         ("grid_max_children_value", "grid-max-children-per-line"),
@@ -3125,10 +3125,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_orientation.append("Vertical", _("Vertical"))
         self.edit_orientation.append("Horizontal", _("Horizontal"))
         self.edit_orientation.set_tooltip_text(_("Sets how games are scrolled through"))
-        self.edit_carrousel_style = IdComboBox()
-        self.edit_carrousel_style.append("Fan", _("Carrousel"))
-        self.edit_carrousel_style.append("Shelf", _("Shelf"))
-        self.edit_carrousel_style.connect("changed", self.on_edit_carrousel_style_changed)
+        self.edit_carousel_style = IdComboBox()
+        self.edit_carousel_style.append("Fan", _("Carousel"))
+        self.edit_carousel_style.append("Shelf", _("Shelf"))
+        self.edit_carousel_style.connect("changed", self.on_edit_carousel_style_changed)
         self.edit_max_children_check = Gtk.CheckButton()
         self.edit_max_children = Gtk.SpinButton(
             adjustment=Gtk.Adjustment(value=20, lower=1, upper=50, step_increment=1, page_increment=5, page_size=0),
@@ -3143,12 +3143,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_position_row = self.labeled_edit_row(_("Position"), self.edit_position)
         self.edit_orientation_row = self.labeled_edit_row(_("Orientation"), self.edit_orientation)
         self.edit_zoom_row = self.labeled_edit_row(_("Zoom"), self.scale_zoom)
-        self.edit_carrousel_style_row = self.labeled_edit_row(_("Style"), self.edit_carrousel_style)
+        self.edit_carousel_style_row = self.labeled_edit_row(_("Style"), self.edit_carousel_style)
         self.edit_max_children_row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.edit_max_children_row.append(self.edit_max_children_check)
         self.edit_max_children_row.append(self.edit_max_children)
         self.add_edit_section(sections, "layout", _("Layout"), (
-            self.edit_carrousel_style_row, self.edit_position_row, self.edit_orientation_row, self.edit_max_children_row, self.edit_zoom_row,
+            self.edit_carousel_style_row, self.edit_position_row, self.edit_orientation_row, self.edit_max_children_row, self.edit_zoom_row,
         ))
 
         self.edit_display_checks = {}
@@ -3258,10 +3258,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         )
         self.after_edit_interface_change()
 
-    def on_edit_carrousel_style_changed(self, combobox):
+    def on_edit_carousel_style_changed(self, combobox):
         if self._edit_syncing or combobox.get_active_id() is None:
             return
-        self.apply_interface_options(carrousel_style=combobox.get_active_id())
+        self.apply_interface_options(carousel_style=combobox.get_active_id())
         self.after_edit_interface_change()
 
     def on_edit_display_toggled(self, check, attr):
@@ -3441,7 +3441,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 item["scale"].set_value(getattr(self, opacity_attr))
                 item["scale"].set_sensitive(mode != "default" or key.startswith("overview"))
         mode = self.interface_mode
-        covers_or_carrousel = mode in ("Covers", "Carrousel")
+        covers_or_carousel = mode in ("Covers", "Carousel")
         grid_or_covers = mode in ("Grid", "Covers")
         is_adwaita = self.theme_engine == "adwaita"
         self.edit_sections["scheme"].set_visible(is_adwaita)
@@ -3451,10 +3451,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_sections["layout"].set_visible(mode != "List")
         self.edit_orientation_row.set_visible(grid_or_covers)
         self.edit_max_children_row.set_visible(grid_or_covers)
-        self.edit_zoom_row.set_visible(covers_or_carrousel)
-        self.edit_carrousel_style_row.set_visible(mode == "Carrousel")
+        self.edit_zoom_row.set_visible(covers_or_carousel)
+        self.edit_carousel_style_row.set_visible(mode == "Carousel")
         for attr in ("labels_enabled", "banner_enabled"):
-            self.edit_display_checks[attr].set_visible(covers_or_carrousel)
+            self.edit_display_checks[attr].set_visible(covers_or_carousel)
         self.edit_display_checks["overview_enabled"].set_visible(mode != "List")
         for attr in ("search_enabled", "kill_enabled", "clock_enabled"):
             self.edit_display_checks[attr].set_visible(mode != "List")
@@ -3469,7 +3469,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_scheme.set_active_id(self.interface_theme)
         self.edit_position.set_active_id(self.grid_position)
         self.edit_orientation.set_active_id(self.grid_orientation)
-        self.edit_carrousel_style.set_active_id(self.carrousel_style)
+        self.edit_carousel_style.set_active_id(self.carousel_style)
         self.edit_max_children_check.set_label(
             _("Maximum Rows") if self.grid_orientation == "Horizontal" else _("Maximum Columns")
         )
@@ -3490,9 +3490,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if not delta:
             return
         content.set_margin_start(margin)
-        fixed = getattr(self, "carrousel_fixed", None)
-        if self.carrousel_active() and fixed is not None and fixed.get_width():
-            self.apply_carrousel_layout(fixed.get_width() - delta)
+        fixed = getattr(self, "carousel_fixed", None)
+        if self.carousel_active() and fixed is not None and fixed.get_width():
+            self.apply_carousel_layout(fixed.get_width() - delta)
 
     def set_main_interactive(self, interactive):
         widgets = []
@@ -3709,7 +3709,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         image_path = self.dominant_color_source(game)
         if os.path.isfile(image_path):
-            is_cover = self.interface_mode in ("Covers", "Carrousel")
+            is_cover = self.interface_mode in ("Covers", "Carousel")
             max_width, max_height = self.cover_dimensions(100) if is_cover else (128, 128)
             scale = self.device_scale()
             pixbuf = load_fitted_pixbuf(image_path, max_width * scale, max_height * scale)
@@ -4698,12 +4698,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.box_top.prepend(self.top_bar_wrapper)
 
     def arrange_main_content(self):
-        if not hasattr(self, "carrousel_box") and self.carrousel_active():
-            self.carrousel_box = self.build_carrousel_widget()
-            self.carrousel_box.set_vexpand(False)
+        if not hasattr(self, "carousel_box") and self.carousel_active():
+            self.carousel_box = self.build_carousel_widget()
+            self.carousel_box.set_vexpand(False)
 
         overview_panel = getattr(self, "overview_panel", None)
-        for widget in (self.scroll_box, getattr(self, "carrousel_box", None), overview_panel):
+        for widget in (self.scroll_box, getattr(self, "carousel_box", None), overview_panel):
             parent = widget.get_parent() if widget is not None else None
             if parent is not None:
                 parent.remove(widget)
@@ -4713,7 +4713,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         horizontal_mode = self.apply_flowbox_layout()
         self.arrange_action_buttons()
 
-        if self.overview_enabled and self.interface_mode in ("Grid", "Covers", "Carrousel"):
+        if self.overview_enabled and self.interface_mode in ("Grid", "Covers", "Carousel"):
             if overview_panel is None:
                 overview_panel = self.build_overview_panel()
         else:
@@ -4721,8 +4721,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.overview_panel = None
 
         scroll_box = self.scroll_box
-        if self.carrousel_active():
-            self.right_vbox.append(self.wrap_content_with_position(self.carrousel_box, overview_panel))
+        if self.carousel_active():
+            self.right_vbox.append(self.wrap_content_with_position(self.carousel_box, overview_panel))
         elif self.interface_mode in ("Covers", "Grid"):
             scroll_box.set_vexpand(False)
             scroll_box.set_propagate_natural_height(True)
@@ -4762,8 +4762,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if changed & {"categories_enabled", "sort_enabled"}:
             self.arrange_action_buttons()
 
-        if "carrousel_style" in changed and self.carrousel_active():
-            self.rebuild_carrousel()
+        if "carousel_style" in changed and self.carousel_active():
+            self.rebuild_carousel()
 
         if self.interface_mode != "List" and changed & {"grid_position", "grid_orientation",
                                                         "grid_max_children_per_line", "overview_enabled"}:
@@ -4775,7 +4775,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if "platform_icons_enabled" in changed:
             for child in self.flowbox:
                 child.platform_badge.set_visible(self.platform_icons_enabled)
-            for slot in getattr(self, "carrousel_slots", []):
+            for slot in getattr(self, "carousel_slots", []):
                 slot["platform_badge"].set_visible(self.platform_icons_enabled and slot["gameid"] is not None)
 
         if "auto_hide_enabled" in changed:
@@ -4792,8 +4792,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.rebuild_background_container()
 
         if changed & {"categories_enabled", "sort_enabled"}:
-            if self.carrousel_active():
-                self.render_carrousel()
+            if self.carousel_active():
+                self.render_carousel()
             else:
                 self.flowbox.invalidate_filter()
                 self.flowbox.invalidate_sort()
@@ -4881,12 +4881,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             badge = getattr(child, "play_badge", None)
             if badge is not None:
                 self.set_play_badge_state(badge, child.game, selected_id)
-        for slot in getattr(self, "carrousel_slots", []):
+        for slot in getattr(self, "carousel_slots", []):
             game = getattr(slot["box"], "game", None) if slot["gameid"] is not None else None
             self.set_play_badge_state(slot["play_badge"], game, selected_id)
 
     def size_platform_badge(self, badge):
-        scale = self.cover_size / 100 if self.interface_mode in ("Covers", "Carrousel") else 1
+        scale = self.cover_size / 100 if self.interface_mode in ("Covers", "Carousel") else 1
         badge.pixel_size = round(24 * scale)
         if isinstance(badge, Gtk.Image):
             badge.set_pixel_size(badge.pixel_size)
@@ -4898,14 +4898,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             badge.set_margin_end(round(10 * scale))
 
     def apply_labels_visibility(self):
-        if self.interface_mode in ("Covers", "Carrousel"):
+        if self.interface_mode in ("Covers", "Carousel"):
             for child in self.flowbox:
                 child.label.set_visible(self.labels_enabled)
-            for slot in getattr(self, "carrousel_slots", []):
+            for slot in getattr(self, "carousel_slots", []):
                 if slot["gameid"] is not None:
                     slot["label"].set_visible(self.labels_enabled)
             if self.shelf_active():
-                self.render_carrousel()
+                self.render_carousel()
 
     def apply_overview_panel_width(self, width=None):
         panel = getattr(self, 'overview_panel', None)
@@ -5143,13 +5143,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         except Exception:
             return
 
-        if self.carrousel_active():
-            games = self.carrousel_visible_games()
+        if self.carousel_active():
+            games = self.carousel_visible_games()
             for idx, g in enumerate(games):
                 if g.gameid == selected_gameid:
-                    self.carrousel_index = idx
+                    self.carousel_index = idx
                     break
-            self.render_carrousel()
+            self.render_carousel()
             return
 
         self.flowbox.invalidate_filter()
@@ -5412,9 +5412,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def leave_search(self):
         game = self.selected()
         self.entry_search.set_text("")
-        if getattr(self, '_carrousel_search_source', None):
-            GLib.source_remove(self._carrousel_search_source)
-            self._carrousel_search_source = None
+        if getattr(self, '_carousel_search_source', None):
+            GLib.source_remove(self._carousel_search_source)
+            self._carousel_search_source = None
         if game:
             self.select_game_by_title(game.title)
         else:
@@ -5476,7 +5476,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if not game:
             return False
 
-        if not self.carrousel_active() and not self.flowbox.get_selected_children()[0].is_focus():
+        if not self.carousel_active() and not self.flowbox.get_selected_children()[0].is_focus():
             return False
 
         if keyval == Gdk.KEY_Return:
@@ -5544,7 +5544,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.cover_size = int(cfg.config.get('cover-size', 100))
         self.grid_position = cfg.config.get('grid-position', 'Middle').strip('"')
         self.grid_orientation = cfg.config.get('grid-orientation', 'Vertical').strip('"')
-        self.carrousel_style = cfg.config.get('carrousel-style', 'Fan')
+        self.carousel_style = cfg.config.get('carousel-style', 'Fan')
         self.top_bar_order = cfg.config.get('top-bar-order', TOP_BAR_ORDER)
         self.grid_max_children_enabled = cfg.config.get('grid-max-children-enabled', 'False') == 'True'
         self.grid_max_children_value = int(cfg.config.get('grid-max-children-per-line', 20))
@@ -5569,8 +5569,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.games = sorted(self.games, key=lambda x: x.title.lower())
 
-        if self.carrousel_active():
-            self.render_carrousel()
+        if self.carousel_active():
+            self.render_carousel()
             return
 
         w = self.get_focus()
@@ -5622,8 +5622,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self._zoom_apply_source = GLib.timeout_add(150, fire)
 
     def apply_zoom(self):
-        if self.carrousel_active():
-            self.render_carrousel()
+        if self.carousel_active():
+            self.render_carousel()
             return
 
         if self.interface_mode != "Covers":
@@ -5642,13 +5642,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.interface_mode == "Grid":
             hbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             hbox.set_size_request(200, -1)
-        if self.interface_mode in ("Covers", "Carrousel"):
+        if self.interface_mode in ("Covers", "Carousel"):
             hbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
         game_label = Gtk.Label.new(game.title)
         game_label.add_css_class("game-label")
 
-        if self.interface_mode in ("Grid", "Covers", "Carrousel"):
+        if self.interface_mode in ("Grid", "Covers", "Carousel"):
             game_label.set_wrap(True)
             game_label.set_lines(2)
             game_label.set_ellipsize(Pango.EllipsizeMode.END)
@@ -5729,7 +5729,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             child.set_valign(Gtk.Align.FILL)
             child.set_halign(Gtk.Align.FILL)
 
-        if self.interface_mode in ("Covers", "Carrousel"):
+        if self.interface_mode in ("Covers", "Carousel"):
             child.add_css_class("cover-container")
             child.set_hexpand(True)
             child.set_vexpand(True)
@@ -5855,13 +5855,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         key = self.cover_texture_key(game.cover, self.is_game_installed(game))
         self.cover_textures.load(key, apply, self.lazy_images.schedule)
 
-    def prefetch_carrousel_covers(self, games):
+    def prefetch_carousel_covers(self, games):
         n = len(games)
         if not n:
             return
         window_paths = set()
         for offset in range(-7, 8):
-            game = games[(self.carrousel_index + offset) % n]
+            game = games[(self.carousel_index + offset) % n]
             window_paths.add(game.cover)
             if os.path.isfile(game.cover):
                 self.cover_textures.load(self.cover_texture_key(game.cover, self.is_game_installed(game)), lambda texture: None)
@@ -5932,17 +5932,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return os.path.exists(expand_path(game.path))
 
     def on_search_changed(self, entry):
-        if self.carrousel_active():
-            if getattr(self, '_carrousel_search_source', None):
-                GLib.source_remove(self._carrousel_search_source)
+        if self.carousel_active():
+            if getattr(self, '_carousel_search_source', None):
+                GLib.source_remove(self._carousel_search_source)
 
             def fire():
-                self._carrousel_search_source = None
-                self.carrousel_index = 0
-                self.render_carrousel()
+                self._carousel_search_source = None
+                self.carousel_index = 0
+                self.render_carousel()
                 return False
 
-            self._carrousel_search_source = GLib.timeout_add(150, fire)
+            self._carousel_search_source = GLib.timeout_add(150, fire)
             return
 
         self.flowbox.invalidate_filter()
@@ -6300,8 +6300,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.show_store_login(game, with_logs, store_id)
             return
 
-        if self.carrousel_active():
-            center_slot = self.get_carrousel_center_slot() if hasattr(self, 'carrousel_slots') else None
+        if self.carousel_active():
+            center_slot = self.get_carousel_center_slot() if hasattr(self, 'carousel_slots') else None
             anim_box = center_slot.get("anim_box") if center_slot else None
         else:
             anim_box = None
@@ -6449,8 +6449,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             pass
 
         self.flowbox.invalidate_sort()
-        if self.carrousel_active() and getattr(self, 'carrousel_slots', None):
-            self.carrousel_resync_after_reorder(gameid)
+        if self.carousel_active() and getattr(self, 'carousel_slots', None):
+            self.carousel_resync_after_reorder(gameid)
 
     def on_button_kill_clicked(self, widget):
         for gameid in list(self.running):
@@ -6809,7 +6809,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             addapp_bat = f"{os.path.dirname(expand_path(path))}/faugus-{title_formatted}.bat"
 
-            if self.interface_mode in ("Covers", "Carrousel"):
+            if self.interface_mode in ("Covers", "Carousel"):
                 temp_cover_path = add_game_dialog.cover_path_temp
                 if os.path.isfile(temp_cover_path):
                     cover = os.path.join(COVERS_DIR, f"{title_formatted}.png")
@@ -7199,7 +7199,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             game.addapp_bat = f"{os.path.dirname(expand_path(game.path))}/faugus-{game.gameid}.bat"
 
-            if self.interface_mode in ("Covers", "Carrousel"):
+            if self.interface_mode in ("Covers", "Carousel"):
                 temp_cover_path = edit_game_dialog.cover_path_temp
                 if os.path.isfile(temp_cover_path):
                     cover = os.path.join(COVERS_DIR, f"{game.gameid}.png")
@@ -7642,7 +7642,7 @@ class Settings(Gtk.Box):
         self.combobox_interface.append("List", _("List"))
         self.combobox_interface.append("Grid", _("Grid"))
         self.combobox_interface.append("Covers", _("Covers"))
-        self.combobox_interface.append("Carrousel", _("Showcase"))
+        self.combobox_interface.append("Carousel", _("Showcase"))
 
         self.button_customize_appearance = Gtk.Button(label=_("Customize"))
         self.button_customize_appearance.connect("clicked", self.on_customize_appearance_clicked)
@@ -8958,7 +8958,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.label_title.set_halign(Gtk.Align.START)
         self.entry_title = Gtk.Entry()
         self.entry_title.connect("changed", on_entry_changed)
-        if interface_mode in ("Covers", "Carrousel") or self.steamgriddb_enabled:
+        if interface_mode in ("Covers", "Carousel") or self.steamgriddb_enabled:
             title_focus_controller = Gtk.EventControllerFocus()
             title_focus_controller.connect("leave", lambda c: self.on_entry_focus_out())
             self.entry_title.add_controller(title_focus_controller)
@@ -9159,7 +9159,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.append(root)
 
         def on_cover_primary_click(button):
-            if self.interface_mode in ("Covers", "Carrousel") and self.steamgriddb_enabled:
+            if self.interface_mode in ("Covers", "Carousel") and self.steamgriddb_enabled:
                 show_steamgriddb_picker(self, "cover")
 
         def build_cover_button():
@@ -9261,7 +9261,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         page1 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
         self.grid_page1.attach(self.view_stack, 0, 1, 1, 1)
-        if interface_mode in ("Covers", "Carrousel"):
+        if interface_mode in ("Covers", "Carousel"):
             self.grid_page1.attach(self.frame_cover, 1, 1, 1, 1)
         self.view_stack.set_hexpand(True)
         self.view_stack.set_size_request(320, -1)
@@ -9339,7 +9339,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         page1.append(self.label_shortcut)
         page1.append(self.grid_shortcut)
 
-        if interface_mode in ("Covers", "Carrousel") and self.steamgriddb_enabled:
+        if interface_mode in ("Covers", "Carousel") and self.steamgriddb_enabled:
             box_tabs.insert_child_after(self.banner_preview1_overlay, None)
 
             keep_banner_ratio(self.banner_preview1_overlay, self.banner_preview1_overlay)
@@ -9378,7 +9378,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.view_stack.add_named(self.addapp_panel.widget, "addapp")
         self.view_stack.add_named(self.lossless_panel.widget, "lossless")
 
-        for widget in () if interface_mode not in ("Covers", "Carrousel") else (
+        for widget in () if interface_mode not in ("Covers", "Carousel") else (
             *widget_children(page1),
             self.grid_tools,
             self.addapp_panel.widget,
@@ -9446,7 +9446,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_store_title.set_visible(False)
         self.grid_store_library.set_visible(False)
         self.update_image_cover()
-        if interface_mode not in ("Covers", "Carrousel"):
+        if interface_mode not in ("Covers", "Carousel"):
             self.button_cover.set_visible(False)
 
     def set_title(self, title):
@@ -9766,7 +9766,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         api_key = cfg.config.get('steamgriddb-api-key', '').strip('"')
 
         fetch_icon = steamgriddb_enabled
-        fetch_cover = self.interface_mode in ("Covers", "Carrousel")
+        fetch_cover = self.interface_mode in ("Covers", "Carousel")
         fetch_banner_art = fetch_cover and steamgriddb_enabled
 
         if fetch_icon:
@@ -10108,7 +10108,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             if path:
                 self.entry_path.set_text(f"{self.entry_prefix.get_text()}/{path}")
 
-        if (self.interface_mode in ("Covers", "Carrousel") or self.steamgriddb_enabled) and self.entry_title.get_text():
+        if (self.interface_mode in ("Covers", "Carousel") or self.steamgriddb_enabled) and self.entry_title.get_text():
             self.get_artwork()
 
         self.update_store_login_state()
