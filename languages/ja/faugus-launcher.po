@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-12-15 11:54+0000\n"
 "Last-Translator: skyhighcaterpie "
 "<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
@@ -247,8 +247,8 @@ msgid "Kill all running games"
 msgstr "すべて実行中のゲームを強制終了する"
 
 #: faugus/launcher.py:1695
-msgid "Search..."
-msgstr "検索..."
+msgid "Filter..."
+msgstr ""
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -453,19 +453,17 @@ msgid "Automatically hides widgets"
 msgstr "ウィジェットを自動的に非表示にします"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Search..."
-msgid "Search"
-msgstr "検索..."
+msgid "Filter"
+msgstr ""
 
 #: faugus/launcher.py:3165
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
-msgid "Displays a button to search games"
+msgid "Displays a button to filter games"
 msgstr "ゲームのカテゴリを管理するボタンを表示します"
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166
@@ -1689,6 +1687,14 @@ msgstr "ローカルセーブを保持する"
 #: faugus/utils.py:3784
 msgid "Save conflict"
 msgstr "競合データを保存する"
+
+#~ msgid "Search..."
+#~ msgstr "検索..."
+
+#, fuzzy
+#~| msgid "Search..."
+#~ msgid "Search"
+#~ msgstr "検索..."
 
 #~ msgid "Displays a zoom slider to adjust the size of games"
 #~ msgstr "ゲームのサイズを調整するためのズームスライダーを表示します"

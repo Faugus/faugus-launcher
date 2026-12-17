@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-12-16 22:51+0000\n"
 "Last-Translator: Hosted Weblate user 158752 "
 "<mistahl@users.noreply.hosted.weblate.org>\n"
@@ -246,8 +246,8 @@ msgid "Kill all running games"
 msgstr "Schließen aller laufenden Spiele erzwingen"
 
 #: faugus/launcher.py:1695
-msgid "Search..."
-msgstr "Suchen ..."
+msgid "Filter..."
+msgstr ""
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -452,19 +452,17 @@ msgid "Automatically hides widgets"
 msgstr "Automatisches Verstecken von Widgets"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Search..."
-msgid "Search"
-msgstr "Suchen ..."
+msgid "Filter"
+msgstr ""
 
 #: faugus/launcher.py:3165
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
-msgid "Displays a button to search games"
+msgid "Displays a button to filter games"
 msgstr "Zeigt eine Schaltfläche für die Verwaltung der Spielkategorien"
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166
@@ -1694,6 +1692,14 @@ msgstr "Behalte lokale Speicherstände"
 #: faugus/utils.py:3784
 msgid "Save conflict"
 msgstr "Speicherstand-Konflikt"
+
+#~ msgid "Search..."
+#~ msgstr "Suchen ..."
+
+#, fuzzy
+#~| msgid "Search..."
+#~ msgid "Search"
+#~ msgstr "Suchen ..."
 
 #~ msgid "Displays a zoom slider to adjust the size of games"
 #~ msgstr "Zeigt einen Zoom-Schieberegler, um die Größe des Spiels anzupassen"

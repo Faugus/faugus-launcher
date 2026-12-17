@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-12-17 19:44+0000\n"
 "Last-Translator: EyKettle <eykettle@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -244,8 +244,8 @@ msgid "Kill all running games"
 msgstr "强制关闭所有运行的游戏"
 
 #: faugus/launcher.py:1695
-msgid "Search..."
-msgstr "搜索……"
+msgid "Filter..."
+msgstr ""
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -449,19 +449,17 @@ msgid "Automatically hides widgets"
 msgstr "自动隐藏组件"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Search..."
-msgid "Search"
-msgstr "搜索……"
+msgid "Filter"
+msgstr ""
 
 #: faugus/launcher.py:3165
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
-msgid "Displays a button to search games"
+msgid "Displays a button to filter games"
 msgstr "显示管理游戏分类的按钮"
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166
@@ -1674,6 +1672,14 @@ msgstr "保留本地存档"
 #: faugus/utils.py:3784
 msgid "Save conflict"
 msgstr "存档冲突"
+
+#~ msgid "Search..."
+#~ msgstr "搜索……"
+
+#, fuzzy
+#~| msgid "Search..."
+#~ msgid "Search"
+#~ msgstr "搜索……"
 
 #~ msgid "Displays a zoom slider to adjust the size of games"
 #~ msgstr "显示调整视图大小的缩放滑条"

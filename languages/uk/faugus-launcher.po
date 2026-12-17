@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-12-13 16:07+0000\n"
 "Last-Translator: Михайло Щетінін "
 "<karnemorkon@users.noreply.hosted.weblate.org>\n"
@@ -248,8 +248,8 @@ msgid "Kill all running games"
 msgstr "Зупинити всі запущені ігри"
 
 #: faugus/launcher.py:1695
-msgid "Search..."
-msgstr "Пошук..."
+msgid "Filter..."
+msgstr ""
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -455,19 +455,17 @@ msgid "Automatically hides widgets"
 msgstr "Автоматично приховує віджети"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Search..."
-msgid "Search"
-msgstr "Пошук..."
+msgid "Filter"
+msgstr ""
 
 #: faugus/launcher.py:3165
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
-msgid "Displays a button to search games"
+msgid "Displays a button to filter games"
 msgstr "Відображає кнопку для керування категоріями ігор"
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166
@@ -1688,6 +1686,14 @@ msgstr ""
 #: faugus/utils.py:3784
 msgid "Save conflict"
 msgstr ""
+
+#~ msgid "Search..."
+#~ msgstr "Пошук..."
+
+#, fuzzy
+#~| msgid "Search..."
+#~ msgid "Search"
+#~ msgstr "Пошук..."
 
 #~ msgid "Displays a zoom slider to adjust the size of games"
 #~ msgstr "Відображає повзунок масштабування для регулювання розміру ігор"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-08-29 01:18+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github-"
 "integration@weblate.org>\n"
@@ -265,8 +265,8 @@ msgid "Kill all running games"
 msgstr "चलिरहेका सबै खेलहरू बन्द गर्नुहोस्"
 
 #: faugus/launcher.py:1695
-msgid "Search..."
-msgstr "खोज..."
+msgid "Filter..."
+msgstr ""
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -480,17 +480,17 @@ msgid "Automatically hides widgets"
 msgstr ""
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Search..."
-msgid "Search"
-msgstr "खोज..."
-
-#: faugus/launcher.py:3165
-msgid "Displays a button to search games"
+msgid "Filter"
 msgstr ""
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+#, fuzzy
+#| msgid "Kill all running games"
+msgid "Displays a button to filter games"
+msgstr "चलिरहेका सबै खेलहरू बन्द गर्नुहोस्"
+
+#: faugus/launcher.py:3165
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166
@@ -1765,6 +1765,14 @@ msgstr ""
 #: faugus/utils.py:3784
 msgid "Save conflict"
 msgstr ""
+
+#~ msgid "Search..."
+#~ msgstr "खोज..."
+
+#, fuzzy
+#~| msgid "Search..."
+#~ msgid "Search"
+#~ msgstr "खोज..."
 
 #~ msgid "Run"
 #~ msgstr "सुरु गर्नुहोस्"

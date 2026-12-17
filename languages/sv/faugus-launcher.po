@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-12-16 22:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
@@ -247,8 +247,8 @@ msgid "Kill all running games"
 msgstr "Avsluta alla spel som körs"
 
 #: faugus/launcher.py:1695
-msgid "Search..."
-msgstr "Sök..."
+msgid "Filter..."
+msgstr ""
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -454,19 +454,17 @@ msgid "Automatically hides widgets"
 msgstr "Döljer widgetar automatiskt"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Search..."
-msgid "Search"
-msgstr "Sök..."
+msgid "Filter"
+msgstr ""
 
 #: faugus/launcher.py:3165
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
-msgid "Displays a button to search games"
+msgid "Displays a button to filter games"
 msgstr "Visar en knapp för att hantera spelkategorier"
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166
@@ -1680,6 +1678,14 @@ msgstr "Behåll lokala sparfiler"
 #: faugus/utils.py:3784
 msgid "Save conflict"
 msgstr "Sparkonflikt"
+
+#~ msgid "Search..."
+#~ msgstr "Sök..."
+
+#, fuzzy
+#~| msgid "Search..."
+#~ msgid "Search"
+#~ msgstr "Sök..."
 
 #~ msgid "Displays a zoom slider to adjust the size of games"
 #~ msgstr "Visar ett zoomreglage för att justera storleken på spelen"

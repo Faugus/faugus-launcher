@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-08-29 01:18+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -244,7 +244,7 @@ msgid "Kill all running games"
 msgstr ""
 
 #: faugus/launcher.py:1695
-msgid "Search..."
+msgid "Filter..."
 msgstr ""
 
 #: faugus/launcher.py:1705
@@ -447,15 +447,15 @@ msgid "Automatically hides widgets"
 msgstr ""
 
 #: faugus/launcher.py:3165
-msgid "Search"
+msgid "Filter"
 msgstr ""
 
 #: faugus/launcher.py:3165
-msgid "Displays a button to search games"
+msgid "Displays a button to filter games"
 msgstr ""
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166

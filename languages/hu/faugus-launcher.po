@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:45+0000\n"
+"POT-Creation-Date: 2026-12-17 20:00+0000\n"
 "PO-Revision-Date: 2026-12-06 08:30+0000\n"
 "Last-Translator: Zsolt Batki <soth64@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/faugus-"
@@ -248,8 +248,8 @@ msgid "Kill all running games"
 msgstr "Minden futó játék kényszerített leállítása"
 
 #: faugus/launcher.py:1695
-msgid "Search..."
-msgstr "Keresés..."
+msgid "Filter..."
+msgstr ""
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -465,19 +465,17 @@ msgid "Automatically hides widgets"
 msgstr "Automatikusan elrejti a felületi elemeket"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Search..."
-msgid "Search"
-msgstr "Keresés..."
+msgid "Filter"
+msgstr ""
 
 #: faugus/launcher.py:3165
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
-msgid "Displays a button to search games"
+msgid "Displays a button to filter games"
 msgstr "Megjeleníti a játékkategóriák kezelésére szolgáló gombot"
 
 #: faugus/launcher.py:3165
-msgid "Ctrl+F opens the search"
+msgid "Ctrl+F opens the filter"
 msgstr ""
 
 #: faugus/launcher.py:3166
@@ -1720,6 +1718,14 @@ msgstr ""
 #: faugus/utils.py:3784
 msgid "Save conflict"
 msgstr ""
+
+#~ msgid "Search..."
+#~ msgstr "Keresés..."
+
+#, fuzzy
+#~| msgid "Search..."
+#~ msgid "Search"
+#~ msgstr "Keresés..."
 
 #~ msgid "Displays a zoom slider to adjust the size of games"
 #~ msgstr "Csúszkát jelenít meg a játékok méretének beállításához"
