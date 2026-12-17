@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 19:45+0000\n"
-"PO-Revision-Date: 2026-12-16 22:51+0000\n"
+"PO-Revision-Date: 2026-12-17 20:00+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -378,7 +378,7 @@ msgstr "Carrossel"
 
 #: faugus/launcher.py:3133
 msgid "Shelf"
-msgstr ""
+msgstr "Prateleira"
 
 #: faugus/launcher.py:3146
 msgid "Position"
@@ -394,7 +394,7 @@ msgstr "Zoom"
 
 #: faugus/launcher.py:3149
 msgid "Style"
-msgstr ""
+msgstr "Estilo"
 
 #: faugus/launcher.py:3153
 msgid "Layout"
