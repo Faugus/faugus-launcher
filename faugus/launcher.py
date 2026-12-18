@@ -110,6 +110,16 @@ def section_columns(*columns):
     return grid
 
 
+def reorder_position(index, source, target):
+    if index == source:
+        return target
+    if source < index <= target:
+        return index - 1
+    if target <= index < source:
+        return index + 1
+    return index
+
+
 class ShelfFixed(Gtk.Fixed):
     def do_snapshot(self, snapshot):
         width, height = self.get_width(), self.get_height()
@@ -278,6 +288,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 outline: none;
                 box-shadow: none;
                 padding: 0px;
+            }
+            .reorder-area:drop(active) {
+                box-shadow: none;
+                outline: none;
             }
             entry.flowbox-entry:selected:not(.cover-container) .game {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.5);
@@ -1855,6 +1869,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         click_release.set_button(Gdk.BUTTON_PRIMARY)
         click_release.connect("released", self.on_item_release_event)
         self.flowbox.add_controller(click_release)
+        self._flowbox_reorder = None
+        self._drag_grab = (0, 0)
 
         def setup_dnd_for_widget(fb_child):
             if not isinstance(fb_child, Gtk.FlowBoxChild):
@@ -1868,17 +1884,18 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                     return None
                 fb_child = source.get_widget()
                 self._drag_source_id = fb_child.game.gameid
+                self._drag_grab = (x, y)
                 self.flowbox.select_child(fb_child)
                 return Gdk.ContentProvider.new_for_value(fb_child.game.gameid)
 
             def on_drag_begin(source, drag):
                 fb_child = source.get_widget()
                 source.set_icon(Gdk.Paintable.new_empty(1, 1), 0, 0)
+                self.begin_flowbox_reorder(fb_child)
 
             def on_drag_end(source, drag, delete_data):
                 self._drag_source_id = None
-                if self.current_sort_id == "custom":
-                    save_json_file(self.custom_order_data, CUSTOM_ORDER)
+                self.finish_flowbox_reorder()
 
             drag_source = Gtk.DragSource()
             drag_source.set_actions(Gdk.DragAction.MOVE)
@@ -1886,32 +1903,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             drag_source.connect("drag-begin", on_drag_begin)
             drag_source.connect("drag-end", on_drag_end)
             fb_child.add_controller(drag_source)
-
-            def on_drop_motion(target, x, y):
-                fb_child = target.get_widget()
-                if self.current_sort_id != "custom" or not getattr(self, '_drag_source_id', None):
-                    return 0
-
-                source_id = self._drag_source_id
-                target_id = fb_child.game.gameid
-
-                if source_id == target_id:
-                    return Gdk.DragAction.MOVE
-
-                ordered = sorted(
-                    (child.game.gameid for child in widget_children(self.flowbox)),
-                    key=lambda gid: self.custom_order_data.get(gid, 999999)
-                )
-
-                if self.move_custom_order(ordered, source_id, target_id):
-                    self.flowbox.invalidate_sort()
-
-                return Gdk.DragAction.MOVE
-
-            drop_target = Gtk.DropTarget.new(GObject.TYPE_STRING, Gdk.DragAction.MOVE)
-            drop_target.connect("motion", on_drop_motion)
-            drop_target.connect("drop", lambda target, value, x, y: True)
-            fb_child.add_controller(drop_target)
 
         self.setup_dnd_for_widget = setup_dnd_for_widget
 
@@ -2054,6 +2045,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         root.add_css_class("power-menu-content")
         self.power_overlay = Gtk.Overlay()
         self.power_overlay.set_child(root)
+        self.power_overlay.add_css_class("reorder-area")
+        reorder_target = Gtk.DropTarget.new(GObject.TYPE_STRING, Gdk.DragAction.MOVE)
+        reorder_target.connect("motion", self.on_reorder_motion)
+        reorder_target.connect("drop", self.on_reorder_drop)
+        self.power_overlay.add_controller(reorder_target)
         self.power_overlay.add_overlay(self.build_power_menu())
         self.window_controls = window_controls
         if window_controls is not None:
@@ -2224,19 +2220,16 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if not g:
                 return None
             self._drag_source_id = g.gameid
+            self._drag_grab = (x, y)
             return Gdk.ContentProvider.new_for_value(g.gameid)
 
         def on_drag_begin(source, drag, slot=slot):
             source.set_icon(Gdk.Paintable.new_empty(1, 1), 0, 0)
+            self.begin_carousel_reorder(slot)
 
         def on_drag_end(source, drag, delete_data):
             self._drag_source_id = None
-            if self._carousel_dnd_timeout_id is not None:
-                GLib.source_remove(self._carousel_dnd_timeout_id)
-                self._carousel_dnd_timeout_id = None
-                self.apply_pending_carousel_reorder()
-            if self.current_sort_id == "custom":
-                save_json_file(self.custom_order_data, CUSTOM_ORDER)
+            self.finish_carousel_reorder()
 
         drag_source = Gtk.DragSource()
         drag_source.set_actions(Gdk.DragAction.MOVE)
@@ -2245,45 +2238,133 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         drag_source.connect("drag-end", on_drag_end)
         card.add_controller(drag_source)
 
-        def on_drop_motion(target, x, y, slot=slot):
-            if self.current_sort_id != "custom" or not getattr(self, '_drag_source_id', None):
-                return 0
-
-            target_g = getattr(slot["box"], "game", None)
-            if not target_g:
-                return 0
-
-            source_id = self._drag_source_id
-            target_id = target_g.gameid
-            if source_id != target_id:
-                self._carousel_dnd_pending = (source_id, target_id)
-                if self._carousel_dnd_timeout_id is None:
-                    self._carousel_dnd_timeout_id = GLib.timeout_add(500, self.apply_pending_carousel_reorder)
-
-            return Gdk.DragAction.MOVE
-
-        drop_target = Gtk.DropTarget.new(GObject.TYPE_STRING, Gdk.DragAction.MOVE)
-        drop_target.connect("motion", on_drop_motion)
-        drop_target.connect("drop", lambda target, value, x, y: True)
-        card.add_controller(drop_target)
 
         return slot
 
-    def move_custom_order(self, ordered, source_id, target_id):
-        try:
-            src = ordered.index(source_id)
-            dst = ordered.index(target_id)
-        except ValueError:
+    def begin_flowbox_reorder(self, source_child):
+        if self.current_sort_id != "custom":
+            return
+        children = sorted(
+            (child for child in widget_children(self.flowbox) if child.get_child_visible() and child.get_visible()),
+            key=lambda child: child.get_index(),
+        )
+        rects = []
+        for child in children:
+            center = child.compute_bounds(self.flowbox)[1].get_center()
+            width, height = child.get_width(), child.get_height()
+            rects.append(Graphene.Rect().init(center.x - width / 2, center.y - height / 2, width, height))
+        index = children.index(source_child)
+        next_sibling = source_child.get_next_sibling()
+        source_child.insert_before(self.flowbox, None)
+        self._flowbox_reorder = {
+            "children": children, "rects": rects, "source": index, "target": index, "dropped": False,
+            "grab": self._drag_grab, "offset": (0, 0), "next_sibling": next_sibling,
+        }
+
+    def set_flowbox_child_offset(self, child, dx, dy, animated):
+        provider = getattr(child, "reorder_css", None)
+        if provider is None:
+            provider = child.reorder_css = Gtk.CssProvider()
+            child.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 3)
+        clear_id = getattr(child, "reorder_clear_id", None)
+        if clear_id:
+            GLib.source_remove(clear_id)
+            child.reorder_clear_id = None
+        offset = f"translate({dx:.1f}px, {dy:.1f}px)"
+        transition = "transform 150ms steps(32, end)" if animated else "none"
+        self.load_css_if_changed(provider, (
+            f"entry.flowbox-entry {{ transform: {offset}; transition: {transition}; }} "
+            f"entry.flowbox-entry.cover-container:hover:not(:selected) {{ transform: {offset}; box-shadow: 0 6px 14px alpha(black, 0.65); }} "
+            f"entry.flowbox-entry.cover-container:selected {{ transform: {offset} scale(1.05); }}"
+        ))
+
+    def clear_flowbox_child_offset(self, child, animated):
+        self.set_flowbox_child_offset(child, 0, 0, animated)
+
+        def clear():
+            child.reorder_clear_id = None
+            self.load_css_if_changed(child.reorder_css, "")
             return False
 
-        if src == dst:
-            return False
+        child.reorder_clear_id = GLib.timeout_add(300, clear)
 
-        ordered.pop(src)
-        ordered.insert(dst, source_id)
-        for idx, gid in enumerate(ordered):
-            self.custom_order_data[gid] = idx
+    def on_reorder_motion(self, target, x, y):
+        if self._flowbox_reorder is not None:
+            self.update_flowbox_reorder(x, y)
+            return Gdk.DragAction.MOVE
+        if getattr(self, "_carousel_reorder", None) is not None:
+            self.update_carousel_reorder(self.power_overlay, x, y)
+            return Gdk.DragAction.MOVE
+        return 0
+
+    def on_reorder_drop(self, target, value, x, y):
+        for drag in (self._flowbox_reorder, getattr(self, "_carousel_reorder", None)):
+            if drag is not None:
+                drag["dropped"] = True
         return True
+
+    def update_flowbox_reorder(self, overlay_x, overlay_y):
+        drag = self._flowbox_reorder
+        point = self.power_overlay.compute_point(self.flowbox, Graphene.Point().init(overlay_x, overlay_y))[1]
+        index = next((i for i, rect in enumerate(drag["rects"]) if rect.contains_point(point)), drag["target"])
+        if index != drag["target"]:
+            drag["target"] = index
+            rects = drag["rects"]
+            for original, child in enumerate(drag["children"]):
+                if original != drag["source"]:
+                    position = reorder_position(original, drag["source"], index)
+                    dx = rects[position].get_x() - rects[original].get_x()
+                    dy = rects[position].get_y() - rects[original].get_y()
+                    self.set_flowbox_child_offset(child, dx, dy, True)
+        rect = drag["rects"][drag["source"]]
+        drag["offset"] = (point.x - drag["grab"][0] - rect.get_x(), point.y - drag["grab"][1] - rect.get_y())
+        self.set_flowbox_child_offset(drag["children"][drag["source"]], *drag["offset"], False)
+
+    def settle_flowbox_source(self, drag, moved):
+        child = drag["children"][drag["source"]]
+        rects = drag["rects"]
+        home = rects[drag["target"] if moved else drag["source"]]
+        origin = rects[drag["source"]]
+        start_x = origin.get_x() + drag["offset"][0] - home.get_x()
+        start_y = origin.get_y() + drag["offset"][1] - home.get_y()
+
+        def place(remaining):
+            if remaining > 0:
+                self.set_flowbox_child_offset(child, start_x * remaining, start_y * remaining, False)
+                return
+            self.clear_flowbox_child_offset(child, False)
+            next_sibling = drag["next_sibling"]
+            if next_sibling is None or next_sibling.get_parent() is self.flowbox:
+                child.insert_before(self.flowbox, next_sibling)
+
+        self.slide_to_rest(child, place)
+
+    def slide_to_rest(self, widget, place):
+        place(1)
+        animate(widget, "reorder_tick_id", lambda progress: place(1 - progress), 150, lambda progress: progress)
+
+    def save_custom_order(self, ordered, source_id, target_id, after):
+        ordered = [gameid for gameid in ordered if gameid != source_id]
+        ordered.insert(ordered.index(target_id) + (1 if after else 0), source_id)
+        for index, gameid in enumerate(ordered):
+            self.custom_order_data[gameid] = index
+        save_json_file(self.custom_order_data, CUSTOM_ORDER)
+
+    def finish_flowbox_reorder(self):
+        drag, self._flowbox_reorder = self._flowbox_reorder, None
+        if drag is None:
+            return
+        children = drag["children"]
+        moved = drag["dropped"] and drag["target"] != drag["source"]
+        if moved:
+            ordered = [child.game.gameid for child in sorted(widget_children(self.flowbox), key=lambda child: child.get_index())]
+            self.save_custom_order(ordered, children[drag["source"]].game.gameid, children[drag["target"]].game.gameid, drag["target"] > drag["source"])
+        for child in children:
+            if child is not children[drag["source"]]:
+                self.clear_flowbox_child_offset(child, not moved)
+        self.settle_flowbox_source(drag, moved)
+        if moved:
+            self.flowbox.invalidate_sort()
 
     def carousel_slot_size(self):
         zoom_pct = self.cover_size
@@ -2436,7 +2517,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 f", 0 0 8px 2px alpha(@theme_selected_bg_color, {glow_t:.3f}), "
                 f"0 0 30px 10px alpha(@theme_selected_bg_color, {glow_t * 0.5:.3f})"
             )
-        sliding = self._carousel_anim_id is not None
+        sliding = self._carousel_anim_id is not None or slot.get("_dragging")
         transition = "background-color 150ms" if sliding else "transform 150ms steps(32, end), background-color 150ms"
         css = (
             f"entry.flowbox-entry.cover-container.carousel-cover-box {{ "
@@ -2466,6 +2547,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         outer.add_controller(carousel_key)
         outer.connect("notify::has-focus", self.on_carousel_focus_changed)
 
+
         carousel_scroll = Gtk.EventControllerScroll()
         carousel_scroll.set_flags(Gtk.EventControllerScrollFlags.BOTH_AXES)
         carousel_scroll.connect("scroll", self.on_carousel_scroll)
@@ -2477,8 +2559,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.carousel_max_offset = 8 if self.shelf_active() else 4
         self.carousel_radius = 3
         self._carousel_anim_id = None
-        self._carousel_dnd_pending = None
-        self._carousel_dnd_timeout_id = None
+        self._carousel_reorder = None
         self.carousel_step = 0
         self.carousel_center_x = 0
         self.carousel_center_y = 0
@@ -2617,20 +2698,81 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.update_icon(games)
         self.prefetch_carousel_covers(games)
 
-    def apply_pending_carousel_reorder(self):
-        self._carousel_dnd_timeout_id = None
-        pending = self._carousel_dnd_pending
-        self._carousel_dnd_pending = None
-        if not pending:
-            return False
+    def begin_carousel_reorder(self, slot):
+        if self.current_sort_id != "custom" or slot["gameid"] is None:
+            return
+        centers = {}
+        for other in self.carousel_slots:
+            if other.get("_can_target") and other["gameid"] is not None:
+                ok, bounds = other["box"].compute_bounds(self.carousel_fixed)
+                if ok:
+                    centers[other["offset"]] = bounds.get_center().x
+        grab = slot["box"].compute_point(self.carousel_fixed, Graphene.Point().init(*self._drag_grab))[1]
+        slot["box"].insert_before(self.carousel_fixed, None)
+        slot["_dragging"] = True
+        self._carousel_reorder = {
+            "slot": slot, "source": slot["offset"], "target": slot["offset"], "dropped": False, "centers": centers,
+            "grab": self.carousel_pointer_offset(centers, grab.x) - slot["offset"], "float": slot["offset"],
+        }
 
-        source_id, target_id = pending
-        ordered = [g.gameid for g in self.carousel_visible_games()]
+    def carousel_pointer_offset(self, centers, x):
+        points = sorted((center, offset) for offset, center in centers.items())
+        if len(points) < 2:
+            return points[0][1] if points else 0
+        for (x0, o0), (x1, o1) in zip(points, points[1:]):
+            if x <= x1:
+                break
+        return o0 + (x - x0) * (o1 - o0) / (x1 - x0)
 
-        if self.move_custom_order(ordered, source_id, target_id):
-            self.carousel_resync_after_reorder(source_id)
+    def animate_carousel_reorder(self, drag):
+        for slot in self.carousel_slots:
+            slot["anim_from"] = slot.get("visual_offset", slot["offset"])
+            slot["anim_to"] = reorder_position(slot["offset"], drag["source"], drag["target"]) if drag else slot["offset"]
+            slot["_settle_offset"] = None
+        if drag:
+            drag["slot"]["anim_from"] = drag["slot"]["anim_to"] = drag["float"]
+        self.carousel_start_animation(duration=150000, linear=True)
 
-        return False
+    def update_carousel_reorder(self, widget, x, y):
+        drag = self._carousel_reorder
+        point = widget.compute_point(self.carousel_fixed, Graphene.Point().init(x, y))[1]
+        target = min(drag["centers"], key=lambda offset: abs(drag["centers"][offset] - point.x), default=drag["target"])
+        drag["float"] = self.carousel_pointer_offset(drag["centers"], point.x) - drag["grab"]
+        if target != drag["target"]:
+            drag["target"] = target
+            self.animate_carousel_reorder(drag)
+        slot = drag["slot"]
+        slot["anim_from"] = slot["anim_to"] = drag["float"]
+        self.layout_carousel_slot(slot, drag["float"])
+
+    def finish_carousel_reorder(self):
+        drag, self._carousel_reorder = self._carousel_reorder, None
+        if drag is None:
+            return
+        drag["slot"]["_dragging"] = False
+        source, target = drag["source"], drag["target"]
+        if not drag["dropped"] or source == target:
+            self.animate_carousel_reorder(None)
+            return
+        games = self.carousel_visible_games()
+        n = len(games)
+        center_id = next(slot["gameid"] for slot in self.carousel_slots if reorder_position(slot["offset"], source, target) == 0)
+        source_id = games[(self.carousel_index + source) % n].gameid
+        target_id = games[(self.carousel_index + target) % n].gameid
+        self.save_custom_order([g.gameid for g in games], source_id, target_id, target > source)
+        games = self.carousel_visible_games()
+        self.carousel_index = next(i for i, g in enumerate(games) if g.gameid == center_id)
+        if self._carousel_anim_id is not None:
+            self.carousel_fixed.remove_tick_callback(self._carousel_anim_id)
+            self._carousel_anim_id = None
+        for slot in self.carousel_slots:
+            self.set_carousel_slot_content(slot, games[(self.carousel_index + slot["offset"]) % n])
+            self.layout_carousel_slot(slot, drag["float"] if slot["offset"] == target else slot["offset"])
+        if target:
+            self.carousel_move(target)
+        else:
+            self.animate_carousel_reorder(None)
+            self.update_icon(games)
 
     def carousel_resync_after_reorder(self, anchor_gameid):
         games = self.carousel_visible_games()
@@ -2652,17 +2794,21 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.schedule_background_update()
         self.update_icon()
 
-    def carousel_start_animation(self, interrupted=False):
+    def carousel_start_animation(self, interrupted=False, duration=260000, linear=False):
         if self._carousel_anim_id is not None:
             self.carousel_fixed.remove_tick_callback(self._carousel_anim_id)
 
         start = GLib.get_monotonic_time()
-        duration = 260000
 
         def step(widget, frame_clock):
             elapsed = GLib.get_monotonic_time() - start
             t = min(1.0, elapsed / duration)
-            eased = 1.0 - (1.0 - t) ** 3 if interrupted else t * t * (3.0 - 2.0 * t)
+            if linear:
+                eased = t
+            elif interrupted:
+                eased = 1.0 - (1.0 - t) ** 3
+            else:
+                eased = t * t * (3.0 - 2.0 * t)
             for slot in self.carousel_slots:
                 current = slot["anim_from"] + (slot["anim_to"] - slot["anim_from"]) * eased
                 self.layout_carousel_slot(slot, current)
