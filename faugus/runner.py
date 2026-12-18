@@ -1091,26 +1091,26 @@ class FaugusRun:
 
             if component == "Steam Runtime" and (self.splash_process or self.splash_allowed):
                 if "is up to date" in clean_line or "mtree is OK" in clean_line:
-                    self.splash_label(f"{component} " + _("is up to date"))
+                    self.splash_label(_("{} is up to date").format(component))
                     self.hide_progress()
                 elif "Downloading" in clean_line or "Extracting" in clean_line or "SteamLinuxRuntime_sniper.tar.xz" in clean_line:
-                    action = _("Updating") if self.steam_runtime_installed else _("Downloading")
-                    self.splash_label(f"{action} {component}...")
+                    action = _("Updating {}...") if self.steam_runtime_installed else _("Downloading {}...")
+                    self.splash_label(action.format(component))
                     self.show_progress()
             elif component and (self.splash_process or self.splash_allowed):
                 if "Updating" in clean_line:
-                    self.splash_label(_("Updating") + f" {component}...")
+                    self.splash_label(_("Updating {}...").format(component))
                 elif "Downloading" in clean_line:
-                    self.splash_label(_("Downloading") + f" {component}...")
+                    self.splash_label(_("Downloading {}...").format(component))
                 elif "are up to date" in clean_line:
-                    self.splash_label(f"{component} " + _("are up to date"))
+                    self.splash_label(_("{} are up to date").format(component))
                     self.hide_progress()
                 elif (
                     "is up to date" in clean_line
                     or "mtree is OK" in clean_line
                     or ("->" in clean_line and component in clean_line)
                 ):
-                    self.splash_label(f"{component} " + _("is up to date"))
+                    self.splash_label(_("{} is up to date").format(component))
                     self.hide_progress()
             return False
 

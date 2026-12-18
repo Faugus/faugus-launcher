@@ -7200,7 +7200,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.label_download2.set_visible(False)
         self.label_download2.set_size_request(256, -1)
 
-        self.label_download.set_text(_("Downloading") + f" {title}...")
+        self.label_download.set_text(_("Downloading {}...").format(title))
         self.download_launcher(launcher, title, title_formatted, runner, prefix, game, desktop_shortcut_state, appmenu_shortcut_state, steam_shortcut_state, icon_temp, icon_final, steam_user)
 
         if self.steamgriddb_enabled and os.path.isfile(icon_temp):
