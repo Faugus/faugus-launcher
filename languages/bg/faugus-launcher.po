@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 20:00+0000\n"
-"PO-Revision-Date: 2026-12-16 22:51+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-18 12:32+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -248,7 +248,7 @@ msgstr "Принудително спиране на всички игри"
 
 #: faugus/launcher.py:1695
 msgid "Filter..."
-msgstr ""
+msgstr "Филтриране…"
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -372,14 +372,12 @@ msgid "Sets how games are scrolled through"
 msgstr "Задава посоката на превъртане на игрите"
 
 #: faugus/launcher.py:3132
-#, fuzzy
-#| msgid "Carrousel"
 msgid "Carousel"
 msgstr "Въртележка"
 
 #: faugus/launcher.py:3133
 msgid "Shelf"
-msgstr ""
+msgstr "Рафт"
 
 #: faugus/launcher.py:3146
 msgid "Position"
@@ -395,7 +393,7 @@ msgstr "Мащабиране"
 
 #: faugus/launcher.py:3149
 msgid "Style"
-msgstr ""
+msgstr "Стил"
 
 #: faugus/launcher.py:3153
 msgid "Layout"
@@ -455,17 +453,15 @@ msgstr "Автоматично скриване на елементите"
 
 #: faugus/launcher.py:3165
 msgid "Filter"
-msgstr ""
+msgstr "Филтриране"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to filter games"
-msgstr "Показване на бутон за управление на категориите от игри"
+msgstr "Показване на бутон за филтриране на игрите"
 
 #: faugus/launcher.py:3165
 msgid "Ctrl+F opens the filter"
-msgstr ""
+msgstr "Ctrl+F отваря филтрирането"
 
 #: faugus/launcher.py:3166
 msgid "Categories"
@@ -477,13 +473,11 @@ msgstr "Показване на бутон за управление на кат
 
 #: faugus/launcher.py:3167
 msgid "Clock"
-msgstr ""
+msgstr "Часовник"
 
 #: faugus/launcher.py:3167
-#, fuzzy
-#| msgid "Display"
 msgid "Displays a clock"
-msgstr "Видими елементи"
+msgstr "Показване на часовник"
 
 #: faugus/launcher.py:3168
 msgid "Sort"
@@ -495,13 +489,11 @@ msgstr "Показване на бутон за промяна на подред
 
 #: faugus/launcher.py:3169
 msgid "Kill"
-msgstr ""
+msgstr "Убиване"
 
 #: faugus/launcher.py:3169
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to kill all running games"
-msgstr "Показване на бутон за управление на категориите от игри"
+msgstr "Показване на бутон за убиване на всички пуснати игри"
 
 #: faugus/launcher.py:3175
 msgid "Display"
@@ -520,10 +512,8 @@ msgid "Opacity"
 msgstr "Плътност"
 
 #: faugus/launcher.py:3468
-#, fuzzy
-#| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
-msgstr "Режим с обложки или въртележка със SteamGridDB"
+msgstr "Режим с обложки или витрина със SteamGridDB"
 
 #: faugus/launcher.py:3477
 msgid "Maximum Rows"
@@ -835,7 +825,7 @@ msgstr "Обложки"
 
 #: faugus/launcher.py:7677
 msgid "Showcase"
-msgstr ""
+msgstr "Витрина"
 
 #: faugus/launcher.py:7679
 msgid "Customize"
@@ -1128,10 +1118,8 @@ msgid "Clear Logs"
 msgstr "Изчистване на журналите"
 
 #: faugus/launcher.py:8100
-#, fuzzy
-#| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
-msgstr "Режим с решетка, обложки или въртележка"
+msgstr "Режим с решетка, обложки или витрина"
 
 #: faugus/launcher.py:8217
 msgid "Do you want to save the changes?"
