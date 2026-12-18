@@ -817,6 +817,8 @@ class BackupWindow(Gtk.Box):
 
         self.update_ui_state()
 
+        self.saved_settings = self.collect_settings()
+
     def build_backup_frequency_menu(self):
         menu = Gio.Menu()
 
@@ -944,6 +946,25 @@ class BackupWindow(Gtk.Box):
         if not self.entry_dest.get_text():
             mark_invalid_widget(self.entry_dest)
             return
+
+        if self.collect_settings() == self.saved_settings:
+            self.start_backup()
+            return
+
+        def on_save_confirmed(confirmed):
+            if confirmed:
+                self.save_settings()
+            self.start_backup()
+
+        show_message_dialog(
+            _("Do you want to save the backup settings?"),
+            parent=self.parent,
+            confirm_label=_("Yes"),
+            cancel_label=_("No"),
+            callback=on_save_confirmed,
+        )
+
+    def start_backup(self):
         dest_dir = self.entry_dest.get_text()
 
         needed_bytes = self.total_backup_size_bytes()
@@ -1029,30 +1050,31 @@ class BackupWindow(Gtk.Box):
     def on_cancel_clicked(self, widget):
         self.close_dialog()
 
-    def on_ok_clicked(self, widget):
-        is_enabled = self.backup_frequency != 'disabled'
-        self.config['backup-auto-enabled'] = str(is_enabled)
-
-        self.config['backup-frequency'] = self.backup_frequency
-        self.config['backup-target-day'] = str(self.backup_target_day)
-
-        self.config['backup-target-time'] = f"{int(self.spin_hour.get_value()):02d}:{int(self.spin_minute.get_value()):02d}"
-
-        self.config['backup-dest-dir'] = self.entry_dest.get_text()
-
-        protons = self.proton_list.get_selected()
+    def collect_settings(self):
         pl = self.prefix_list
-        self.config['backup-excluded-game-ids'] = [row[pl.COL_GAMEID] for row in pl.liststore if not row[pl.COL_GAME_ACTIVE]]
-        self.config['backup-excluded-prefix-ids'] = [row[pl.COL_GAMEID] for row in pl.liststore if not row[pl.COL_PREFIX_ACTIVE]]
-        self.config['backup-excluded-shortcut-ids'] = [row[pl.COL_GAMEID] for row in pl.liststore if row[pl.COL_HAS_SHORTCUT] and not row[pl.COL_SHORTCUT_ACTIVE]]
+        return {
+            'backup-auto-enabled': str(self.backup_frequency != 'disabled'),
+            'backup-frequency': self.backup_frequency,
+            'backup-target-day': str(self.backup_target_day),
+            'backup-target-time': f"{int(self.spin_hour.get_value()):02d}:{int(self.spin_minute.get_value()):02d}",
+            'backup-dest-dir': self.entry_dest.get_text(),
+            'backup-excluded-game-ids': [row[pl.COL_GAMEID] for row in pl.liststore if not row[pl.COL_GAME_ACTIVE]],
+            'backup-excluded-prefix-ids': [row[pl.COL_GAMEID] for row in pl.liststore if not row[pl.COL_PREFIX_ACTIVE]],
+            'backup-excluded-shortcut-ids': [row[pl.COL_GAMEID] for row in pl.liststore if row[pl.COL_HAS_SHORTCUT] and not row[pl.COL_SHORTCUT_ACTIVE]],
+            'backup-proton-ids': [item["gameid"] for item in self.proton_list.get_selected()],
+        }
+
+    def save_settings(self):
+        settings = self.collect_settings()
+        self.config.update(settings)
         self.config.pop('backup-prefix-ids', None)
         self.config.pop('backup-shortcut-ids', None)
-        self.config['backup-proton-ids'] = [item["gameid"] for item in protons]
-
         save_config(self.config)
+        setup_autostart(settings['backup-auto-enabled'] == 'True')
+        self.saved_settings = settings
 
-        setup_autostart(is_enabled)
-
+    def on_ok_clicked(self, widget):
+        self.save_settings()
         self.close_dialog()
 
 
