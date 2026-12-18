@@ -146,6 +146,6 @@ Translations are managed on [Weblate](https://hosted.weblate.org/projects/faugus
   </tr>
   <tr>
     <td align="center"><img src="screenshots/main-covers.png" width="100%"></td>
-    <td align="center"><img src="screenshots/main-carousel.png" width="100%"></td>
+    <td align="center"><img src="screenshots/main-showcase.png" width="100%"></td>
   </tr>
 </table>
