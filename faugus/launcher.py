@@ -4712,7 +4712,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         }
 
     def set_top_bar_slot_transform(self, key, transform, animated):
-        transition = f"transform {ANIMATION_MS}ms ease-out" if animated else "none"
+        transition = "transform 150ms steps(32, end)" if animated else "none"
         css = f"box.top-bar-slot {{ transform: {transform}; transition: {transition}; }}"
         slot = self.top_bar_slots[key]
         self.load_css_if_changed(slot.css_provider, css)
@@ -4735,18 +4735,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         target = others[:index] + [key] + others[index:]
         drag["target"] = target
         step = boxes[key].width + self.top_row_group.get_spacing()
-        start = visible.index(key)
-        for position, item in enumerate(target):
-            if item == key:
-                continue
-            original = visible.index(item)
-            shift = 0
-            if original > start and position < original:
-                shift = -step
-            elif original < start and position > original:
-                shift = step
-            self.set_top_bar_slot_transform(item, f"translate({shift}px, 0)", True)
-        self.set_top_bar_slot_transform(key, f"translate({left - boxes[key].x:.1f}px, 0) scale(1.1)", False)
+        for original, item in enumerate(visible):
+            if item != key:
+                shift = (reorder_position(original, visible.index(key), index) - original) * step
+                self.set_top_bar_slot_transform(item, f"translate({shift}px, 0)", True)
+        drag["left"] = left
+        self.set_top_bar_slot_transform(key, f"translate({left - boxes[key].x:.1f}px, 0)", False)
 
     def on_top_bar_drag_end(self, gesture, dx, dy):
         drag, self._top_bar_drag = self._top_bar_drag, None
@@ -4766,8 +4760,13 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         order.insert(index, key)
         for item in self.top_bar_slots:
             self.set_top_bar_slot_transform(item, "none", False)
+        boxes, spacing = drag["boxes"], self.top_row_group.get_spacing()
+        home = boxes[drag["visible"][0]].x + sum(boxes[item].width + spacing for item in target[:target.index(key)])
+        start = drag.get("left", boxes[key].x) - home
         self.apply_interface_options(top_bar_order=",".join(order))
         self.after_edit_interface_change()
+        self.slide_to_rest(self.top_bar_slots[key], lambda remaining: self.set_top_bar_slot_transform(
+            key, f"translate({start * remaining:.1f}px, 0)" if remaining > 0 else "none", False))
 
     def clock_uses_12h(self):
         if self.clock_format:
