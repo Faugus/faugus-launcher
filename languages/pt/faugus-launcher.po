@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:00+0000\n"
+"POT-Creation-Date: 2026-12-18 14:37+0000\n"
 "PO-Revision-Date: 2026-12-14 23:18+0000\n"
 "Last-Translator: Ricardo Simões "
 "<ricardosimoes@users.noreply.hosted.weblate.org>\n"
@@ -28,7 +28,7 @@ msgstr "A calcular..."
 msgid "Game"
 msgstr "Jogo"
 
-#: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9056
+#: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9213
 msgid "Prefix"
 msgstr "Prefixo"
 
@@ -49,12 +49,12 @@ msgstr "Jogo/App"
 msgid "Shortcuts"
 msgstr "Atalhos"
 
-#: faugus/backup.py:606 faugus/backup.py:1187 faugus/launcher.py:7728
+#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:7885
 msgid "Proton"
 msgstr "Proton"
 
-#: faugus/backup.py:606 faugus/backup.py:1187 faugus/launcher.py:8979
-#: faugus/launcher.py:9011 faugus/utils.py:2635
+#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:9136
+#: faugus/launcher.py:9168 faugus/utils.py:2635
 msgid "Path"
 msgstr "Caminho"
 
@@ -70,11 +70,11 @@ msgstr "Caminho de destino da cópia de segurança"
 msgid "No backup yet"
 msgstr "Ainda sem cópia de segurança"
 
-#: faugus/backup.py:667 faugus/backup.py:998
+#: faugus/backup.py:667 faugus/backup.py:1019
 msgid "Last backup:"
 msgstr "Última cópia de segurança:"
 
-#: faugus/backup.py:671 faugus/backup.py:935
+#: faugus/backup.py:671 faugus/backup.py:937
 msgid "Backup now"
 msgstr "Fazer cópia de segurança agora"
 
@@ -110,90 +110,96 @@ msgstr "Sábado"
 msgid "Sunday"
 msgstr "Domingo"
 
-#: faugus/backup.py:779 faugus/backup.py:1092 faugus/launcher.py:3197
-#: faugus/launcher.py:7823 faugus/launcher.py:8536 faugus/launcher.py:9138
-#: faugus/launcher.py:9661 faugus/proton_manager.py:401
+#: faugus/backup.py:779 faugus/backup.py:1114 faugus/launcher.py:3322
+#: faugus/launcher.py:7980 faugus/launcher.py:8693 faugus/launcher.py:9295
+#: faugus/launcher.py:9818 faugus/proton_manager.py:401
 #: faugus/proton_manager.py:490 faugus/shortcut.py:77 faugus/utils.py:1269
 #: faugus/utils.py:1280
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: faugus/backup.py:783 faugus/backup.py:1096 faugus/backup.py:1284
-#: faugus/launcher.py:7827 faugus/launcher.py:8345 faugus/launcher.py:8540
-#: faugus/launcher.py:9142 faugus/launcher.py:9657 faugus/shortcut.py:81
+#: faugus/backup.py:783 faugus/backup.py:1118 faugus/backup.py:1306
+#: faugus/launcher.py:7984 faugus/launcher.py:8502 faugus/launcher.py:8697
+#: faugus/launcher.py:9299 faugus/launcher.py:9814 faugus/shortcut.py:81
 #: faugus/utils.py:1599
 msgid "Ok"
 msgstr "Ok"
 
-#: faugus/backup.py:823 faugus/backup.py:854 faugus/launcher.py:10335
+#: faugus/backup.py:825 faugus/backup.py:856 faugus/launcher.py:10495
 msgid "Disabled"
 msgstr "Desativado"
 
-#: faugus/backup.py:824 faugus/backup.py:856
+#: faugus/backup.py:826 faugus/backup.py:858
 msgid "Daily"
 msgstr "Diariamente"
 
-#: faugus/backup.py:829 faugus/backup.py:850
+#: faugus/backup.py:831 faugus/backup.py:852
 msgid "Weekly"
 msgstr "Semanalmente"
 
-#: faugus/backup.py:835 faugus/backup.py:852
+#: faugus/backup.py:837 faugus/backup.py:854
 msgid "Monthly"
 msgstr "Mensalmente"
 
-#: faugus/backup.py:852
+#: faugus/backup.py:854
 msgid "Day"
 msgstr "Dia"
 
-#: faugus/backup.py:898
+#: faugus/backup.py:900
 msgid "Select the backup destination"
 msgstr "Selecione o destino da cópia de segurança"
 
-#: faugus/backup.py:941
+#: faugus/backup.py:943
 msgid "Cancelling..."
 msgstr "A cancelar..."
 
-#: faugus/backup.py:954 faugus/backup_daemon.py:573
+#: faugus/backup.py:960
+#, fuzzy
+#| msgid "Do you want to save the changes?"
+msgid "Do you want to save the backup settings?"
+msgstr "Pretende guardar as alterações?"
+
+#: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
+#: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
+#: faugus/launcher.py:7155 faugus/launcher.py:8502
+msgid "Yes"
+msgstr "Sim"
+
+#: faugus/backup.py:963 faugus/backup.py:1321 faugus/launcher.py:1509
+#: faugus/launcher.py:3061 faugus/launcher.py:3894 faugus/launcher.py:5211
+#: faugus/launcher.py:7156 faugus/launcher.py:8503
+msgid "No"
+msgstr "Não"
+
+#: faugus/backup.py:975 faugus/backup_daemon.py:573
 msgid "Backup failed: not enough disk space ({} needed, {} available)."
 msgstr ""
 "Falha na cópia de segurança: espaço em disco insuficiente ({} necessários, "
 "{} disponíveis)."
 
-#: faugus/backup.py:964 faugus/backup.py:1006
+#: faugus/backup.py:985 faugus/backup.py:1027
 msgid "Cancel backup"
 msgstr "Cancelar cópia de segurança"
 
-#: faugus/backup.py:1082
+#: faugus/backup.py:1104
 msgid "Extracting backup..."
 msgstr "A extrair cópia de segurança..."
 
-#: faugus/backup.py:1239
+#: faugus/backup.py:1261
 msgid "Restoring backup..."
 msgstr "A restaurar cópia de segurança..."
 
-#: faugus/backup.py:1281
+#: faugus/backup.py:1303
 msgid "Failed to restore backup:"
 msgstr "Falha ao restaurar a cópia de segurança:"
 
-#: faugus/backup.py:1282 faugus/backup.py:1296 faugus/launcher.py:8286
+#: faugus/backup.py:1304 faugus/backup.py:1318 faugus/launcher.py:8443
 msgid "Restore Backup"
 msgstr "Restaurar Cópia de Segurança"
 
-#: faugus/backup.py:1295 faugus/launcher.py:8332
+#: faugus/backup.py:1317 faugus/launcher.py:8489
 msgid "Are you sure you want to overwrite the settings?"
 msgstr "Tem a certeza de que pretende sobrescrever as definições?"
-
-#: faugus/backup.py:1298 faugus/launcher.py:1500 faugus/launcher.py:2936
-#: faugus/launcher.py:3769 faugus/launcher.py:5053 faugus/launcher.py:6998
-#: faugus/launcher.py:8345
-msgid "Yes"
-msgstr "Sim"
-
-#: faugus/backup.py:1299 faugus/launcher.py:1501 faugus/launcher.py:2937
-#: faugus/launcher.py:3769 faugus/launcher.py:5054 faugus/launcher.py:6999
-#: faugus/launcher.py:8346
-msgid "No"
-msgstr "Não"
 
 #: faugus/backup_daemon.py:165
 msgid "Default Prefix"
@@ -219,213 +225,213 @@ msgstr "Falha na cópia de segurança."
 msgid "Virtual Keyboard"
 msgstr "Teclado virtual"
 
-#: faugus/launcher.py:1479 faugus/launcher.py:1718 faugus/launcher.py:2113
-#: faugus/launcher.py:2134 faugus/launcher.py:2820 faugus/launcher.py:2898
-#: faugus/launcher.py:2919 faugus/launcher.py:2982
+#: faugus/launcher.py:1487 faugus/launcher.py:1726 faugus/launcher.py:2103
+#: faugus/launcher.py:2124 faugus/launcher.py:2944 faugus/launcher.py:3022
+#: faugus/launcher.py:3043 faugus/launcher.py:3106
 msgid "All"
 msgstr "Todos"
 
-#: faugus/launcher.py:1481 faugus/launcher.py:1720 faugus/launcher.py:2127
-#: faugus/launcher.py:2820 faugus/launcher.py:2898
+#: faugus/launcher.py:1489 faugus/launcher.py:1728 faugus/launcher.py:2117
+#: faugus/launcher.py:2944 faugus/launcher.py:3022
 msgid "Uncategorized"
 msgstr "Sem categoria"
 
-#: faugus/launcher.py:1498
+#: faugus/launcher.py:1506
 msgid "Are you sure you want to quit?"
 msgstr "Tem a certeza que quer sair?"
 
-#: faugus/launcher.py:1507
+#: faugus/launcher.py:1515
 msgid "An installation is in progress."
 msgstr "Está uma instalação a decorrer."
 
-#: faugus/launcher.py:1510
+#: faugus/launcher.py:1518
 msgid "A backup is in progress."
 msgstr "Está a ser feita uma cópia de segurança."
 
-#: faugus/launcher.py:1689
+#: faugus/launcher.py:1697
 msgid "Kill all running games"
 msgstr "Terminar todos os jogos em execução"
 
-#: faugus/launcher.py:1695
+#: faugus/launcher.py:1703
 msgid "Filter..."
 msgstr ""
 
-#: faugus/launcher.py:1705
+#: faugus/launcher.py:1713
 msgid "Alphabetical"
 msgstr "Alfabética"
 
-#: faugus/launcher.py:1706
+#: faugus/launcher.py:1714
 msgid "Playtime"
 msgstr "Tempo de jogo"
 
-#: faugus/launcher.py:1707
+#: faugus/launcher.py:1715
 msgid "Last played"
 msgstr "Última vez jogado"
 
-#: faugus/launcher.py:1708 faugus/launcher.py:3098
+#: faugus/launcher.py:1716 faugus/launcher.py:3223
 msgid "Custom"
 msgstr "Personalizado"
 
-#: faugus/launcher.py:2128 faugus/launcher.py:2129 faugus/launcher.py:2898
-#: faugus/launcher.py:2918 faugus/launcher.py:3926 faugus/launcher.py:3937
-#: faugus/launcher.py:5125
+#: faugus/launcher.py:2118 faugus/launcher.py:2119 faugus/launcher.py:3022
+#: faugus/launcher.py:3042 faugus/launcher.py:4051 faugus/launcher.py:4062
+#: faugus/launcher.py:5282
 msgid "None"
 msgstr "Nenhum"
 
-#: faugus/launcher.py:2843
+#: faugus/launcher.py:2967
 msgid "Manage categories"
 msgstr "Gerir categorias"
 
-#: faugus/launcher.py:2877
+#: faugus/launcher.py:3001
 msgid "Manage Categories"
 msgstr "Gerir Categorias"
 
-#: faugus/launcher.py:2933 faugus/launcher.py:3740
+#: faugus/launcher.py:3057 faugus/launcher.py:3865
 msgid "Are you sure you want to delete?"
 msgstr "Tem a certeza que quer apagar?"
 
-#: faugus/launcher.py:2934 faugus/launcher.py:3977
+#: faugus/launcher.py:3058 faugus/launcher.py:4102
 msgid "Delete"
 msgstr "Apagar"
 
-#: faugus/launcher.py:3095 faugus/launcher.py:3108 faugus/launcher.py:3115
-#: faugus/launcher.py:7685 faugus/launcher.py:7741 faugus/launcher.py:9075
-#: faugus/launcher.py:10331 faugus/shortcut.py:52 faugus/utils.py:2130
+#: faugus/launcher.py:3220 faugus/launcher.py:3233 faugus/launcher.py:3240
+#: faugus/launcher.py:7842 faugus/launcher.py:7898 faugus/launcher.py:9232
+#: faugus/launcher.py:10491 faugus/shortcut.py:52 faugus/utils.py:2130
 #: faugus/utils.py:2809
 msgid "Default"
 msgstr "Predefinido"
 
-#: faugus/launcher.py:3096
+#: faugus/launcher.py:3221
 msgid "Accent color"
 msgstr "Cor de destaque"
 
-#: faugus/launcher.py:3097
+#: faugus/launcher.py:3222
 msgid "Dominant color"
 msgstr "Cor dominante"
 
-#: faugus/launcher.py:3100
+#: faugus/launcher.py:3225
 msgid "Background color"
 msgstr "Cor de fundo"
 
-#: faugus/launcher.py:3109
+#: faugus/launcher.py:3234
 msgid "Light"
 msgstr "Claro"
 
-#: faugus/launcher.py:3110
+#: faugus/launcher.py:3235
 msgid "Dark"
 msgstr "Escuro"
 
-#: faugus/launcher.py:3112
+#: faugus/launcher.py:3237
 msgid "Color Scheme"
 msgstr "Esquema de Cores"
 
-#: faugus/launcher.py:3115
+#: faugus/launcher.py:3240
 msgid "Accent Color"
 msgstr "Cor de Destaque"
 
-#: faugus/launcher.py:3116 faugus/launcher.py:3117 faugus/launcher.py:3118
+#: faugus/launcher.py:3241 faugus/launcher.py:3242 faugus/launcher.py:3243
 msgid "Background"
 msgstr "Fundo"
 
-#: faugus/launcher.py:3117
+#: faugus/launcher.py:3242
 msgid "Widgets"
 msgstr "Widgets"
 
-#: faugus/launcher.py:3117
+#: faugus/launcher.py:3242
 msgid "Text/Icon"
 msgstr "Texto/Ícone"
 
-#: faugus/launcher.py:3118 faugus/launcher.py:3162
+#: faugus/launcher.py:3243 faugus/launcher.py:3287
 msgid "Overview"
 msgstr "Visão geral"
 
-#: faugus/launcher.py:3118
+#: faugus/launcher.py:3243
 msgid "Text"
 msgstr "Texto"
 
-#: faugus/launcher.py:3124
+#: faugus/launcher.py:3249
 msgid "Top"
 msgstr "Topo"
 
-#: faugus/launcher.py:3124
+#: faugus/launcher.py:3249
 msgid "Middle"
 msgstr "Meio"
 
-#: faugus/launcher.py:3124
+#: faugus/launcher.py:3249
 msgid "Bottom"
 msgstr "Em baixo"
 
-#: faugus/launcher.py:3126
+#: faugus/launcher.py:3251
 msgid "Sets how games are positioned on the screen"
 msgstr "Define como os jogos são posicionados no ecrã"
 
-#: faugus/launcher.py:3128
+#: faugus/launcher.py:3253
 msgid "Vertical"
 msgstr "Vertical"
 
-#: faugus/launcher.py:3129
+#: faugus/launcher.py:3254
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: faugus/launcher.py:3130
+#: faugus/launcher.py:3255
 msgid "Sets how games are scrolled through"
 msgstr "Define como os jogos são percorridos"
 
-#: faugus/launcher.py:3132
+#: faugus/launcher.py:3257
 #, fuzzy
 #| msgid "Carrousel"
 msgid "Carousel"
 msgstr "Carrossel"
 
-#: faugus/launcher.py:3133
+#: faugus/launcher.py:3258
 msgid "Shelf"
 msgstr ""
 
-#: faugus/launcher.py:3146
+#: faugus/launcher.py:3271
 msgid "Position"
 msgstr "Posição"
 
-#: faugus/launcher.py:3147
+#: faugus/launcher.py:3272
 msgid "Orientation"
 msgstr "Orientação"
 
-#: faugus/launcher.py:3148
+#: faugus/launcher.py:3273
 msgid "Zoom"
 msgstr "Zoom"
 
-#: faugus/launcher.py:3149
+#: faugus/launcher.py:3274
 msgid "Style"
 msgstr ""
 
-#: faugus/launcher.py:3153
+#: faugus/launcher.py:3278
 msgid "Layout"
 msgstr "Disposição"
 
-#: faugus/launcher.py:3159
+#: faugus/launcher.py:3284
 msgid "Labels"
 msgstr "Etiquetas"
 
-#: faugus/launcher.py:3159
+#: faugus/launcher.py:3284
 msgid "Displays the game title below the cover"
 msgstr "Mostra o título do jogo por baixo da capa"
 
-#: faugus/launcher.py:3160
+#: faugus/launcher.py:3285
 msgid "Platform icons"
 msgstr "Ícones da plataforma"
 
-#: faugus/launcher.py:3160
+#: faugus/launcher.py:3285
 msgid "Displays the platform icon on each game"
 msgstr "Mostra o ícone da plataforma em cada jogo"
 
-#: faugus/launcher.py:3161
+#: faugus/launcher.py:3286
 msgid "Banner"
 msgstr "Banner"
 
-#: faugus/launcher.py:3161 faugus/launcher.py:3467
+#: faugus/launcher.py:3286 faugus/launcher.py:3592
 msgid "Displays a banner for the currently selected game"
 msgstr "Mostra um banner para o jogo atualmente selecionado"
 
-#: faugus/launcher.py:3162
+#: faugus/launcher.py:3287
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
@@ -433,527 +439,527 @@ msgstr ""
 "Mostra um painel com o título do jogo, categorias, tempo de jogo, e data da "
 "última vez jogado"
 
-#: faugus/launcher.py:3163
+#: faugus/launcher.py:3288
 msgid "Hidden games"
 msgstr "Jogos ocultos"
 
-#: faugus/launcher.py:3163
+#: faugus/launcher.py:3288
 msgid "Displays hidden games"
 msgstr "Mostra jogos ocultos"
 
-#: faugus/launcher.py:3163
+#: faugus/launcher.py:3288
 msgid "Ctrl+H toggles hidden games"
 msgstr "Ctrl+H alterna os jogos ocultos"
 
-#: faugus/launcher.py:3164
+#: faugus/launcher.py:3289
 msgid "Auto-hide"
 msgstr "Ocultar automaticamente"
 
-#: faugus/launcher.py:3164
+#: faugus/launcher.py:3289
 msgid "Automatically hides widgets"
 msgstr "Oculta widgets automaticamente"
 
-#: faugus/launcher.py:3165
+#: faugus/launcher.py:3290
 msgid "Filter"
 msgstr ""
 
-#: faugus/launcher.py:3165
+#: faugus/launcher.py:3290
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
 msgid "Displays a button to filter games"
 msgstr "Mostra um botão para gerir as categorias dos jogos"
 
-#: faugus/launcher.py:3165
+#: faugus/launcher.py:3290
 msgid "Ctrl+F opens the filter"
 msgstr ""
 
-#: faugus/launcher.py:3166
+#: faugus/launcher.py:3291
 msgid "Categories"
 msgstr "Categorias"
 
-#: faugus/launcher.py:3166
+#: faugus/launcher.py:3291
 msgid "Displays a button to manage game categories"
 msgstr "Mostra um botão para gerir as categorias dos jogos"
 
-#: faugus/launcher.py:3167
+#: faugus/launcher.py:3292
 msgid "Clock"
 msgstr ""
 
-#: faugus/launcher.py:3167
+#: faugus/launcher.py:3292
 #, fuzzy
 #| msgid "Display"
 msgid "Displays a clock"
 msgstr "Ecrã"
 
-#: faugus/launcher.py:3168
+#: faugus/launcher.py:3293
 msgid "Sort"
 msgstr "Ordenar"
 
-#: faugus/launcher.py:3168
+#: faugus/launcher.py:3293
 msgid "Displays a button to change the game sorting order"
 msgstr "Mostra um botão para alterar a ordem de ordenação dos jogos"
 
-#: faugus/launcher.py:3169
+#: faugus/launcher.py:3294
 msgid "Kill"
 msgstr ""
 
-#: faugus/launcher.py:3169
+#: faugus/launcher.py:3294
 #, fuzzy
 #| msgid "Displays a button to manage game categories"
 msgid "Displays a button to kill all running games"
 msgstr "Mostra um botão para gerir as categorias dos jogos"
 
-#: faugus/launcher.py:3175
+#: faugus/launcher.py:3300
 msgid "Display"
 msgstr "Ecrã"
 
-#: faugus/launcher.py:3200
+#: faugus/launcher.py:3325
 msgid "Done"
 msgstr "Feito"
 
-#: faugus/launcher.py:3212
+#: faugus/launcher.py:3337
 msgid "Restore Defaults"
 msgstr "Restaurar predefinições"
 
-#: faugus/launcher.py:3337
+#: faugus/launcher.py:3462
 msgid "Opacity"
 msgstr "Opacidade"
 
-#: faugus/launcher.py:3468
+#: faugus/launcher.py:3593
 #, fuzzy
 #| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
 msgstr "Modo Capas ou Carrossel com SteamGridDB"
 
-#: faugus/launcher.py:3477
+#: faugus/launcher.py:3602
 msgid "Maximum Rows"
 msgstr "Máximo de Linhas"
 
-#: faugus/launcher.py:3477
+#: faugus/launcher.py:3602
 msgid "Maximum Columns"
 msgstr "Máximo de Colunas"
 
-#: faugus/launcher.py:3629
+#: faugus/launcher.py:3754
 msgid "Shut down"
 msgstr "Desligar"
 
-#: faugus/launcher.py:3630
+#: faugus/launcher.py:3755
 msgid "Reboot"
 msgstr "Reiniciar"
 
-#: faugus/launcher.py:3631
+#: faugus/launcher.py:3756
 msgid "Close Faugus"
 msgstr "Fechar o Faugus"
 
-#: faugus/launcher.py:3742
+#: faugus/launcher.py:3867
 msgid "Uninstall the game"
 msgstr "Desinstalar o jogo"
 
-#: faugus/launcher.py:3747
+#: faugus/launcher.py:3872
 msgid "Delete the prefix:"
 msgstr "Apagar o prefixo:"
 
-#: faugus/launcher.py:3754
+#: faugus/launcher.py:3879
 #, python-format
 msgid "WARNING: This prefix is used by %d other games."
 msgstr "AVISO: Este prefixo é utilizado por mais %d jogos."
 
-#: faugus/launcher.py:3756
+#: faugus/launcher.py:3881
 msgid "WARNING: This prefix is used by 1 other game."
 msgstr "AVISO: Este prefixo é utilizado por mais 1 jogo."
 
-#: faugus/launcher.py:3873 faugus/launcher.py:4978
+#: faugus/launcher.py:3998 faugus/launcher.py:5135
 msgid "Playtime: {}"
 msgstr "Tempo de jogo: {}"
 
-#: faugus/launcher.py:3881 faugus/launcher.py:4991
+#: faugus/launcher.py:4006 faugus/launcher.py:5148
 msgid "Playing for: {}"
 msgstr "A jogar há: {}"
 
-#: faugus/launcher.py:3886 faugus/launcher.py:4999
+#: faugus/launcher.py:4011 faugus/launcher.py:5156
 msgid "Last played: {}"
 msgstr "Última vez jogado: {}"
 
-#: faugus/launcher.py:3887 faugus/launcher.py:5000
+#: faugus/launcher.py:4012 faugus/launcher.py:5157
 msgid "Never played"
 msgstr "Nunca jogado"
 
-#: faugus/launcher.py:3915
+#: faugus/launcher.py:4040
 msgid "Remove from hidden"
 msgstr "Remover dos ocultos"
 
-#: faugus/launcher.py:3915
+#: faugus/launcher.py:4040
 msgid "Hide"
 msgstr "Ocultar"
 
-#: faugus/launcher.py:3918 faugus/utils.py:3635
+#: faugus/launcher.py:4043 faugus/utils.py:3635
 msgid "Stop"
 msgstr "Parar"
 
-#: faugus/launcher.py:3920
+#: faugus/launcher.py:4045
 msgid "Play with logs"
 msgstr "Jogar com registos"
 
-#: faugus/launcher.py:3922
+#: faugus/launcher.py:4047
 msgid "Play"
 msgstr "Jogar"
 
-#: faugus/launcher.py:3976
+#: faugus/launcher.py:4101
 msgid "Edit"
 msgstr "Editar"
 
-#: faugus/launcher.py:3980
+#: faugus/launcher.py:4105
 msgid "Repair"
 msgstr "Reparar"
 
-#: faugus/launcher.py:3981 faugus/launcher.py:5051
+#: faugus/launcher.py:4106 faugus/launcher.py:5208
 msgid "Uninstall"
 msgstr "Desinstalar"
 
-#: faugus/launcher.py:3984
+#: faugus/launcher.py:4109
 msgid "Duplicate"
 msgstr "Duplicar"
 
-#: faugus/launcher.py:3987
+#: faugus/launcher.py:4112
 msgid "Category"
 msgstr "Categoria"
 
-#: faugus/launcher.py:3989
+#: faugus/launcher.py:4114
 msgid "Open game location"
 msgstr "Abrir localização do jogo"
 
-#: faugus/launcher.py:3992
+#: faugus/launcher.py:4117
 msgid "Open prefix location"
 msgstr "Abrir localização do prefixo"
 
-#: faugus/launcher.py:3995
+#: faugus/launcher.py:4120
 msgid "Show logs"
 msgstr "Mostrar registos"
 
-#: faugus/launcher.py:4002
+#: faugus/launcher.py:4127
 msgid "Run file in the prefix"
 msgstr "Executar ficheiro no prefixo"
 
-#: faugus/launcher.py:4016
+#: faugus/launcher.py:4141
 msgid "Clear recent"
 msgstr "Limpar recentes"
 
-#: faugus/launcher.py:4019 faugus/launcher.py:4067
+#: faugus/launcher.py:4144 faugus/launcher.py:4192
 msgid "Recent"
 msgstr "Recentes"
 
-#: faugus/launcher.py:4137
+#: faugus/launcher.py:4262
 msgid "{} hour"
 msgstr "{} hora"
 
-#: faugus/launcher.py:4137
+#: faugus/launcher.py:4262
 msgid "{} hours"
 msgstr "{} horas"
 
-#: faugus/launcher.py:4140
+#: faugus/launcher.py:4265
 msgid "{} minute"
 msgstr "{} minuto"
 
-#: faugus/launcher.py:4140
+#: faugus/launcher.py:4265
 msgid "{} minutes"
 msgstr "{} minutos"
 
-#: faugus/launcher.py:4147 faugus/launcher.py:4164
+#: faugus/launcher.py:4272 faugus/launcher.py:4289
 msgid "Less than a minute"
 msgstr "Menos de um minuto"
 
-#: faugus/launcher.py:4196
+#: faugus/launcher.py:4321
 msgid "Just now"
 msgstr "Agora mesmo"
 
-#: faugus/launcher.py:4201
+#: faugus/launcher.py:4326
 msgid "A minute ago"
 msgstr "Há um minuto"
 
-#: faugus/launcher.py:4202
+#: faugus/launcher.py:4327
 msgid "{} minutes ago"
 msgstr "Há {} minutos"
 
-#: faugus/launcher.py:4207
+#: faugus/launcher.py:4332
 msgid "An hour ago"
 msgstr "Há uma hora"
 
-#: faugus/launcher.py:4208
+#: faugus/launcher.py:4333
 msgid "{} hours ago"
 msgstr "Há {} horas"
 
-#: faugus/launcher.py:4213
+#: faugus/launcher.py:4338
 msgid "Yesterday"
 msgstr "Ontem"
 
-#: faugus/launcher.py:4214
+#: faugus/launcher.py:4339
 msgid "{} days ago"
 msgstr "Há {} dias"
 
-#: faugus/launcher.py:4219
+#: faugus/launcher.py:4344
 msgid "A week ago"
 msgstr "Há uma semana"
 
-#: faugus/launcher.py:4220
+#: faugus/launcher.py:4345
 msgid "{} weeks ago"
 msgstr "Há {} semanas"
 
-#: faugus/launcher.py:4225
+#: faugus/launcher.py:4350
 msgid "A month ago"
 msgstr "Há um mês"
 
-#: faugus/launcher.py:4226
+#: faugus/launcher.py:4351
 msgid "{} months ago"
 msgstr "Há {} meses"
 
-#: faugus/launcher.py:4230
+#: faugus/launcher.py:4355
 msgid "A year ago"
 msgstr "Há um ano"
 
-#: faugus/launcher.py:4231
+#: faugus/launcher.py:4356
 msgid "{} years ago"
 msgstr "Há {} anos"
 
-#: faugus/launcher.py:5050
+#: faugus/launcher.py:5207
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Desinstalar %s?"
 
-#: faugus/launcher.py:5062
+#: faugus/launcher.py:5219
 #, python-format
 msgid "Failed to uninstall %s"
 msgstr "Falha ao desinstalar %s"
 
-#: faugus/launcher.py:5221
+#: faugus/launcher.py:5378
 msgid "Select a file to run in the prefix"
 msgstr "Selecione um ficheiro para executar no prefixo"
 
-#: faugus/launcher.py:5264
+#: faugus/launcher.py:5421
 #, python-format
 msgid "%s Logs"
 msgstr "Registos de %s"
 
-#: faugus/launcher.py:5301
+#: faugus/launcher.py:5458
 msgid "Copy to clipboard"
 msgstr "Copiar para a área de transferência"
 
-#: faugus/launcher.py:5305
+#: faugus/launcher.py:5462
 msgid "Open file location"
 msgstr "Abrir localização do ficheiro"
 
-#: faugus/launcher.py:5355 faugus/launcher.py:6811
+#: faugus/launcher.py:5512 faugus/launcher.py:6968
 #, python-format
 msgid "%s already exists"
 msgstr "%s já existe"
 
-#: faugus/launcher.py:5494 faugus/launcher.py:6654
+#: faugus/launcher.py:5651 faugus/launcher.py:6811
 #, python-format
 msgid "%s is running"
 msgstr "%s está em execução"
 
-#: faugus/launcher.py:5964 faugus/launcher.py:8343
+#: faugus/launcher.py:6122 faugus/launcher.py:8500
 msgid "Settings"
 msgstr "Definições"
 
-#: faugus/launcher.py:6586
+#: faugus/launcher.py:6743
 #, python-format
 msgid "Edit %s"
 msgstr "Editar %s"
 
-#: faugus/launcher.py:6711
+#: faugus/launcher.py:6868
 msgid "Failed to remove prefix"
 msgstr "Falha ao remover o prefixo"
 
-#: faugus/launcher.py:6950
+#: faugus/launcher.py:7107
 msgid "No internet connection"
 msgstr "Sem ligação à internet"
 
-#: faugus/launcher.py:6984
+#: faugus/launcher.py:7141
 msgid "Do you want to discard these prefixes?"
 msgstr "Pretende descartar estes prefixos?"
 
-#: faugus/launcher.py:6985
+#: faugus/launcher.py:7142
 msgid "Do you want to discard this prefix?"
 msgstr "Pretende descartar este prefixo?"
 
-#: faugus/launcher.py:7046 faugus/runner.py:1051 faugus/runner.py:1097
+#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
 #: faugus/runner.py:1104
 msgid "Downloading"
 msgstr "A transferir"
 
-#: faugus/launcher.py:7105
+#: faugus/launcher.py:7262
 #, python-format
 msgid "%s was not installed!"
 msgstr "%s não foi instalado!"
 
-#: faugus/launcher.py:7152
+#: faugus/launcher.py:7309
 msgid "Download complete"
 msgstr "Transferência concluída"
 
-#: faugus/launcher.py:7159
+#: faugus/launcher.py:7316
 #, python-format
 msgid "Error during download: %s"
 msgstr "Erro durante a transferência: %s"
 
-#: faugus/launcher.py:7164
+#: faugus/launcher.py:7321
 #, python-format
 msgid "Installing %s..."
 msgstr "A instalar %s..."
 
-#: faugus/launcher.py:7166 faugus/launcher.py:7169 faugus/launcher.py:7172
-#: faugus/launcher.py:7176
+#: faugus/launcher.py:7323 faugus/launcher.py:7326 faugus/launcher.py:7329
+#: faugus/launcher.py:7333
 msgid "Please close the login window and wait."
 msgstr "Por favor feche a janela de início de sessão e aguarde."
 
-#: faugus/launcher.py:7175
+#: faugus/launcher.py:7332
 msgid "Please don't change the installation path."
 msgstr "Por favor não altere o caminho de instalação."
 
-#: faugus/launcher.py:7182
+#: faugus/launcher.py:7339
 msgid "Please close Wargaming to finish the installation."
 msgstr "Feche o Wargaming para concluir a instalação."
 
-#: faugus/launcher.py:7666
+#: faugus/launcher.py:7823
 msgid "Language"
 msgstr "Idioma"
 
-#: faugus/launcher.py:7670
+#: faugus/launcher.py:7827
 msgid "Interface Mode"
 msgstr "Modo do Interface"
 
-#: faugus/launcher.py:7674
+#: faugus/launcher.py:7831
 msgid "List"
 msgstr "Lista"
 
-#: faugus/launcher.py:7675
+#: faugus/launcher.py:7832
 msgid "Grid"
 msgstr "Grelha"
 
-#: faugus/launcher.py:7676
+#: faugus/launcher.py:7833
 msgid "Covers"
 msgstr "Capas"
 
-#: faugus/launcher.py:7677
+#: faugus/launcher.py:7834
 msgid "Showcase"
 msgstr ""
 
-#: faugus/launcher.py:7679
+#: faugus/launcher.py:7836
 msgid "Customize"
 msgstr "Personalizar"
 
-#: faugus/launcher.py:7682
+#: faugus/launcher.py:7839
 msgid "Theme"
 msgstr "Tema"
 
-#: faugus/launcher.py:7686
+#: faugus/launcher.py:7843
 msgid "System Theme"
 msgstr "Tema do Sistema"
 
-#: faugus/launcher.py:7690
+#: faugus/launcher.py:7847
 msgid "Startup Window Size"
 msgstr "Tamanho da Janela no Arranque"
 
-#: faugus/launcher.py:7694
+#: faugus/launcher.py:7851
 msgid "Default size"
 msgstr "Tamanho predefinido"
 
-#: faugus/launcher.py:7695
+#: faugus/launcher.py:7852
 msgid "Remember size"
 msgstr "Memorizar tamanho"
 
-#: faugus/launcher.py:7696
+#: faugus/launcher.py:7853
 msgid "Maximized"
 msgstr "Maximizada"
 
-#: faugus/launcher.py:7697
+#: faugus/launcher.py:7854
 msgid "Fullscreen"
 msgstr "Ecrã inteiro"
 
-#: faugus/launcher.py:7698 faugus/launcher.py:8100
+#: faugus/launcher.py:7855 faugus/launcher.py:8257
 msgid "Alt+Enter toggles fullscreen"
 msgstr "Alt+Enter alterna o ecrã inteiro"
 
-#: faugus/launcher.py:7700
+#: faugus/launcher.py:7857
 msgid "SteamGridDB"
 msgstr "SteamGridDB"
 
-#: faugus/launcher.py:7701
+#: faugus/launcher.py:7858
 msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
 msgstr "Obtém automaticamente ícones, capas e banners de jogos do SteamGridDB"
 
-#: faugus/launcher.py:7705
+#: faugus/launcher.py:7862
 msgid "API Key"
 msgstr "Chave de API"
 
-#: faugus/launcher.py:7712
+#: faugus/launcher.py:7869
 msgid "Prefixes Location"
 msgstr "Localização dos prefixos"
 
-#: faugus/launcher.py:7716
+#: faugus/launcher.py:7873
 msgid "The location where prefixes are created"
 msgstr "A localização onde os prefixos são criados"
 
-#: faugus/launcher.py:7725 faugus/launcher.py:9155
+#: faugus/launcher.py:7882 faugus/launcher.py:9312
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: faugus/launcher.py:7732 faugus/launcher.py:8172
+#: faugus/launcher.py:7889 faugus/launcher.py:8329
 msgid "Proton Manager"
 msgstr "Gestor do Proton"
 
-#: faugus/launcher.py:7735
+#: faugus/launcher.py:7892
 msgid "Miscellaneous"
 msgstr "Diversos"
 
-#: faugus/launcher.py:7738 faugus/launcher.py:9072 faugus/shortcut.py:49
+#: faugus/launcher.py:7895 faugus/launcher.py:9229 faugus/shortcut.py:49
 msgid "GPU"
 msgstr "GPU"
 
-#: faugus/launcher.py:7747
+#: faugus/launcher.py:7904
 msgid "Auto-close"
 msgstr "Fechar automaticamente"
 
-#: faugus/launcher.py:7748
+#: faugus/launcher.py:7905
 msgid "Automatically closes the application when launching a game"
 msgstr "Fecha automaticamente a aplicação ao iniciar um jogo"
 
-#: faugus/launcher.py:7750
+#: faugus/launcher.py:7907
 msgid "Autostart"
 msgstr "Arranque automático"
 
-#: faugus/launcher.py:7751
+#: faugus/launcher.py:7908
 msgid "Automatically starts the application with the system"
 msgstr "Inicia automaticamente a aplicação com o sistema"
 
-#: faugus/launcher.py:7753
+#: faugus/launcher.py:7910
 msgid "System tray icon"
 msgstr "Ícone na bandeja do sistema"
 
-#: faugus/launcher.py:7754
+#: faugus/launcher.py:7911
 msgid "Displays the application icon in the system tray"
 msgstr "Mostra o ícone da aplicação na bandeja do sistema"
 
-#: faugus/launcher.py:7757
+#: faugus/launcher.py:7914
 msgid "Minimized startup"
 msgstr "Arranque minimizado"
 
-#: faugus/launcher.py:7758
+#: faugus/launcher.py:7915
 msgid "Starts the application minimized to the system tray"
 msgstr "Inicia a aplicação minimizada na bandeja do sistema"
 
-#: faugus/launcher.py:7761
+#: faugus/launcher.py:7918
 msgid "Monochrome icon"
 msgstr "Ícone monocromático"
 
-#: faugus/launcher.py:7762
+#: faugus/launcher.py:7919
 msgid "Displays a monochrome application icon in the system tray"
 msgstr "Mostra um ícone monocromático da aplicação na bandeja do sistema"
 
-#: faugus/launcher.py:7765
+#: faugus/launcher.py:7922
 msgid "Splash window"
 msgstr "Janela de apresentação"
 
-#: faugus/launcher.py:7766
+#: faugus/launcher.py:7923
 msgid ""
 "Displays a splash window with information about Proton, Steam Linux Runtime, "
 "and other required components when launching a game"
@@ -961,11 +967,11 @@ msgstr ""
 "Mostra uma janela de apresentação com informações sobre o Proton, o Steam "
 "Linux Runtime, e outros componentes necessários ao iniciar um jogo"
 
-#: faugus/launcher.py:7769
+#: faugus/launcher.py:7926
 msgid "Automatic updates"
 msgstr "Atualizações automáticas"
 
-#: faugus/launcher.py:7770
+#: faugus/launcher.py:7927
 msgid ""
 "Checks for and updates Proton, Steam Linux Runtime, and other required "
 "components when launching a game"
@@ -973,46 +979,46 @@ msgstr ""
 "Procura e atualiza o Proton, o Steam Linux Runtime, e outros componentes "
 "necessários ao iniciar um jogo"
 
-#: faugus/launcher.py:7773 faugus/launcher.py:8709
+#: faugus/launcher.py:7930 faugus/launcher.py:8866
 msgid "What's new"
 msgstr "O que há de novo"
 
-#: faugus/launcher.py:7774
+#: faugus/launcher.py:7931
 msgid "Displays the release notes when the application starts"
 msgstr "Mostra as notas de lançamento quando a aplicação inicia"
 
-#: faugus/launcher.py:7777
+#: faugus/launcher.py:7934
 msgid "Auto-create shortcuts"
 msgstr "Criar atalhos automaticamente"
 
-#: faugus/launcher.py:7779
+#: faugus/launcher.py:7936
 msgid ""
 "Automatically creates shortcuts when installing something through the file "
 "manager"
 msgstr ""
 "Cria atalhos automaticamente ao instalar algo através do gestor de ficheiros"
 
-#: faugus/launcher.py:7782
+#: faugus/launcher.py:7939
 msgid "Title Bar"
 msgstr "Barra de título"
 
-#: faugus/launcher.py:7785 faugus/utils.py:2136
+#: faugus/launcher.py:7942 faugus/utils.py:2136
 msgid "System"
 msgstr "Sistema"
 
-#: faugus/launcher.py:7787
+#: faugus/launcher.py:7944
 msgid "Hidden"
 msgstr "Escondido"
 
-#: faugus/launcher.py:7789
+#: faugus/launcher.py:7946
 msgid "System: title bar drawn by the window manager"
 msgstr "Sistema: barra de título desenhada pelo gestor de janelas"
 
-#: faugus/launcher.py:7789
+#: faugus/launcher.py:7946
 msgid "GTK: default GTK header bar"
 msgstr "GTK: barra de cabeçalho predefinida do GTK"
 
-#: faugus/launcher.py:7789
+#: faugus/launcher.py:7946
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
@@ -1020,324 +1026,324 @@ msgstr ""
 "Escondido: oculta a barra de título da janela principal, mantendo apenas os "
 "botões da janela"
 
-#: faugus/launcher.py:7791
+#: faugus/launcher.py:7948
 msgid "Gamepad navigation"
 msgstr "Navegação com gamepad"
 
-#: faugus/launcher.py:7792
+#: faugus/launcher.py:7949
 msgid "Allows navigation through the application using a gamepad"
 msgstr "Permite navegar na aplicação com um gamepad"
 
-#: faugus/launcher.py:7794 faugus/launcher.py:9094 faugus/shortcut.py:72
+#: faugus/launcher.py:7951 faugus/launcher.py:9251 faugus/shortcut.py:72
 msgid "Wayland driver"
 msgstr "Controlador Wayland"
 
-#: faugus/launcher.py:7795 faugus/launcher.py:9095 faugus/shortcut.py:73
+#: faugus/launcher.py:7952 faugus/launcher.py:9252 faugus/shortcut.py:73
 msgid "Runs games using the Wine Wayland driver"
 msgstr "Executa jogos com o controlador Wayland do Wine"
 
-#: faugus/launcher.py:7798 faugus/launcher.py:9097 faugus/shortcut.py:75
+#: faugus/launcher.py:7955 faugus/launcher.py:9254 faugus/shortcut.py:75
 msgid "Runs 32-bit games using the 64-bit driver"
 msgstr "Executa jogos de 32 bits com o controlador de 64 bits"
 
-#: faugus/launcher.py:7808 faugus/launcher.py:9084
+#: faugus/launcher.py:7965 faugus/launcher.py:9241
 #, fuzzy
 #| msgid "Cloud Saves"
 msgid "Cloud Sync"
 msgstr "Saves na Cloud"
 
-#: faugus/launcher.py:7809 faugus/launcher.py:9085
+#: faugus/launcher.py:7966 faugus/launcher.py:9242
 #, fuzzy
 #| msgid "Syncs the saves of GOG and Epic Games with the cloud"
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgstr "Sincroniza os saves do GOG e da Epic Games na cloud"
 
-#: faugus/launcher.py:7812 faugus/launcher.py:9089 faugus/shortcut.py:67
+#: faugus/launcher.py:7969 faugus/launcher.py:9246 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
 msgstr "Pode corrigir problemas de gamepad em alguns jogos"
 
-#: faugus/launcher.py:7813 faugus/launcher.py:9090 faugus/shortcut.py:68
+#: faugus/launcher.py:7970 faugus/launcher.py:9247 faugus/shortcut.py:68
 msgid "No Sleep"
 msgstr "Sem Suspensão"
 
-#: faugus/launcher.py:7814 faugus/launcher.py:9091 faugus/shortcut.py:69
+#: faugus/launcher.py:7971 faugus/launcher.py:9248 faugus/shortcut.py:69
 msgid "Prevents the system from suspending while gaming"
 msgstr "Impede o sistema de suspender durante o jogo"
 
-#: faugus/launcher.py:7816 faugus/launcher.py:9093 faugus/shortcut.py:71
+#: faugus/launcher.py:7973 faugus/launcher.py:9250 faugus/shortcut.py:71
 msgid "Shows the running game as your Discord activity"
 msgstr "Mostra o jogo em execução como a sua atividade do Discord"
 
-#: faugus/launcher.py:7818
+#: faugus/launcher.py:7975
 msgid "Support the Project"
 msgstr "Apoiar o Projeto"
 
-#: faugus/launcher.py:7836
+#: faugus/launcher.py:7993
 msgid "Global Environment Variables"
 msgstr "Variáveis de Ambiente Globais"
 
-#: faugus/launcher.py:7872
+#: faugus/launcher.py:8029
 msgid "Version"
 msgstr "Versão"
 
-#: faugus/launcher.py:7914
+#: faugus/launcher.py:8071
 msgid "Default Prefix Tools"
 msgstr "Ferramentas do Prefixo Predefinido"
 
-#: faugus/launcher.py:7944
+#: faugus/launcher.py:8101
 msgid "A lightweight and minimalist game launcher"
 msgstr "Um launcher de jogos leve e minimalista"
 
-#: faugus/launcher.py:7953
+#: faugus/launcher.py:8110
 msgid "Report a Bug"
 msgstr "Reportar um bug"
 
-#: faugus/launcher.py:7966 faugus/launcher.py:9154 faugus/launcher.py:9301
+#: faugus/launcher.py:8123 faugus/launcher.py:9311 faugus/launcher.py:9458
 #: faugus/shortcut.py:152
 msgid "General"
 msgstr "Geral"
 
-#: faugus/launcher.py:7967
+#: faugus/launcher.py:8124
 msgid "Defaults"
 msgstr "Predefinições"
 
-#: faugus/launcher.py:7968
+#: faugus/launcher.py:8125
 msgid "Interface"
 msgstr "Interface"
 
-#: faugus/launcher.py:7969
+#: faugus/launcher.py:8126
 msgid "About"
 msgstr "Sobre"
 
-#: faugus/launcher.py:7977
+#: faugus/launcher.py:8134
 msgid "Backup"
 msgstr "Cópia de segurança"
 
-#: faugus/launcher.py:7977
+#: faugus/launcher.py:8134
 msgid "Restore"
 msgstr "Restaurar"
 
-#: faugus/launcher.py:8051
+#: faugus/launcher.py:8208
 #, python-format
 msgid "Clear Logs (%s)"
 msgstr "Limpar Registos (%s)"
 
-#: faugus/launcher.py:8054
+#: faugus/launcher.py:8211
 msgid "Clear Logs"
 msgstr "Limpar Registos"
 
-#: faugus/launcher.py:8100
+#: faugus/launcher.py:8257
 #, fuzzy
 #| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
 msgstr "Modo Grelha, Capas ou Carrossel"
 
-#: faugus/launcher.py:8217
+#: faugus/launcher.py:8374
 msgid "Do you want to save the changes?"
 msgstr "Pretende guardar as alterações?"
 
-#: faugus/launcher.py:8247
+#: faugus/launcher.py:8404
 msgid "Backup Settings"
 msgstr "Definições de Cópia de Segurança"
 
-#: faugus/launcher.py:8254
+#: faugus/launcher.py:8411
 msgid "Select a backup file to restore"
 msgstr "Selecione um ficheiro de cópia de segurança para restaurar"
 
-#: faugus/launcher.py:8260
+#: faugus/launcher.py:8417
 msgid "Faugus Backup files"
 msgstr "Ficheiros de cópia de segurança do Faugus"
 
-#: faugus/launcher.py:8275 faugus/launcher.py:8309
+#: faugus/launcher.py:8432 faugus/launcher.py:8466
 msgid "This is not a valid Faugus backup file."
 msgstr "Este não é um ficheiro de cópia de segurança válido do Faugus."
 
-#: faugus/launcher.py:8353 faugus/launcher.py:10608
+#: faugus/launcher.py:8510 faugus/launcher.py:10768
 msgid "Select a prefix location"
 msgstr "Selecione uma localização para o prefixo"
 
-#: faugus/launcher.py:8527
+#: faugus/launcher.py:8684
 #, python-format
 msgid "Duplicate %s"
 msgstr "Duplicar %s"
 
-#: faugus/launcher.py:8529 faugus/launcher.py:8940 faugus/launcher.py:8966
-#: faugus/launcher.py:8989 faugus/shortcut.py:42
+#: faugus/launcher.py:8686 faugus/launcher.py:9097 faugus/launcher.py:9123
+#: faugus/launcher.py:9146 faugus/shortcut.py:42
 msgid "Title"
 msgstr "Título"
 
-#: faugus/launcher.py:8591
+#: faugus/launcher.py:8748
 msgid "Sign in to Epic Games"
 msgstr "Iniciar sessão na Epic Games"
 
-#: faugus/launcher.py:8673
+#: faugus/launcher.py:8830
 msgid "Signing in..."
 msgstr "A iniciar sessão..."
 
-#: faugus/launcher.py:8698
+#: faugus/launcher.py:8855
 msgid "Sign in to GOG"
 msgstr "Iniciar sessão no GOG"
 
-#: faugus/launcher.py:8723
+#: faugus/launcher.py:8880
 msgid "Don't show this next time"
 msgstr "Não mostrar isto da próxima vez"
 
-#: faugus/launcher.py:8818
+#: faugus/launcher.py:8975
 msgid "New"
 msgstr "Novo"
 
-#: faugus/launcher.py:8886 faugus/shortcut.py:93
+#: faugus/launcher.py:9043 faugus/shortcut.py:93
 msgid "Pre-launch"
 msgstr "Pré-execução"
 
-#: faugus/launcher.py:8886 faugus/shortcut.py:93
+#: faugus/launcher.py:9043 faugus/shortcut.py:93
 msgid "Command or script to run before the game"
 msgstr "Comando ou script a executar antes do jogo"
 
-#: faugus/launcher.py:8888 faugus/shortcut.py:95
+#: faugus/launcher.py:9045 faugus/shortcut.py:95
 msgid "Post-launch"
 msgstr "Pós-execução"
 
-#: faugus/launcher.py:8888 faugus/shortcut.py:95
+#: faugus/launcher.py:9045 faugus/shortcut.py:95
 msgid "Command or script to run after the game"
 msgstr "Comando ou script a executar depois do jogo"
 
-#: faugus/launcher.py:8920
+#: faugus/launcher.py:9077
 msgid "Steam User"
 msgstr "Utilizador do Steam"
 
-#: faugus/launcher.py:8937 faugus/launcher.py:9465 faugus/launcher.py:9467
+#: faugus/launcher.py:9094 faugus/launcher.py:9622 faugus/launcher.py:9624
 msgid "No Steam users found"
 msgstr "Nenhum utilizador do Steam encontrado"
 
-#: faugus/launcher.py:8953
+#: faugus/launcher.py:9110
 msgid "User"
 msgstr "Utilizador"
 
-#: faugus/launcher.py:8961 faugus/launcher.py:10171 faugus/launcher.py:10183
+#: faugus/launcher.py:9118 faugus/launcher.py:10328 faugus/launcher.py:10340
 msgid "Loading..."
 msgstr "A carregar..."
 
-#: faugus/launcher.py:8962 faugus/launcher.py:10174
+#: faugus/launcher.py:9119 faugus/launcher.py:10331
 msgid "Sign in"
 msgstr "Iniciar sessão"
 
-#: faugus/launcher.py:9015
+#: faugus/launcher.py:9172
 msgid "Path to the game executable"
 msgstr "Caminho para o executável do jogo"
 
-#: faugus/launcher.py:9032
+#: faugus/launcher.py:9189
 msgid "Select an executable"
 msgstr "Selecione um executável"
 
-#: faugus/launcher.py:9033
+#: faugus/launcher.py:9190
 msgid "Run an installer"
 msgstr "Executar um instalador"
 
-#: faugus/launcher.py:9050
+#: faugus/launcher.py:9207
 msgid "Runtime"
 msgstr "Runtime"
 
-#: faugus/launcher.py:9060
+#: faugus/launcher.py:9217
 msgid "Path to the prefix"
 msgstr "Caminho para o prefixo"
 
-#: faugus/launcher.py:9068
+#: faugus/launcher.py:9225
 msgid "Specific Proton"
 msgstr "Proton Específico"
 
-#: faugus/launcher.py:9079 faugus/shortcut.py:56
+#: faugus/launcher.py:9236 faugus/shortcut.py:56
 msgid "Game Arguments"
 msgstr "Argumentos do Jogo"
 
-#: faugus/launcher.py:9107
+#: faugus/launcher.py:9264
 msgid "Shortcut"
 msgstr "Atalho"
 
-#: faugus/launcher.py:9112
+#: faugus/launcher.py:9269
 msgid "Desktop"
 msgstr "Ambiente de trabalho"
 
-#: faugus/launcher.py:9113
+#: faugus/launcher.py:9270
 msgid "App Menu"
 msgstr "Menu de Apps"
 
-#: faugus/launcher.py:9114
+#: faugus/launcher.py:9271
 msgid "Steam"
 msgstr "Steam"
 
-#: faugus/launcher.py:9156 faugus/shortcut.py:153 faugus/utils.py:2465
+#: faugus/launcher.py:9313 faugus/shortcut.py:153 faugus/utils.py:2465
 msgid "Launch Arguments"
 msgstr "Argumentos de Execução"
 
-#: faugus/launcher.py:9157 faugus/shortcut.py:154
+#: faugus/launcher.py:9314 faugus/shortcut.py:154
 msgid "Additional Application"
 msgstr "Aplicação Adicional"
 
-#: faugus/launcher.py:9281
+#: faugus/launcher.py:9438
 msgid "Refresh"
 msgstr "Atualizar"
 
-#: faugus/launcher.py:9284
+#: faugus/launcher.py:9441
 msgid "Load from file"
 msgstr "Carregar de ficheiro"
 
-#: faugus/launcher.py:9287
+#: faugus/launcher.py:9444
 msgid "Load from URL"
 msgstr "Carregar de URL"
 
-#: faugus/launcher.py:9290 faugus/proton_manager.py:334
+#: faugus/launcher.py:9447 faugus/proton_manager.py:334
 #: faugus/proton_manager.py:361 faugus/proton_manager.py:379
 #: faugus/proton_manager.py:426 faugus/proton_manager.py:453
 #: faugus/proton_manager.py:521
 msgid "Remove"
 msgstr "Remover"
 
-#: faugus/launcher.py:9471 faugus/shortcut.py:170
+#: faugus/launcher.py:9628 faugus/shortcut.py:170
 msgid "Vulkan Layer not found"
 msgstr "Vulkan Layer não encontrada"
 
-#: faugus/launcher.py:9621
+#: faugus/launcher.py:9778
 msgid "Select an image for the cover"
 msgstr "Selecione uma imagem para a capa"
 
-#: faugus/launcher.py:9622
+#: faugus/launcher.py:9779
 msgid "Select an image for the banner"
 msgstr "Selecione uma imagem para o banner"
 
-#: faugus/launcher.py:9623
+#: faugus/launcher.py:9780
 msgid "Select an image for the icon"
 msgstr "Selecione uma imagem para o ícone"
 
-#: faugus/launcher.py:9653
+#: faugus/launcher.py:9810
 msgid "Enter the image URL"
 msgstr "Introduza o URL da imagem"
 
-#: faugus/launcher.py:10173
+#: faugus/launcher.py:10330
 msgid "Not logged in"
 msgstr "Sem sessão iniciada"
 
-#: faugus/launcher.py:10174
+#: faugus/launcher.py:10331
 msgid "Switch User"
 msgstr "Mudar de utilizador"
 
-#: faugus/launcher.py:10299
+#: faugus/launcher.py:10459
 msgid "Select an install location"
 msgstr "Selecione uma localização para a instalação"
 
-#: faugus/launcher.py:10315
+#: faugus/launcher.py:10475
 msgid "Add a game"
 msgstr "Adicionar um jogo"
 
-#: faugus/launcher.py:10322
+#: faugus/launcher.py:10482
 msgid "Install a launcher"
 msgstr "Instalar um launcher"
 
-#: faugus/launcher.py:10377
+#: faugus/launcher.py:10537
 msgid "Select the game installer"
 msgstr "Selecione o instalador do jogo"
 
-#: faugus/launcher.py:10585
+#: faugus/launcher.py:10745
 msgid "Select the game executable"
 msgstr "Selecione o executável do jogo"
 
