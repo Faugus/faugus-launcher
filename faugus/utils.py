@@ -1141,7 +1141,7 @@ def schedule_malloc_trim():
 
 def destroy_and_release(widget):
     schedule_malloc_trim()
-    if isinstance(widget, Gtk.NativeDialog):
+    if isinstance(widget, (Gtk.NativeDialog, Gtk.FileChooserDialog)):
         widget.destroy()
         widget.__dict__.clear()
         return
