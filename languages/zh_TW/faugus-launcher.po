@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 20:00+0000\n"
-"PO-Revision-Date: 2026-12-17 19:44+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-17 21:42+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -246,7 +246,7 @@ msgstr "強制結束所有執行中的遊戲"
 
 #: faugus/launcher.py:1695
 msgid "Filter..."
-msgstr ""
+msgstr "篩選…"
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -370,14 +370,12 @@ msgid "Sets how games are scrolled through"
 msgstr "設定遊戲清單的捲動方向"
 
 #: faugus/launcher.py:3132
-#, fuzzy
-#| msgid "Carrousel"
 msgid "Carousel"
-msgstr "輪播展示"
+msgstr "輪播"
 
 #: faugus/launcher.py:3133
 msgid "Shelf"
-msgstr ""
+msgstr "架位"
 
 #: faugus/launcher.py:3146
 msgid "Position"
@@ -393,7 +391,7 @@ msgstr "縮放比例"
 
 #: faugus/launcher.py:3149
 msgid "Style"
-msgstr ""
+msgstr "樣式"
 
 #: faugus/launcher.py:3153
 msgid "Layout"
@@ -451,17 +449,15 @@ msgstr "自動隱藏小工具"
 
 #: faugus/launcher.py:3165
 msgid "Filter"
-msgstr ""
+msgstr "篩選"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to filter games"
-msgstr "顯示管理遊戲分類的按鈕"
+msgstr "顯示篩選遊戲的按鈕"
 
 #: faugus/launcher.py:3165
 msgid "Ctrl+F opens the filter"
-msgstr ""
+msgstr "按下 Ctrl+F 開啟篩選功能"
 
 #: faugus/launcher.py:3166
 msgid "Categories"
@@ -472,16 +468,12 @@ msgid "Displays a button to manage game categories"
 msgstr "顯示管理遊戲分類的按鈕"
 
 #: faugus/launcher.py:3167
-#, fuzzy
-#| msgid "Blocks"
 msgid "Clock"
-msgstr "方塊"
+msgstr "時鐘"
 
 #: faugus/launcher.py:3167
-#, fuzzy
-#| msgid "Display"
 msgid "Displays a clock"
-msgstr "顯示"
+msgstr "顯示時鐘"
 
 #: faugus/launcher.py:3168
 msgid "Sort"
@@ -493,13 +485,11 @@ msgstr "顯示變更遊戲排序方式的按鈕"
 
 #: faugus/launcher.py:3169
 msgid "Kill"
-msgstr ""
+msgstr "強制結束"
 
 #: faugus/launcher.py:3169
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to kill all running games"
-msgstr "顯示管理遊戲分類的按鈕"
+msgstr "顯示可強制結束所有執行中遊戲的按鈕"
 
 #: faugus/launcher.py:3175
 msgid "Display"
@@ -518,10 +508,8 @@ msgid "Opacity"
 msgstr "不透明度"
 
 #: faugus/launcher.py:3468
-#, fuzzy
-#| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
-msgstr "搭配 SteamGridDB 的封面或輪播模式"
+msgstr "使用 SteamGridDB 封面或展示模式"
 
 #: faugus/launcher.py:3477
 msgid "Maximum Rows"
@@ -832,10 +820,8 @@ msgid "Covers"
 msgstr "封面"
 
 #: faugus/launcher.py:7677
-#, fuzzy
-#| msgid "Show labels"
 msgid "Showcase"
-msgstr "顯示標籤"
+msgstr "展示"
 
 #: faugus/launcher.py:7679
 msgid "Customize"
@@ -1118,10 +1104,8 @@ msgid "Clear Logs"
 msgstr "清除日誌"
 
 #: faugus/launcher.py:8100
-#, fuzzy
-#| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
-msgstr "網格、封面或輪播模式"
+msgstr "格狀、封面或展示模式"
 
 #: faugus/launcher.py:8217
 msgid "Do you want to save the changes?"
