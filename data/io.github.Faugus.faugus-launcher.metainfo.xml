@@ -73,21 +73,19 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.6.5" date="2026-12-14">
+    <release version="2.6.6" date="2026-12-18">
       <description>
         <ul>
-          <li>Added GOG support: sign in, library, install, update, repair and uninstall, in place of GOG Galaxy.</li>
-          <li>Added a Cloud Saves option for GOG and Epic games.</li>
-          <li>The install location of Epic and GOG games can now be changed.</li>
-          <li>Fixed Epic games that need prerequisites, such as Ubisoft games, by installing them in the prefix on first launch.</li>
-          <li>Fixed Rockstar games from Epic by launching them through a fake EpicGamesLauncher.exe.</li>
-          <li>The launcher list is now split into games and launchers, with section headers.</li>
-          <li>Removed the Run button and reorganized the Add/Edit Game tools.</li>
-          <li>Now shows the Flow Scale value in the Lossless Scaling settings.</li>
-          <li>Now shows the icon chosen for the game on the taskbar.</li>
-          <li>Unified and smoothed the window animations.</li>
-          <li>Fixed gamepad navigation inside pages, including comboboxes and the sidebar.</li>
-          <li>Fixed the List mode window size when opening pages on Hyprland.</li>
+          <li>Renamed Carrousel mode to Showcase and added a Shelf style.</li>
+          <li>Moved the main controls to a top bar in Grid/Covers/Showcase modes.</li>
+          <li>Added a zoom and fade animation to the game card when it starts or stops.</li>
+          <li>Animated the reordering of games in the Custom sort.</li>
+          <li>Renamed Cloud Saves to Cloud Sync and now it also controls the playtime sync.</li>
+          <li>Epic and GOG games can now be renamed after they are added.</li>
+          <li>Badges and the default widget color now follow the widget settings.</li>
+          <li>Clicking Backup now asks to save changed backup settings.</li>
+          <li>Reverted the game icon on the taskbar.</li>
+          <li>Added WebKit to the Debian and Ubuntu dependencies.</li>
           <li>Updated translations.</li>
         </ul>
       </description>
