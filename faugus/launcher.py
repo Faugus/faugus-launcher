@@ -800,34 +800,24 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         rgb = self.widget_mode_rgb(self.widget_color_mode, self.widget_color)
         text_rgb = self.widget_mode_rgb(self.widget_text_color_mode, self.widget_text_color)
+        widget_base = "rgb({}, {}, {})".format(*rgb) if rgb else "mix(@theme_bg_color, @theme_fg_color, 0.1)"
+        badge_css = ""
+        if self.interface_mode in ("Covers", "Carousel"):
+            badge_css = f"entry.platform-badge, window.main-window button.main-control.play-badge:not(.flashing) {{ background-color: alpha({widget_base}, {self.widget_opacity / 100}); }}"
+        add_css_once("badge_widget_color", badge_css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
         text_css = ""
         if text_rgb:
             r, g, b = text_rgb
             text_targets = ",\n".join(
                 [f"{base} {node}" for base in bases for node in ("label", "image", "text")]
-                + ["entry.flowbox-entry:not(:selected):not(.carousel-current) .game-label"]
+                + ["entry.flowbox-entry:not(:selected):not(.carousel-current) .game-label", "entry.platform-badge"]
             )
             text_css = f"""{text_targets} {{
                 color: rgb({r}, {g}, {b});
             }}"""
-            if rgb is None and self.theme_engine == "adwaita":
-                text_css += """
-                window.main-window windowcontrols.main-window-controls > button > image {
-                    background-color: alpha(@theme_fg_color, 0.1);
-                }
-                window.main-window windowcontrols.main-window-controls > button:hover > image {
-                    background-color: alpha(@theme_fg_color, 0.15);
-                }
-                window.main-window windowcontrols.main-window-controls > button:active > image {
-                    background-color: alpha(@theme_fg_color, 0.3);
-                }"""
         add_css_once("widget_text_color", text_css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
 
-        if rgb is None:
-            add_css_once("widget_color", "")
-            return
-        r, g, b = rgb
-        color = f"rgba({r}, {g}, {b}, {self.widget_opacity / 100})"
+        color = f"alpha({widget_base}, {self.widget_opacity / 100})"
         add_css_once(
             "widget_color",
             f"""{targets},
@@ -1112,6 +1102,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return base_box
 
     def update_platform_badge_css(self):
+        transitions = "window.main-window button.main-control.play-badge, window.main-window button.main-control.play-badge * { transition: none; }"
+        if self.interface_mode in ("Covers", "Carousel"):
+            add_css_once("platform_badge_background", transitions, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+            return
         game = self.selected()
         if game:
             r, g, b = self.banner_fade_rgb(game)
@@ -1121,7 +1115,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             r, g, b = self.get_named_rgb("theme_bg_color")
         add_css_once(
             "platform_badge_background",
-            f"entry.platform-badge, window.main-window button.main-control.play-badge:not(.flashing) {{ background-color: rgb({r}, {g}, {b}); }}",
+            f"entry.platform-badge, window.main-window button.main-control.play-badge:not(.flashing) {{ background-color: rgb({r}, {g}, {b}); }} {transitions}",
             Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
         )
 
@@ -3573,7 +3567,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.load_css_if_changed(item["swatch_provider"], f".edit-mode-swatch {{ background: rgb({r}, {g}, {b}); }}")
             if item["scale"] is not None:
                 item["scale"].set_value(getattr(self, opacity_attr))
-                item["scale"].set_sensitive(mode != "default" or key.startswith("overview"))
+                item["scale"].set_sensitive(mode != "default" or key.startswith("overview") or key == "widget")
         mode = self.interface_mode
         covers_or_carousel = mode in ("Covers", "Carousel")
         grid_or_covers = mode in ("Grid", "Covers")
@@ -4973,7 +4967,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "platform_badge",
             """
             entry.platform-badge {
-                color: @accent_color;
                 padding: 0;
                 min-height: 0;
                 min-width: 0;
