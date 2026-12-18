@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 20:00+0000\n"
-"PO-Revision-Date: 2026-12-16 22:51+0000\n"
+"PO-Revision-Date: 2026-12-18 02:52+0000\n"
 "Last-Translator: Hosted Weblate user 158752 "
 "<mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -247,7 +247,7 @@ msgstr "Schließen aller laufenden Spiele erzwingen"
 
 #: faugus/launcher.py:1695
 msgid "Filter..."
-msgstr ""
+msgstr "Filter..."
 
 #: faugus/launcher.py:1705
 msgid "Alphabetical"
@@ -371,14 +371,12 @@ msgid "Sets how games are scrolled through"
 msgstr "Legt fest, wie durch die Spiele geblättert wird"
 
 #: faugus/launcher.py:3132
-#, fuzzy
-#| msgid "Carrousel"
 msgid "Carousel"
 msgstr "Karussell"
 
 #: faugus/launcher.py:3133
 msgid "Shelf"
-msgstr ""
+msgstr "Bord"
 
 #: faugus/launcher.py:3146
 msgid "Position"
@@ -394,7 +392,7 @@ msgstr "Vergrößerung einstellen"
 
 #: faugus/launcher.py:3149
 msgid "Style"
-msgstr ""
+msgstr "Stil"
 
 #: faugus/launcher.py:3153
 msgid "Layout"
@@ -453,17 +451,15 @@ msgstr "Automatisches Verstecken von Widgets"
 
 #: faugus/launcher.py:3165
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 #: faugus/launcher.py:3165
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to filter games"
-msgstr "Zeigt eine Schaltfläche für die Verwaltung der Spielkategorien"
+msgstr "Zeigt eine Schaltfläche das Filtern von Spielen"
 
 #: faugus/launcher.py:3165
 msgid "Ctrl+F opens the filter"
-msgstr ""
+msgstr "Ctrl+F öffnet den Filter"
 
 #: faugus/launcher.py:3166
 msgid "Categories"
@@ -474,16 +470,12 @@ msgid "Displays a button to manage game categories"
 msgstr "Zeigt eine Schaltfläche für die Verwaltung der Spielkategorien"
 
 #: faugus/launcher.py:3167
-#, fuzzy
-#| msgid "Blocks"
 msgid "Clock"
-msgstr "Blockansicht"
+msgstr "Uhr"
 
 #: faugus/launcher.py:3167
-#, fuzzy
-#| msgid "Display"
 msgid "Displays a clock"
-msgstr "Anzeige"
+msgstr "Zeigt eine Uhr an"
 
 #: faugus/launcher.py:3168
 msgid "Sort"
@@ -496,13 +488,11 @@ msgstr ""
 
 #: faugus/launcher.py:3169
 msgid "Kill"
-msgstr ""
+msgstr "Töten"
 
 #: faugus/launcher.py:3169
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to kill all running games"
-msgstr "Zeigt eine Schaltfläche für die Verwaltung der Spielkategorien"
+msgstr "Zeigt eine Schaltfläche für das Töten aller laufenden Spiele"
 
 #: faugus/launcher.py:3175
 msgid "Display"
@@ -521,10 +511,8 @@ msgid "Opacity"
 msgstr "Deckkraft"
 
 #: faugus/launcher.py:3468
-#, fuzzy
-#| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
-msgstr "Cover- oder Karussell-Modus mit SteamGridDB"
+msgstr "Cover- oder Schaufenster-Modus mit SteamGridDB"
 
 #: faugus/launcher.py:3477
 msgid "Maximum Rows"
@@ -835,10 +823,8 @@ msgid "Covers"
 msgstr "Cover"
 
 #: faugus/launcher.py:7677
-#, fuzzy
-#| msgid "Show labels"
 msgid "Showcase"
-msgstr "Label anzeigen"
+msgstr "Schaufenster"
 
 #: faugus/launcher.py:7679
 msgid "Customize"
@@ -1131,10 +1117,8 @@ msgid "Clear Logs"
 msgstr "Protokolle löschen"
 
 #: faugus/launcher.py:8100
-#, fuzzy
-#| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
-msgstr "Kachel-, Cover- oder Karussell-Modus"
+msgstr "Kachel-, Cover- oder Schaufenster-Modus"
 
 #: faugus/launcher.py:8217
 msgid "Do you want to save the changes?"
