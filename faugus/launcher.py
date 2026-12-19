@@ -1,11 +1,13 @@
 #!/usr/bin/python3
 
 import colorsys
+import platform
 import filecmp
 import shutil
 import subprocess
 import sys
 import threading
+import time
 import urllib.parse
 import warnings
 import weakref
@@ -25,6 +27,7 @@ from faugus.utils import *
 from faugus.steam_setup import *
 from faugus.ea_fix import *
 from faugus.migration import fix_legacy_shortcut_icons
+from faugus.core import github_api_headers, version_key
 from faugus.main_screen_nav import adjust_widget_value, carousel_move_coalesced, focus_bottom_bar_by_column, focus_flowbox_child, focus_top_bar, navigate_focus
 from faugus.tray_only import spawn as tray_only_spawn
 
@@ -200,6 +203,7 @@ class FaugusApp(Gtk.Application):
 
                 self.window.add_tick_callback(open_edit_mode)
             show_whats_new()
+            check_appimage_update(self.window)
             return
 
         self.window.present()
@@ -7715,6 +7719,7 @@ class Settings(Gtk.Box):
         ("wow64", "checkbox_wow64", False),
         ("minimized-startup-enabled", "checkbox_minimized_startup", False),
         ("whats-new-enabled", "checkbox_whats_new", True),
+        ("appimage-update-check", "checkbox_appimage_update", True),
     )
 
     def __init__(self, parent):
@@ -7931,6 +7936,11 @@ class Settings(Gtk.Box):
         self.checkbox_whats_new.set_tooltip_text(_("Displays the release notes when the application starts"))
         self.checkbox_whats_new.set_active(True)
 
+        self.checkbox_appimage_update = Gtk.CheckButton(label=_("AppImage update"))
+        self.checkbox_appimage_update.set_tooltip_text(_("Checks for a new version of the AppImage when the application starts"))
+        self.checkbox_appimage_update.set_active(True)
+        self.checkbox_appimage_update.set_visible(bool(APPIMAGE_PATH))
+
         self.checkbox_auto_create_shortcuts = Gtk.CheckButton(label=_("Auto-create shortcuts"))
         self.checkbox_auto_create_shortcuts.set_tooltip_text(
             _("Automatically creates shortcuts when installing something through the file manager")
@@ -8052,7 +8062,7 @@ class Settings(Gtk.Box):
                     self.checkbox_splash_window, self.checkbox_automatic_updates, self.checkbox_auto_close_on_launch,
                     self.checkbox_gamepad_navigation, self.checkbox_autostart, self.checkbox_system_tray,
                     self.checkbox_minimized_startup, self.checkbox_mono_icon, self.checkbox_auto_create_shortcuts,
-                    self.checkbox_whats_new,
+                    self.checkbox_whats_new, self.checkbox_appimage_update,
                 ), spacing=4),
             ),
         )
@@ -8948,6 +8958,161 @@ def show_whats_new():
     cfg.set_value("whats-new-version", VERSION)
     cfg.save_config()
     tray_only_spawn(["faugus.launcher", "--whats-new"])
+
+
+def find_appimage_update():
+    import requests
+    url = "https://api.github.com/repos/Faugus/faugus-launcher/releases/latest"
+    try:
+        response = requests.get(url, headers=github_api_headers(url), timeout=10)
+        response.raise_for_status()
+        release = response.json()
+    except Exception as e:
+        print(e)
+        return None
+    tag = release.get("tag_name") or ""
+    if not tag or version_key(tag) <= version_key(VERSION):
+        return None
+    light = "-light-" in os.path.basename(APPIMAGE_PATH)
+    suffix = f"-{platform.machine()}.AppImage"
+    for asset in release.get("assets", []):
+        name = asset.get("name", "")
+        if name.endswith(suffix) and ("-light-" in name) == light:
+            return tag, asset.get("browser_download_url")
+    return None
+
+
+def check_appimage_update(window):
+    if not APPIMAGE_PATH:
+        return
+    cfg = ConfigManager()
+    if cfg.config.get("appimage-update-check") != "True":
+        return
+
+    def run():
+        update = find_appimage_update()
+        if update:
+            GLib.idle_add(ask_appimage_update, window, *update)
+
+    run_in_background(run)
+
+
+def ask_appimage_update(window, tag, url):
+    def on_response(confirmed):
+        if confirmed:
+            install_appimage_update(window, tag, url)
+
+    show_message_dialog(
+        _("Faugus {0} is available.").format(tag),
+        _("Do you want to install it?"),
+        parent=window,
+        confirm_label=_("Install"),
+        cancel_label=_("Later"),
+        callback=on_response,
+        title=_("Update"),
+    )
+    return False
+
+
+def install_appimage_update(window, tag, url):
+    dialog = Gtk.Dialog(title=_("Update"), transient_for=as_window(window))
+    apply_titlebar_preference(dialog)
+    hide_dialog_action_area(dialog)
+    dialog.set_modal(True)
+    dialog.set_resizable(False)
+    dialog.set_deletable(False)
+    cancelled = threading.Event()
+
+    def cancel(*args):
+        cancelled.set()
+        button_cancel.set_sensitive(False)
+        return True
+
+    dialog.connect("close-request", cancel)
+
+    content_area = dialog.get_content_area()
+    content_area.set_halign(Gtk.Align.CENTER)
+    content_area.set_valign(Gtk.Align.CENTER)
+    content_area.set_vexpand(True)
+    content_area.set_hexpand(True)
+
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box.set_margin_start(30)
+    box.set_margin_end(30)
+    box.set_margin_top(20)
+    box.set_margin_bottom(20)
+    label = Gtk.Label(label=_("Downloading Faugus {0}...").format(tag))
+    bar = Gtk.ProgressBar()
+    bar.set_size_request(300, -1)
+    label_detail = Gtk.Label()
+    label_detail.add_css_class("dim-label")
+    button_cancel = Gtk.Button(label=_("Cancel"))
+    button_cancel.add_css_class("page-cancel")
+    button_cancel.set_margin_top(10)
+    button_cancel.connect("clicked", cancel)
+    box.append(label)
+    box.append(bar)
+    box.append(label_detail)
+    box.append(button_cancel)
+    content_area.append(box)
+    present_dialog(dialog)
+
+    def show_progress(done, total, speed):
+        if total:
+            bar.set_fraction(done / total)
+            detail = f"{GLib.format_size(done)} / {GLib.format_size(total)}"
+        else:
+            bar.pulse()
+            detail = GLib.format_size(done)
+        label_detail.set_text(f"{detail} ({GLib.format_size(int(speed))}/s)")
+        return False
+
+    def finish(error):
+        destroy_and_release(dialog)
+        if cancelled.is_set():
+            return False
+        if error:
+            show_message_dialog(_("Failed to install the update."), error, parent=window)
+        else:
+            restart_appimage()
+        return False
+
+    def run():
+        import requests
+        temp = APPIMAGE_PATH + ".part"
+        error = None
+        try:
+            with requests.get(url, stream=True, timeout=30) as response:
+                response.raise_for_status()
+                total = int(response.headers.get("Content-Length", 0))
+                done = 0
+                last_done = 0
+                last_time = time.monotonic()
+                with open(temp, "wb") as f:
+                    for chunk in response.iter_content(chunk_size=65536):
+                        if cancelled.is_set():
+                            raise InterruptedError
+                        f.write(chunk)
+                        done += len(chunk)
+                        now = time.monotonic()
+                        if now - last_time >= 0.5 or done == total:
+                            speed = (done - last_done) / max(now - last_time, 0.001)
+                            last_done, last_time = done, now
+                            GLib.idle_add(show_progress, done, total, speed)
+            os.chmod(temp, 0o755)
+            os.replace(temp, APPIMAGE_PATH)
+        except Exception as e:
+            error = str(e)
+            if os.path.exists(temp):
+                os.remove(temp)
+        GLib.idle_add(finish, error)
+
+    run_in_background(run)
+
+
+def restart_appimage():
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    os.execve(APPIMAGE_PATH, [APPIMAGE_PATH], env)
 
 
 def run_dialog_process(dialog_class):
