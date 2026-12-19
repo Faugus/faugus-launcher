@@ -721,6 +721,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return self.overview_text_rgb(self.overview_title_color_mode, self.overview_title_color)
 
     def overview_text_rgb(self, mode, color):
+        if mode == 'none':
+            return None
+
         if mode == 'default':
             return self.get_named_rgb("theme_text_color", fallback=(255, 255, 255))
 
@@ -3185,6 +3188,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         ("background_opacity", "background-opacity"),
         ("overview_title_color_mode", "overview-title-color-mode"),
         ("overview_title_color", "overview-title-color"),
+        ("overview_title_outline_mode", "overview-title-outline-mode"),
+        ("overview_title_outline_color", "overview-title-outline-color"),
+        ("overview_title_outline_opacity", "overview-title-outline-opacity"),
+        ("overview_details_border_mode", "overview-details-border-mode"),
+        ("overview_details_border_color", "overview-details-border-color"),
+        ("overview_details_border_opacity", "overview-details-border-opacity"),
         ("overview_color_mode", "overview-color-mode"),
         ("overview_color", "overview-color"),
         ("overview_background_mode", "overview-background-mode"),
@@ -3221,6 +3230,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         "widget_text": ("widget_text_color_mode", "widget_text_color", None),
         "background": ("background_mode", "background_color", "background_opacity"),
         "overview_title": ("overview_title_color_mode", "overview_title_color", None),
+        "overview_title_outline": ("overview_title_outline_mode", "overview_title_outline_color", "overview_title_outline_opacity"),
+        "overview_details_border": ("overview_details_border_mode", "overview_details_border_color", "overview_details_border_opacity"),
         "overview_text": ("overview_color_mode", "overview_color", None),
         "overview_background": ("overview_background_mode", "overview_background_color", "overview_background_opacity"),
     }
@@ -3233,6 +3244,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             ("custom", _("Custom")),
         )
         text_modes = modes[:3] + (("background", _("Background color")),) + modes[3:]
+        outline_modes = (("none", _("None")),) + text_modes
         self.edit_items = {}
         self.edit_sections = {}
         self._edit_syncing = False
@@ -3252,8 +3264,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             ("widgets", _("Widgets"), (("widget_text", _("Text/Icon"), text_modes), ("widget", _("Background"), modes))),
             ("overview", _("Overview"), (
                 ("overview_title", _("Title"), text_modes),
+                ("overview_title_outline", _("Title outline"), outline_modes),
                 ("overview_text", _("Details text"), text_modes),
                 ("overview_background", _("Details background"), text_modes),
+                ("overview_details_border", _("Details border"), outline_modes),
             )),
         ):
             rows = [self.build_edit_row(key, label, item_modes) for key, label, item_modes in items]
@@ -3495,6 +3509,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return self.get_accent_rgb()
         if key == "overview_title":
             return self.get_overview_title_rgb()
+        if key == "overview_title_outline":
+            return self.overview_text_rgb(self.overview_title_outline_mode, self.overview_title_outline_color)
+        if key == "overview_details_border":
+            return self.overview_text_rgb(self.overview_details_border_mode, self.overview_details_border_color)
         if key == "overview_text":
             return self.get_overview_rgb()
         if key == "overview_background":
@@ -3584,7 +3602,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.load_css_if_changed(item["swatch_provider"], f".edit-mode-swatch {{ background: rgb({r}, {g}, {b}); }}")
             if item["scale"] is not None:
                 item["scale"].set_value(getattr(self, opacity_attr))
-                item["scale"].set_sensitive(mode != "default" or key.startswith("overview") or key == "widget")
+                item["scale"].set_sensitive(mode != "none" and (mode != "default" or key.startswith("overview") or key == "widget"))
         mode = self.interface_mode
         covers_or_carousel = mode in ("Covers", "Carousel")
         grid_or_covers = mode in ("Grid", "Covers")
@@ -5094,6 +5112,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         overview_r, overview_g, overview_b = self.get_overview_rgb()
         overview_rgb = f"rgb({overview_r}, {overview_g}, {overview_b})"
         title_r, title_g, title_b = self.get_overview_title_rgb()
+        border = "none"
+        border_rgb = self.overview_text_rgb(self.overview_details_border_mode, self.overview_details_border_color)
+        if border_rgb:
+            r, g, b = border_rgb
+            border = f"1px solid rgba({r}, {g}, {b}, {self.overview_details_border_opacity / 100})"
+        title_shadow = "none"
+        outline_rgb = self.overview_text_rgb(self.overview_title_outline_mode, self.overview_title_outline_color)
+        if outline_rgb:
+            r, g, b = outline_rgb
+            outline = f"rgba({r}, {g}, {b}, {self.overview_title_outline_opacity / 100})"
+            title_shadow = f"1px 0 {outline}, -1px 0 {outline}, 0 1px {outline}, 0 -1px {outline}"
         chip_bg = f"rgba({overview_r}, {overview_g}, {overview_b}, 0.12)"
         r, g, b = self.get_overview_background_rgb()
         tile_bg = f"rgba({r}, {g}, {b}, {self.overview_background_opacity / 100})"
@@ -5103,12 +5132,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 margin: 10px 0;
                 border-radius: 3px;
                 background: {tile_bg};
+                border: {border};
             }}
             .overview-panel-title {{
                 font-size: 52px;
                 font-weight: 800;
                 letter-spacing: -1px;
                 color: rgb({title_r}, {title_g}, {title_b});
+                text-shadow: {title_shadow};
             }}
             .overview-tiles {{
                 margin-top: 10px;
@@ -5118,6 +5149,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 padding: 10px 18px 12px 18px;
                 border-radius: 14px;
                 background: {tile_bg};
+                border: {border};
             }}
             .overview-tile-caption {{
                 font-size: 11px;
@@ -5699,6 +5731,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.overview_color_mode = cfg.config.get('overview-color-mode', 'default').strip('"')
         self.overview_title_color_mode = cfg.config.get('overview-title-color-mode', 'default').strip('"')
         self.overview_title_color = cfg.config.get('overview-title-color', 'rgb(255,255,255)').strip('"')
+        self.overview_title_outline_mode = cfg.config.get('overview-title-outline-mode', 'none').strip('"')
+        self.overview_title_outline_color = cfg.config.get('overview-title-outline-color', 'rgb(255,255,255)').strip('"')
+        self.overview_title_outline_opacity = int(cfg.config.get('overview-title-outline-opacity', 35))
+        self.overview_details_border_mode = cfg.config.get('overview-details-border-mode', 'none').strip('"')
+        self.overview_details_border_color = cfg.config.get('overview-details-border-color', 'rgb(255,255,255)').strip('"')
+        self.overview_details_border_opacity = int(cfg.config.get('overview-details-border-opacity', 10))
         self.overview_background_mode = cfg.config.get('overview-background-mode', 'default').strip('"')
         self.widget_color_mode = cfg.config.get('widget-color-mode', 'default').strip('"')
         self.widget_color = cfg.config.get('widget-color', 'rgb(61,174,233)').strip('"')
