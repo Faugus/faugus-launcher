@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-09-22 12:31+0000\n"
 "Last-Translator: howoz <howoz@proton.me>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -814,10 +814,11 @@ msgstr "Bu yürütme ortamlarını silmek istiyor musunuz?"
 msgid "Do you want to discard this prefix?"
 msgstr "Bu yürütme ortamını silmek istiyor musunuz?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "İndiriliyor"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "İndiriliyor %s..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1498,18 +1499,26 @@ msgstr "Lütfen bunu yükleyin veya başka bir Proton sürümü kullanın."
 msgid "Time remaining: %s"
 msgstr ""
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "İndiriliyor"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "güncel"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Güncelleniyor"
 
 #: faugus/runner.py:1106
 #, fuzzy
 #| msgid "is up to date"
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr "güncel"
 
 #: faugus/runner.py:1163
@@ -1960,10 +1969,6 @@ msgstr ""
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Faugus Proton Yöneticisi"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "İndiriliyor %s..."
 
 #~ msgid "Error during download"
 #~ msgstr "İndirme sırasında hata oluştu"

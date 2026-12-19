@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-08-29 01:19+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github-"
 "integration@weblate.org>\n"
@@ -866,10 +866,11 @@ msgstr "Wil je de wijzigingen opslaan?"
 msgid "Do you want to discard this prefix?"
 msgstr "Wil je de wijzigingen opslaan?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Bezig met downloaden…"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading {tag}..."
+msgid "Downloading {}..."
+msgstr "Bezig met downloaden van {tag}…"
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1566,18 +1567,26 @@ msgstr "Installeer dit of maak gebruik van een andere Proton-versie."
 msgid "Time remaining: %s"
 msgstr ""
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Bezig met downloaden…"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "is bijgewerkt"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Bezig met bijwerken…"
 
 #: faugus/runner.py:1106
 #, fuzzy
 #| msgid "is up to date"
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr "is bijgewerkt"
 
 #: faugus/runner.py:1163
@@ -2265,10 +2274,6 @@ msgstr ""
 
 #~ msgid "Error fetching releases:"
 #~ msgstr "De versies kunnen niet worden opgehaald:"
-
-#, python-brace-format
-#~ msgid "Downloading {tag}..."
-#~ msgstr "Bezig met downloaden van {tag}…"
 
 #, python-brace-format
 #~ msgid "Extracting {tag}..."

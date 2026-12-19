@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-12-19 14:43+0000\n"
 "Last-Translator: skyhighcaterpie "
 "<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
@@ -431,7 +431,8 @@ msgstr "選択中のゲームのバナーを表示します"
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
-msgstr "ゲームのタイトル、カテゴリ、プレイ時間、最終プレイ日時を表示するのパネル"
+msgstr ""
+"ゲームのタイトル、カテゴリ、プレイ時間、最終プレイ日時を表示するのパネル"
 
 #: faugus/launcher.py:3288
 msgid "Hidden games"
@@ -768,10 +769,11 @@ msgstr "これらのprefixesを破棄しますか？"
 msgid "Do you want to discard this prefix?"
 msgstr "このprefixを破棄しますか？"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "ダウンロード中"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "%s をダウンロード中..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -950,8 +952,8 @@ msgid ""
 "Displays a splash window with information about Proton, Steam Linux Runtime, "
 "and other required components when launching a game"
 msgstr ""
-"ゲームの起動時に、Proton、Steam Linux Runtime、およびその他の必要な"
-"コンポーネントに関する情報はスプラッシュウィンドウに表示します"
+"ゲームの起動時に、Proton、Steam Linux Runtime、およびその他の必要なコンポーネ"
+"ントに関する情報はスプラッシュウィンドウに表示します"
 
 #: faugus/launcher.py:7926
 msgid "Automatic updates"
@@ -1422,16 +1424,26 @@ msgstr "インストールするか、別のProtonのバージョンを使用し
 msgid "Time remaining: %s"
 msgstr "残り時間：%s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "ダウンロード中"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "最新の状態です"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "更新中"
 
 #: faugus/runner.py:1106
-msgid "are up to date"
+#, fuzzy
+#| msgid "are up to date"
+msgid "{} are up to date"
 msgstr "最新の状態です"
 
 #: faugus/runner.py:1163
@@ -1652,7 +1664,8 @@ msgstr "続ける"
 #: faugus/utils.py:3779
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr "%s のローカルセーブデータは、クラウド上のセーブデータと異なっています。"
+msgstr ""
+"%s のローカルセーブデータは、クラウド上のセーブデータと異なっています。"
 
 #: faugus/utils.py:3780
 msgid "Which saves do you want to keep?"
@@ -1887,10 +1900,6 @@ msgstr "競合データを保存する"
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Faugusプロトンマネージャー"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "%s をダウンロード中..."
 
 #~ msgid "Error during download"
 #~ msgstr "ダウンロード中にエラーが発生しました"

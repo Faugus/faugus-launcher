@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-12-19 14:43+0000\n"
 "Last-Translator: lifelongregret "
 "<lifelongregret@users.noreply.hosted.weblate.org>\n"
@@ -771,10 +771,11 @@ msgstr "Вы уверены, что хотите удалить эти преф�
 msgid "Do you want to discard this prefix?"
 msgstr "Вы уверены, что хотите удалить этот префикс?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Загрузка"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "Загрузка %s..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1038,7 +1039,8 @@ msgstr "Облачная синхронизация"
 
 #: faugus/launcher.py:7966 faugus/launcher.py:9242
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
-msgstr "Синхронизирует сохранения и игровое время из GOG и Epic Games с облаком"
+msgstr ""
+"Синхронизирует сохранения и игровое время из GOG и Epic Games с облаком"
 
 #: faugus/launcher.py:7969 faugus/launcher.py:9246 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1421,18 +1423,26 @@ msgstr "Пожалуйста, установите его или использ�
 msgid "Time remaining: %s"
 msgstr "Осталось: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Загрузка"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "не нуждается в обновлении"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Обновление"
 
 #: faugus/runner.py:1106
 #, fuzzy
 #| msgid "is up to date"
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr "не нуждается в обновлении"
 
 #: faugus/runner.py:1163
@@ -1894,10 +1904,6 @@ msgstr "Конфликт сохранений"
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Менеджер Proton для Faugus"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "Загрузка %s..."
 
 #~ msgid "Error during download"
 #~ msgstr "Ошибка во время загрузки"

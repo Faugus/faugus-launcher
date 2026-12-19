@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-12-19 14:43+0000\n"
-"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: orange-seele <orange-"
+"seele@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -766,10 +766,11 @@ msgstr "確定要捨棄這些 Prefix 嗎？"
 msgid "Do you want to discard this prefix?"
 msgstr "確定要捨棄此 Prefix 嗎？"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "正在下載"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "正在下載 %s..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1414,16 +1415,26 @@ msgstr "請先安裝它，或切換至其他 Proton 版本。"
 msgid "Time remaining: %s"
 msgstr "剩餘時間：%s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "正在下載"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "已是最新版本"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "正在更新"
 
 #: faugus/runner.py:1106
-msgid "are up to date"
+#, fuzzy
+#| msgid "are up to date"
+msgid "{} are up to date"
 msgstr "已經是最新版本"
 
 #: faugus/runner.py:1163
@@ -1875,10 +1886,6 @@ msgstr "存檔衝突"
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Faugus Proton 管理員"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "正在下載 %s..."
 
 #~ msgid "Error during download"
 #~ msgstr "下載時出錯"

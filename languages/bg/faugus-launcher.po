@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-12-19 14:43+0000\n"
-"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Любомир Василев "
+"<lyubomirv@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -770,9 +770,10 @@ msgstr "Искате ли да отхвърлите тези префикси?"
 msgid "Do you want to discard this prefix?"
 msgstr "Искате ли да отхвърлите този префикс?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading"
+msgid "Downloading {}..."
 msgstr "Сваляне…"
 
 #: faugus/launcher.py:7262
@@ -1428,16 +1429,26 @@ msgstr "Инсталирайте го или използвайте друга �
 msgid "Time remaining: %s"
 msgstr "Оставащо време: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Сваляне…"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "е актуално"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Обновяване…"
 
 #: faugus/runner.py:1106
-msgid "are up to date"
+#, fuzzy
+#| msgid "are up to date"
+msgid "{} are up to date"
 msgstr "са актуални"
 
 #: faugus/runner.py:1163

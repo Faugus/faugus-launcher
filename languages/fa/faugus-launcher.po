@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-08-29 01:20+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github-"
 "integration@weblate.org>\n"
@@ -848,11 +848,11 @@ msgstr "آیا می‌خواهید تغییرات را ذخیره کنید؟"
 msgid "Do you want to discard this prefix?"
 msgstr "آیا می‌خواهید تغییرات را ذخیره کنید؟"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
 #, fuzzy
-msgid "Downloading"
-msgstr "در حال دانلود..."
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "در حال دانلود %s..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1548,18 +1548,25 @@ msgstr "لطفاً آن را نصب کنید یا از نسخه پروتون د�
 msgid "Time remaining: %s"
 msgstr ""
 
+#: faugus/runner.py:1051
+#, fuzzy
+msgid "Downloading"
+msgstr "در حال دانلود..."
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
 #, fuzzy
-msgid "is up to date"
+msgid "{} is up to date"
 msgstr "GE-Proton به روز است"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
-msgstr ""
+#, fuzzy
+#| msgid "Updating BattlEye..."
+msgid "Updating {}..."
+msgstr "در حال بروزرسانی BattlEye..."
 
 #: faugus/runner.py:1106
 #, fuzzy
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr "GE-Proton به روز است"
 
 #: faugus/runner.py:1163
@@ -1960,10 +1967,6 @@ msgstr ""
 #~ msgid "SteamGridDB API Key"
 #~ msgstr "استیم"
 
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "در حال دانلود %s..."
-
 #, fuzzy
 #~ msgid "Error during download"
 #~ msgstr "در هنگام دانلود %s مشکلی پیش آمد"
@@ -2117,9 +2120,6 @@ msgstr ""
 
 #~ msgid "UMU-Launcher is up to date"
 #~ msgstr "UMU-Launcher به‌روز است"
-
-#~ msgid "Updating BattlEye..."
-#~ msgstr "در حال بروزرسانی BattlEye..."
 
 #~ msgid "Updating Easy Anti-Cheat..."
 #~ msgstr "ر حال بروزرسانی Easy Anti-Cheat..."

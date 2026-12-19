@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-08-29 01:18+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -765,9 +765,8 @@ msgstr ""
 msgid "Do you want to discard this prefix?"
 msgstr ""
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+msgid "Downloading {}..."
 msgstr ""
 
 #: faugus/launcher.py:7262
@@ -1411,16 +1410,20 @@ msgstr ""
 msgid "Time remaining: %s"
 msgstr ""
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr ""
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+msgid "{} is up to date"
 msgstr ""
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+msgid "Updating {}..."
 msgstr ""
 
 #: faugus/runner.py:1106
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr ""
 
 #: faugus/runner.py:1163

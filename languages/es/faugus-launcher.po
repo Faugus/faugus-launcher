@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-12-19 14:43+0000\n"
 "Last-Translator: grego9 <grego9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -496,7 +496,8 @@ msgstr "Forzar cierre"
 
 #: faugus/launcher.py:3294
 msgid "Displays a button to kill all running games"
-msgstr "Muestra un botón para forzar el cierre de todos los juegos en ejecución"
+msgstr ""
+"Muestra un botón para forzar el cierre de todos los juegos en ejecución"
 
 #: faugus/launcher.py:3300
 msgid "Display"
@@ -769,10 +770,11 @@ msgstr "¿Quieres descartar estos prefixes?"
 msgid "Do you want to discard this prefix?"
 msgstr "¿Quieres descartar este prefix?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Descargando"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading {tag}..."
+msgid "Downloading {}..."
+msgstr "Descargando {tag}…"
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1427,16 +1429,26 @@ msgstr "Instálalo o usa otra versión de Proton."
 msgid "Time remaining: %s"
 msgstr "Tiempo restante: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Descargando"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "está actualizado"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Actualizando"
 
 #: faugus/runner.py:1106
-msgid "are up to date"
+#, fuzzy
+#| msgid "are up to date"
+msgid "{} are up to date"
 msgstr "están actualizados"
 
 #: faugus/runner.py:1163
@@ -2176,10 +2188,6 @@ msgstr "Conflicto de partidas guardadas"
 
 #~ msgid "Error fetching releases:"
 #~ msgstr "Error al obtener las versiones:"
-
-#, python-brace-format
-#~ msgid "Downloading {tag}..."
-#~ msgstr "Descargando {tag}…"
 
 #, python-brace-format
 #~ msgid "Extracting {tag}..."
