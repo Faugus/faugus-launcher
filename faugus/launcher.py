@@ -659,9 +659,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         content_group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         content_group.set_hexpand(True)
-        if overview_panel is not None:
-            content_group.append(overview_panel)
         content_group.append(content_widget)
+        if overview_panel is not None:
+            below = self.overview_position == "Below"
+            overview_panel.set_margin_top(12 if below else 24)
+            overview_panel.set_margin_bottom(24 if below else 12)
+            if below:
+                content_group.append(overview_panel)
+            else:
+                content_group.prepend(overview_panel)
 
         position_wrapper = Gtk.CenterBox(orientation=Gtk.Orientation.VERTICAL)
         position_wrapper.set_hexpand(True)
@@ -3223,6 +3229,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         ("grid_max_children_value", "grid-max-children-per-line"),
         ("cover_size", "cover-size"),
         ("overview_size", "overview-size"),
+        ("overview_position", "overview-position"),
     )
 
     EDIT_ITEMS = {
@@ -3279,7 +3286,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.edit_overview_size.set_value_pos(Gtk.PositionType.RIGHT)
                 self.edit_overview_size.add_css_class("edit-mode-opacity")
                 self.edit_overview_size.connect("value-changed", self.on_edit_overview_size_changed)
-                rows.insert(0, self.labeled_edit_row(_("Size"), self.edit_overview_size))
+                self.edit_overview_position = IdComboBox()
+                self.edit_overview_position.append("Above", _("Above"))
+                self.edit_overview_position.append("Below", _("Below"))
+                self.edit_overview_position.connect("changed", self.on_edit_overview_position_changed)
+                rows[:0] = [
+                    self.labeled_edit_row(_("Position"), self.edit_overview_position),
+                    self.labeled_edit_row(_("Size"), self.edit_overview_size),
+                ]
             self.add_edit_section(sections, section_key, section_label, rows)
 
         self.edit_position = IdComboBox()
@@ -3438,6 +3452,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self._edit_syncing:
             return
         self.apply_interface_options(overview_size=int(snapped))
+
+    def on_edit_overview_position_changed(self, combobox):
+        if self._edit_syncing or combobox.get_active_id() is None:
+            return
+        self.apply_interface_options(overview_position=combobox.get_active_id())
+        self.after_edit_interface_change()
 
     def on_edit_display_toggled(self, check, attr):
         if self._edit_syncing:
@@ -3659,6 +3679,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_max_children.set_value(self.grid_max_children_value)
         self.edit_max_children.set_sensitive(self.grid_max_children_enabled)
         self.edit_overview_size.set_value(self.overview_size)
+        self.edit_overview_position.set_active_id(self.overview_position)
         for attr, check in self.edit_display_checks.items():
             check.set_active(getattr(self, attr))
         self._edit_syncing = False
@@ -4412,8 +4433,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def build_overview_panel(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box.set_margin_top(24)
-        box.set_margin_bottom(12)
         box.set_margin_start(40)
         box.set_margin_end(40)
         box.set_halign(Gtk.Align.CENTER)
@@ -4961,7 +4980,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.rebuild_carousel()
 
         if self.interface_mode != "List" and changed & {"grid_position", "grid_orientation",
-                                                        "grid_max_children_per_line", "overview_enabled"}:
+                                                        "grid_max_children_per_line", "overview_enabled",
+                                                        "overview_position"}:
             self.arrange_main_content()
 
         if "overview_size" in changed:
@@ -5814,6 +5834,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.window_height = int(cfg.config.get('height', 720))
         self.cover_size = int(cfg.config.get('cover-size', 100))
         self.overview_size = int(cfg.config.get('overview-size', 100))
+        self.overview_position = cfg.config.get('overview-position', 'Above').strip('"')
         self.grid_position = cfg.config.get('grid-position', 'Middle').strip('"')
         self.grid_orientation = cfg.config.get('grid-orientation', 'Vertical').strip('"')
         self.carousel_style = cfg.config.get('carousel-style', 'Fan')

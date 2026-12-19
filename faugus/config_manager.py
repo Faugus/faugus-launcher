@@ -91,6 +91,7 @@ class ConfigManager:
             'height': '720',
             'cover-size': '100',
             'overview-size': '100',
+            'overview-position': 'Above',
             'sort': 'alpha',
             'category': 'all',
             'steam-user': 'all',
