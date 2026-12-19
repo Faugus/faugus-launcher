@@ -752,9 +752,12 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if mode == 'dominant_color' and game:
             return self.selected_dominant_rgb()
 
-        if game:
-            return self.banner_fade_rgb(game)
-        return None
+        widget_rgb = self.widget_mode_rgb(self.widget_color_mode, self.widget_color)
+        if widget_rgb:
+            return widget_rgb
+        bg = self.get_named_rgb("theme_bg_color")
+        fg = self.get_named_rgb("theme_fg_color", fallback=(255, 255, 255))
+        return tuple(int(b * 0.9 + f * 0.1) for b, f in zip(bg, fg))
 
     def dominant_rgb(self, color_source):
         h, l, s = colorsys.rgb_to_hls(*(c / 255 for c in get_dominant_color(color_source)))
@@ -3510,6 +3513,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.apply_accent_live()
         elif key in ("widget", "widget_text"):
             self.update_widget_color_css()
+            self.apply_overview_panel_width()
         elif key == "background":
             self.apply_background_update_now()
         else:
@@ -4354,62 +4358,59 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def build_overview_panel(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box.set_margin_top(20)
-        box.set_margin_bottom(10)
-        box.set_margin_start(30)
-        box.set_margin_end(30)
+        box.set_margin_top(24)
+        box.set_margin_bottom(12)
+        box.set_margin_start(40)
+        box.set_margin_end(40)
         box.set_halign(Gtk.Align.CENTER)
 
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        card.add_css_class("overview-panel")
-
-        deco_entry = GObject.new(Gtk.Box, css_name="entry")
-        deco_entry.set_can_target(False)
-        deco_entry.set_focusable(False)
-        deco_entry.add_css_class("overview-entry")
-        deco_entry.add_css_class("list-row-entry")
-        self._overview_entry_provider = Gtk.CssProvider()
-        deco_entry.get_style_context().add_provider(self._overview_entry_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 2)
-
-        card_overlay = Gtk.Overlay()
-        card_overlay.set_halign(Gtk.Align.CENTER)
-        card_overlay.set_child(deco_entry)
-        card_overlay.add_overlay(card)
-        card_overlay.set_measure_overlay(card, True)
-        box.append(card_overlay)
+        title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        accent_bar = Gtk.Box()
+        accent_bar.add_css_class("overview-accent-bar")
+        title_row.append(accent_bar)
 
         self.label_overview_title = Gtk.Label()
         self.label_overview_title.add_css_class("overview-panel-title")
-        self.label_overview_title.set_halign(Gtk.Align.CENTER)
+        self.label_overview_title.set_halign(Gtk.Align.START)
+        self.label_overview_title.set_xalign(0)
+        self.label_overview_title.set_hexpand(True)
         self.label_overview_title.set_ellipsize(Pango.EllipsizeMode.END)
-        card.append(self.label_overview_title)
+        title_row.append(self.label_overview_title)
+        box.append(title_row)
 
-        stats_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        stats_row.set_halign(Gtk.Align.CENTER)
+        tiles_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        tiles_row.set_halign(Gtk.Align.START)
+        tiles_row.add_css_class("overview-tiles")
 
-        self.label_overview_categories = Gtk.Label()
-        self.label_overview_categories.add_css_class("overview-panel-stat")
-        stats_row.append(self.label_overview_categories)
+        def make_tile():
+            tile = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            tile.add_css_class("overview-tile")
+            caption = Gtk.Label()
+            caption.add_css_class("overview-tile-caption")
+            caption.set_xalign(0)
+            tile.append(caption)
+            tiles_row.append(tile)
+            return tile, caption
 
-        self.label_overview_sep1 = Gtk.Label(label="·")
-        self.label_overview_sep1.add_css_class("overview-panel-stat")
-        self.label_overview_sep1.add_css_class("overview-panel-dot")
-        stats_row.append(self.label_overview_sep1)
-
+        self.overview_playtime_tile, caption = make_tile()
+        caption.set_text(_("Playtime").upper())
         self.label_overview_playtime = Gtk.Label()
-        self.label_overview_playtime.add_css_class("overview-panel-stat")
-        stats_row.append(self.label_overview_playtime)
+        self.label_overview_playtime.add_css_class("overview-tile-value")
+        self.label_overview_playtime.set_xalign(0)
+        self.overview_playtime_tile.append(self.label_overview_playtime)
 
-        self.label_overview_sep2 = Gtk.Label(label="·")
-        self.label_overview_sep2.add_css_class("overview-panel-stat")
-        self.label_overview_sep2.add_css_class("overview-panel-dot")
-        stats_row.append(self.label_overview_sep2)
-
+        self.overview_last_played_tile, self.label_overview_last_played_caption = make_tile()
         self.label_overview_last_played = Gtk.Label()
-        self.label_overview_last_played.add_css_class("overview-panel-stat")
-        stats_row.append(self.label_overview_last_played)
+        self.label_overview_last_played.add_css_class("overview-tile-value")
+        self.label_overview_last_played.set_xalign(0)
+        self.overview_last_played_tile.append(self.label_overview_last_played)
 
-        card.append(stats_row)
+        self.overview_categories_tile, self.label_overview_categories_caption = make_tile()
+        self.overview_categories_chips = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        self.overview_categories_chips.set_margin_top(4)
+        self.overview_categories_tile.append(self.overview_categories_chips)
+
+        box.append(tiles_row)
 
         self.overview_panel = box
         self.connect_overview_panel_resize()
@@ -5076,31 +5077,51 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         overview_r, overview_g, overview_b = self.get_overview_rgb()
         overview_rgb = f"rgb({overview_r}, {overview_g}, {overview_b})"
-        entry_css = ""
-        background_rgb = self.get_overview_background_rgb()
-        if background_rgb:
-            r, g, b = background_rgb
-            entry_css = f".overview-entry {{ background: rgba({r}, {g}, {b}, {self.overview_background_opacity / 100}); }}"
-        self.load_css_if_changed(self._overview_entry_provider, entry_css)
+        chip_bg = f"rgba({overview_r}, {overview_g}, {overview_b}, 0.12)"
+        r, g, b = self.get_overview_background_rgb()
+        tile_bg = f"rgba({r}, {g}, {b}, {self.overview_background_opacity / 100})"
         add_css_once("overview_panel", f"""
-            .overview-panel {{
-                padding: 14px 32px 16px 32px;
+            .overview-accent-bar {{
+                min-width: 6px;
+                margin: 10px 0;
+                border-radius: 3px;
+                background: {tile_bg};
             }}
             .overview-panel-title {{
-                font-size: 56px;
+                font-size: 52px;
                 font-weight: 800;
+                letter-spacing: -1px;
                 color: {overview_rgb};
             }}
-            .overview-panel-stat {{
-                margin-top: 4px;
-                font-size: 22px;
+            .overview-tiles {{
+                margin-top: 10px;
+                margin-left: 22px;
+            }}
+            .overview-tile {{
+                padding: 10px 18px 12px 18px;
+                border-radius: 14px;
+                background: {tile_bg};
+            }}
+            .overview-tile-caption {{
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                color: rgba({overview_r}, {overview_g}, {overview_b}, 0.65);
+            }}
+            .overview-tile-value {{
+                font-size: 20px;
+                font-weight: 700;
+                color: {overview_rgb};
+            }}
+            .overview-chip {{
+                padding: 2px 10px;
+                border-radius: 999px;
+                font-size: 14px;
                 font-weight: 600;
                 color: {overview_rgb};
+                background: {chip_bg};
             }}
-            .overview-panel-dot {{
-                font-weight: 900;
-            }}
-        """)
+        """, Gtk.STYLE_PROVIDER_PRIORITY_USER + 2)
 
     def update_overview_panel(self):
         panel = getattr(self, 'overview_panel', None)
@@ -5128,41 +5149,36 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         else:
             formatted_playtime = self.format_playtime_display(game.playtime)
         playtime_visible = bool(formatted_playtime)
-        self.label_overview_playtime.set_text(
-            _("Playtime: {}").format(formatted_playtime) if formatted_playtime else ""
-        )
-        self.label_overview_playtime.set_visible(playtime_visible)
+        self.label_overview_playtime.set_text(formatted_playtime or "")
+        self.overview_playtime_tile.set_visible(playtime_visible)
 
         categories = game.category if isinstance(game.category, list) else ([game.category] if game.category else [])
-        categories_visible = bool(categories)
-        self.label_overview_categories.set_text(", ".join(sorted(categories, key=str.lower)) if categories else "")
-        self.label_overview_categories.set_visible(categories_visible)
+        for chip in widget_children(self.overview_categories_chips):
+            self.overview_categories_chips.remove(chip)
+        for category in sorted(categories, key=str.lower):
+            chip = Gtk.Label(label=category)
+            chip.add_css_class("overview-chip")
+            self.overview_categories_chips.append(chip)
+        self.label_overview_categories_caption.set_text((_("Category") if len(categories) == 1 else _("Categories")).upper())
+        self.overview_categories_tile.set_visible(bool(categories))
 
         if is_running:
             playing_for_text = self.format_playing_for(session_start)
-            last_played_visible = bool(playing_for_text)
-            self.label_overview_last_played.set_text(
-                _("Playing for: {}").format(playing_for_text) if playing_for_text else ""
-            )
+            self.label_overview_last_played_caption.set_text(_("Playing for").upper())
+            self.label_overview_last_played.set_text(playing_for_text or "")
             self.label_overview_last_played.set_tooltip_text(None)
+            self.overview_last_played_tile.set_visible(bool(playing_for_text))
         else:
             last_played_text = self.format_last_played(game.last_played)
-            never_played = not formatted_playtime and not last_played_text
-            last_played_visible = bool(last_played_text) or never_played
-            self.label_overview_last_played.set_text(
-                _("Last played: {}").format(last_played_text) if last_played_text
-                else (_("Never played") if never_played else "")
-            )
+            self.label_overview_last_played_caption.set_text(_("Last played").upper())
+            self.label_overview_last_played.set_text(last_played_text or _("Never played"))
             if game.last_played:
                 self.label_overview_last_played.set_tooltip_text(
                     datetime.fromisoformat(game.last_played).strftime("%Y-%m-%d %H:%M")
                 )
             else:
                 self.label_overview_last_played.set_tooltip_text(None)
-        self.label_overview_last_played.set_visible(last_played_visible)
-
-        self.label_overview_sep1.set_visible(playtime_visible and categories_visible)
-        self.label_overview_sep2.set_visible((playtime_visible or categories_visible) and last_played_visible)
+            self.overview_last_played_tile.set_visible(bool(last_played_text) or not formatted_playtime)
 
     def on_context_menu_play(self, action, param):
         self.context_menu.popdown()
