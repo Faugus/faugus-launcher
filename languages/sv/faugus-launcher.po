@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 14:37+0000\n"
-"PO-Revision-Date: 2026-12-18 12:32+0000\n"
+"PO-Revision-Date: 2026-12-19 14:43+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -154,10 +154,8 @@ msgid "Cancelling..."
 msgstr "Avbryter..."
 
 #: faugus/backup.py:960
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to save the backup settings?"
-msgstr "Vill du spara ändringarna?"
+msgstr "Vill du spara inställningarna för säkerhetskopiering?"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
 #: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
