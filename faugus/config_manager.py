@@ -22,6 +22,7 @@ class ConfigManager:
             'mono-icon': 'False',
             'interface-mode': 'List',
             'labels-enabled': 'False',
+            'cover-stats-enabled': 'False',
             'platform-icons-enabled': 'False',
             'auto-create-shortcuts': 'False',
             'wayland': 'False',

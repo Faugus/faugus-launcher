@@ -367,6 +367,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             entry.flowbox-entry.carousel-cover-box .game-label {
                 transition: color 150ms;
             }
+            .cover-stats label {
+                opacity: 0.75;
+            }
             .spinner-dim-overlay {
                 background-color: alpha(black, 0.3);
             }
@@ -1411,6 +1414,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.running or changed:
             self.update_icon()
 
+        running_ids = set(self.running)
+        if running_ids != getattr(self, "_checked_running", running_ids):
+            changed = True
+        self._checked_running = running_ids
+
         if (self.running or changed) and self.selected():
             self.update_overview_panel()
 
@@ -2145,9 +2153,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         play_badge = self.new_play_badge()
         picture_overlay = Gtk.Overlay(child=picture)
         picture_overlay.add_overlay(play_badge)
+        stats = self.new_cover_stats()
         hbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         hbox.append(picture_overlay)
         hbox.append(label)
+        hbox.append(stats)
 
         deco_entry = GObject.new(Gtk.Box, css_name="entry")
         deco_entry.set_can_target(False)
@@ -2189,6 +2199,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "box": card,
             "picture": picture,
             "label": label,
+            "stats": stats,
             "platform_badge": platform_badge,
             "play_badge": play_badge,
             "anim_box": anim_box,
@@ -2393,6 +2404,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         slot["box"].game = game
         slot["label"].set_text(game.title)
         slot["label"].set_visible(self.labels_enabled)
+        self.update_cover_stats(slot["stats"], game)
         slot["platform_badge"].set_from_icon_name(self.platform_icon_name(game))
         self.size_platform_badge(slot["platform_badge"])
         self.size_platform_badge(slot["play_badge"])
@@ -2600,10 +2612,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.carousel_step = max_width + 20
         glow_margin = 70
         if self.shelf_active():
-            label_space = 50 if self.labels_enabled else 0
+            label_space = (50 if self.labels_enabled else 0) + (30 if self.cover_stats_enabled else 0)
             cross_size = round((max_height + label_space) * SHELF_ZOOM) + glow_margin * 2
         else:
-            cross_size = max_height + 50 + glow_margin * 2
+            cross_size = max_height + 50 + (30 if self.cover_stats_enabled else 0) + glow_margin * 2
         self.carousel_fixed.set_size_request(self.carousel_step * 3, cross_size)
 
         extent = self.carousel_layout_extent() or self.carousel_step * 3
@@ -2622,6 +2634,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 slot["picture"].set_paintable(None)
                 slot["gameid"] = None
                 slot["label"].set_text("")
+                slot["stats"].set_visible(False)
                 slot["platform_badge"].set_visible(False)
                 slot["box"].game = None
                 self.place_carousel_slot_base(slot)
@@ -3186,6 +3199,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     INTERFACE_KEYS = (
         ("labels_enabled", "labels-enabled"),
+        ("cover_stats_enabled", "cover-stats-enabled"),
         ("platform_icons_enabled", "platform-icons-enabled"),
         ("sort_enabled", "sort-enabled"),
         ("categories_enabled", "categories-enabled"),
@@ -3282,6 +3296,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_display_checks = {}
         for attr, label, tooltip in (
             ("labels_enabled", _("Labels"), _("Displays the game title below the cover")),
+            ("cover_stats_enabled", _("Play stats"), _("Displays the playtime and last played date below the cover")),
             ("platform_icons_enabled", _("Platform icons"), _("Displays the platform icon on each game")),
             ("banner_enabled", _("Banner"), _("Displays a banner for the currently selected game")),
             ("overview_enabled", _("Overview"), _("Displays a panel with the game title, categories, playtime, and last played date")),
@@ -3581,7 +3596,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_max_children_row.set_visible(grid_or_covers)
         self.edit_zoom_row.set_visible(covers_or_carousel)
         self.edit_carousel_style_row.set_visible(mode == "Carousel")
-        for attr in ("labels_enabled", "banner_enabled"):
+        for attr in ("labels_enabled", "cover_stats_enabled", "banner_enabled"):
             self.edit_display_checks[attr].set_visible(covers_or_carousel)
         self.edit_display_checks["overview_enabled"].set_visible(mode != "List")
         for attr in ("search_enabled", "kill_enabled", "clock_enabled"):
@@ -4609,9 +4624,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.button_kill.set_visible(self.kill_enabled)
         self.label_clock.set_visible(self.clock_enabled)
         self.arrange_top_row()
-        if self.clock_enabled and self._clock_source is None:
+        minute_tick = self.clock_enabled or self.cover_stats_enabled
+        if minute_tick and self._clock_source is None:
             self.update_clock()
-        elif not self.clock_enabled and self._clock_source is not None:
+        elif not minute_tick and self._clock_source is not None:
             GLib.source_remove(self._clock_source)
             self._clock_source = None
 
@@ -4776,6 +4792,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def update_clock(self):
         now = GLib.DateTime.new_now_local()
         self.set_clock_label()
+        self.refresh_cover_stats()
+        self.update_overview_panel()
         self._clock_source = GLib.timeout_add_seconds(60 - now.get_second(), self.update_clock)
         return False
 
@@ -4910,7 +4928,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                                                         "grid_max_children_per_line", "overview_enabled"}:
             self.arrange_main_content()
 
-        if "labels_enabled" in changed:
+        if changed & {"labels_enabled", "cover_stats_enabled"}:
             self.apply_labels_visibility()
 
         if "platform_icons_enabled" in changed:
@@ -4926,7 +4944,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.set_clock_label()
 
         if changed & {"search_enabled", "kill_enabled", "clock_enabled", "top_bar_order",
-                       "categories_enabled", "sort_enabled"}:
+                       "categories_enabled", "sort_enabled", "cover_stats_enabled"}:
             self.apply_top_bar_options()
 
         if "show_hidden" in changed:
@@ -5061,11 +5079,95 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.interface_mode in ("Covers", "Carousel"):
             for child in self.flowbox:
                 child.label.set_visible(self.labels_enabled)
+                self.update_cover_stats(child.stats, child.game)
             for slot in getattr(self, "carousel_slots", []):
                 if slot["gameid"] is not None:
                     slot["label"].set_visible(self.labels_enabled)
-            if self.shelf_active():
+                    self.update_cover_stats(slot["stats"], slot["box"].game)
+            if self.carousel_active():
                 self.render_carousel()
+
+    def new_cover_stats(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        box.add_css_class("cover-stats")
+        box.set_margin_start(10)
+        box.set_margin_end(10)
+        box.set_margin_top(6)
+        box.set_margin_bottom(6)
+        for xalign in (0, 1):
+            label = Gtk.Label()
+            label.add_css_class("game-label")
+            label.set_xalign(xalign)
+            label.set_hexpand(True)
+            label.set_ellipsize(Pango.EllipsizeMode.END)
+            label.set_max_width_chars(1)
+            box.append(label)
+        box.set_visible(False)
+        box.clock = False
+        return box
+
+    def update_cover_stats(self, box, game):
+        box.set_visible(self.cover_stats_enabled and game is not None)
+        box.clock = box.get_visible() and game.gameid in self.running
+        if not box.get_visible():
+            return
+        if box.clock:
+            session_start, baseline = self.get_play_session(game)
+            elapsed = int(self.elapsed_seconds_since(session_start) or 0)
+            playtime = self.format_playtime_compact(baseline + elapsed)
+            last_played = f"{elapsed // 3600}:{elapsed % 3600 // 60:02}:{elapsed % 60:02}"
+        else:
+            if game.runner == "Steam":
+                seconds = get_steam_app_playtime_minutes(game.path, game.steam_user) * 60
+            else:
+                seconds = game.playtime
+            playtime = self.format_playtime_compact(seconds)
+            last_played = self.format_last_played_compact(game.last_played)
+            if not playtime and not last_played:
+                last_played = _("Never played")
+        left = box.get_first_child()
+        left.set_text(playtime or "")
+        left.get_next_sibling().set_text(last_played or "")
+
+    def refresh_cover_stats(self, running_only=False):
+        if not self.cover_stats_enabled or self.interface_mode not in ("Covers", "Carousel"):
+            return
+        for child in self.flowbox:
+            if not running_only or child.stats.clock or child.game.gameid in self.running:
+                self.update_cover_stats(child.stats, child.game)
+        for slot in getattr(self, "carousel_slots", []):
+            if slot["gameid"] is not None and (not running_only or slot["stats"].clock or slot["gameid"] in self.running):
+                self.update_cover_stats(slot["stats"], slot["box"].game)
+
+    def format_playtime_compact(self, seconds):
+        try:
+            seconds = int(seconds or 0)
+        except (ValueError, TypeError):
+            seconds = 0
+        if seconds <= 0:
+            return None
+        hours, minutes = seconds // 3600, seconds % 3600 // 60
+        if hours:
+            return _("{}h{}m").format(hours, minutes) if minutes else _("{}h").format(hours)
+        return _("{}m").format(minutes) if minutes else _("<1m")
+
+    def format_last_played_compact(self, last_played_iso):
+        seconds = self.elapsed_seconds_since(last_played_iso)
+        if seconds is None:
+            return None
+        if seconds < 60:
+            return _("Just now")
+        if seconds >= 604800:
+            played = datetime.fromisoformat(last_played_iso)
+            date = GLib.DateTime.new_from_unix_local(int(played.timestamp()))
+            return date.format(_("%b %-d") if played.year == datetime.now().year else _("%b %-d, %Y"))
+        for unit_seconds, text in (
+            (86400, _("{}d ago")),
+            (3600, _("{}h ago")),
+            (60, _("{}m ago")),
+        ):
+            if seconds >= unit_seconds:
+                return text.format(int(seconds // unit_seconds))
 
     def apply_overview_panel_width(self, width=None):
         panel = getattr(self, 'overview_panel', None)
@@ -5106,6 +5208,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         """)
 
     def update_overview_panel(self):
+        self.refresh_cover_stats(running_only=True)
         panel = getattr(self, 'overview_panel', None)
         if panel is None:
             return
@@ -5686,6 +5789,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.banner_enabled = cfg.config.get('banner-enabled', 'True') == 'True'
         self.steamgriddb_enabled = cfg.config.get('steamgriddb-enabled', 'False') == 'True'
         self.labels_enabled = cfg.config.get('labels-enabled', 'False') == 'True'
+        self.cover_stats_enabled = cfg.config.get('cover-stats-enabled', 'False') == 'True'
         self.platform_icons_enabled = cfg.config.get('platform-icons-enabled', 'False') == 'True'
         self.auto_hide_enabled = cfg.config.get('auto-hide-enabled', 'False') == 'True'
         self.gamepad_navigation = cfg.config.get('gamepad-navigation', 'False') == 'True'
@@ -5925,6 +6029,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game_label.set_vexpand(True)
             game_label.set_valign(Gtk.Align.CENTER)
             hbox.append(game_label)
+
+            child.stats = self.new_cover_stats()
+            self.update_cover_stats(child.stats, game)
+            hbox.append(child.stats)
 
         overlay = Gtk.Overlay()
         deco_entry = GObject.new(Gtk.Box, css_name="entry")
@@ -6903,6 +7011,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if entry:
                 game.playtime = entry.get("playtime", 0)
                 game.last_played = entry.get("last_played", game.last_played)
+        self.refresh_cover_stats()
 
     def remove_steam_shortcut(self, title, steam_user=None):
         for path in get_all_shortcut_paths(steam_user if steam_user is not None else self.steam_user):
@@ -8976,6 +9085,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.connect("notify::scale-factor", self.on_scale_factor_changed)
 
         self.closed_event = threading.Event()
+
+        load_red_entry_css()
 
         self.parent_window = parent
         self.interface_mode = interface_mode
