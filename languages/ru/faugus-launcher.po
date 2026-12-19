@@ -8,15 +8,16 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 14:37+0000\n"
-"PO-Revision-Date: 2026-09-29 08:51+0000\n"
-"Last-Translator: Yakov Kungurtsev <FiReOnok@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-12-19 14:43+0000\n"
+"Last-Translator: Alexander Berg "
+"<wehrwolfmann@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
@@ -351,7 +352,7 @@ msgstr "Вспомогательный цвет"
 
 #: faugus/launcher.py:3242
 msgid "Text/Icon"
-msgstr ""
+msgstr "Текст/иконки"
 
 #: faugus/launcher.py:3243 faugus/launcher.py:3287
 msgid "Overview"
@@ -417,7 +418,7 @@ msgstr ""
 
 #: faugus/launcher.py:3278
 msgid "Layout"
-msgstr ""
+msgstr "Расположение"
 
 #: faugus/launcher.py:3284
 msgid "Labels"
@@ -425,7 +426,7 @@ msgstr "Названия"
 
 #: faugus/launcher.py:3284
 msgid "Displays the game title below the cover"
-msgstr ""
+msgstr "Показывает название игры под обложкой"
 
 #: faugus/launcher.py:3285
 msgid "Platform icons"
@@ -441,13 +442,15 @@ msgstr "Баннеры"
 
 #: faugus/launcher.py:3286 faugus/launcher.py:3592
 msgid "Displays a banner for the currently selected game"
-msgstr ""
+msgstr "Показывает баннер выбранной игры"
 
 #: faugus/launcher.py:3287
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
 msgstr ""
+"Показывает панель с названием игры, категориями, временем в игре и датой "
+"последнего запуска"
 
 #: faugus/launcher.py:3288
 msgid "Hidden games"
@@ -465,7 +468,7 @@ msgstr "Ctrl+H переключает видимость скрытых игр"
 
 #: faugus/launcher.py:3289
 msgid "Auto-hide"
-msgstr ""
+msgstr "Автоскрытие"
 
 #: faugus/launcher.py:3289
 msgid "Automatically hides widgets"
@@ -491,7 +494,7 @@ msgstr "Категории"
 
 #: faugus/launcher.py:3291
 msgid "Displays a button to manage game categories"
-msgstr ""
+msgstr "Показывает кнопку настройки категорий игр"
 
 #: faugus/launcher.py:3292
 #, fuzzy
@@ -564,10 +567,8 @@ msgid "Reboot"
 msgstr "Перезагрузить"
 
 #: faugus/launcher.py:3756
-#, fuzzy
-#| msgid "Open Faugus"
 msgid "Close Faugus"
-msgstr "Открыть Faugus"
+msgstr "Закрыть Faugus"
 
 #: faugus/launcher.py:3867
 #, fuzzy
@@ -871,10 +872,8 @@ msgid "Showcase"
 msgstr "Показывать названия"
 
 #: faugus/launcher.py:7836
-#, fuzzy
-#| msgid "Custom"
 msgid "Customize"
-msgstr "Пользовательский"
+msgstr "Настроить"
 
 #: faugus/launcher.py:7839
 msgid "Theme"
@@ -914,7 +913,7 @@ msgstr "SteamGridDB"
 
 #: faugus/launcher.py:7858
 msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
-msgstr ""
+msgstr "Автоматически загружает иконки, обложки и баннеры игр из SteamGridDB"
 
 #: faugus/launcher.py:7862
 msgid "API Key"
@@ -944,17 +943,15 @@ msgstr "Разное"
 
 #: faugus/launcher.py:7895 faugus/launcher.py:9229 faugus/shortcut.py:49
 msgid "GPU"
-msgstr ""
+msgstr "GPU"
 
 #: faugus/launcher.py:7904
-#, fuzzy
-#| msgid "Auto-close on launch"
 msgid "Auto-close"
-msgstr "Закрывать после запуска игры"
+msgstr "Автозакрытие"
 
 #: faugus/launcher.py:7905
 msgid "Automatically closes the application when launching a game"
-msgstr ""
+msgstr "Автоматически закрывает приложение при запуске игры"
 
 #: faugus/launcher.py:7907
 msgid "Autostart"
@@ -962,7 +959,7 @@ msgstr "Автозапуск"
 
 #: faugus/launcher.py:7908
 msgid "Automatically starts the application with the system"
-msgstr ""
+msgstr "Автоматически запускает приложение вместе с системой"
 
 #: faugus/launcher.py:7910
 msgid "System tray icon"
@@ -970,7 +967,7 @@ msgstr "Иконка в системном трее"
 
 #: faugus/launcher.py:7911
 msgid "Displays the application icon in the system tray"
-msgstr ""
+msgstr "Показывает иконку приложения в системном трее"
 
 #: faugus/launcher.py:7914
 msgid "Minimized startup"
@@ -988,7 +985,7 @@ msgstr "Монохромная иконка"
 
 #: faugus/launcher.py:7919
 msgid "Displays a monochrome application icon in the system tray"
-msgstr ""
+msgstr "Показывает монохромную иконку приложения в системном трее"
 
 #: faugus/launcher.py:7922
 msgid "Splash window"
@@ -999,6 +996,8 @@ msgid ""
 "Displays a splash window with information about Proton, Steam Linux Runtime, "
 "and other required components when launching a game"
 msgstr ""
+"При запуске игры показывает окно с информацией о Proton, Steam Linux Runtime "
+"и других необходимых компонентах"
 
 #: faugus/launcher.py:7926
 msgid "Automatic updates"
@@ -1009,10 +1008,12 @@ msgid ""
 "Checks for and updates Proton, Steam Linux Runtime, and other required "
 "components when launching a game"
 msgstr ""
+"При запуске игры проверяет и обновляет Proton, Steam Linux Runtime и другие "
+"необходимые компоненты"
 
 #: faugus/launcher.py:7930 faugus/launcher.py:8866
 msgid "What's new"
-msgstr ""
+msgstr "Что нового"
 
 #: faugus/launcher.py:7931
 msgid "Displays the release notes when the application starts"
@@ -1046,17 +1047,17 @@ msgstr "Показать скрытые игры"
 
 #: faugus/launcher.py:7946
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "Система: заголовок окна рисует оконный менеджер"
 
 #: faugus/launcher.py:7946
 msgid "GTK: default GTK header bar"
-msgstr ""
+msgstr "GTK: стандартная панель заголовка GTK"
 
 #: faugus/launcher.py:7946
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
-msgstr ""
+msgstr "Скрытая: скрывает заголовок главного окна, оставляя только кнопки окна"
 
 #: faugus/launcher.py:7948
 msgid "Gamepad navigation"
@@ -1064,7 +1065,7 @@ msgstr "Навигация с помощью геймпада"
 
 #: faugus/launcher.py:7949
 msgid "Allows navigation through the application using a gamepad"
-msgstr ""
+msgstr "Позволяет управлять приложением с помощью геймпада"
 
 #: faugus/launcher.py:7951 faugus/launcher.py:9251 faugus/shortcut.py:72
 #, fuzzy
@@ -1074,7 +1075,7 @@ msgstr "Драйвер Wayland (экспериментально)"
 
 #: faugus/launcher.py:7952 faugus/launcher.py:9252 faugus/shortcut.py:73
 msgid "Runs games using the Wine Wayland driver"
-msgstr ""
+msgstr "Запускает игры через драйвер Wayland в Wine"
 
 #: faugus/launcher.py:7955 faugus/launcher.py:9254 faugus/shortcut.py:75
 msgid "Runs 32-bit games using the 64-bit driver"
@@ -1102,7 +1103,7 @@ msgstr "Не позволяет системе перейти в спящий р
 
 #: faugus/launcher.py:7973 faugus/launcher.py:9250 faugus/shortcut.py:71
 msgid "Shows the running game as your Discord activity"
-msgstr ""
+msgstr "Показывает запущенную игру в вашем статусе Discord"
 
 #: faugus/launcher.py:7975
 msgid "Support the Project"
@@ -1114,7 +1115,7 @@ msgstr "Глобальные переменные окружения"
 
 #: faugus/launcher.py:8029
 msgid "Version"
-msgstr ""
+msgstr "Версия"
 
 #: faugus/launcher.py:8071
 msgid "Default Prefix Tools"
@@ -1122,11 +1123,11 @@ msgstr "Инструменты префикса по умолчанию"
 
 #: faugus/launcher.py:8101
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "Лёгкий и минималистичный игровой лаунчер"
 
 #: faugus/launcher.py:8110
 msgid "Report a Bug"
-msgstr ""
+msgstr "Сообщить об ошибке"
 
 #: faugus/launcher.py:8123 faugus/launcher.py:9311 faugus/launcher.py:9458
 #: faugus/shortcut.py:152
@@ -1145,7 +1146,7 @@ msgstr "Интерфейс"
 
 #: faugus/launcher.py:8126
 msgid "About"
-msgstr ""
+msgstr "О программе"
 
 #: faugus/launcher.py:8134
 msgid "Backup"
@@ -1205,10 +1206,8 @@ msgid "Title"
 msgstr "Название"
 
 #: faugus/launcher.py:8748
-#, fuzzy
-#| msgid "Downloading Epic Games..."
 msgid "Sign in to Epic Games"
-msgstr "Загрузка Epic Games..."
+msgstr "Вход в Epic Games"
 
 #: faugus/launcher.py:8830
 msgid "Signing in..."
@@ -1222,7 +1221,7 @@ msgstr "Загрузка Epic Games..."
 
 #: faugus/launcher.py:8880
 msgid "Don't show this next time"
-msgstr ""
+msgstr "Больше не показывать"
 
 #: faugus/launcher.py:8975
 msgid "New"
@@ -1254,7 +1253,7 @@ msgstr "Пользователей Steam не найдено"
 
 #: faugus/launcher.py:9110
 msgid "User"
-msgstr ""
+msgstr "Пользователь"
 
 #: faugus/launcher.py:9118 faugus/launcher.py:10328 faugus/launcher.py:10340
 #, fuzzy
@@ -1287,10 +1286,8 @@ msgid "Path to the prefix"
 msgstr "Путь к префиксу"
 
 #: faugus/launcher.py:9225
-#, fuzzy
-#| msgid "Default Proton"
 msgid "Specific Proton"
-msgstr "Proton по умолчанию"
+msgstr "Выбранная версия Proton"
 
 #: faugus/launcher.py:9236 faugus/shortcut.py:56
 msgid "Game Arguments"
@@ -1364,16 +1361,12 @@ msgid "Not logged in"
 msgstr ""
 
 #: faugus/launcher.py:10331
-#, fuzzy
-#| msgid "Steam User"
 msgid "Switch User"
-msgstr "Пользователь Steam"
+msgstr "Сменить пользователя"
 
 #: faugus/launcher.py:10459
-#, fuzzy
-#| msgid "Select a prefix location"
 msgid "Select an install location"
-msgstr "Выберите папку префикса"
+msgstr "Выберите папку установки"
 
 #: faugus/launcher.py:10475
 #, fuzzy
@@ -1395,20 +1388,20 @@ msgstr "Выберите .exe файл игры"
 
 #: faugus/proton_manager.py:161
 msgid "Retry"
-msgstr ""
+msgstr "Повторить"
 
 #: faugus/proton_manager.py:203
 #, python-format
 msgid "GitHub rate limit reached until %s"
-msgstr ""
+msgstr "Лимит запросов к GitHub исчерпан до %s"
 
 #: faugus/proton_manager.py:205
 msgid "GitHub rate limit reached"
-msgstr ""
+msgstr "Лимит запросов к GitHub исчерпан"
 
 #: faugus/proton_manager.py:207
 msgid "Set the GITHUB_TOKEN environment variable to raise the limit"
-msgstr ""
+msgstr "Задайте переменную окружения GITHUB_TOKEN, чтобы повысить лимит"
 
 #: faugus/proton_manager.py:209
 msgid "Could not reach the server"
@@ -1436,10 +1429,9 @@ msgid "Starting Steam game..."
 msgstr "Запуск игры Steam..."
 
 #: faugus/runner.py:592
-#, fuzzy, python-format
-#| msgid "Failed to remove prefix"
+#, python-format
 msgid "Failed to repair %s"
-msgstr "Не удалось удалить префикс"
+msgstr "Не удалось восстановить %s"
 
 #: faugus/runner.py:594
 #, python-format
@@ -1455,7 +1447,7 @@ msgstr "Установка %s..."
 #: faugus/runner.py:630 faugus/runner.py:761 faugus/runner.py:784
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "Не удалось установить %s"
 
 #: faugus/runner.py:636 faugus/runner.py:787
 #, fuzzy
@@ -1470,7 +1462,7 @@ msgstr ""
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
 msgid "Failed to launch %s"
-msgstr ""
+msgstr "Не удалось запустить %s"
 
 #: faugus/runner.py:686
 #, fuzzy
@@ -1480,7 +1472,7 @@ msgstr "Установка %s..."
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
-msgstr ""
+msgstr "Проверка"
 
 #: faugus/runner.py:892
 #, python-format
@@ -1494,7 +1486,7 @@ msgstr "Пожалуйста, установите его или использ�
 #: faugus/runner.py:1047
 #, python-format
 msgid "Time remaining: %s"
-msgstr ""
+msgstr "Осталось: %s"
 
 #: faugus/runner.py:1094 faugus/runner.py:1113
 msgid "is up to date"
@@ -1539,14 +1531,12 @@ msgid "Image files"
 msgstr "Файлы изображений"
 
 #: faugus/utils.py:1559
-#, fuzzy
-#| msgid "Position"
 msgid "Confirmation"
-msgstr "Положение"
+msgstr "Подтверждение"
 
 #: faugus/utils.py:1559
 msgid "Warning"
-msgstr ""
+msgstr "Предупреждение"
 
 #: faugus/utils.py:1620
 msgid "The selected file is not a valid image."
@@ -1589,11 +1579,11 @@ msgstr ""
 
 #: faugus/utils.py:2198
 msgid "Failed to download Legendary"
-msgstr ""
+msgstr "Не удалось загрузить Legendary"
 
 #: faugus/utils.py:2201 faugus/utils.py:2265 faugus/utils.py:2272
 msgid "Sign-in failed"
-msgstr ""
+msgstr "Не удалось войти"
 
 #: faugus/utils.py:2262
 msgid "Failed to download GOGDL"
