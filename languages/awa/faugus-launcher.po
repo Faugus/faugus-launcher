@@ -8,47 +8,49 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 17:15+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-19 14:44+0000\n"
+"Last-Translator: Ajeet Singh <awadhiworld@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Awadhi <https://hosted.weblate.org/projects/faugus-launcher/"
+"faugus-launcher/awa/>\n"
 "Language: awa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: faugus/backup.py:177 faugus/backup.py:326
 msgid "Calculating..."
-msgstr ""
+msgstr "कैलकुलेट करत अहै..."
 
 #: faugus/backup.py:199
 msgid "Game"
-msgstr ""
+msgstr "खेल"
 
 #: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9213
 msgid "Prefix"
-msgstr ""
+msgstr "प्रफिक्स"
 
 #: faugus/backup.py:209 faugus/backup.py:393
 msgid "Size"
-msgstr ""
+msgstr "नाप"
 
 #: faugus/backup.py:221 faugus/backup.py:284 faugus/backup.py:405
 #: faugus/backup.py:534
 msgid "Total:"
-msgstr ""
+msgstr "कुल:"
 
 #: faugus/backup.py:347
 msgid "Game/App"
-msgstr ""
+msgstr "खेल/ऐप"
 
 #: faugus/backup.py:389
 msgid "Shortcuts"
-msgstr ""
+msgstr "शॉर्टकट"
 
 #: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:7885
 msgid "Proton"
-msgstr ""
+msgstr "प्रोटॉन"
 
 #: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:9136
 #: faugus/launcher.py:9168 faugus/utils.py:2635
