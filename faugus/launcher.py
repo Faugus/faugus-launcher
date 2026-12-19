@@ -8977,6 +8977,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         self.closed_event = threading.Event()
 
+        load_red_entry_css()
+
         self.parent_window = parent
         self.interface_mode = interface_mode
         self.created_prefixes = []
