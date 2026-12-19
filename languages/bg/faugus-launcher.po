@@ -7,10 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
-"PO-Revision-Date: 2026-12-18 12:32+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
+"PO-Revision-Date: 2026-12-19 15:00+0000\n"
+"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -154,10 +153,8 @@ msgid "Cancelling..."
 msgstr "Отказване…"
 
 #: faugus/backup.py:960
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to save the backup settings?"
-msgstr "Искате ли да запазите промените?"
+msgstr "Искате ли да запазите настройките за резервните копия?"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
 #: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
@@ -772,10 +769,9 @@ msgstr "Искате ли да отхвърлите тези префикси?"
 msgid "Do you want to discard this prefix?"
 msgstr "Искате ли да отхвърлите този префикс?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Сваляне…"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+msgid "Downloading {}..."
+msgstr "Сваляне на {}…"
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1430,17 +1426,21 @@ msgstr "Инсталирайте го или използвайте друга �
 msgid "Time remaining: %s"
 msgstr "Оставащо време: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Сваляне…"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
-msgstr "е актуално"
+msgid "{} is up to date"
+msgstr "{} е актуално"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
-msgstr "Обновяване…"
+msgid "Updating {}..."
+msgstr "Обновяване на {}…"
 
 #: faugus/runner.py:1106
-msgid "are up to date"
-msgstr "са актуални"
+msgid "{} are up to date"
+msgstr "{} са актуални"
 
 #: faugus/runner.py:1163
 msgid "The keys and values were successfully added to the registry."

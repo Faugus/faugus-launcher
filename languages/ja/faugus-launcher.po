@@ -7,10 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
-"PO-Revision-Date: 2026-12-15 11:54+0000\n"
-"Last-Translator: skyhighcaterpie "
-"<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
+"PO-Revision-Date: 2026-12-19 14:59+0000\n"
+"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/ja/>\n"
 "Language: ja\n"
@@ -154,10 +153,8 @@ msgid "Cancelling..."
 msgstr "キャンセル中..."
 
 #: faugus/backup.py:960
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to save the backup settings?"
-msgstr "変更を保存しますか？"
+msgstr "バックアップ設定を保存しますか？"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
 #: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
@@ -254,7 +251,7 @@ msgstr "すべて実行中のゲームを強制終了する"
 
 #: faugus/launcher.py:1703
 msgid "Filter..."
-msgstr ""
+msgstr "フィルター..."
 
 #: faugus/launcher.py:1713
 msgid "Alphabetical"
@@ -378,14 +375,12 @@ msgid "Sets how games are scrolled through"
 msgstr "ゲームアイコンのスクロール方向を設定します"
 
 #: faugus/launcher.py:3257
-#, fuzzy
-#| msgid "Carrousel"
 msgid "Carousel"
 msgstr "カルーセル"
 
 #: faugus/launcher.py:3258
 msgid "Shelf"
-msgstr ""
+msgstr "シェルフ"
 
 #: faugus/launcher.py:3271
 msgid "Position"
@@ -401,7 +396,7 @@ msgstr "ズームバー"
 
 #: faugus/launcher.py:3274
 msgid "Style"
-msgstr ""
+msgstr "スタイル"
 
 #: faugus/launcher.py:3278
 msgid "Layout"
@@ -460,17 +455,15 @@ msgstr "ウィジェットを自動的に非表示にします"
 
 #: faugus/launcher.py:3290
 msgid "Filter"
-msgstr ""
+msgstr "フィルター"
 
 #: faugus/launcher.py:3290
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to filter games"
-msgstr "ゲームのカテゴリを管理するボタンを表示します"
+msgstr "ゲームの絞り込みボタンを表示します"
 
 #: faugus/launcher.py:3290
 msgid "Ctrl+F opens the filter"
-msgstr ""
+msgstr "Ctrl+Fでフィルターが開きます"
 
 #: faugus/launcher.py:3291
 msgid "Categories"
@@ -481,16 +474,12 @@ msgid "Displays a button to manage game categories"
 msgstr "ゲームのカテゴリを管理するボタンを表示します"
 
 #: faugus/launcher.py:3292
-#, fuzzy
-#| msgid "Blocks"
 msgid "Clock"
-msgstr "ブロック"
+msgstr "時計"
 
 #: faugus/launcher.py:3292
-#, fuzzy
-#| msgid "Display"
 msgid "Displays a clock"
-msgstr "ディスプレー"
+msgstr "時計を表示します"
 
 #: faugus/launcher.py:3293
 msgid "Sort"
@@ -502,13 +491,11 @@ msgstr "ゲームの並べ替え順を変更するボタンを表示します"
 
 #: faugus/launcher.py:3294
 msgid "Kill"
-msgstr ""
+msgstr "強制終了"
 
 #: faugus/launcher.py:3294
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to kill all running games"
-msgstr "ゲームのカテゴリを管理するボタンを表示します"
+msgstr "すべての実行中のゲームを強制終了させるボタンを表示します"
 
 #: faugus/launcher.py:3300
 msgid "Display"
@@ -527,10 +514,8 @@ msgid "Opacity"
 msgstr "不透明度"
 
 #: faugus/launcher.py:3593
-#, fuzzy
-#| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
-msgstr "SteamGridDBによるカバーまたはカルーセル表示用"
+msgstr "SteamGridDBによるカバーまたはショーケース表示用"
 
 #: faugus/launcher.py:3602
 msgid "Maximum Rows"
@@ -783,10 +768,9 @@ msgstr "これらのprefixesを破棄しますか？"
 msgid "Do you want to discard this prefix?"
 msgstr "このprefixを破棄しますか？"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "ダウンロード中"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+msgid "Downloading {}..."
+msgstr "{}をダウンロード中..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -841,10 +825,8 @@ msgid "Covers"
 msgstr "カバーアート"
 
 #: faugus/launcher.py:7834
-#, fuzzy
-#| msgid "Show labels"
 msgid "Showcase"
-msgstr "タイトルのラベルを表示する"
+msgstr "ショーケース"
 
 #: faugus/launcher.py:7836
 msgid "Customize"
@@ -1036,7 +1018,7 @@ msgstr "ゲームパッドのナビゲーション機能"
 
 #: faugus/launcher.py:7949
 msgid "Allows navigation through the application using a gamepad"
-msgstr "ゲームパッドでアプリ内を操作できるようにします"
+msgstr "ゲームパッドによるアプリ操作を許可します"
 
 #: faugus/launcher.py:7951 faugus/launcher.py:9251 faugus/shortcut.py:72
 msgid "Wayland driver"
@@ -1051,16 +1033,12 @@ msgid "Runs 32-bit games using the 64-bit driver"
 msgstr "64 ビットドライバーを使って 32 ビットのゲームを実行します"
 
 #: faugus/launcher.py:7965 faugus/launcher.py:9241
-#, fuzzy
-#| msgid "Cloud Saves"
 msgid "Cloud Sync"
-msgstr "クラウドセーブ"
+msgstr "クラウド同期"
 
 #: faugus/launcher.py:7966 faugus/launcher.py:9242
-#, fuzzy
-#| msgid "Syncs the saves of GOG and Epic Games with the cloud"
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
-msgstr "GOGとEpic Gamesのセーブデータをクラウドと同期します"
+msgstr "GOGとEpic Gamesのセーブデータと遊んだ時間をクラウドと同期します"
 
 #: faugus/launcher.py:7969 faugus/launcher.py:9246 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1137,10 +1115,8 @@ msgid "Clear Logs"
 msgstr "ログを削除する"
 
 #: faugus/launcher.py:8257
-#, fuzzy
-#| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
-msgstr "グリッド、カバー、またはカルーセル表示用"
+msgstr "グリッド、カバー、またはショーケース表示用"
 
 #: faugus/launcher.py:8374
 msgid "Do you want to save the changes?"
@@ -1445,17 +1421,21 @@ msgstr "インストールするか、別のProtonのバージョンを使用し
 msgid "Time remaining: %s"
 msgstr "残り時間：%s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "ダウンロード中"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
-msgstr "最新の状態です"
+msgid "{} is up to date"
+msgstr "{}は最新の状態です"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
-msgstr "更新中"
+msgid "Updating {}..."
+msgstr "{}を更新中..."
 
 #: faugus/runner.py:1106
-msgid "are up to date"
-msgstr "最新の状態です"
+msgid "{} are up to date"
+msgstr "{}は最新の状態です"
 
 #: faugus/runner.py:1163
 msgid "The keys and values were successfully added to the registry."
@@ -1911,10 +1891,6 @@ msgstr "競合データを保存する"
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Faugusプロトンマネージャー"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "%s をダウンロード中..."
 
 #~ msgid "Error during download"
 #~ msgstr "ダウンロード中にエラーが発生しました"

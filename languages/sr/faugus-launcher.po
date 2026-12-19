@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-08-29 01:19+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github-"
 "integration@weblate.org>\n"
@@ -851,10 +851,11 @@ msgstr "Da li želite da sačuvate izmene?"
 msgid "Do you want to discard this prefix?"
 msgstr "Da li želite da sačuvate izmene?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Preuzimanje"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "Preuzimanje %s..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1545,18 +1546,26 @@ msgstr "Molimo instalirajte ga ili koristite drugu verziju Protona."
 msgid "Time remaining: %s"
 msgstr ""
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Preuzimanje"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "je ažurirano"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Ažuriranje"
 
 #: faugus/runner.py:1106
 #, fuzzy
 #| msgid "is up to date"
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr "je ažurirano"
 
 #: faugus/runner.py:1163
@@ -1961,10 +1970,6 @@ msgstr ""
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Faugus Proton Menadžer"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "Preuzimanje %s..."
 
 #~ msgid "Error during download"
 #~ msgstr "Greška prilikom preuzimanja"

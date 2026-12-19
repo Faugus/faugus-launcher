@@ -7,10 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
-"PO-Revision-Date: 2026-12-18 12:32+0000\n"
-"Last-Translator: bittin1ddc447d824349b2 "
-"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
+"PO-Revision-Date: 2026-12-19 14:59+0000\n"
+"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/sv/>\n"
 "Language: sv\n"
@@ -154,10 +153,8 @@ msgid "Cancelling..."
 msgstr "Avbryter..."
 
 #: faugus/backup.py:960
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to save the backup settings?"
-msgstr "Vill du spara ändringarna?"
+msgstr "Vill du spara inställningarna för säkerhetskopiering?"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
 #: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
@@ -772,10 +769,9 @@ msgstr "Vill du ta bort dessa prefix?"
 msgid "Do you want to discard this prefix?"
 msgstr "Vill du ta bort det här prefixet?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Laddar ned"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+msgid "Downloading {}..."
+msgstr "Laddar ned {}..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1423,17 +1419,21 @@ msgstr "Installera det eller använd en annan version av Proton."
 msgid "Time remaining: %s"
 msgstr "Återstående tid: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Laddar ned"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
-msgstr "är uppdaterad"
+msgid "{} is up to date"
+msgstr "{} är uppdaterad"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
-msgstr "Uppdaterar"
+msgid "Updating {}..."
+msgstr "Uppdaterar {}..."
 
 #: faugus/runner.py:1106
-msgid "are up to date"
-msgstr "är uppdaterade"
+msgid "{} are up to date"
+msgstr "{} är uppdaterade"
 
 #: faugus/runner.py:1163
 msgid "The keys and values were successfully added to the registry."

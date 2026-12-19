@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-08-29 01:18+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github-"
 "integration@weblate.org>\n"
@@ -861,9 +861,10 @@ msgstr "ایا غواړئ بدلونونه خوندي کړئ؟"
 msgid "Do you want to discard this prefix?"
 msgstr "ایا غواړئ بدلونونه خوندي کړئ؟"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading"
+msgid "Downloading {}..."
 msgstr "ښکته کول"
 
 #: faugus/launcher.py:7262
@@ -1552,18 +1553,26 @@ msgstr "مهرباني وکړئ دا نصب کړئ یا د پروټون بله �
 msgid "Time remaining: %s"
 msgstr ""
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "ښکته کول"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "اوسمهال دی"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "اوسمهالول"
 
 #: faugus/runner.py:1106
 #, fuzzy
 #| msgid "is up to date"
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr "اوسمهال دی"
 
 #: faugus/runner.py:1163

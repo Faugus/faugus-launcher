@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-12-16 22:51+0000\n"
 "Last-Translator: Loïc "
 "<loc637d4b91fab64b58@users.noreply.hosted.weblate.org>\n"
@@ -782,10 +782,11 @@ msgstr "Voulez-vous abandonner ces préfixes ?"
 msgid "Do you want to discard this prefix?"
 msgstr "Voulez-vous abandonner ce préfixe ?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Téléchargement"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "Téléchargement de %s..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1445,16 +1446,26 @@ msgstr "Veuillez installer ou utiliser une autre version de Proton."
 msgid "Time remaining: %s"
 msgstr "Temps restant : %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Téléchargement"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "est à jour"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Mise à jour"
 
 #: faugus/runner.py:1106
-msgid "are up to date"
+#, fuzzy
+#| msgid "are up to date"
+msgid "{} are up to date"
 msgstr "sont à jour"
 
 #: faugus/runner.py:1163
@@ -1906,10 +1917,6 @@ msgstr "Conserver le conflit"
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Gestionnaire de Proton Faugus"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "Téléchargement de %s..."
 
 #~ msgid "Error during download"
 #~ msgstr "Erreur lors du téléchargement"

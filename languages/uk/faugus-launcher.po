@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-12-13 16:07+0000\n"
 "Last-Translator: Михайло Щетінін "
 "<karnemorkon@users.noreply.hosted.weblate.org>\n"
@@ -783,9 +783,10 @@ msgstr "Ви хочете відкинути ці префікси?"
 msgid "Do you want to discard this prefix?"
 msgstr "Ви дійсно хочете видалити цей префікс?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading"
+msgid "Downloading {}..."
 msgstr "Завантаження"
 
 #: faugus/launcher.py:7262
@@ -1443,16 +1444,26 @@ msgstr "Будь ласка, встановіть його або скорист
 msgid "Time remaining: %s"
 msgstr "Залишок часу: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Завантаження"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
+#, fuzzy
+#| msgid "is up to date"
+msgid "{} is up to date"
 msgstr "не потребує оновлення"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
+#, fuzzy
+#| msgid "Updating"
+msgid "Updating {}..."
 msgstr "Оновлення"
 
 #: faugus/runner.py:1106
-msgid "are up to date"
+#, fuzzy
+#| msgid "are up to date"
+msgid "{} are up to date"
 msgstr "є актуальними"
 
 #: faugus/runner.py:1163

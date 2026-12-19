@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
 "PO-Revision-Date: 2026-08-29 01:19+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github-"
 "integration@weblate.org>\n"
@@ -847,10 +847,11 @@ msgstr "Doriți să salvați modificările?"
 msgid "Do you want to discard this prefix?"
 msgstr "Doriți să salvați modificările?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Se descarcă"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+#, fuzzy
+#| msgid "Downloading %s..."
+msgid "Downloading {}..."
+msgstr "Se descarcă %s…"
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1542,18 +1543,24 @@ msgstr "Instalați-l sau folosiți altă versiune de Proton."
 msgid "Time remaining: %s"
 msgstr ""
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Se descarcă"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
 #, fuzzy
-msgid "is up to date"
+msgid "{} is up to date"
 msgstr "GE-Proton este la zi"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
-msgstr ""
+#, fuzzy
+#| msgid "Updating BattlEye..."
+msgid "Updating {}..."
+msgstr "Se actualizează BattlEye…"
 
 #: faugus/runner.py:1106
 #, fuzzy
-msgid "are up to date"
+msgid "{} are up to date"
 msgstr "GE-Proton este la zi"
 
 #: faugus/runner.py:1163
@@ -1960,10 +1967,6 @@ msgstr ""
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Gestionarul de Proton Faugus"
 
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "Se descarcă %s…"
-
 #~ msgid "Error during download"
 #~ msgstr "Eroare la descărcare"
 
@@ -2120,9 +2123,6 @@ msgstr ""
 
 #~ msgid "UMU-Launcher is up to date"
 #~ msgstr "UMU-Launcher este la zi"
-
-#~ msgid "Updating BattlEye..."
-#~ msgstr "Se actualizează BattlEye…"
 
 #~ msgid "Updating Easy Anti-Cheat..."
 #~ msgstr "Se actualizează Easy Anti-Cheat…"

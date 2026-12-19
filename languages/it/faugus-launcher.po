@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
-"PO-Revision-Date: 2026-12-18 12:32+0000\n"
-"Last-Translator: cas9 <cas9@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
+"PO-Revision-Date: 2026-12-19 14:59+0000\n"
+"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
 "Language: it\n"
@@ -153,10 +153,8 @@ msgid "Cancelling..."
 msgstr "Cancellando..."
 
 #: faugus/backup.py:960
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to save the backup settings?"
-msgstr "Vuoi salvare i cambiamenti?"
+msgstr "Vuoi salvare le impostazioni di backup?"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
 #: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
@@ -771,10 +769,9 @@ msgstr "Vuoi cancellare questi prefissi?"
 msgid "Do you want to discard this prefix?"
 msgstr "Vuoi cancellare questo prefisso?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Scaricamento"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+msgid "Downloading {}..."
+msgstr "Scaricamento di {}..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1427,17 +1424,21 @@ msgstr "Si prega di installarlo o usare un'altra versione di Proton."
 msgid "Time remaining: %s"
 msgstr "Tempo residuo: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Scaricamento"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
-msgstr "è aggiornato"
+msgid "{} is up to date"
+msgstr "{} è aggiornato"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
-msgstr "Aggiornamento"
+msgid "Updating {}..."
+msgstr "Aggiornamento di {}..."
 
 #: faugus/runner.py:1106
-msgid "are up to date"
-msgstr "sono aggiornati"
+msgid "{} are up to date"
+msgstr "{} sono aggiornati"
 
 #: faugus/runner.py:1163
 msgid "The keys and values were successfully added to the registry."
@@ -1920,10 +1921,6 @@ msgstr "Salva conflitto"
 
 #~ msgid "Faugus Proton Manager"
 #~ msgstr "Gestore Proton di Faugus"
-
-#, python-format
-#~ msgid "Downloading %s..."
-#~ msgstr "Scaricamento di %s..."
 
 #~ msgid "Error during download"
 #~ msgstr "Errore durante lo scaricamento"

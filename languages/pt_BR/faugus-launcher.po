@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:37+0000\n"
-"PO-Revision-Date: 2026-12-18 14:39+0000\n"
+"POT-Creation-Date: 2026-12-18 17:15+0000\n"
+"PO-Revision-Date: 2026-12-19 14:59+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -769,10 +769,9 @@ msgstr "Você deseja descartar esses prefixos?"
 msgid "Do you want to discard this prefix?"
 msgstr "Você desaja descartar esse prefixo?"
 
-#: faugus/launcher.py:7203 faugus/runner.py:1051 faugus/runner.py:1097
-#: faugus/runner.py:1104
-msgid "Downloading"
-msgstr "Baixando"
+#: faugus/launcher.py:7203 faugus/runner.py:1097 faugus/runner.py:1104
+msgid "Downloading {}..."
+msgstr "Baixando {}..."
 
 #: faugus/launcher.py:7262
 #, python-format
@@ -1423,17 +1422,21 @@ msgstr "Por favor instale-o ou use outra versão do Proton."
 msgid "Time remaining: %s"
 msgstr "Tempo restante: %s"
 
+#: faugus/runner.py:1051
+msgid "Downloading"
+msgstr "Baixando"
+
 #: faugus/runner.py:1094 faugus/runner.py:1113
-msgid "is up to date"
-msgstr "está atualizado"
+msgid "{} is up to date"
+msgstr "{} está atualizado"
 
 #: faugus/runner.py:1097 faugus/runner.py:1102
-msgid "Updating"
-msgstr "Atualizando"
+msgid "Updating {}..."
+msgstr "Atualizando {}..."
 
 #: faugus/runner.py:1106
-msgid "are up to date"
-msgstr "estão atualizados"
+msgid "{} are up to date"
+msgstr "{} estão atualizados"
 
 #: faugus/runner.py:1163
 msgid "The keys and values were successfully added to the registry."
@@ -2204,10 +2207,6 @@ msgstr "Conflito de salvamento"
 
 #~ msgid "Error during extraction"
 #~ msgstr "Erro durante a extração"
-
-#, python-brace-format
-#~ msgid "Downloading {tag}..."
-#~ msgstr "Baixando {tag}..."
 
 #, python-brace-format
 #~ msgid "Extracting {tag}..."
