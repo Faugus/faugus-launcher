@@ -5254,6 +5254,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.overview_last_played_tile.set_visible(bool(playing_for_text))
         else:
             last_played_text = self.format_last_played(game.last_played)
+            seconds = self.elapsed_seconds_since(game.last_played)
+            if seconds is not None and seconds >= 604800:
+                played = datetime.fromisoformat(game.last_played)
+                date = GLib.DateTime.new_from_unix_local(int(played.timestamp()))
+                last_played_text = date.format(_("%B %-d") if played.year == datetime.now().year else _("%B %-d, %Y"))
             self.label_overview_last_played_caption.set_text(_("Last played").upper())
             self.label_overview_last_played.set_text(last_played_text or _("Never played"))
             if game.last_played:
