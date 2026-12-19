@@ -12,7 +12,6 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib
 from faugus.utils import *
 from faugus.config_manager import *
-from faugus.migration import fix_legacy_shortcut_icons
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -371,7 +370,6 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
 
 def main():
     suppress_adwaita_theme_warning()
-    fix_legacy_shortcut_icons()
 
     exec_path = sys.argv[1]
 

@@ -10,7 +10,6 @@ py.install_sources(
   'language_config.py',
   'launcher.py',
   'main_screen_nav.py',
-  'migration.py',
   'path_manager.py',
   'proton_downloader.py',
   'proton_manager.py',

@@ -26,8 +26,7 @@ from faugus.config_manager import *
 from faugus.utils import *
 from faugus.steam_setup import *
 from faugus.ea_fix import *
-from faugus.migration import fix_legacy_shortcut_icons
-from faugus.core import github_api_headers, version_key
+from faugus.core import github_api_headers, update_games_json, version_key
 from faugus.main_screen_nav import adjust_widget_value, carousel_move_coalesced, focus_bottom_bar_by_column, focus_flowbox_child, focus_top_bar, navigate_focus
 from faugus.tray_only import spawn as tray_only_spawn
 
@@ -58,8 +57,6 @@ LAUNCHER_EXE_PATHS = {
 os.makedirs(FAUGUS_LAUNCHER_SHARE_DIR, exist_ok=True)
 os.makedirs(FAUGUS_LAUNCHER_DIR, exist_ok=True)
 os.makedirs(FAUGUS_LAUNCHER_STATE_DIR, exist_ok=True)
-if fix_legacy_shortcut_icons():
-    os.execv(sys.executable, [sys.executable, '-m', 'faugus.launcher'] + sys.argv[1:])
 
 _ = setup_gettext('faugus-launcher')
 
@@ -1881,7 +1878,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 if self.edit_mode_visible():
                     return None
                 fb_child = source.get_widget()
-                self._drag_source_id = fb_child.game.gameid
                 self._drag_grab = (x, y)
                 self.flowbox.select_child(fb_child)
                 return Gdk.ContentProvider.new_for_value(fb_child.game.gameid)
@@ -1892,7 +1888,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 self.begin_flowbox_reorder(fb_child)
 
             def on_drag_end(source, drag, delete_data):
-                self._drag_source_id = None
                 self.finish_flowbox_reorder()
 
             drag_source = Gtk.DragSource()
@@ -2217,7 +2212,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             g = getattr(slot["box"], "game", None)
             if not g:
                 return None
-            self._drag_source_id = g.gameid
             self._drag_grab = (x, y)
             return Gdk.ContentProvider.new_for_value(g.gameid)
 
@@ -2226,7 +2220,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.begin_carousel_reorder(slot)
 
         def on_drag_end(source, drag, delete_data):
-            self._drag_source_id = None
             self.finish_carousel_reorder()
 
         drag_source = Gtk.DragSource()
@@ -6349,7 +6342,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def on_settings_dialog_response(self, response_id, settings_dialog):
         if faugus_backup:
-            fix_legacy_shortcut_icons()
+            update_games_json()
             cfg = ConfigManager()
             if self.apply_tray_settings(
                 cfg.config.get('system-tray', 'False') == 'True',

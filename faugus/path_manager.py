@@ -2,7 +2,6 @@
 
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
@@ -245,52 +244,6 @@ LEGACY_BACKUP_DIR_ITEMS = {
 }
 
 
-def _migrate_legacy_item(old_path, new_path):
-    old = Path(old_path)
-    new = Path(new_path)
-    if old == new or not old.exists() or new.exists():
-        return
-    try:
-        new.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            old.rename(new)
-        except OSError:
-            shutil.move(str(old), str(new))
-    except OSError:
-        pass
-
-
-def _migrate_legacy_paths():
-    legacy_config = PathManager.user_config('faugus-launcher')
-    legacy_data = PathManager.user_data('faugus-launcher')
-
-    for name in ('games.json', 'icons', 'icons-nolauncher', 'covers',
-                 'games-backup', 'categories.txt', 'custom-order.json',
-                 'presets.json', 'logs', 'components'):
-        _migrate_legacy_item(
-            os.path.join(legacy_config, name),
-            os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, name),
-        )
-
-    _migrate_legacy_item(
-        os.path.join(legacy_config, 'latest-games.txt'),
-        os.path.join(FAUGUS_LAUNCHER_STATE_DIR, 'latest-games.txt'),
-    )
-
-    _migrate_legacy_item(
-        os.path.join(legacy_data, 'running_games.json'),
-        RUNNING_GAMES,
-    )
-    _migrate_legacy_item(
-        os.path.join(FAUGUS_LAUNCHER_STATE_DIR, 'running_games.json'),
-        RUNNING_GAMES,
-    )
-    _migrate_legacy_item(
-        os.path.join(legacy_data, 'faugus_temp'),
-        os.path.join(FAUGUS_LAUNCHER_STATE_DIR, 'faugus_temp'),
-    )
-
-
 def _parse_kv_file(path):
     data = {}
     try:
@@ -333,27 +286,3 @@ LEGACY_FORMAT_ITEMS = {
 def convert_legacy_format_file(old_path, new_path, kind):
     data = _parse_kv_file(old_path) if kind == 'kv' else _parse_lines_file(old_path)
     _write_json_atomic(new_path, data)
-
-
-def _migrate_legacy_formats():
-    for old_name, (new_path, kind) in LEGACY_FORMAT_ITEMS.items():
-        old_path = os.path.join(os.path.dirname(new_path), old_name)
-        if os.path.isfile(old_path) and not os.path.isfile(new_path):
-            try:
-                convert_legacy_format_file(old_path, new_path, kind)
-                os.remove(old_path)
-            except OSError:
-                pass
-
-
-def _backup_before_legacy_migration():
-    try:
-        from faugus.migration import _backup_before_migration
-        _backup_before_migration()
-    except Exception as e:
-        print(f"Error backing up before migration: {e}")
-
-
-_backup_before_legacy_migration()
-_migrate_legacy_paths()
-_migrate_legacy_formats()

@@ -20,12 +20,10 @@ from faugus.config_manager import *
 from faugus.core import *
 from faugus.ea_fix import *
 from faugus.steam_setup import IS_STEAM_FLATPAK
-from faugus.migration import fix_legacy_shortcut_icons
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
 os.makedirs(COMPATIBILITY_DIR, exist_ok=True)
-fix_legacy_shortcut_icons()
 
 _ = setup_gettext('faugus-launcher')
 
