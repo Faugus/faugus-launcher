@@ -3222,6 +3222,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         ("grid_max_children_enabled", "grid-max-children-enabled"),
         ("grid_max_children_value", "grid-max-children-per-line"),
         ("cover_size", "cover-size"),
+        ("overview_size", "overview-size"),
     )
 
     EDIT_ITEMS = {
@@ -3271,6 +3272,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             )),
         ):
             rows = [self.build_edit_row(key, label, item_modes) for key, label, item_modes in items]
+            if section_key == "overview":
+                self.edit_overview_size = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 50, 150, 10)
+                self.edit_overview_size.set_digits(0)
+                self.edit_overview_size.set_draw_value(True)
+                self.edit_overview_size.set_value_pos(Gtk.PositionType.RIGHT)
+                self.edit_overview_size.add_css_class("edit-mode-opacity")
+                self.edit_overview_size.connect("value-changed", self.on_edit_overview_size_changed)
+                rows.insert(0, self.labeled_edit_row(_("Size"), self.edit_overview_size))
             self.add_edit_section(sections, section_key, section_label, rows)
 
         self.edit_position = IdComboBox()
@@ -3419,6 +3428,16 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return
         self.apply_interface_options(carousel_style=combobox.get_active_id())
         self.after_edit_interface_change()
+
+    def on_edit_overview_size_changed(self, scale):
+        value = scale.get_value()
+        snapped = round(value / 10) * 10
+        if value != snapped:
+            scale.set_value(snapped)
+            return
+        if self._edit_syncing:
+            return
+        self.apply_interface_options(overview_size=int(snapped))
 
     def on_edit_display_toggled(self, check, attr):
         if self._edit_syncing:
@@ -3639,6 +3658,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_max_children_check.set_active(self.grid_max_children_enabled)
         self.edit_max_children.set_value(self.grid_max_children_value)
         self.edit_max_children.set_sensitive(self.grid_max_children_enabled)
+        self.edit_overview_size.set_value(self.overview_size)
         for attr, check in self.edit_display_checks.items():
             check.set_active(getattr(self, attr))
         self._edit_syncing = False
@@ -3712,7 +3732,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         interface_values = {}
         for attr, key in self.INTERFACE_KEYS:
             value = defaults[key]
-            if attr in ("grid_max_children_value", "cover_size"):
+            if attr in ("grid_max_children_value", "cover_size", "overview_size"):
                 value = int(value)
             elif value in ("True", "False"):
                 value = value == "True"
@@ -4399,6 +4419,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         box.set_halign(Gtk.Align.CENTER)
 
         title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        self.overview_title_row = title_row
         accent_bar = Gtk.Box()
         accent_bar.add_css_class("overview-accent-bar")
         title_row.append(accent_bar)
@@ -4413,6 +4434,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         box.append(title_row)
 
         tiles_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        self.overview_tiles_row = tiles_row
         tiles_row.set_halign(Gtk.Align.START)
         tiles_row.add_css_class("overview-tiles")
 
@@ -4942,6 +4964,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                                                         "grid_max_children_per_line", "overview_enabled"}:
             self.arrange_main_content()
 
+        if "overview_size" in changed:
+            self.apply_overview_panel_width()
+
         if "labels_enabled" in changed:
             self.apply_labels_visibility()
 
@@ -5126,46 +5151,56 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         chip_bg = f"rgba({overview_r}, {overview_g}, {overview_b}, 0.12)"
         r, g, b = self.get_overview_background_rgb()
         tile_bg = f"rgba({r}, {g}, {b}, {self.overview_background_opacity / 100})"
+        size = self.overview_size / 100
+
+        def px(value):
+            return max(1, round(value * size))
+
+        self.overview_title_row.set_spacing(px(16))
+        self.overview_tiles_row.set_spacing(px(10))
+        self.overview_categories_chips.set_spacing(px(6))
+        self.overview_categories_chips.set_margin_top(px(4))
+
         add_css_once("overview_panel", f"""
             .overview-accent-bar {{
-                min-width: 6px;
-                margin: 10px 0;
-                border-radius: 3px;
+                min-width: {px(6)}px;
+                margin: {px(10)}px 0;
+                border-radius: {px(3)}px;
                 background: {tile_bg};
                 border: {border};
             }}
             .overview-panel-title {{
-                font-size: 52px;
+                font-size: {px(52)}px;
                 font-weight: 800;
                 letter-spacing: -1px;
                 color: rgb({title_r}, {title_g}, {title_b});
                 text-shadow: {title_shadow};
             }}
             .overview-tiles {{
-                margin-top: 10px;
-                margin-left: 22px;
+                margin-top: {px(10)}px;
+                margin-left: {px(22)}px;
             }}
             .overview-tile {{
-                padding: 10px 18px 12px 18px;
-                border-radius: 14px;
+                padding: {px(10)}px {px(18)}px {px(12)}px {px(18)}px;
+                border-radius: {px(14)}px;
                 background: {tile_bg};
                 border: {border};
             }}
             .overview-tile-caption {{
-                font-size: 11px;
+                font-size: {px(11)}px;
                 font-weight: 700;
-                letter-spacing: 2px;
+                letter-spacing: {px(2)}px;
                 color: rgba({overview_r}, {overview_g}, {overview_b}, 0.65);
             }}
             .overview-tile-value {{
-                font-size: 20px;
+                font-size: {px(20)}px;
                 font-weight: 700;
                 color: {overview_rgb};
             }}
             .overview-chip {{
-                padding: 2px 10px;
+                padding: {px(2)}px {px(10)}px;
                 border-radius: 999px;
-                font-size: 14px;
+                font-size: {px(14)}px;
                 font-weight: 600;
                 color: {overview_rgb};
                 background: {chip_bg};
@@ -5773,6 +5808,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.window_width = int(cfg.config.get('width', 1280))
         self.window_height = int(cfg.config.get('height', 720))
         self.cover_size = int(cfg.config.get('cover-size', 100))
+        self.overview_size = int(cfg.config.get('overview-size', 100))
         self.grid_position = cfg.config.get('grid-position', 'Middle').strip('"')
         self.grid_orientation = cfg.config.get('grid-orientation', 'Vertical').strip('"')
         self.carousel_style = cfg.config.get('carousel-style', 'Fan')
