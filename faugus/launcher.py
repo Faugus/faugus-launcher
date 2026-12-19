@@ -753,6 +753,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if mode == 'accent':
             return self.get_accent_rgb()
 
+        if mode == 'background':
+            return self.window_background_rgb()
+
         if mode == 'dominant_color' and game:
             return self.selected_dominant_rgb()
 
@@ -3250,7 +3253,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             ("overview", _("Overview"), (
                 ("overview_title", _("Title"), text_modes),
                 ("overview_text", _("Details text"), text_modes),
-                ("overview_background", _("Details background"), modes),
+                ("overview_background", _("Details background"), text_modes),
             )),
         ):
             rows = [self.build_edit_row(key, label, item_modes) for key, label, item_modes in items]
