@@ -9,8 +9,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 14:37+0000\n"
 "PO-Revision-Date: 2026-12-19 14:43+0000\n"
-"Last-Translator: Alexander Berg "
-"<wehrwolfmann@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: lifelongregret "
+"<lifelongregret@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/ru/>\n"
 "Language: ru\n"
@@ -155,10 +155,8 @@ msgid "Cancelling..."
 msgstr "Отмена..."
 
 #: faugus/backup.py:960
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to save the backup settings?"
-msgstr "Вы уверены, что хотите сохранить настройки?"
+msgstr "Вы уверены, что хотите сохранить настройки восстановления?"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
 #: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
@@ -224,7 +222,7 @@ msgstr "Резервное копирование не удалось."
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "Экранная клавиатура"
 
 #: faugus/launcher.py:1487 faugus/launcher.py:1726 faugus/launcher.py:2103
 #: faugus/launcher.py:2124 faugus/launcher.py:2944 faugus/launcher.py:3022
@@ -238,18 +236,16 @@ msgid "Uncategorized"
 msgstr "Без категории"
 
 #: faugus/launcher.py:1506
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to quit?"
-msgstr "Вы уверены, что хотите удалить %s?"
+msgstr "Вы уверены, что хотите выйти?"
 
 #: faugus/launcher.py:1515
 msgid "An installation is in progress."
-msgstr ""
+msgstr "Выполняется установка..."
 
 #: faugus/launcher.py:1518
 msgid "A backup is in progress."
-msgstr ""
+msgstr "Выполняется резервное копирование."
 
 #: faugus/launcher.py:1697
 msgid "Kill all running games"
@@ -257,7 +253,7 @@ msgstr "Принудительно закрыть все запущенные и
 
 #: faugus/launcher.py:1703
 msgid "Filter..."
-msgstr ""
+msgstr "Фильтр..."
 
 #: faugus/launcher.py:1713
 msgid "Alphabetical"
@@ -282,20 +278,16 @@ msgid "None"
 msgstr "Нет"
 
 #: faugus/launcher.py:2967
-#, fuzzy
-#| msgid "Manage Categories"
 msgid "Manage categories"
 msgstr "Настройка категорий"
 
 #: faugus/launcher.py:3001
 msgid "Manage Categories"
-msgstr "Настройка категорий"
+msgstr "Настройка Категорий"
 
 #: faugus/launcher.py:3057 faugus/launcher.py:3865
-#, fuzzy
-#| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
-msgstr "Вы уверены, что хотите удалить %s?"
+msgstr "Вы уверены, что хотите удалить?"
 
 #: faugus/launcher.py:3058 faugus/launcher.py:4102
 msgid "Delete"
@@ -317,8 +309,6 @@ msgid "Dominant color"
 msgstr "Преобладающий цвет"
 
 #: faugus/launcher.py:3225
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background color"
 msgstr "Цвет фона"
 
@@ -336,19 +326,15 @@ msgstr "Цветовая схема"
 
 #: faugus/launcher.py:3240
 msgid "Accent Color"
-msgstr "Вспомогательный цвет"
+msgstr "Вспомогательный Цвет"
 
 #: faugus/launcher.py:3241 faugus/launcher.py:3242 faugus/launcher.py:3243
-#, fuzzy
-#| msgid "Background Color"
 msgid "Background"
-msgstr "Цвет фона"
+msgstr "Фон"
 
 #: faugus/launcher.py:3242
-#, fuzzy
-#| msgid "Accent Color"
 msgid "Widgets"
-msgstr "Вспомогательный цвет"
+msgstr "Виджеты"
 
 #: faugus/launcher.py:3242
 msgid "Text/Icon"
@@ -360,7 +346,7 @@ msgstr "Краткие сведения"
 
 #: faugus/launcher.py:3243
 msgid "Text"
-msgstr ""
+msgstr "Текст"
 
 #: faugus/launcher.py:3249
 msgid "Top"
@@ -376,7 +362,7 @@ msgstr "Снизу"
 
 #: faugus/launcher.py:3251
 msgid "Sets how games are positioned on the screen"
-msgstr ""
+msgstr "Задаёт расположение игр на экране"
 
 #: faugus/launcher.py:3253
 msgid "Vertical"
@@ -388,17 +374,15 @@ msgstr "Горизонтально"
 
 #: faugus/launcher.py:3255
 msgid "Sets how games are scrolled through"
-msgstr ""
+msgstr "Задаёт направление прокрутки игр"
 
 #: faugus/launcher.py:3257
-#, fuzzy
-#| msgid "Carrousel"
 msgid "Carousel"
 msgstr "Карусель"
 
 #: faugus/launcher.py:3258
 msgid "Shelf"
-msgstr ""
+msgstr "Полка"
 
 #: faugus/launcher.py:3271
 msgid "Position"
@@ -414,7 +398,7 @@ msgstr "Масштаб"
 
 #: faugus/launcher.py:3274
 msgid "Style"
-msgstr ""
+msgstr "Стиль"
 
 #: faugus/launcher.py:3278
 msgid "Layout"
@@ -430,11 +414,11 @@ msgstr "Показывает название игры под обложкой"
 
 #: faugus/launcher.py:3285
 msgid "Platform icons"
-msgstr ""
+msgstr "Иконки платформ"
 
 #: faugus/launcher.py:3285
 msgid "Displays the platform icon on each game"
-msgstr ""
+msgstr "Показывает иконку платформы на каждой игре"
 
 #: faugus/launcher.py:3286
 msgid "Banner"
@@ -454,11 +438,9 @@ msgstr ""
 
 #: faugus/launcher.py:3288
 msgid "Hidden games"
-msgstr "Показать скрытые игры"
+msgstr "Скрытые игры"
 
 #: faugus/launcher.py:3288
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Displays hidden games"
 msgstr "Показать скрытые игры"
 
@@ -472,21 +454,19 @@ msgstr "Автоскрытие"
 
 #: faugus/launcher.py:3289
 msgid "Automatically hides widgets"
-msgstr ""
+msgstr "Автоматически скрывает виджеты"
 
 #: faugus/launcher.py:3290
 msgid "Filter"
-msgstr ""
+msgstr "Фильтр"
 
 #: faugus/launcher.py:3290
-#, fuzzy
-#| msgid "Kill all running games"
 msgid "Displays a button to filter games"
-msgstr "Принудительно закрыть все запущенные игры"
+msgstr "Отображает кнопку фильтрации игр"
 
 #: faugus/launcher.py:3290
 msgid "Ctrl+F opens the filter"
-msgstr ""
+msgstr "Ctrl+F отображает фильтры"
 
 #: faugus/launcher.py:3291
 msgid "Categories"
@@ -497,16 +477,12 @@ msgid "Displays a button to manage game categories"
 msgstr "Показывает кнопку настройки категорий игр"
 
 #: faugus/launcher.py:3292
-#, fuzzy
-#| msgid "Blocks"
 msgid "Clock"
-msgstr "Блоки"
+msgstr "Часы"
 
 #: faugus/launcher.py:3292
-#, fuzzy
-#| msgid "Display"
 msgid "Displays a clock"
-msgstr "Показать"
+msgstr "Отобрачает часы"
 
 #: faugus/launcher.py:3293
 msgid "Sort"
@@ -514,17 +490,15 @@ msgstr "Сортировка"
 
 #: faugus/launcher.py:3293
 msgid "Displays a button to change the game sorting order"
-msgstr ""
+msgstr "Показывает кнопку сортировки игр"
 
 #: faugus/launcher.py:3294
 msgid "Kill"
-msgstr ""
+msgstr "Завершить"
 
 #: faugus/launcher.py:3294
-#, fuzzy
-#| msgid "Kill all running games"
 msgid "Displays a button to kill all running games"
-msgstr "Принудительно закрыть все запущенные игры"
+msgstr "Показывает кнопку для закрытия всех запущенных игры"
 
 #: faugus/launcher.py:3300
 msgid "Display"
@@ -532,23 +506,19 @@ msgstr "Показать"
 
 #: faugus/launcher.py:3325
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: faugus/launcher.py:3337
-#, fuzzy
-#| msgid "Restore Backup"
 msgid "Restore Defaults"
-msgstr "Восстановить резервную копию"
+msgstr "Восстановить настройки по умолчанию"
 
 #: faugus/launcher.py:3462
 msgid "Opacity"
-msgstr ""
+msgstr "Прозрачность"
 
 #: faugus/launcher.py:3593
-#, fuzzy
-#| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
-msgstr "Режим обложки или карусели вместе с SteamGridDB"
+msgstr "Режим обложки или витрины вместе с SteamGridDB"
 
 #: faugus/launcher.py:3602
 msgid "Maximum Rows"
@@ -571,16 +541,12 @@ msgid "Close Faugus"
 msgstr "Закрыть Faugus"
 
 #: faugus/launcher.py:3867
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall the game"
-msgstr "Запустить установщик"
+msgstr "Удалить игру"
 
 #: faugus/launcher.py:3872
-#, fuzzy
-#| msgid "Also remove the prefix:"
 msgid "Delete the prefix:"
-msgstr "Также удалить префикс:"
+msgstr "Удалить префикс:"
 
 #: faugus/launcher.py:3879
 #, python-format
@@ -633,13 +599,11 @@ msgstr "Редактировать"
 
 #: faugus/launcher.py:4105
 msgid "Repair"
-msgstr ""
+msgstr "Починить"
 
 #: faugus/launcher.py:4106 faugus/launcher.py:5208
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall"
-msgstr "Запустить установщик"
+msgstr "Удалить"
 
 #: faugus/launcher.py:4109
 msgid "Duplicate"
@@ -746,15 +710,14 @@ msgid "{} years ago"
 msgstr "{} лет назад"
 
 #: faugus/launcher.py:5207
-#, fuzzy, python-format
-#| msgid "Installing %s..."
+#, python-format
 msgid "Uninstall %s?"
-msgstr "Установка %s..."
+msgstr "Удалить %s?"
 
 #: faugus/launcher.py:5219
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "Не удалось удалить %s"
 
 #: faugus/launcher.py:5378
 msgid "Select a file to run in the prefix"
@@ -866,10 +829,8 @@ msgid "Covers"
 msgstr "Обложки"
 
 #: faugus/launcher.py:7834
-#, fuzzy
-#| msgid "Show labels"
 msgid "Showcase"
-msgstr "Показывать названия"
+msgstr "Витрина"
 
 #: faugus/launcher.py:7836
 msgid "Customize"
@@ -920,10 +881,8 @@ msgid "API Key"
 msgstr "API-ключ"
 
 #: faugus/launcher.py:7869
-#, fuzzy
-#| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
-msgstr "Расположение префиксов по умолчанию"
+msgstr "Расположение префиксов"
 
 #: faugus/launcher.py:7873
 msgid "The location where prefixes are created"
@@ -974,10 +933,8 @@ msgid "Minimized startup"
 msgstr "Минимизированный запуск"
 
 #: faugus/launcher.py:7915
-#, fuzzy
-#| msgid "Start minimized to tray"
 msgid "Starts the application minimized to the system tray"
-msgstr "Запускать свёрнутым в трей"
+msgstr "Запускает приложение свёрнутым в системном трее"
 
 #: faugus/launcher.py:7918
 msgid "Monochrome icon"
@@ -1017,7 +974,7 @@ msgstr "Что нового"
 
 #: faugus/launcher.py:7931
 msgid "Displays the release notes when the application starts"
-msgstr ""
+msgstr "Показывает примечания к обновлению при запуске приложения"
 
 #: faugus/launcher.py:7934
 msgid "Auto-create shortcuts"
@@ -1030,20 +987,16 @@ msgid ""
 msgstr "Автоматически создавать ярлыки при установке через файловый менеджер"
 
 #: faugus/launcher.py:7939
-#, fuzzy
-#| msgid "Title"
 msgid "Title Bar"
-msgstr "Название"
+msgstr "Заголовок"
 
 #: faugus/launcher.py:7942 faugus/utils.py:2136
 msgid "System"
 msgstr "Система"
 
 #: faugus/launcher.py:7944
-#, fuzzy
-#| msgid "Hidden games"
 msgid "Hidden"
-msgstr "Показать скрытые игры"
+msgstr "Скрытые"
 
 #: faugus/launcher.py:7946
 msgid "System: title bar drawn by the window manager"
@@ -1068,10 +1021,8 @@ msgid "Allows navigation through the application using a gamepad"
 msgstr "Позволяет управлять приложением с помощью геймпада"
 
 #: faugus/launcher.py:7951 faugus/launcher.py:9251 faugus/shortcut.py:72
-#, fuzzy
-#| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
-msgstr "Драйвер Wayland (экспериментально)"
+msgstr "Драйвер Wayland"
 
 #: faugus/launcher.py:7952 faugus/launcher.py:9252 faugus/shortcut.py:73
 msgid "Runs games using the Wine Wayland driver"
@@ -1079,15 +1030,15 @@ msgstr "Запускает игры через драйвер Wayland в Wine"
 
 #: faugus/launcher.py:7955 faugus/launcher.py:9254 faugus/shortcut.py:75
 msgid "Runs 32-bit games using the 64-bit driver"
-msgstr ""
+msgstr "Запускать 32-bit игры используя 64-bit драйвер"
 
 #: faugus/launcher.py:7965 faugus/launcher.py:9241
 msgid "Cloud Sync"
-msgstr ""
+msgstr "Облачная синхронизация"
 
 #: faugus/launcher.py:7966 faugus/launcher.py:9242
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "Синхронизирует сохранения и игровое время из GOG и Epic Games с облаком"
 
 #: faugus/launcher.py:7969 faugus/launcher.py:9246 faugus/shortcut.py:67
 msgid "May fix gamepad issues with some games"
@@ -1135,10 +1086,8 @@ msgid "General"
 msgstr "Основные"
 
 #: faugus/launcher.py:8124
-#, fuzzy
-#| msgid "Default"
 msgid "Defaults"
-msgstr "По умолчанию"
+msgstr "Настройки по умолчанию"
 
 #: faugus/launcher.py:8125
 msgid "Interface"
@@ -1166,10 +1115,8 @@ msgid "Clear Logs"
 msgstr "Очистить журнал"
 
 #: faugus/launcher.py:8257
-#, fuzzy
-#| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
-msgstr "Режим сетки, обложки или карусели"
+msgstr "Режим сетки, обложки или витрины"
 
 #: faugus/launcher.py:8374
 msgid "Do you want to save the changes?"
@@ -1211,13 +1158,11 @@ msgstr "Вход в Epic Games"
 
 #: faugus/launcher.py:8830
 msgid "Signing in..."
-msgstr ""
+msgstr "Идет вход..."
 
 #: faugus/launcher.py:8855
-#, fuzzy
-#| msgid "Downloading Epic Games..."
 msgid "Sign in to GOG"
-msgstr "Загрузка Epic Games..."
+msgstr "Вход в GOG"
 
 #: faugus/launcher.py:8880
 msgid "Don't show this next time"
@@ -1225,7 +1170,7 @@ msgstr "Больше не показывать"
 
 #: faugus/launcher.py:8975
 msgid "New"
-msgstr ""
+msgstr "Новая"
 
 #: faugus/launcher.py:9043 faugus/shortcut.py:93
 msgid "Pre-launch"
@@ -1256,14 +1201,12 @@ msgid "User"
 msgstr "Пользователь"
 
 #: faugus/launcher.py:9118 faugus/launcher.py:10328 faugus/launcher.py:10340
-#, fuzzy
-#| msgid "Downloading..."
 msgid "Loading..."
 msgstr "Загрузка..."
 
 #: faugus/launcher.py:9119 faugus/launcher.py:10331
 msgid "Sign in"
-msgstr ""
+msgstr "Войти"
 
 #: faugus/launcher.py:9172
 msgid "Path to the game executable"
@@ -1358,7 +1301,7 @@ msgstr "Введите ссылку на изображение"
 
 #: faugus/launcher.py:10330
 msgid "Not logged in"
-msgstr ""
+msgstr "Вход не выполнен"
 
 #: faugus/launcher.py:10331
 msgid "Switch User"
@@ -1369,14 +1312,12 @@ msgid "Select an install location"
 msgstr "Выберите папку установки"
 
 #: faugus/launcher.py:10475
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Игра Steam"
+msgstr "Добавить игру"
 
 #: faugus/launcher.py:10482
 msgid "Install a launcher"
-msgstr ""
+msgstr "Установить лаунчер"
 
 #: faugus/launcher.py:10537
 msgid "Select the game installer"
@@ -1405,11 +1346,11 @@ msgstr "Задайте переменную окружения GITHUB_TOKEN, ч�
 
 #: faugus/proton_manager.py:209
 msgid "Could not reach the server"
-msgstr ""
+msgstr "Не удалось связаться с сервером"
 
 #: faugus/proton_manager.py:235
 msgid "Could not load releases"
-msgstr ""
+msgstr "Не удалось загрузить список обновлений"
 
 #: faugus/proton_manager.py:361 faugus/proton_manager.py:379
 #: faugus/proton_manager.py:393 faugus/proton_manager.py:426
@@ -1419,10 +1360,8 @@ msgid "Download"
 msgstr "Загрузить"
 
 #: faugus/proton_manager.py:425
-#, fuzzy
-#| msgid "Download"
 msgid "Download failed"
-msgstr "Загрузить"
+msgstr "Ошибка загрузки"
 
 #: faugus/runner.py:287
 msgid "Starting Steam game..."
@@ -1436,13 +1375,11 @@ msgstr "Не удалось восстановить %s"
 #: faugus/runner.py:594
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%s был восстановлен"
 
 #: faugus/runner.py:619 faugus/runner.py:770
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing"
-msgstr "Установка %s..."
+msgstr "Установка"
 
 #: faugus/runner.py:630 faugus/runner.py:761 faugus/runner.py:784
 #, python-format
@@ -1450,14 +1387,12 @@ msgid "Failed to install %s"
 msgstr "Не удалось установить %s"
 
 #: faugus/runner.py:636 faugus/runner.py:787
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installed"
-msgstr "Установка %s..."
+msgstr "Установлено"
 
 #: faugus/runner.py:643 faugus/runner.py:808
 msgid "Syncing saves"
-msgstr ""
+msgstr "Синхронизация сохранений"
 
 #: faugus/runner.py:660 faugus/runner.py:795
 #, python-format
@@ -1465,10 +1400,8 @@ msgid "Failed to launch %s"
 msgstr "Не удалось запустить %s"
 
 #: faugus/runner.py:686
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "Установка %s..."
+msgstr "Установка предварительных требований"
 
 #: faugus/runner.py:773 faugus/runner.py:1011
 msgid "Verifying"
@@ -1575,7 +1508,7 @@ msgstr "Последний"
 
 #: faugus/utils.py:2157 faugus/utils.py:2163
 msgid "Flatpak"
-msgstr ""
+msgstr "Flatpak"
 
 #: faugus/utils.py:2198
 msgid "Failed to download Legendary"
@@ -1587,18 +1520,16 @@ msgstr "Не удалось войти"
 
 #: faugus/utils.py:2262
 msgid "Failed to download GOGDL"
-msgstr ""
+msgstr "Не удалось загрузить GOGDL"
 
 #: faugus/utils.py:2311
 #, python-format
 msgid "Could not remove %s"
-msgstr ""
+msgstr "Не удалось удалить %s"
 
 #: faugus/utils.py:2323
-#, fuzzy
-#| msgid "Run an installer"
 msgid "Uninstall failed"
-msgstr "Запустить установщик"
+msgstr "Ошибка установки"
 
 #: faugus/utils.py:2414
 msgid "Select a command or script"
@@ -1723,23 +1654,23 @@ msgstr "Продолжить"
 #: faugus/utils.py:3779
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "Локальные сохранения %s не совпадают с облачными."
 
 #: faugus/utils.py:3780
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Какие сохранения вы желаете оставить?"
 
 #: faugus/utils.py:3781
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Оставить облачные сохранения"
 
 #: faugus/utils.py:3782
 msgid "Keep local saves"
-msgstr ""
+msgstr "Оставить локальные сохранения"
 
 #: faugus/utils.py:3784
 msgid "Save conflict"
-msgstr ""
+msgstr "Конфликт сохранений"
 
 #~ msgid "Search..."
 #~ msgstr "Поиск..."
