@@ -60,6 +60,8 @@ class ConfigManager:
             'steamgriddb-enabled': 'False',
             'background-mode': 'default',
             'overview-color-mode': 'default',
+            'overview-title-color-mode': 'default',
+            'overview-title-color': 'rgb(255,255,255)',
             'overview-background-mode': 'default',
             'widget-color-mode': 'default',
             'widget-color': 'rgb(61,174,233)',

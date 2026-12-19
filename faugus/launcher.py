@@ -715,13 +715,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         return self.get_named_rgb("theme_selected_bg_color")
 
     def get_overview_rgb(self):
-        mode = self.overview_color_mode
+        return self.overview_text_rgb(self.overview_color_mode, self.overview_color)
 
+    def get_overview_title_rgb(self):
+        return self.overview_text_rgb(self.overview_title_color_mode, self.overview_title_color)
+
+    def overview_text_rgb(self, mode, color):
         if mode == 'default':
             return self.get_named_rgb("theme_text_color", fallback=(255, 255, 255))
 
         if mode == 'custom':
-            return self.parse_rgb(self.overview_color)
+            return self.parse_rgb(color)
 
         if mode == 'background':
             return self.window_background_rgb()
@@ -3176,6 +3180,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         ("background_mode", "background-mode"),
         ("background_color", "background-color"),
         ("background_opacity", "background-opacity"),
+        ("overview_title_color_mode", "overview-title-color-mode"),
+        ("overview_title_color", "overview-title-color"),
         ("overview_color_mode", "overview-color-mode"),
         ("overview_color", "overview-color"),
         ("overview_background_mode", "overview-background-mode"),
@@ -3211,6 +3217,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         "widget": ("widget_color_mode", "widget_color", "widget_opacity"),
         "widget_text": ("widget_text_color_mode", "widget_text_color", None),
         "background": ("background_mode", "background_color", "background_opacity"),
+        "overview_title": ("overview_title_color_mode", "overview_title_color", None),
         "overview_text": ("overview_color_mode", "overview_color", None),
         "overview_background": ("overview_background_mode", "overview_background_color", "overview_background_opacity"),
     }
@@ -3240,7 +3247,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             ("accent", _("Accent Color"), (("accent", None, (("system", _("Default")), modes[3])),)),
             ("background", _("Background"), (("background", None, modes),)),
             ("widgets", _("Widgets"), (("widget_text", _("Text/Icon"), text_modes), ("widget", _("Background"), modes))),
-            ("overview", _("Overview"), (("overview_text", _("Text"), text_modes), ("overview_background", _("Background"), modes))),
+            ("overview", _("Overview"), (
+                ("overview_title", _("Title"), text_modes),
+                ("overview_text", _("Details text"), text_modes),
+                ("overview_background", _("Details background"), modes),
+            )),
         ):
             rows = [self.build_edit_row(key, label, item_modes) for key, label, item_modes in items]
             self.add_edit_section(sections, section_key, section_label, rows)
@@ -3479,6 +3490,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def edit_item_rgb(self, key):
         if key == "accent":
             return self.get_accent_rgb()
+        if key == "overview_title":
+            return self.get_overview_title_rgb()
         if key == "overview_text":
             return self.get_overview_rgb()
         if key == "overview_background":
@@ -5077,6 +5090,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         overview_r, overview_g, overview_b = self.get_overview_rgb()
         overview_rgb = f"rgb({overview_r}, {overview_g}, {overview_b})"
+        title_r, title_g, title_b = self.get_overview_title_rgb()
         chip_bg = f"rgba({overview_r}, {overview_g}, {overview_b}, 0.12)"
         r, g, b = self.get_overview_background_rgb()
         tile_bg = f"rgba({r}, {g}, {b}, {self.overview_background_opacity / 100})"
@@ -5091,7 +5105,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 font-size: 52px;
                 font-weight: 800;
                 letter-spacing: -1px;
-                color: {overview_rgb};
+                color: rgb({title_r}, {title_g}, {title_b});
             }}
             .overview-tiles {{
                 margin-top: 10px;
@@ -5680,6 +5694,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.interface_mode = cfg.config.get('interface-mode', '').strip('"')
         self.background_mode = cfg.config.get('background-mode', 'default').strip('"')
         self.overview_color_mode = cfg.config.get('overview-color-mode', 'default').strip('"')
+        self.overview_title_color_mode = cfg.config.get('overview-title-color-mode', 'default').strip('"')
+        self.overview_title_color = cfg.config.get('overview-title-color', 'rgb(255,255,255)').strip('"')
         self.overview_background_mode = cfg.config.get('overview-background-mode', 'default').strip('"')
         self.widget_color_mode = cfg.config.get('widget-color-mode', 'default').strip('"')
         self.widget_color = cfg.config.get('widget-color', 'rgb(61,174,233)').strip('"')
