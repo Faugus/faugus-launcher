@@ -80,7 +80,7 @@ jobs:
       - name: Install build tools
         run: |
           pacman -Syu --noconfirm --needed curl jq meson gettext patchelf strace xorg-server-xvfb \
-            python python-pip python-gobject python-requests python-pillow python-psutil python-vdf python-pefile \
+            python python-gobject python-requests python-pillow python-psutil python-vdf python-pefile \
             gtk4 libadwaita libmanette webkitgtk-6.0
 
       - name: Build AppImage

@@ -35,11 +35,6 @@ for cmd in meson ninja python3 curl tar msgfmt patchelf strace xvfb-run; do
 	fi
 done
 
-if ! python3 -m pip --version >/dev/null 2>&1; then
-	echo "pip for python3 is required to bundle the light AppImage dependencies." >&2
-	exit 1
-fi
-
 rm -rf "$BUILD_ROOT"
 mkdir -p "$BUILD_ROOT" "$RELEASE_SRC_ROOT"
 
@@ -63,46 +58,6 @@ ninja -C "$MESON_BUILD_DIR"
 
 export OUTPATH="$SCRIPT_DIR"
 export VERSION="$TAG-$PKGREL"
-
-LIGHT_APPDIR="$BUILD_ROOT/AppDir-light"
-LIGHT_OUTNAME="Faugus-$TAG-$PKGREL-light-$ARCH.AppImage"
-
-DESTDIR="$LIGHT_APPDIR" ninja -C "$MESON_BUILD_DIR" install
-
-PY_TAG=$(python3 -c 'import sys; print(f"python{sys.version_info.major}.{sys.version_info.minor}")')
-VENDOR_DIR="$LIGHT_APPDIR/usr/lib/$PY_TAG/site-packages"
-mkdir -p "$VENDOR_DIR"
-python3 -m pip install --target="$VENDOR_DIR" --no-compile \
-	--only-binary=psutil requests vdf icoextract pefile psutil
-
-cp "$LIGHT_APPDIR/usr/share/applications/$APP_ID.desktop" "$LIGHT_APPDIR/$APP_ID.desktop"
-cp "$LIGHT_APPDIR/usr/share/icons/hicolor/scalable/apps/$APP_ID.svg" "$LIGHT_APPDIR/$APP_ID.svg"
-cp "$SOURCE_DIR/assets/faugus-launcher-raster.png" "$LIGHT_APPDIR/$APP_ID.png"
-ln -sf "$APP_ID.png" "$LIGHT_APPDIR/.DirIcon"
-
-cat > "$LIGHT_APPDIR/AppRun" <<'APPRUN'
-#!/bin/sh
-HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-
-for site_packages in "$HERE"/usr/lib/python3*/site-packages "$HERE"/usr/lib/python3*/dist-packages; do
-	[ -d "$site_packages" ] && export PYTHONPATH="$site_packages${PYTHONPATH:+:$PYTHONPATH}"
-done
-
-export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-export PYTHONPYCACHEPREFIX="${XDG_CACHE_HOME:-$HOME/.cache}/faugus-launcher/pycache"
-
-case "$1" in
-	--shortcut) shift; exec python3 -m faugus.shortcut "$@";;
-	--game)     shift; exec python3 -m faugus.runner --game "$@";;
-	--run)      shift; msg="$1"; shift; exec python3 -m faugus.runner "$msg" "$@";;
-	--daemon)   shift; exec python3 -m faugus.backup_daemon --daemon;;
-	*)          exec python3 -m faugus.launcher "$@";;
-esac
-APPRUN
-chmod +x "$LIGHT_APPDIR/AppRun"
-
-rm -f "$OUTPATH/$LIGHT_OUTNAME"
-APPDIR="$LIGHT_APPDIR" OUTNAME="$LIGHT_OUTNAME" sh "$QUICK_SHARUN" --make-appimage
 
 ninja -C "$MESON_BUILD_DIR" install
 
@@ -146,5 +101,4 @@ rm -f "$OUTPATH/$OUTNAME"
 sh "$QUICK_SHARUN" --make-appimage
 
 echo
-echo "Built: $OUTPATH/$LIGHT_OUTNAME"
 echo "Built: $OUTPATH/$OUTNAME"

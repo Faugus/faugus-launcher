@@ -8973,11 +8973,10 @@ def find_appimage_update():
     tag = release.get("tag_name") or ""
     if not tag or version_key(tag) <= version_key(VERSION):
         return None
-    light = "-light-" in os.path.basename(APPIMAGE_PATH)
     suffix = f"-{platform.machine()}.AppImage"
     for asset in release.get("assets", []):
         name = asset.get("name", "")
-        if name.endswith(suffix) and ("-light-" in name) == light:
+        if name.endswith(suffix) and "-light-" not in name:
             return tag, asset.get("browser_download_url")
     return None
 
