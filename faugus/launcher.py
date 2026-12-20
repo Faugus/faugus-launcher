@@ -4,6 +4,7 @@ import colorsys
 import platform
 import filecmp
 import shutil
+import math
 import subprocess
 import sys
 import threading
@@ -5002,10 +5003,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 scroll_box.set_halign(Gtk.Align.FILL)
                 scroll_box.set_propagate_natural_width(False)
             if self.interface_mode == "Covers":
-                self.flowbox.set_margin_top(40)
-                self.flowbox.set_margin_bottom(40)
-                self.flowbox.set_margin_start(40)
-                self.flowbox.set_margin_end(40)
+                self.update_covers_margin()
 
             self.right_vbox.append(self.wrap_content_with_position(scroll_box, overview_panel))
         else:
@@ -5970,6 +5968,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.interface_mode != "Covers":
             return
 
+        self.update_covers_margin()
         self.cover_textures.textures.clear()
         for child in self.flowbox:
             self.lazy_images.unload(child)
@@ -6153,6 +6152,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             surface = self.get_cover_paintable(game, zoom_width, zoom_height)
             flowbox_child.cover.set_paintable(surface)
             self.lazy_images.schedule()
+
+    def update_covers_margin(self):
+        margin = max(50, 40 + math.ceil(self.cover_dimensions(self.cover_size)[1] * 0.025))
+        for widget, value in ((self.scroll_box, 0), (self.flowbox, margin)):
+            widget.set_margin_top(value)
+            widget.set_margin_bottom(value)
+            widget.set_margin_start(value)
+            widget.set_margin_end(value)
 
     def cover_dimensions(self, zoom_pct):
         zoom_width = int(230 * (zoom_pct / 100.0))
