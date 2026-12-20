@@ -1830,7 +1830,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.button_sort.connect("clicked", on_sort_button_clicked)
 
-        adjustment = Gtk.Adjustment(value=self.cover_size, lower=50, upper=100, step_increment=10, page_increment=10, page_size=0)
+        adjustment = Gtk.Adjustment(value=self.cover_size, lower=50, upper=150, step_increment=10, page_increment=10, page_size=0)
         self.scale_zoom = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=adjustment)
         self.scale_zoom.set_hexpand(True)
         self.scale_zoom.set_draw_value(True)
