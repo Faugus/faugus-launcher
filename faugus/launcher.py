@@ -2045,10 +2045,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             box_controls.set_margin_top(10)
             box_controls.set_margin_start(10)
             box_controls.set_margin_end(10)
-            for side in (Gtk.PackType.START, Gtk.PackType.END):
-                controls = self.build_window_controls(side)
-                controls.set_hexpand(True)
-                box_controls.append(controls)
+            self.window_controls_box = box_controls
+            self.moved_window_controls = []
+            self.restore_controls_source = None
             window_controls = Gtk.WindowHandle(child=box_controls, visible=False)
             window_controls.set_valign(Gtk.Align.START)
             self.window_controls_always = False
@@ -3885,6 +3884,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         )
         self.power_overlay.add_css_class("power-menu-root")
         if self.window_controls is not None:
+            if self.restore_controls_source is not None:
+                GLib.source_remove(self.restore_controls_source)
+                self.restore_controls_source = None
+            self.move_window_controls_to_overlay()
             self.window_controls.set_visible(True)
         self.set_main_content_blocked(True)
         self.power_menu.set_can_target(True)
@@ -4020,7 +4023,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.power_menu.set_visible_child_full("hidden", Gtk.StackTransitionType.NONE if self.power_menu.get_visible_child_name() == "pages" else Gtk.StackTransitionType.CROSSFADE)
         self.power_overlay.remove_css_class("power-menu-root")
         if self.window_controls is not None:
-            self.window_controls.set_visible(self.window_controls_always)
+            self.restore_controls_source = GLib.timeout_add(FADE_MS, self.restore_window_controls)
         self.set_main_content_blocked(False)
         prev = getattr(self, "_power_menu_prev_focus", None)
         self._power_menu_prev_focus = None
@@ -4539,6 +4542,51 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def titlebar_hidden(self):
         return self.hide_title_bar and not self.header_bar
+
+    def move_window_controls_to_overlay(self):
+        top_bar = getattr(self, "top_bar", None)
+        if self.moved_window_controls or top_bar is None:
+            return
+        ok, bounds = top_bar.compute_bounds(self.power_overlay) if top_bar.get_mapped() else (False, None)
+        if ok and bounds.origin.y >= 0:
+            self.window_controls_box.set_margin_top(round(bounds.origin.y))
+            self.window_controls_box.set_size_request(-1, round(bounds.size.height))
+        else:
+            self.window_controls_box.set_margin_top(10)
+            self.window_controls_box.set_size_request(-1, -1)
+        controls_list = []
+        stack = [top_bar]
+        while stack:
+            widget = stack.pop()
+            if isinstance(widget, Gtk.WindowControls):
+                controls_list.append(widget)
+                continue
+            child = widget.get_last_child()
+            while child is not None:
+                stack.append(child)
+                child = child.get_prev_sibling()
+        for controls in controls_list:
+            parent = controls.get_parent()
+            placeholder = Gtk.Box(hexpand=controls.get_hexpand(), valign=controls.get_valign())
+            placeholder.set_size_request(controls.get_width(), controls.get_height())
+            parent.insert_child_after(placeholder, controls)
+            parent.remove(controls)
+            self.moved_window_controls.append((controls, placeholder, controls.get_hexpand()))
+            controls.set_hexpand(True)
+            self.window_controls_box.append(controls)
+
+    def restore_window_controls(self):
+        self.restore_controls_source = None
+        self.window_controls.set_visible(self.window_controls_always)
+        for controls, placeholder, hexpand in self.moved_window_controls:
+            self.window_controls_box.remove(controls)
+            controls.set_hexpand(hexpand)
+            parent = placeholder.get_parent()
+            if parent is not None:
+                parent.insert_child_after(controls, placeholder)
+                parent.remove(placeholder)
+        self.moved_window_controls = []
+        return GLib.SOURCE_REMOVE
 
     def build_window_controls(self, side):
         controls = Gtk.WindowControls(side=side, decoration_layout=decoration_layout())
