@@ -5127,7 +5127,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if badge.icon != icon:
             badge.icon = icon
             badge.set_child(new_icon_image(f"{icon}.svg"))
-        badge.get_child().set_pixel_size(round(badge.pixel_size * 2 / 3))
+            self.size_platform_badge(badge)
 
     def fade_play_badge(self, badge, visible):
         if getattr(badge, "shown", False) == visible:
@@ -5173,6 +5173,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         badge.pixel_size = round(24 * scale)
         if isinstance(badge, Gtk.Image):
             badge.set_pixel_size(badge.pixel_size)
+        else:
+            badge.get_child().set_pixel_size(round(badge.pixel_size * 2 / 3))
         badge.set_size_request(round(40 * scale), round(40 * scale))
         if self.interface_mode != "List":
             badge.set_margin_top(round(10 * scale))
@@ -5971,6 +5973,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.update_covers_margin()
         self.cover_textures.textures.clear()
         for child in self.flowbox:
+            self.size_platform_badge(child.platform_badge)
+            self.size_platform_badge(child.play_badge)
             self.lazy_images.unload(child)
         self.lazy_images.schedule()
 
