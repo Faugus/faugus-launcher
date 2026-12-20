@@ -5004,6 +5004,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 scroll_box.set_propagate_natural_width(False)
             if self.interface_mode == "Covers":
                 self.update_covers_margin()
+            else:
+                self.flowbox.set_margin_top(30)
+                self.flowbox.set_margin_bottom(30)
 
             self.right_vbox.append(self.wrap_content_with_position(scroll_box, overview_panel))
         else:
