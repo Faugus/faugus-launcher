@@ -3321,7 +3321,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.edit_max_children.connect("value-changed", self.on_edit_layout_changed)
         self.edit_position_row = self.labeled_edit_row(_("Position"), self.edit_position)
         self.edit_orientation_row = self.labeled_edit_row(_("Orientation"), self.edit_orientation)
-        self.edit_zoom_row = self.labeled_edit_row(_("Zoom"), self.scale_zoom)
+        self.edit_zoom_row = self.labeled_edit_row(_("Size"), self.scale_zoom)
         self.edit_carousel_style_row = self.labeled_edit_row(_("Style"), self.edit_carousel_style)
         self.edit_max_children_row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.edit_max_children_row.append(self.edit_max_children_check)
