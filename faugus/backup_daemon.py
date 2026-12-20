@@ -141,19 +141,12 @@ def list_game_prefixes():
     for game in games:
         if not isinstance(game, dict):
             continue
-        if game.get('runner') == 'Steam':
-            continue
-        prefix = game.get('prefix', '')
-        if not prefix:
-            continue
-        path = expand_path(prefix)
-        if not path:
-            continue
         gameid = game.get('gameid', '')
         title = game.get('title', '') or gameid
         if not gameid:
             continue
-        result.append({"gameid": gameid, "title": title, "path": path, "has_prefix": os.path.isdir(path)})
+        path = "" if game.get('runner') == 'Steam' else expand_path(game.get('prefix', ''))
+        result.append({"gameid": gameid, "title": title, "path": path, "has_prefix": bool(path) and os.path.isdir(path)})
 
     result.sort(key=lambda item: item["title"].lower())
 
@@ -511,7 +504,7 @@ def backup_selection_from_config(config):
     proton_ids = set(config.get('backup-proton-ids', []) or [])
 
     games = [gameid for gameid in game_ids if gameid not in excluded_game_ids]
-    prefixes = [entry for entry in entries if entry["gameid"] not in excluded_prefix_ids]
+    prefixes = [entry for entry in entries if entry["has_prefix"] and entry["gameid"] not in excluded_prefix_ids]
     shortcuts = [
         {"gameid": entry["gameid"], "title": entry["title"], "files": entry["shortcut_files"]}
         for entry in entries if entry["shortcut_files"] and entry["gameid"] not in excluded_shortcut_ids
