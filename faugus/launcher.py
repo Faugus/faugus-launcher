@@ -5853,7 +5853,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.widget_opacity = int(cfg.config.get('widget-opacity', 100))
         self.widget_text_color_mode = cfg.config.get('widget-text-color-mode', 'default').strip('"')
         self.widget_text_color = cfg.config.get('widget-text-color', 'rgb(255,255,255)').strip('"')
-        self.overview_background_opacity = int(cfg.config.get('overview-background-opacity', 50))
+        self.overview_background_opacity = int(cfg.config.get('overview-background-opacity', 100))
         self.background_opacity = int(cfg.config.get('background-opacity', 30))
         self.theme_engine = cfg.config.get('theme-engine', 'adwaita').strip('"')
         self.accent_color = cfg.get_accent_color()
@@ -5871,7 +5871,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.categories_enabled = cfg.config.get('categories-enabled', 'False') == 'True'
         self.search_enabled = cfg.config.get('search-enabled', 'True') == 'True'
         self.kill_enabled = cfg.config.get('kill-enabled', 'True') == 'True'
-        self.clock_enabled = cfg.config.get('clock-enabled', 'False') == 'True'
+        self.clock_enabled = cfg.config.get('clock-enabled', 'True') == 'True'
         self.clock_format = cfg.config.get('clock-format', '')
         self.sort_enabled = cfg.config.get('sort-enabled', 'False') == 'True'
         self.header_bar = cfg.config.get('header-bar', 'False') == 'True'
@@ -5889,7 +5889,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.grid_max_children_enabled = cfg.config.get('grid-max-children-enabled', 'False') == 'True'
         self.grid_max_children_value = int(cfg.config.get('grid-max-children-per-line', 20))
         self.grid_max_children_per_line = self.grid_max_children_value if self.grid_max_children_enabled else 20
-        self.overview_enabled = cfg.config.get('overview-enabled', 'False') == 'True'
+        self.overview_enabled = cfg.config.get('overview-enabled', 'True') == 'True'
         self.sort = cfg.config.get('sort', '')
         self.category = cfg.config.get('category', '')
         self.steam_user = cfg.config.get('steam-user', 'all')
