@@ -1555,7 +1555,7 @@ def is_valid_image(file_path):
         return False
 
 
-def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, title=None):
+def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, title=None, commands=None):
     dialog = Gtk.Dialog(title=title or (_("Confirmation") if cancel_label else _("Warning")), transient_for=as_window(parent))
     apply_titlebar_preference(dialog)
     hide_dialog_action_area(dialog)
@@ -1583,6 +1583,15 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
         label2.set_halign(Gtk.Align.CENTER)
         box_top.append(label2)
 
+    if commands:
+        label2.set_justify(Gtk.Justification.CENTER)
+        commands_text = "\n".join(commands)
+        scroll, text_view = log_view()
+        text_view.set_monospace(True)
+        text_view.get_buffer().set_text(commands_text)
+        scroll.set_propagate_natural_height(True)
+        box_top.append(scroll)
+
     box_bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     box_bottom.set_homogeneous(True)
     box_bottom.set_margin_start(10)
@@ -1596,11 +1605,18 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
         button_cancel.connect("clicked", lambda w: dialog.response(Gtk.ResponseType.CANCEL))
         box_bottom.append(button_cancel)
 
-    button_confirm = Gtk.Button(label=confirm_label or _("Ok"))
-    button_confirm.set_hexpand(True)
-    button_confirm.add_css_class("suggested-action")
-    button_confirm.connect("clicked", lambda w: dialog.response(Gtk.ResponseType.OK))
-    box_bottom.append(button_confirm)
+    if commands:
+        button_copy = Gtk.Button(label=_("Copy to clipboard"))
+        button_copy.set_hexpand(True)
+        button_copy.connect("clicked", lambda w: dialog.get_clipboard().set(commands_text))
+        box_bottom.append(button_copy)
+
+    if not commands:
+        button_confirm = Gtk.Button(label=confirm_label or _("Ok"))
+        button_confirm.set_hexpand(True)
+        button_confirm.add_css_class("suggested-action")
+        button_confirm.connect("clicked", lambda w: dialog.response(Gtk.ResponseType.OK))
+        box_bottom.append(button_confirm)
 
     content_area.append(box_top)
     content_area.append(box_bottom)
@@ -1654,9 +1670,68 @@ def on_treeview_query_tooltip(widget, x, y, keyboard_mode, tooltip, store):
     return False
 
 
+FLATPAK_APP_ID = "io.github.Faugus.faugus-launcher"
+STEAM_FLATPAK_ID = "com.valvesoftware.Steam"
+MANGOHUD_EXTENSION = "org.freedesktop.Platform.VulkanLayer.MangoHud//26.08"
+
+
+def flatpak_installation():
+    info = GLib.KeyFile()
+    try:
+        info.load_from_file("/.flatpak-info", GLib.KeyFileFlags.NONE)
+        app_path = info.get_string("Instance", "app-path")
+    except GLib.Error:
+        app_path = ""
+    return "user" if "/.local/share/flatpak/" in app_path else "system"
+
+
+def flatpak_command(action, *args):
+    installation = flatpak_installation()
+    prefix = "flatpak" if installation == "user" else "sudo flatpak"
+    return " ".join((prefix, action, f"--{installation}") + args)
+
+
+def mangohud_setup_commands():
+    return [flatpak_command("install", "flathub", MANGOHUD_EXTENSION)]
+
+
+def steam_setup_commands():
+    return [
+        flatpak_command("override", FLATPAK_APP_ID, f"--filesystem=~/.var/app/{STEAM_FLATPAK_ID}/"),
+        flatpak_command("override", FLATPAK_APP_ID, "--talk-name=org.freedesktop.Flatpak"),
+        flatpak_command("override", STEAM_FLATPAK_ID, "--talk-name=org.freedesktop.Flatpak"),
+        flatpak_command("override", STEAM_FLATPAK_ID, f"--filesystem=~/.var/app/{FLATPAK_APP_ID}/config/faugus-launcher/"),
+        flatpak_command("override", STEAM_FLATPAK_ID, "--filesystem=~/.config/faugus-launcher/"),
+    ]
+
+
+def guard_unavailable_checkbox(checkbox, available, message, instructions="", commands=None):
+    def on_toggled(button):
+        if not button.get_active() or available():
+            return
+        button.set_active(False)
+        if not button.has_focus():
+            return
+        show_message_dialog(
+            message,
+            instructions,
+            parent=button,
+            commands=commands() if commands else None,
+        )
+
+    checkbox.connect("toggled", on_toggled)
+
+
 def disable_mangohud_gamemode_if_missing(obj):
     obj.mangohud_enabled = os.path.exists(MANGOHUD_DIR)
-    if not obj.mangohud_enabled:
+    if IS_FLATPAK:
+        if not obj.mangohud_enabled:
+            obj.checkbox_mangohud.set_active(False)
+        guard_unavailable_checkbox(obj.checkbox_mangohud, lambda: os.path.exists(MANGOHUD_DIR),
+                            _("MangoHud not found"),
+                            _("To use MangoHud, Faugus needs the MangoHud extension.") + "\n" + _("Run the command below in a terminal, then restart Faugus."),
+                            mangohud_setup_commands)
+    elif not obj.mangohud_enabled:
         obj.checkbox_mangohud.set_sensitive(False)
         obj.checkbox_mangohud.set_active(False)
         obj.checkbox_mangohud.set_tooltip_text(

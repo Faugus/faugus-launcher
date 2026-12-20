@@ -22,6 +22,8 @@ def has_steam_flatpak():
 
 
 def has_steam_native():
+    if IS_FLATPAK:
+        return any(Path("/run/host/share/icons/hicolor").glob("*/apps/steam.png"))
     return _check_command(["which", "steam"])
 
 

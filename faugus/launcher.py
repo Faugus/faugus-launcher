@@ -6431,16 +6431,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def update_page_back(self, widget):
         has_cancel = False
-        buttons = 0
+        buttons = []
         stack = [widget]
         while stack:
             item = stack.pop()
             if isinstance(item, Gtk.Button):
-                buttons += 1
+                buttons.append(item)
                 has_cancel = has_cancel or item.has_css_class("page-cancel")
             if not isinstance(item, Gtk.TreeView):
                 stack.extend(widget_children(item))
-        self.page_back.set_visible(getattr(widget, "closable", True) and not has_cancel and buttons != 1)
+        confirm_only = len(buttons) == 1 and buttons[0].has_css_class("suggested-action")
+        self.page_back.set_visible(getattr(widget, "closable", True) and not has_cancel and not confirm_only)
 
     def reveal_page(self, widget):
         animate_clip_resize(self.page_stack_clip)
@@ -9970,8 +9971,13 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         disable_mangohud_gamemode_if_missing(self)
 
         if not self.steam_shortcut_users:
-            self.checkbox_shortcut_steam.set_sensitive(False)
-            self.checkbox_shortcut_steam.set_tooltip_text(_("No Steam users found"))
+            if IS_FLATPAK and steam_folder is None:
+                guard_unavailable_checkbox(self.checkbox_shortcut_steam, lambda: False,
+                                    _("Steam not found"),
+                                    _("To add Steam shortcuts, Faugus needs access to Steam.") + "\n" + _("Run the commands below in a terminal, then restart Faugus."),
+                                    steam_setup_commands)
+            else:
+                guard_unavailable_checkbox(self.checkbox_shortcut_steam, lambda: False, _("No Steam users found"))
             self.combobox_steam_shortcut_user.set_sensitive(False)
             self.combobox_steam_shortcut_user.set_tooltip_text(_("No Steam users found"))
 
