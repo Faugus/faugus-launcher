@@ -6,14 +6,20 @@ import platform
 import requests
 import tarfile
 import shutil
+import subprocess
 
 from faugus.proton_downloader import ProgressPrinter
-from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, LEGENDARY, GOGDL, FAKE_EPIC_EXE, VOICES_DIR, LAZYPEON, BNET_HELPER
+from faugus.path_manager import FAUGUS_LAUNCHER_SHARE_DIR, DOWNLOAD_DIR, UMU_RUN, AURELIA, LEGENDARY, GOGDL, FAKE_EPIC_EXE, VOICES_DIR, LAZYPEON, BNET_HELPER
 from faugus.core import github_api_headers
+from faugus.steam_setup import aurelia_config_dir
 
 UMU_URL_TEMPLATE = "https://github.com/Faugus/umu-launcher/releases/download/{}/umu-run"
 UMU_VERSION_API = "https://api.github.com/repos/Faugus/umu-launcher/releases"
 UMU_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "version.txt")
+
+AURELIA_URL_TEMPLATE = "https://github.com/Drackrath/Aurelia/releases/download/{}/aurelia_linux_{}"
+AURELIA_VERSION_API = "https://api.github.com/repos/Drackrath/Aurelia/releases/latest"
+AURELIA_VERSION_FILE = os.path.join(FAUGUS_LAUNCHER_SHARE_DIR, "aurelia-version.txt")
 
 LEGENDARY_URL_TEMPLATE = "https://github.com/Heroic-Games-Launcher/legendary/releases/download/{}/legendary_linux_{}"
 LEGENDARY_VERSION_API = "https://api.github.com/repos/Heroic-Games-Launcher/legendary/releases/latest"
@@ -108,6 +114,20 @@ def update_umu():
     update_binary("UMU-Launcher", version, UMU_URL_TEMPLATE.format(version), UMU_RUN, UMU_VERSION_FILE)
 
 
+def update_aurelia():
+    version = get_latest_tag(AURELIA_VERSION_API)
+    arch = "arm64" if platform.machine() in ("aarch64", "arm64") else "x86_64"
+    update_binary("Aurelia", version, AURELIA_URL_TEMPLATE.format(version, arch), AURELIA, AURELIA_VERSION_FILE)
+    works = os.path.join(aurelia_config_dir(), "aureliaworks", "sdk64", "steamclient.so")
+    if os.path.exists(AURELIA) and not os.path.exists(works):
+        print("Downloading Aureliaworks...", flush=True)
+        try:
+            subprocess.run([AURELIA, "config", "aureliaworks", "on", "--install"], capture_output=True, timeout=300,
+                           stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+
+
 def update_legendary():
     version = get_latest_tag(LEGENDARY_VERSION_API)
     arch = "arm64" if platform.machine() in ("aarch64", "arm64") else "x86_64"
@@ -198,6 +218,7 @@ UPDATERS = {
     "umu": update_umu,
     "anticheat": check_for_updates,
     "voices": download_voices,
+    "aurelia": update_aurelia,
     "legendary": update_legendary,
     "gogdl": update_gogdl,
     "lazypeon": update_bnet,

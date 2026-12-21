@@ -185,6 +185,8 @@ FILECHOOSER_FOLDERS_FILE = PathManager.user_state('faugus-launcher/filechooser_f
 ICONS_DIR = PathManager.user_data('faugus-launcher/icons')
 PROTON_CACHYOS = PathManager.system_data('steam/compatibilitytools.d/proton-cachyos-slr/')
 UMU_RUN = PathManager.user_data('faugus-launcher/umu-run')
+AURELIA = PathManager.user_data('faugus-launcher/aurelia')
+os.environ.setdefault('AURELIA_DAEMON_IDLE_TIMEOUT', '1')
 LEGENDARY = PathManager.user_data('faugus-launcher/legendary')
 LEGENDARY_CONFIG = PathManager.user_config('faugus-launcher/legendary')
 os.environ['LEGENDARY_CONFIG_PATH'] = LEGENDARY_CONFIG

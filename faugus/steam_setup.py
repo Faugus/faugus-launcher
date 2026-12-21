@@ -165,6 +165,17 @@ def _read_family_group_members(account_id):
         return set()
 
 
+def aurelia_config_dir():
+    if os.environ.get("AURELIA_CONFIG_DIR"):
+        return os.environ["AURELIA_CONFIG_DIR"]
+    legacy = os.path.join(os.path.expanduser("~"), ".config", "Aurelia")
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    if not xdg:
+        return legacy
+    current = os.path.join(xdg, "Aurelia")
+    return legacy if not os.path.isdir(current) and os.path.isdir(legacy) else current
+
+
 _installed_games_cache = {}
 
 
