@@ -8940,6 +8940,7 @@ def style_webview_scrollbars(webview):
 class EpicLoginDialog(Gtk.Dialog):
     login_url = EPIC_LOGIN_URL
     user_agent = EPIC_USER_AGENT
+    code_parameter = "code"
 
     def __init__(self, title=None):
         super().__init__(title=title or _("Sign in to Epic Games"))
@@ -8968,6 +8969,7 @@ class EpicLoginDialog(Gtk.Dialog):
         if self.user_agent:
             self.webview.get_settings().set_user_agent(self.user_agent)
         self.webview.connect("decide-policy", self.on_webview_decide_policy)
+        self.webview.connect("load-failed", self.on_webview_load_failed)
         self.webview.connect("create", self.on_webview_create)
         self.webview.load_uri(self.login_url)
 
@@ -8990,13 +8992,22 @@ class EpicLoginDialog(Gtk.Dialog):
 
     def on_webview_decide_policy(self, webview, decision, decision_type):
         from gi.repository import WebKit
-        if decision_type != WebKit.PolicyDecisionType.NAVIGATION_ACTION:
+        if decision_type not in (WebKit.PolicyDecisionType.NAVIGATION_ACTION,
+                                 WebKit.PolicyDecisionType.NEW_WINDOW_ACTION):
             return False
-        url = urllib.parse.urlsplit(decision.get_navigation_action().get_request().get_uri() or "")
-        if not self.is_redirect(url):
+        if not self.take_code(webview, decision.get_navigation_action().get_request().get_uri()):
             return False
         decision.ignore()
-        code = urllib.parse.parse_qs(url.query).get("code")
+        return True
+
+    def on_webview_load_failed(self, webview, event, uri, error):
+        return self.take_code(webview, uri)
+
+    def take_code(self, webview, uri):
+        url = urllib.parse.urlsplit(uri or "")
+        if not self.is_redirect(url):
+            return False
+        code = urllib.parse.parse_qs(url.query).get(self.code_parameter)
         if code and not self.signing_in:
             self.sign_in(webview, code[0])
         return True
@@ -9010,6 +9021,8 @@ class EpicLoginDialog(Gtk.Dialog):
     def on_webview_create(self, webview, action):
         from gi.repository import WebKit
         popup = WebKit.WebView(related_view=webview)
+        popup.connect("decide-policy", self.on_webview_decide_policy)
+        popup.connect("load-failed", self.on_webview_load_failed)
         window = Gtk.Window(title=self.get_title(), transient_for=self, modal=True, default_width=480, default_height=640)
         apply_titlebar_preference(window)
         window.set_child(popup)
@@ -9023,7 +9036,9 @@ class EpicLoginDialog(Gtk.Dialog):
 
     def sign_in(self, webview, code):
         self.signing_in = True
-        webview.set_visible(False)
+        if webview is not self.webview:
+            webview.get_root().set_visible(False)
+        self.webview.set_visible(False)
         self.show_status(_("Signing in..."))
         closed_event = self.closed_event
 
