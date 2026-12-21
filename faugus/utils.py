@@ -1555,7 +1555,8 @@ def is_valid_image(file_path):
         return False
 
 
-def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, title=None, commands=None):
+def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, title=None, commands=None,
+                        extra_label=None, extra_callback=None):
     dialog = Gtk.Dialog(title=title or (_("Confirmation") if cancel_label else _("Warning")), transient_for=as_window(parent))
     apply_titlebar_preference(dialog)
     hide_dialog_action_area(dialog)
@@ -1605,6 +1606,12 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
         button_cancel.connect("clicked", lambda w: dialog.response(Gtk.ResponseType.CANCEL))
         box_bottom.append(button_cancel)
 
+    if extra_label:
+        button_extra = Gtk.Button(label=extra_label)
+        button_extra.set_hexpand(True)
+        button_extra.connect("clicked", lambda w: dialog.response(Gtk.ResponseType.APPLY))
+        box_bottom.append(button_extra)
+
     if commands:
         button_copy = Gtk.Button(label=_("Copy to clipboard"))
         button_copy.set_hexpand(True)
@@ -1624,7 +1631,9 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
     def on_response(d, response_id):
         confirmed = response_id == Gtk.ResponseType.OK
         destroy_and_release(d)
-        if callback:
+        if response_id == Gtk.ResponseType.APPLY and extra_callback:
+            extra_callback()
+        elif callback:
             callback(confirmed)
 
     dialog.connect("response", on_response)
@@ -2486,7 +2495,7 @@ STORES = {
     "battlenet": {
         "field": "bnet_app", "library_field": "bnet_library", "library_config": "bnet-library", "ensure": ensure_bnet,
         "account": read_bnet_account, "library": read_bnet_library, "logout": logout_bnet_account,
-        "installed": bnet_installed_game, "uninstall": uninstall_bnet_game, "login": "--bnet-login", "cloud": False,
+        "installed": bnet_installed_game, "uninstall": uninstall_bnet_game, "login": "--bnet-login", "login_warning": True, "cloud": False,
         "licenses": read_bnet_licenses, "license_field": "bnet_license",
     },
 }

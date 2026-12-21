@@ -6752,8 +6752,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if status == 0 and STORES[store_id]["account"]():
                 self.on_button_play_clicked(None, game, with_logs)
 
+        def open_login(confirmed):
+            if not confirmed:
+                self._store_login_open = False
+                return
+            tray_only_spawn(["faugus.launcher", STORES[store_id]["login"]], on_exit=on_exit)
+
         self._store_login_open = True
-        tray_only_spawn(["faugus.launcher", STORES[store_id]["login"]], on_exit=on_exit)
+        confirm_store_login(self, store_id, open_login)
 
     def stop_running_game(self, gameid):
         request_game_stop(gameid)
@@ -9239,6 +9245,24 @@ def check_appimage_update(window):
     run_in_background(run)
 
 
+def confirm_store_login(parent, store_id, callback, install_official=None):
+    if not STORES[store_id].get("login_warning"):
+        callback(True)
+        return
+    show_message_dialog(
+        _("Blizzard does not allow third-party apps to connect to Battle.net."),
+        _("Use it at your own risk: your account could be suspended or banned.\n"
+          "If you prefer a safe option, install the official Battle.net client."),
+        parent=parent,
+        title=_("Warning"),
+        confirm_label=_("Continue"),
+        cancel_label=_("Cancel"),
+        callback=callback,
+        extra_label=_("Install Battle.net") if install_official else None,
+        extra_callback=install_official,
+    )
+
+
 def ask_appimage_update(window, tag, url):
     def on_response(confirmed):
         if confirmed:
@@ -10781,16 +10805,24 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
                             on_exit=lambda status: idle_add_while_open(closed_event, on_login_closed))
             return False
 
-        button.set_sensitive(False)
-        if not self.store_accounts.get(store_id):
-            open_login()
-            return
-
         def sign_out():
             store["logout"]()
             idle_add_while_open(closed_event, open_login)
 
-        run_in_background(sign_out)
+        def on_confirmed(confirmed):
+            if not confirmed:
+                button.set_sensitive(True)
+            elif self.store_accounts.get(store_id):
+                run_in_background(sign_out)
+            else:
+                open_login()
+
+        def install_official():
+            button.set_sensitive(True)
+            self.combobox_launcher.set_active_id("battle")
+
+        button.set_sensitive(False)
+        confirm_store_login(self, store_id, on_confirmed, install_official)
 
     def load_store_games(self, store_id, account):
         self.store_games[store_id] = None
