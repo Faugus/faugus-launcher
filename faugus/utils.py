@@ -14,9 +14,9 @@ from concurrent.futures import ThreadPoolExecutor
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from faugus.path_manager import FAUGUS_PNG_RASTER, GOGDL, GOG_CONFIG, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
+from faugus.path_manager import FAUGUS_PNG_RASTER, LAZYPEON, GOGDL, GOG_CONFIG, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, GObject, Adw
-from faugus.core import EPIC_INSTALLED, GOG_INSTALLED, GOG_AUTH, epic_error, epic_installed_game, gog_installed_game, set_gog_installed, installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
+from faugus.core import BNET_INSTALLED, EPIC_INSTALLED, GOG_INSTALLED, GOG_AUTH, bnet_installed_game, epic_error, epic_installed_game, gog_installed_game, set_gog_installed, installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
 
 os.environ.setdefault("VK_LOADER_LAYERS_DISABLE", "VK_LAYER_LSFGVK_frame_generation")
 
@@ -2399,16 +2399,87 @@ def uninstall_epic_app(app_name):
     return ""
 
 
+BNET_LOGIN_URL = "https://us.account.battle.net/login/en/?externalChallenge=login&app=app"
+
+
+def ensure_bnet():
+    if not os.path.exists(LAZYPEON):
+        subprocess.run([sys.executable, "-m", "faugus.components", "lazypeon"], capture_output=True, env=subprocess_env())
+    return os.path.exists(LAZYPEON)
+
+
+def run_bnet(*args):
+    if not ensure_bnet():
+        return None
+    return subprocess.run([LAZYPEON, *args], capture_output=True, text=True)
+
+
+def bnet_json(*args):
+    result = run_bnet(*args)
+    try:
+        return json.loads(result.stdout) if result else None
+    except ValueError:
+        return None
+
+
+def read_bnet_account():
+    status = bnet_json("status", "--json")
+    if isinstance(status, dict) and status.get("signed_in"):
+        account_id = status.get("account_id") or status.get("battle_tag")
+        return {"account_id": account_id, "name": status.get("battle_tag") or str(account_id)}
+    return None
+
+
+def login_bnet_account(token):
+    result = run_bnet("auth", "--token", token)
+    if result is None:
+        return _("Failed to download Battle.net")
+    if read_bnet_account():
+        return ""
+    return epic_error(result.stderr) or _("Sign-in failed")
+
+
+def logout_bnet_account():
+    run_bnet("auth", "--delete")
+
+
+def read_bnet_library():
+    games = bnet_json("list", "--json") or []
+    library = {}
+    for game in games:
+        if not isinstance(game, dict) or not game.get("supported") or not game.get("owned"):
+            continue
+        for variant in game.get("variants") or []:
+            if variant.get("test") or not variant.get("product"):
+                continue
+            label = variant.get("label") or ""
+            name = game.get("name") or variant["product"]
+            library[variant["product"]] = name if label in ("", "Live", name) else label
+    return sorted(library.items(), key=lambda game: game[1].lower())
+
+
+def uninstall_bnet_game(app_name):
+    result = run_bnet("uninstall", app_name)
+    if result is None or bnet_installed_game(app_name):
+        return epic_error(result.stderr if result else "") or _("Uninstall failed")
+    return ""
+
+
 STORES = {
     "egs": {
         "field": "epic_app", "library_field": "epic_library", "library_config": "epic-library", "ensure": ensure_legendary,
         "account": read_epic_account, "library": read_epic_library, "logout": logout_epic_account,
-        "installed": epic_installed_game, "uninstall": uninstall_epic_app, "login": "--epic-login",
+        "installed": epic_installed_game, "uninstall": uninstall_epic_app, "login": "--epic-login", "cloud": True,
     },
     "gog_games": {
         "field": "gog_app", "library_field": "gog_library", "library_config": "gog-library", "ensure": ensure_gogdl,
         "account": read_gog_account, "library": read_gog_library, "logout": logout_gog_account,
-        "installed": gog_installed_game, "uninstall": uninstall_gog_game, "login": "--gog-login",
+        "installed": gog_installed_game, "uninstall": uninstall_gog_game, "login": "--gog-login", "cloud": True,
+    },
+    "battlenet": {
+        "field": "bnet_app", "library_field": "bnet_library", "library_config": "bnet-library", "ensure": ensure_bnet,
+        "account": read_bnet_account, "library": read_bnet_library, "logout": logout_bnet_account,
+        "installed": bnet_installed_game, "uninstall": uninstall_bnet_game, "login": "--bnet-login", "cloud": False,
     },
 }
 
@@ -2428,7 +2499,7 @@ def store_installed_game(game):
 
 
 def stores_installed_mtime():
-    return installed_mtime(EPIC_INSTALLED), installed_mtime(GOG_INSTALLED)
+    return installed_mtime(EPIC_INSTALLED), installed_mtime(GOG_INSTALLED), installed_mtime(BNET_INSTALLED)
 
 
 GAME_FIELDS = [
@@ -2443,7 +2514,7 @@ GAME_FIELDS = [
     "playtime", "hidden", "no_sleep", "category", "icon",
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
-    "epic_app", "epic_library", "gog_app", "gog_library",
+    "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library",
     "wayland", "wow64", "gpu", "cloud_saves",
 ]
 

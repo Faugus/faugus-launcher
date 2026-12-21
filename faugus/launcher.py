@@ -571,7 +571,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self._store_installed_games = {game.gameid for game in self.games if store_installed_game(game)}
         self._running_poll = 0
         self.file_monitors = []
-        for path in (RUNNING_GAMES, EPIC_INSTALLED, GOG_INSTALLED):
+        for path in (RUNNING_GAMES, EPIC_INSTALLED, GOG_INSTALLED, BNET_INSTALLED):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             monitor = Gio.File.new_for_path(path).monitor_file(Gio.FileMonitorFlags.NONE, None)
             monitor.connect("changed", lambda *_args: self.check_running())
@@ -7273,7 +7273,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 wayland=wayland,
                 wow64=wow64,
                 gpu=gpu,
-                cloud_saves=launcher_id in STORES and add_game_dialog.checkbox_cloud_saves.get_active(),
+                cloud_saves=STORES.get(launcher_id, {}).get("cloud", False) and add_game_dialog.checkbox_cloud_saves.get_active(),
             )
             if launcher_id in STORES:
                 setattr(game, STORES[launcher_id]["field"], add_game_dialog.store_app)
@@ -8826,6 +8826,8 @@ class Game:
         epic_library="",
         gog_app="",
         gog_library="",
+        bnet_app="",
+        bnet_library="",
         wayland="",
         wow64="",
         gpu="",
@@ -8870,6 +8872,8 @@ class Game:
         self.epic_library = epic_library
         self.gog_app = gog_app
         self.gog_library = gog_library
+        self.bnet_app = bnet_app
+        self.bnet_library = bnet_library
         self.wayland = wayland
         self.wow64 = wow64
         self.gpu = gpu
@@ -9071,6 +9075,33 @@ class GogLoginDialog(EpicLoginDialog):
 
     def login(self, code):
         return login_gog_account(code)
+
+
+class BnetLoginDialog(EpicLoginDialog):
+    login_url = BNET_LOGIN_URL
+    user_agent = None
+    code_parameter = "ST"
+
+    def __init__(self):
+        super().__init__(title=_("Sign in to Battle.net"))
+
+    def is_redirect(self, url):
+        host = url.hostname or ""
+        battle_net = url.scheme == "https" and (host == "battle.net" or host.endswith(".battle.net"))
+        loopback = url.scheme == "http" and host in ("localhost", "127.0.0.1", "::1")
+        return (battle_net or loopback) and "ST" in urllib.parse.parse_qs(url.query)
+
+    def login(self, code):
+        return login_bnet_account(code)
+
+    def on_login_finished(self, error):
+        if error.startswith("CHECKPOINT "):
+            self.signing_in = False
+            self.webview.set_visible(True)
+            self.webview.load_uri(error.split(" ", 1)[1].strip())
+            self.show_status("")
+            return False
+        return super().on_login_finished(error)
 
 
 class WhatsNewDialog(Gtk.Dialog):
@@ -10590,9 +10621,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_wayland.set_visible(False)
         self.checkbox_wow64.set_visible(False)
         self.checkbox_sdl.set_visible(False)
-        self.checkbox_cloud_saves.set_visible(active_id in STORES)
+        cloud = STORES.get(active_id, {}).get("cloud", False)
+        self.checkbox_cloud_saves.set_visible(cloud)
         right_column = [self.checkbox_sdl, self.checkbox_wayland, self.checkbox_wow64]
-        if active_id in STORES:
+        if cloud:
             right_column.insert(0, self.checkbox_cloud_saves)
         for row, widget in enumerate(right_column):
             self.grid_tools.remove(widget)
@@ -10848,6 +10880,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.combobox_launcher.append_header(_("Add a game"))
         self.combobox_launcher.append("windows", "Windows")
         self.combobox_launcher.append("linux", "Linux")
+        self.combobox_launcher.append("battlenet", _("Battle.net (Experimental)"))
         self.combobox_launcher.append("egs", "Epic Games")
         self.combobox_launcher.append("gog_games", "GOG")
         self.combobox_launcher.append("steam", "Steam")
@@ -11300,7 +11333,7 @@ def main():
     suppress_adwaita_theme_warning()
 
     for flag, dialog_class in (("--whats-new", WhatsNewDialog), ("--epic-login", EpicLoginDialog),
-                               ("--gog-login", GogLoginDialog)):
+                               ("--gog-login", GogLoginDialog), ("--bnet-login", BnetLoginDialog)):
         if flag in sys.argv:
             sys.exit(run_dialog_process(dialog_class))
 

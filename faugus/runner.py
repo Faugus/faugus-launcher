@@ -81,7 +81,7 @@ def warm_up_gpu():
 
 
 STATUS_LINE = re.compile(
-    "Downloading|Updating|UMU-Launcher|Legendary|GOGDL|Epic Integration|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
+    "Downloading|Updating|UMU-Launcher|Legendary|GOGDL|Battle.net|Epic Integration|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
     "GE-Proton|Proton-CachyOS|DW-Proton|Proton-Wineland|steamrt3|steamrt4|SteamLinuxRuntime"
 )
 
@@ -211,6 +211,7 @@ class FaugusRun:
         self.proton_exists = False
         self.epic_app = ""
         self.gog_app = ""
+        self.bnet_app = ""
         self.store_progress = None
         self.store_process = None
         self.store_stopped = False
@@ -255,6 +256,7 @@ class FaugusRun:
         self.epic_app = os.environ.pop("EPIC_APP", "")
         _env_set.discard("EPIC_APP")
         self.gog_app = os.environ.pop("GOG_APP", "")
+        self.bnet_app = os.environ.pop("BNET_APP", "")
         _env_set.discard("GOG_APP")
         self.cloud_saves = os.environ.pop("CLOUD_SAVES", "")
         _env_set.discard("CLOUD_SAVES")
@@ -363,6 +365,7 @@ class FaugusRun:
             "voices": [os.path.join(VOICES_DIR, "en_US-libritts_r-medium.onnx")],
             "legendary": [LEGENDARY],
             "gogdl": [GOGDL],
+            "lazypeon": [LAZYPEON],
             "epic-integration": [FAKE_EPIC_EXE],
         }
         self.components = [name for name, wanted in (
@@ -371,6 +374,7 @@ class FaugusRun:
             ("voices", windows),
             ("legendary", bool(self.epic_app)),
             ("gogdl", bool(self.gog_app)),
+            ("lazypeon", bool(self.bnet_app)),
             ("epic-integration", bool(self.epic_app) and windows),
         ) if wanted]
         self.components_exists = all(os.path.exists(f) for name in self.components for f in component_files[name])
@@ -507,7 +511,8 @@ class FaugusRun:
             start_and_watch(cmd)
 
         if (self.epic_app and not self.prepare_epic_game(start_and_watch, force_off)) or \
-                (self.gog_app and not self.prepare_gog_game(start_and_watch, force_off)):
+                (self.gog_app and not self.prepare_gog_game(start_and_watch, force_off)) or \
+                (self.bnet_app and not self.prepare_bnet_game(start_and_watch, force_off)):
             def finish():
                 self.close_splash_window()
                 self.loop.quit()
@@ -737,6 +742,87 @@ class FaugusRun:
             if os.path.isdir(path):
                 self.run_store_command(start_and_watch, [LEGENDARY, "-y", "import", self.epic_app, path, "--skip-dlcs"])
                 installed = epic_installed_game(self.epic_app)
+                if installed:
+                    return installed
+        return None
+
+    def prepare_bnet_game(self, start_and_watch, force_off):
+        self.clear_stop_request()
+        library = self.store_library("bnet_library") or os.path.expanduser("~/Games")
+        installed = bnet_installed_game(self.bnet_app)
+        if installed and not self.installed_in_library(installed, library):
+            subprocess.run([LAZYPEON, "uninstall", self.bnet_app, "--keep-files"], capture_output=True, env=child_env())
+            installed = None
+        installed = installed or self.import_bnet_game(start_and_watch, library)
+        command = None
+        if not installed:
+            os.makedirs(library, exist_ok=True)
+            command = [LAZYPEON, "install", self.bnet_app, "--base-path", library]
+            self.show_store_status(_("Installing"))
+        elif self.store_repair:
+            command = [LAZYPEON, "repair", self.bnet_app]
+            self.show_store_status(_("Verifying"), stoppable=True)
+        elif not force_off:
+            command = [LAZYPEON, "update", self.bnet_app]
+
+        if command:
+            process, error = self.run_store_command(start_and_watch, command)
+            if self.store_stopped or self.clear_stop_request():
+                return False
+            if self.store_repair:
+                self.show_repair_result(process.returncode != 0, error)
+                return False
+            if not bnet_installed_game(self.bnet_app):
+                self.show_message(_("Failed to install %s") % self.title, error)
+                return False
+            if not installed:
+                self.show_store_status(_("Installed"), progress=False)
+
+        prefix = os.environ.get("WINEPREFIX", "")
+        params = None
+        error = ""
+        for offline in ([["--offline"]] if force_off else [[], ["--offline"]]):
+            command = [LAZYPEON, "launch", self.bnet_app, "--json"] + (["--prefix", prefix] if prefix else []) + offline
+            result = subprocess.run(command, capture_output=True, text=True, env=child_env())
+            print(result.stderr, end="")
+            try:
+                params = json.loads(result.stdout)
+                break
+            except ValueError:
+                error = error or epic_error(result.stderr)
+
+        if not params:
+            self.show_message(_("Failed to launch %s") % self.title, error)
+            return False
+
+        registry = params.get("registry_file")
+        tokens = shlex.split(self.message)
+        if registry and UMU_RUN in tokens:
+            runner = tokens[:tokens.index(UMU_RUN) + 1]
+            self.run_store_command(start_and_watch, runner + ["regedit", "/S", "Z:" + registry.replace("/", "\\")])
+        if registry:
+            try:
+                os.remove(registry)
+            except OSError:
+                pass
+
+        working_directory = params.get("working_directory") or params.get("game_directory")
+        if working_directory and os.path.isdir(working_directory):
+            os.chdir(working_directory)
+        return self.insert_game_command(params.get("game_executable", ""), params.get("game_parameters", []))
+
+    def import_bnet_game(self, start_and_watch, library):
+        if not library:
+            return None
+        result = subprocess.run([LAZYPEON, "info", self.bnet_app, "--json"], capture_output=True, text=True, env=child_env())
+        try:
+            folder = json.loads(result.stdout).get("folder_name") or self.bnet_app
+        except (ValueError, AttributeError):
+            return None
+        for path in self.store_install_candidates(library, folder):
+            if os.path.isdir(path):
+                self.run_store_command(start_and_watch, [LAZYPEON, "import", self.bnet_app, path])
+                installed = bnet_installed_game(self.bnet_app)
                 if installed:
                     return installed
         return None
@@ -1081,7 +1167,7 @@ class FaugusRun:
                     self.show_splash()
 
             component = next((c for c in (
-                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Legendary", "GOGDL", "Epic Integration", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
+                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Legendary", "GOGDL", "Battle.net", "Epic Integration", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
                 "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
             ) if c in clean_line), None)
             if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
@@ -1404,6 +1490,7 @@ def build_launch_command(game):
     linux_runtime = game.get("runtime","")
     epic_app = game.get("epic_app", "")
     gog_app = game.get("gog_app", "")
+    bnet_app = game.get("bnet_app", "")
 
     if gameid == "ea-app":
         path = update_ea_path(prefix)
@@ -1416,6 +1503,8 @@ def build_launch_command(game):
         command_parts.append(f"EPIC_APP={shlex.quote(epic_app)}")
     if gog_app:
         command_parts.append(f"GOG_APP={shlex.quote(gog_app)}")
+    if bnet_app:
+        command_parts.append(f"BNET_APP={shlex.quote(bnet_app)}")
     if (epic_app or gog_app) and game.get("cloud_saves", True):
         command_parts.append("CLOUD_SAVES=1")
     if gameid:
@@ -1470,7 +1559,7 @@ def build_launch_command(game):
     if runner != "Steam" and not disable_umu:
         command_parts.append(f"'{UMU_RUN}'")
 
-    if addapp_enabled == "addapp_enabled" and not epic_app and not gog_app:
+    if addapp_enabled == "addapp_enabled" and not epic_app and not gog_app and not bnet_app:
         command_parts.append(shlex.quote(addapp_bat))
     elif runner == "Steam":
         steam_arguments = "-nobigpicture -nochatui -nofriendsui -silent -applaunch"
@@ -1478,7 +1567,7 @@ def build_launch_command(game):
         if IS_FLATPAK:
             steam_cmd = f"flatpak-spawn --host {steam_cmd}"
         command_parts.append(f"{steam_cmd} {steam_arguments} {path}")
-    elif not epic_app and not gog_app:
+    elif not epic_app and not gog_app and not bnet_app:
         command_parts.append(shlex.quote(path))
 
     if game_arguments:

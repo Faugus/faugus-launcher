@@ -193,6 +193,10 @@ FAKE_EPIC_EXE = PathManager.user_data('faugus-launcher/EpicGamesLauncher.exe')
 GOG_CONFIG = PathManager.user_config('faugus-launcher/gog')
 SAVES_STATE = PathManager.user_state('faugus-launcher/saves.json')
 os.environ['GOGDL_CONFIG_PATH'] = GOG_CONFIG
+LAZYPEON = PathManager.user_data('faugus-launcher/lazypeon')
+BNET_HELPER = PathManager.user_data('faugus-launcher/openbnet-gamelogin.exe')
+BNET_CONFIG = PathManager.user_config('faugus-launcher/battlenet')
+os.environ['LAZYPEON_CONFIG_PATH'] = BNET_CONFIG
 COMPATIBILITY_DIR = Path(PathManager.get_compatibilitytools())
 COMPATIBILITY_DIRS = [Path(p) for p in PathManager.get_compatibilitytools_dirs()]
 

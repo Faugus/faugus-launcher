@@ -11,7 +11,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 
-from faugus.path_manager import COMPATIBILITY_DIRS, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS
+from faugus.path_manager import BNET_CONFIG, COMPATIBILITY_DIRS, LAZYPEON, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS
 
 
 def github_api_headers(url):
@@ -28,6 +28,7 @@ def umu_game_id(gameid):
 EPIC_INSTALLED = os.path.join(LEGENDARY_CONFIG, "installed.json")
 GOG_INSTALLED = os.path.join(GOG_CONFIG, "installed.json")
 GOG_AUTH = os.path.join(GOG_CONFIG, "auth.json")
+BNET_INSTALLED = os.path.join(BNET_CONFIG, "installed.json")
 _installed_cache = {}
 
 
@@ -53,6 +54,10 @@ def epic_installed_game(app_name):
 
 def gog_installed_game(app_name):
     return installed_game(GOG_INSTALLED, app_name)
+
+
+def bnet_installed_game(app_name):
+    return installed_game(BNET_INSTALLED, app_name)
 
 
 def gog_play_task(install_path, app_name):
