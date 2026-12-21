@@ -11304,11 +11304,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.combobox_launcher.append_header(_("Add a game"))
         self.combobox_launcher.append("windows", "Windows")
         self.combobox_launcher.append("linux", "Linux")
-        self.combobox_launcher.append("battlenet", _("Battle.net (Experimental)"))
         self.combobox_launcher.append("egs", "Epic Games")
         self.combobox_launcher.append("gog_games", "GOG")
         self.combobox_launcher.append("steam", "Steam")
-        self.combobox_launcher.append("aurelia", _("Steam (Experimental)"))
         self.combobox_launcher.append_separator()
         self.combobox_launcher.append_header(_("Install a launcher"))
         self.combobox_launcher.append("amazon", "Amazon Games")
@@ -11317,6 +11315,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.combobox_launcher.append("rockstar", "Rockstar Launcher")
         self.combobox_launcher.append("ubisoft", "Ubisoft Connect")
         self.combobox_launcher.append("wargaming", "Wargaming Game Center")
+        self.combobox_launcher.append_separator()
+        self.combobox_launcher.append_header(_("Experimental"))
+        self.combobox_launcher.append("battlenet", "Battle.net")
+        self.combobox_launcher.append("aurelia", "Steam")
 
     def populate_combobox_with_runtimes(self):
         self.combobox_runtime.append("umu-steamrt4", "SteamRT4 ({})".format(_("Default")), "SteamRT4")
