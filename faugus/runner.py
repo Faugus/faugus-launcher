@@ -573,9 +573,9 @@ class FaugusRun:
     def store_library(self, field):
         return expand_path((load_game_from_json(self.gameid) or {}).get(field, ""))
 
-    def show_store_status(self, status, progress=True, stoppable=False):
+    def show_store_status(self, status, progress=True, stoppable=False, title=True):
         def update():
-            self.splash_label(status + "\\n" + self.title)
+            self.splash_label(status + "\\n" + self.title if title else status)
             if progress:
                 self.show_progress()
             else:
@@ -892,6 +892,8 @@ class FaugusRun:
             if not installed:
                 self.show_store_status(_("Installed"), progress=False)
 
+        if self.cloud_saves and (self.splash_process or self.splash_allowed):
+            self.show_store_status(_("Syncing saves"), title=False)
         tokens = shlex.split(self.message)
         position = tokens.index(UMU_RUN) if UMU_RUN in tokens else len(tokens)
         arguments = shlex.join(tokens[position + 1:])
@@ -1335,6 +1337,8 @@ class FaugusRun:
             return
 
         ignore = ("bash", "sh", "python")
+        if self.steam_app:
+            ignore += ("bwrap", "aureliaworks", "entry-point", "pressure-vessel", "pv-", "srt-", "steam-runtime", "linux-gnu-", "proton")
 
         while True:
             try:
