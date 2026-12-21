@@ -80,6 +80,11 @@ def warm_up_gpu():
         pass
 
 
+NO_SPACE = re.compile(r"not enough (?:available )?(?:disk )?space|no space left on device|errno 28|os error 28", re.I)
+NO_SPACE_SIZES = (
+    re.compile(r"(?P<free>[\d.]+) GiB < (?P<needed>[\d.]+) GiB"),
+)
+
 STATUS_LINE = re.compile(
     "Downloading|Updating|UMU-Launcher|Legendary|GOGDL|Battle.net|Epic Integration|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
     "GE-Proton|Proton-CachyOS|DW-Proton|Proton-Wineland|steamrt3|steamrt4|SteamLinuxRuntime"
@@ -576,11 +581,31 @@ class FaugusRun:
 
     def run_store_command(self, start_and_watch, command):
         self.store_progress = {}
+        self.store_space = None
         process = start_and_watch(command)
         error = epic_error("\n".join(self.store_progress.get("errors", [])))
         self.store_progress = None
         self.store_process = None
         return process, error
+
+    def check_store_space(self, text):
+        if not NO_SPACE.search(text):
+            return
+        sizes = next((match for match in (pattern.search(text) for pattern in NO_SPACE_SIZES) if match), None)
+        if sizes:
+            self.store_space = tuple(int(float(sizes.group(key)) * 1024 ** 3) for key in ("needed", "free"))
+        elif self.store_space is None:
+            self.store_space = ()
+
+    def show_install_failure(self, error):
+        if self.store_space is None:
+            self.show_message(_("Failed to install %s") % self.title, error)
+        elif self.store_space:
+            needed, free = (GLib.format_size(size) for size in self.store_space)
+            self.show_message(_("Not enough space to install %s") % self.title,
+                              _("It needs %s, but only %s is free.") % (needed, free))
+        else:
+            self.show_message(_("Not enough space to install %s") % self.title)
 
     def installed_in_library(self, installed, library):
         path = os.path.normpath(installed.get("install_path", ""))
@@ -632,7 +657,7 @@ class FaugusRun:
             if self.store_stopped or self.clear_stop_request():
                 return False
             if not epic_installed_game(self.epic_app):
-                self.show_message(_("Failed to install %s") % self.title, error)
+                self.show_install_failure(error)
                 return False
             if self.store_repair:
                 self.show_repair_result(error, error)
@@ -775,7 +800,7 @@ class FaugusRun:
                 self.show_repair_result(process.returncode != 0, error)
                 return False
             if not bnet_installed_game(self.bnet_app):
-                self.show_message(_("Failed to install %s") % self.title, error)
+                self.show_install_failure(error)
                 return False
             if not installed:
                 self.show_store_status(_("Installed"), progress=False)
@@ -869,7 +894,7 @@ class FaugusRun:
             if not installed:
                 path = os.path.join(library, folder)
                 if process.returncode != 0 or not gog_play_task(path, self.gog_app):
-                    self.show_message(_("Failed to install %s") % self.title, error)
+                    self.show_install_failure(error)
                     return False
                 installed = set_gog_installed(self.gog_app, path)
                 self.show_store_status(_("Installed"), progress=False)
@@ -1087,6 +1112,7 @@ class FaugusRun:
 
     def check_store_output(self, clean_line):
         progress = self.store_progress
+        self.check_store_space(clean_line)
         if "ERROR:" in clean_line or "CRITICAL:" in clean_line or "Failure:" in clean_line:
             progress.setdefault("errors", []).append(clean_line)
             return
