@@ -5,6 +5,7 @@ install_data(
 
 install_data(
   'faugus-add-symbolic.svg',
+  'faugus-battlenet-symbolic.svg',
   'faugus-categories-symbolic.svg',
   'faugus-close-symbolic.svg',
   'faugus-epic-symbolic.svg',

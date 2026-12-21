@@ -5076,6 +5076,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             platform = "epic"
         elif game.gog_app:
             platform = "gog"
+        elif game.bnet_app:
+            platform = "battlenet"
         elif game.runner == "Steam":
             platform = "steam"
         elif game.runner == "Linux-Native":
