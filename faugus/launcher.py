@@ -578,7 +578,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.file_monitors.append(monitor)
         GLib.timeout_add(1000, self.check_running)
 
-        if any((game.epic_app or game.gog_app) and game.cloud_saves for game in self.games):
+        if any((game.epic_app or game.gog_app or game.steam_app) and game.cloud_saves for game in self.games):
             self.pull_store_playtime()
 
     def pull_store_playtime(self):
@@ -6782,7 +6782,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         self.reload_playtimes()
         self.sync_last_played_order(game)
-        if any(g.gameid == game and (g.epic_app or g.gog_app) and g.cloud_saves for g in self.games):
+        if any(g.gameid == game and (g.epic_app or g.gog_app or g.steam_app) and g.cloud_saves for g in self.games):
             self.pull_store_playtime()
 
         if self.current_sort_id == "playtime":
@@ -8176,7 +8176,7 @@ class Settings(Gtk.Box):
         self.button_winecfg_default.set_size_request(120, -1)
 
         self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
-        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of GOG and Epic Games with the cloud"))
+        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
         create_mangohud_gamemode_checkboxes(self)
         self.checkbox_sdl = Gtk.CheckButton(label="SDL")
         self.checkbox_sdl.set_tooltip_text(_("May fix gamepad issues with some games"))
@@ -9972,7 +9972,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_game_arguments.set_tooltip_text("-d3d11 -fullscreen")
 
         self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
-        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of GOG and Epic Games with the cloud"))
+        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
         self.checkbox_cloud_saves.set_visible(False)
         create_mangohud_gamemode_checkboxes(self)
         self.checkbox_sdl = Gtk.CheckButton(label="SDL")
