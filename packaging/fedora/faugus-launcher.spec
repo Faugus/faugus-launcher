@@ -9,7 +9,7 @@ Source0:        https://github.com/Faugus/faugus-launcher/archive/refs/tags/%{ve
 
 BuildArch:      noarch
 BuildRequires:  meson gtk-update-icon-cache python3-devel gettext
-Requires:       python3-gobject python3-requests python3-pillow python3-vdf python3-psutil gtk4 libadwaita libmanette webkitgtk6.0 python3-icoextract
+Requires:       python3-gobject python3-requests python3-pillow python3-vdf python3-psutil python3-qrcode gtk4 libadwaita libmanette webkitgtk6.0 python3-icoextract
 
 %description
 A lightweight and minimalist game launcher.

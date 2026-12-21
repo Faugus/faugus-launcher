@@ -8957,6 +8957,289 @@ def style_webview_scrollbars(webview):
         css, WebKit.UserContentInjectedFrames.ALL_FRAMES, WebKit.UserStyleLevel.USER, None, None))
 
 
+class SteamLoginDialog(Gtk.Dialog):
+    def __init__(self):
+        super().__init__(title=_("Sign in to Steam"))
+        apply_titlebar_preference(self)
+        hide_dialog_action_area(self)
+        self.set_resizable(False)
+        self.closed_event = threading.Event()
+        self.process = None
+        self.qr_process = None
+        self.qr_started = 0
+        self.waiting_guard = False
+
+        box_fields = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box_fields.set_margin_start(20)
+        box_fields.set_margin_end(20)
+        box_fields.set_margin_top(20)
+        box_fields.set_margin_bottom(20)
+        box_fields.set_valign(Gtk.Align.CENTER)
+
+        self.entry_username = Gtk.Entry()
+        self.entry_password = Gtk.PasswordEntry()
+        self.entry_password.set_show_peek_icon(True)
+        self.label_guard = Gtk.Label()
+        self.label_guard.set_halign(Gtk.Align.START)
+        self.entry_guard = Gtk.Entry()
+        self.label_guard.set_visible(False)
+        self.entry_guard.set_visible(False)
+        for text, widget in ((_("Username"), self.entry_username), (_("Password"), self.entry_password),
+                             (None, self.label_guard), (None, self.entry_guard)):
+            if text:
+                label = Gtk.Label(label=text)
+                label.set_halign(Gtk.Align.START)
+                box_fields.append(label)
+            box_fields.append(widget)
+        for entry in (self.entry_username, self.entry_password, self.entry_guard):
+            entry.connect("activate", self.on_button_login_clicked)
+
+        self.box_qr = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.box_qr.set_margin_start(20)
+        self.box_qr.set_margin_end(20)
+        self.box_qr.set_margin_top(20)
+        self.box_qr.set_margin_bottom(20)
+        self.box_qr.set_valign(Gtk.Align.CENTER)
+        self.picture_qr = Gtk.Image()
+        self.picture_qr.set_pixel_size(200)
+        self.spinner_qr = Gtk.Spinner()
+        self.spinner_qr.set_size_request(32, 32)
+        self.spinner_qr.set_halign(Gtk.Align.CENTER)
+        self.spinner_qr.set_valign(Gtk.Align.CENTER)
+        self.stack_qr = Gtk.Stack()
+        self.stack_qr.set_size_request(200, 200)
+        self.stack_qr.set_halign(Gtk.Align.CENTER)
+        self.stack_qr.add_named(self.spinner_qr, "loading")
+        self.stack_qr.add_named(self.picture_qr, "qr")
+        self.box_qr.append(self.stack_qr)
+
+        self.box_columns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        self.box_columns.set_homogeneous(True)
+        self.box_columns.set_size_request(320, -1)
+        self.box_columns.append(box_fields)
+        self.box_columns.append(self.box_qr)
+
+        self.label_status = Gtk.Label()
+        self.label_status.set_wrap(True)
+        self.label_status.set_max_width_chars(1)
+        self.label_status.set_justify(Gtk.Justification.CENTER)
+        self.label_status.set_margin_start(20)
+        self.label_status.set_margin_end(20)
+        self.label_status.set_margin_bottom(20)
+        self.label_status.set_visible(False)
+
+        box_frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box_frame.append(self.box_columns)
+        box_frame.append(self.label_status)
+        frame = Gtk.Frame()
+        frame.set_margin_start(10)
+        frame.set_margin_end(10)
+        frame.set_margin_top(10)
+        frame.set_margin_bottom(10)
+        frame.set_child(box_frame)
+
+        button_cancel = Gtk.Button(label=_("Cancel"))
+        button_cancel.connect("clicked", lambda button: self.response(Gtk.ResponseType.CANCEL))
+        self.button_login = Gtk.Button(label=_("Sign in"))
+        self.button_login.connect("clicked", self.on_button_login_clicked)
+
+        content_area = self.get_content_area()
+        content_area.append(frame)
+        content_area.append(build_bottom_button_box(button_cancel, self.button_login))
+
+        try:
+            import qrcode
+            self.qr = qrcode
+        except ImportError:
+            self.qr = None
+
+        self.connect("response", self.on_response)
+        self.set_busy(True, _("Loading..."))
+        present_dialog(self)
+        run_in_background(lambda: idle_add_while_open(self.closed_event, self.on_ready, ensure_aurelia()))
+
+    def on_ready(self, ready):
+        if not ready:
+            self.show_status(_("Failed to download Aurelia"))
+            return False
+        self.set_busy(False)
+        self.show_status("")
+        self.box_qr.set_visible(self.qr is not None)
+        if self.qr is not None:
+            self.start_qr()
+        self.entry_username.grab_focus()
+        return False
+
+    def aurelia_login(self, *args, password=None):
+        env = {**os.environ, "AURELIA_NO_DAEMON": "1"}
+        if password is not None:
+            env["AURELIA_PASSWORD"] = password
+        return subprocess.Popen([AURELIA, "--json", "login", *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True, env=env)
+
+    def start_qr(self):
+        self.stop_qr()
+        self.show_qr(None)
+        self.qr_started = GLib.get_monotonic_time()
+        self.qr_process = self.aurelia_login("--qr")
+        run_in_background(self.read_login_output, self.qr_process, self.on_qr_event, self.on_qr_finished)
+
+    def stop_qr(self):
+        process, self.qr_process = self.qr_process, None
+        if process and process.poll() is None:
+            process.kill()
+
+    def show_qr(self, texture):
+        self.picture_qr.set_from_paintable(texture)
+        self.spinner_qr.set_spinning(texture is None)
+        self.stack_qr.set_visible_child_name("loading" if texture is None else "qr")
+
+    def qr_texture(self, url):
+        code = self.qr.QRCode(border=2)
+        code.add_data(url)
+        code.make(fit=True)
+        matrix = code.get_matrix()
+        scale = max(1, 200 // len(matrix))
+        size = len(matrix) * scale
+        pixels = bytearray()
+        for row in matrix:
+            pixels += b"".join((b"\x00\x00\x00" if cell else b"\xff\xff\xff") * scale for cell in row) * scale
+        return Gdk.MemoryTexture.new(size, size, Gdk.MemoryFormat.R8G8B8, GLib.Bytes.new(bytes(pixels)), size * 3)
+
+    def on_qr_event(self, process, event):
+        if process is not self.qr_process:
+            return False
+        if event.get("event") == "qr_challenge" and event.get("url"):
+            self.show_qr(self.qr_texture(event["url"]))
+        elif event.get("event") == "qr_scanned":
+            self.set_busy(True, _("Approve this sign-in in your Steam Mobile app."))
+        return False
+
+    def on_qr_finished(self, process, result):
+        if process is not self.qr_process:
+            return False
+        self.qr_process = None
+        if result.get("logged_in") or result.get("ok"):
+            self.response(Gtk.ResponseType.OK)
+            return False
+        self.set_busy(False)
+        if GLib.get_monotonic_time() - self.qr_started > 30_000_000:
+            self.start_qr()
+        else:
+            self.box_qr.set_visible(False)
+            self.show_status(self.error_text(result.get("error")) or _("QR sign-in is unavailable"))
+        return False
+
+    def set_busy(self, busy, text=""):
+        self.box_columns.set_sensitive(not busy)
+        self.button_login.set_sensitive(not busy)
+        if busy:
+            self.show_status(text)
+
+    def error_text(self, error):
+        parts = []
+        for part in str(error or "").split(": "):
+            if part and part not in parts:
+                parts.append(part)
+        return ": ".join(parts)
+
+    def show_status(self, text):
+        self.label_status.set_text(text)
+        self.label_status.set_visible(bool(text))
+
+    def on_button_login_clicked(self, *args):
+        if self.waiting_guard:
+            code = self.entry_guard.get_text().strip()
+            if not code:
+                return
+            self.waiting_guard = False
+            self.set_busy(True, _("Signing in..."))
+            self.process.stdin.write(code + "\n")
+            self.process.stdin.flush()
+            return
+
+        username = self.entry_username.get_text().strip()
+        password = self.entry_password.get_text()
+        if not username or not password:
+            return
+        self.stop_qr()
+        self.box_qr.set_visible(False)
+        self.set_busy(True, _("Signing in..."))
+        self.process = self.aurelia_login("-u", username, password=password)
+        run_in_background(self.read_login_output, self.process, self.on_event, self.on_finished)
+
+    def read_login_output(self, process, on_event, on_finished):
+        for line in process.stderr:
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(event, dict):
+                idle_add_while_open(self.closed_event, on_event, process, event)
+        output = process.stdout.read()
+        process.wait()
+        result = {}
+        for line in output.splitlines():
+            try:
+                data = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(data, dict):
+                result.update(data)
+        idle_add_while_open(self.closed_event, on_finished, process, result)
+
+    def on_event(self, process, event):
+        kind = event.get("event")
+        if kind == "confirmation_methods" and "device_confirmation" in event.get("methods", []):
+            self.show_status(_("Approve this sign-in in your Steam Mobile app."))
+        elif kind == "guard_required" and event.get("type") in ("email", "device"):
+            if event["type"] == "email":
+                self.label_guard.set_text(_("Steam Guard code sent to your email"))
+            else:
+                self.label_guard.set_text(_("Steam Guard code from your Steam Mobile app"))
+            self.label_guard.set_visible(True)
+            self.entry_guard.set_visible(True)
+            self.waiting_guard = True
+            self.set_busy(False)
+            self.entry_username.set_sensitive(False)
+            self.entry_password.set_sensitive(False)
+            self.show_status("")
+            self.entry_guard.grab_focus()
+        elif kind == "guard_required" and event.get("type") == "device_confirmation":
+            self.show_status(_("Approve this sign-in in your Steam Mobile app, then sign in again."))
+        elif event.get("error"):
+            self.show_status(self.error_text(event["error"]))
+        return False
+
+    def on_finished(self, process, result):
+        if process is not self.process:
+            return False
+        self.process = None
+        self.waiting_guard = False
+        if result.get("logged_in"):
+            self.response(Gtk.ResponseType.OK)
+            return False
+        self.label_guard.set_visible(False)
+        self.entry_guard.set_visible(False)
+        self.entry_guard.set_text("")
+        self.entry_username.set_sensitive(True)
+        self.entry_password.set_sensitive(True)
+        self.set_busy(False)
+        message = result.get("error") or result.get("message")
+        self.show_status(self.error_text(message) if message else _("Sign-in failed"))
+        if self.qr is not None:
+            self.box_qr.set_visible(True)
+            self.start_qr()
+        return False
+
+    def on_response(self, dialog, response):
+        self.closed_event.set()
+        self.stop_qr()
+        if self.process and self.process.poll() is None:
+            self.process.kill()
+        self.process = None
+
+
 class EpicLoginDialog(Gtk.Dialog):
     login_url = EPIC_LOGIN_URL
     user_agent = EPIC_USER_AGENT
@@ -11419,7 +11702,8 @@ def main():
     suppress_adwaita_theme_warning()
 
     for flag, dialog_class in (("--whats-new", WhatsNewDialog), ("--epic-login", EpicLoginDialog),
-                               ("--gog-login", GogLoginDialog), ("--bnet-login", BnetLoginDialog)):
+                               ("--gog-login", GogLoginDialog), ("--bnet-login", BnetLoginDialog),
+                               ("--steam-login", SteamLoginDialog)):
         if flag in sys.argv:
             sys.exit(run_dialog_process(dialog_class))
 
