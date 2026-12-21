@@ -6906,6 +6906,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             edit_game_dialog.on_combobox_changed(edit_game_dialog.combobox_launcher, skip_cleanup=True)
             edit_game_dialog.set_store_title_silently(game.title, store_app(game))
             edit_game_dialog.update_store_library(store_app(game), getattr(game, STORES[store_id]["library_field"]))
+            if "license_field" in STORES[store_id]:
+                edit_game_dialog.update_store_accounts(store_app(game), getattr(game, STORES[store_id]["license_field"]))
 
         if getattr(game, 'steam_user', ''):
             persona_name = dict(edit_game_dialog.steam_users).get(game.steam_user, game.steam_user)
@@ -7279,6 +7281,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 setattr(game, STORES[launcher_id]["field"], add_game_dialog.store_app)
                 setattr(game, STORES[launcher_id]["library_field"], add_game_dialog.entry_store_library.get_text())
                 remember_store_library(launcher_id, add_game_dialog.entry_store_library.get_text())
+                if "license_field" in STORES[launcher_id]:
+                    setattr(game, STORES[launcher_id]["license_field"], add_game_dialog.store_account())
 
             desktop_shortcut_state = add_game_dialog.checkbox_shortcut_desktop.get_active()
             appmenu_shortcut_state = add_game_dialog.checkbox_shortcut_appmenu.get_active()
@@ -7611,6 +7615,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if store_id:
                 setattr(game, STORES[store_id]["library_field"], edit_game_dialog.entry_store_library.get_text())
                 remember_store_library(store_id, edit_game_dialog.entry_store_library.get_text())
+                if "license_field" in STORES[store_id] and edit_game_dialog.grid_store_account.get_visible():
+                    setattr(game, STORES[store_id]["license_field"], edit_game_dialog.store_account())
 
             desktop_shortcut_state = edit_game_dialog.checkbox_shortcut_desktop.get_active()
             appmenu_shortcut_state = edit_game_dialog.checkbox_shortcut_appmenu.get_active()
@@ -8828,6 +8834,7 @@ class Game:
         gog_library="",
         bnet_app="",
         bnet_library="",
+        bnet_license="",
         wayland="",
         wow64="",
         gpu="",
@@ -8874,6 +8881,7 @@ class Game:
         self.gog_library = gog_library
         self.bnet_app = bnet_app
         self.bnet_library = bnet_library
+        self.bnet_license = bnet_license
         self.wayland = wayland
         self.wow64 = wow64
         self.gpu = gpu
@@ -9424,6 +9432,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         self.grid_store_library = build_grid(margin_bottom=False)
 
+        self.grid_store_account = build_grid(margin_bottom=False)
+
         self.grid_path = build_grid(margin_bottom=False)
 
         self.grid_runtime = build_grid(margin_bottom=False)
@@ -9531,6 +9541,11 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_store_title.add_controller(store_title_click)
         self.store_app = None
         self.store_games = {}
+
+        self.label_store_account = Gtk.Label(label=_("Account"))
+        self.label_store_account.set_halign(Gtk.Align.START)
+        self.combobox_store_account = IdComboBox()
+        self.combobox_store_account.set_hexpand(True)
 
         self.label_store_library = Gtk.Label(label=_("Path"))
         self.label_store_library.set_halign(Gtk.Align.START)
@@ -9875,6 +9890,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_store_title.attach(self.label_store_title, 0, 0, 4, 1)
         self.grid_store_title.attach(self.entry_store_title, 0, 1, 4, 1)
 
+        self.grid_store_account.attach(self.label_store_account, 0, 0, 4, 1)
+        self.grid_store_account.attach(self.combobox_store_account, 0, 1, 4, 1)
+
         self.grid_store_library.attach(self.label_store_library, 0, 0, 1, 1)
         self.grid_store_library.attach(self.entry_store_library, 0, 1, 3, 1)
         self.grid_store_library.attach(self.button_store_library, 3, 1, 1, 1)
@@ -9918,6 +9936,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         page1.append(self.grid_steam_title)
         page1.append(self.grid_store_user)
         page1.append(self.grid_store_title)
+        page1.append(self.grid_store_account)
         page1.append(self.grid_title)
         page1.append(self.grid_path)
         page1.append(self.grid_runtime)
@@ -10037,6 +10056,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_steam_user.set_visible(False)
         self.grid_store_user.set_visible(False)
         self.grid_store_title.set_visible(False)
+        self.grid_store_account.set_visible(False)
         self.grid_store_library.set_visible(False)
         self.update_image_cover()
         if interface_mode not in ("Covers", "Carousel"):
@@ -10609,6 +10629,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_steam_user.set_visible(False)
         self.grid_store_user.set_visible(False)
         self.grid_store_title.set_visible(False)
+        self.grid_store_account.set_visible(False)
         self.grid_store_library.set_visible(False)
         self.grid_path.set_visible(False)
         self.button_path_action.set_visible(False)
@@ -10735,7 +10756,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
                 self.entry_store_user.set_text(account["name"] if account else _("Not logged in"))
             self.button_store_login.set_label(_("Switch User") if account else _("Sign in"))
         unlocked = bool(account) or self.editing_store or store_id not in STORES
-        for widget in (self.grid_store_title, self.grid_store_library, self.grid_prefix, self.grid_runner,
+        for widget in (self.grid_store_title, self.grid_store_account, self.grid_store_library, self.grid_prefix, self.grid_runner,
                        self.label_shortcut, self.grid_shortcut, self.button_ok,
                        *(self.tab_button(name) for name in self.tab_names[1:])):
             widget.set_sensitive(unlocked)
@@ -10840,6 +10861,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
         self.entry_path.set_text(app)
         self.update_store_library(app)
+        self.update_store_accounts(app)
 
         self.get_artwork()
 
@@ -10850,6 +10872,36 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         if installed and not self.steamgriddb_enabled:
             exe = os.path.join(installed.get("install_path", ""), installed.get("executable", ""))
             run_in_background(lambda: idle_add_while_open(self.closed_event, self.apply_shortcut_icon_status, self.extract_shortcut_icon(exe)))
+
+    def update_store_accounts(self, app, saved=""):
+        store = STORES.get(self.combobox_launcher.get_active_id()) or {}
+        self.grid_store_account.set_visible(False)
+        if not app or "licenses" not in store:
+            return
+        closed_event = self.closed_event
+
+        def worker():
+            licenses = store["licenses"](app)
+            idle_add_while_open(closed_event, self.set_store_accounts, app, licenses, saved)
+
+        run_in_background(worker)
+
+    def set_store_accounts(self, app, licenses, saved):
+        if app != self.store_app:
+            return False
+        self.combobox_store_account.remove_all()
+        for key, label in licenses:
+            self.combobox_store_account.append(key, label)
+        if licenses:
+            if saved in self.combobox_store_account.get_ids():
+                self.combobox_store_account.set_active_id_silent(saved)
+            else:
+                self.combobox_store_account.set_active(0)
+        self.grid_store_account.set_visible(bool(licenses))
+        return False
+
+    def store_account(self):
+        return self.combobox_store_account.get_active_id() or "" if self.grid_store_account.get_visible() else ""
 
     def update_store_library(self, app, saved=""):
         installed = self.store_installed(app)

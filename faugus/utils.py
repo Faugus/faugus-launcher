@@ -2458,6 +2458,13 @@ def read_bnet_library():
     return sorted(library.items(), key=lambda game: game[1].lower())
 
 
+def read_bnet_licenses(app_name):
+    licenses = bnet_json("licenses", app_name, "--json") or []
+    licenses = [license for license in licenses if isinstance(license, dict) and license.get("key")]
+    licenses.sort(key=lambda license: bool(license.get("trial")))
+    return [(license["key"], license.get("label") or license["key"]) for license in licenses]
+
+
 def uninstall_bnet_game(app_name):
     result = run_bnet("uninstall", app_name)
     if result is None or bnet_installed_game(app_name):
@@ -2480,6 +2487,7 @@ STORES = {
         "field": "bnet_app", "library_field": "bnet_library", "library_config": "bnet-library", "ensure": ensure_bnet,
         "account": read_bnet_account, "library": read_bnet_library, "logout": logout_bnet_account,
         "installed": bnet_installed_game, "uninstall": uninstall_bnet_game, "login": "--bnet-login", "cloud": False,
+        "licenses": read_bnet_licenses, "license_field": "bnet_license",
     },
 }
 
@@ -2514,7 +2522,7 @@ GAME_FIELDS = [
     "playtime", "hidden", "no_sleep", "category", "icon",
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
-    "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library",
+    "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library", "bnet_license",
     "wayland", "wow64", "gpu", "cloud_saves",
 ]
 

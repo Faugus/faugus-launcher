@@ -212,6 +212,7 @@ class FaugusRun:
         self.epic_app = ""
         self.gog_app = ""
         self.bnet_app = ""
+        self.bnet_license = ""
         self.store_progress = None
         self.store_process = None
         self.store_stopped = False
@@ -257,6 +258,7 @@ class FaugusRun:
         _env_set.discard("EPIC_APP")
         self.gog_app = os.environ.pop("GOG_APP", "")
         self.bnet_app = os.environ.pop("BNET_APP", "")
+        self.bnet_license = os.environ.pop("BNET_LICENSE", "")
         _env_set.discard("GOG_APP")
         self.cloud_saves = os.environ.pop("CLOUD_SAVES", "")
         _env_set.discard("CLOUD_SAVES")
@@ -783,6 +785,8 @@ class FaugusRun:
         error = ""
         for offline in ([["--offline"]] if force_off else [[], ["--offline"]]):
             command = [LAZYPEON, "launch", self.bnet_app, "--json"] + (["--prefix", prefix] if prefix else []) + offline
+            if self.bnet_license:
+                command += ["--license", self.bnet_license]
             result = subprocess.run(command, capture_output=True, text=True, env=child_env())
             print(result.stderr, end="")
             try:
@@ -1491,6 +1495,7 @@ def build_launch_command(game):
     epic_app = game.get("epic_app", "")
     gog_app = game.get("gog_app", "")
     bnet_app = game.get("bnet_app", "")
+    bnet_license = game.get("bnet_license", "")
 
     if gameid == "ea-app":
         path = update_ea_path(prefix)
@@ -1505,6 +1510,8 @@ def build_launch_command(game):
         command_parts.append(f"GOG_APP={shlex.quote(gog_app)}")
     if bnet_app:
         command_parts.append(f"BNET_APP={shlex.quote(bnet_app)}")
+    if bnet_app and bnet_license:
+        command_parts.append(f"BNET_LICENSE={shlex.quote(bnet_license)}")
     if (epic_app or gog_app) and game.get("cloud_saves", True):
         command_parts.append("CLOUD_SAVES=1")
     if gameid:
