@@ -14,8 +14,9 @@ from concurrent.futures import ThreadPoolExecutor
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from faugus.path_manager import FAUGUS_PNG_RASTER, AURELIA, LAZYPEON, GOGDL, GOG_CONFIG, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
+from faugus.path_manager import FAUGUS_PNG_RASTER, AURELIA, STEAM_LIBRARIES, LAZYPEON, GOGDL, GOG_CONFIG, LEGENDARY, LEGENDARY_CONFIG, PathManager, subprocess_env, GAMES_JSON, PRESETS_FILE, COMPATIBILITY_DIRS, FAUGUS_LAUNCHER_STATE_DIR, PROTON_CACHYOS, MANGOHUD_DIR, GAMEMODERUN, ICONS_DIR, COVERS_DIR, FILECHOOSER_FOLDERS_FILE, CONFIG_FILE_DIR, IS_FLATPAK, LAUNCHER_PATH, LAUNCHER_MODULE_ARGS
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, GObject, Adw
+from faugus.steam_setup import aurelia_config_dir, steam_installed_game, steam_installed_mtime
 from faugus.core import BNET_INSTALLED, EPIC_INSTALLED, GOG_INSTALLED, GOG_AUTH, bnet_installed_game, epic_error, epic_installed_game, gog_installed_game, set_gog_installed, installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
 
 os.environ.setdefault("VK_LOADER_LAYERS_DISABLE", "VK_LAYER_LSFGVK_frame_generation")
@@ -2487,6 +2488,49 @@ def ensure_aurelia():
     return os.path.exists(AURELIA)
 
 
+def aurelia_json(*args, timeout=120):
+    if not ensure_aurelia():
+        return None
+    try:
+        result = subprocess.run([AURELIA, "--json", *args], capture_output=True, text=True, timeout=timeout,
+                                stdin=subprocess.DEVNULL)
+        return json.loads(result.stdout)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+
+
+def read_steam_account():
+    session = load_json_file(os.path.join(aurelia_config_dir(), "session.json"), {})
+    name = session.get("display_name") or session.get("account_name") if isinstance(session, dict) else None
+    return {"account_id": name, "name": name} if name else None
+
+
+def logout_steam_account():
+    aurelia_json("logout")
+
+
+def read_steam_library():
+    games = aurelia_json("list") or []
+    return sorted(((str(game["app_id"]), game.get("name") or str(game["app_id"])) for game in games
+                   if isinstance(game, dict) and game.get("app_id") and game.get("is_owned")),
+                  key=lambda game: game[1].lower())
+
+
+def read_steam_libraries():
+    data = aurelia_json("libraries", timeout=30)
+    libraries = [lib["path"] for lib in (data or {}).get("libraries", []) if isinstance(lib, dict) and lib.get("path")]
+    if libraries:
+        save_json_file(libraries, STEAM_LIBRARIES)
+    return libraries
+
+
+def uninstall_steam_game(app_id):
+    result = aurelia_json("uninstall", app_id)
+    if steam_installed_game(app_id):
+        return epic_error((result or {}).get("error", "") if isinstance(result, dict) else "") or _("Uninstall failed")
+    return ""
+
+
 STORES = {
     "egs": {
         "field": "epic_app", "library_field": "epic_library", "library_config": "epic-library", "ensure": ensure_legendary,
@@ -2503,6 +2547,12 @@ STORES = {
         "account": read_bnet_account, "library": read_bnet_library, "logout": logout_bnet_account,
         "installed": bnet_installed_game, "uninstall": uninstall_bnet_game, "login": "--bnet-login", "login_warning": True, "cloud": False,
         "licenses": read_bnet_licenses, "license_field": "bnet_license",
+    },
+    "aurelia": {
+        "field": "steam_app", "library_field": "steam_library", "library_config": "steam-library", "ensure": ensure_aurelia,
+        "account": read_steam_account, "library": read_steam_library, "logout": logout_steam_account,
+        "installed": steam_installed_game, "uninstall": uninstall_steam_game, "login": "--steam-login", "cloud": True,
+        "libraries": read_steam_libraries,
     },
 }
 
@@ -2522,7 +2572,7 @@ def store_installed_game(game):
 
 
 def stores_installed_mtime():
-    return installed_mtime(EPIC_INSTALLED), installed_mtime(GOG_INSTALLED), installed_mtime(BNET_INSTALLED)
+    return installed_mtime(EPIC_INSTALLED), installed_mtime(GOG_INSTALLED), installed_mtime(BNET_INSTALLED), steam_installed_mtime()
 
 
 GAME_FIELDS = [
@@ -2538,6 +2588,7 @@ GAME_FIELDS = [
     "steamgriddb_id", "pre_launch", "post_launch",
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
     "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library", "bnet_license",
+    "steam_app", "steam_library",
     "wayland", "wow64", "gpu", "cloud_saves",
 ]
 

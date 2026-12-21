@@ -1,10 +1,11 @@
+import json
 import os
 import subprocess
 import zlib
 
 import vdf
 from pathlib import Path
-from faugus.path_manager import PathManager, IS_FLATPAK
+from faugus.path_manager import PathManager, IS_FLATPAK, STEAM_LIBRARIES
 
 
 def _check_command(cmd):
@@ -165,6 +166,9 @@ def _read_family_group_members(account_id):
         return set()
 
 
+_installed_games_cache = {}
+
+
 def aurelia_config_dir():
     if os.environ.get("AURELIA_CONFIG_DIR"):
         return os.environ["AURELIA_CONFIG_DIR"]
@@ -176,7 +180,31 @@ def aurelia_config_dir():
     return legacy if not os.path.isdir(current) and os.path.isdir(legacy) else current
 
 
-_installed_games_cache = {}
+_steam_libraries_cache = [None, []]
+
+
+def steam_libraries():
+    signature = (_path_mtime(LIBRARY) if LIBRARY else None, _path_mtime(STEAM_LIBRARIES))
+    if signature == _steam_libraries_cache[0]:
+        return _steam_libraries_cache[1]
+    libraries = read_library_folders()
+    try:
+        with open(STEAM_LIBRARIES) as f:
+            libraries += [Path(lib) for lib in json.load(f) if isinstance(lib, str)]
+    except (OSError, ValueError, TypeError):
+        pass
+    if not libraries:
+        try:
+            with open(os.path.join(aurelia_config_dir(), "config.json")) as f:
+                default = json.load(f).get("steam_library_path")
+        except (OSError, ValueError, AttributeError):
+            default = None
+        libraries = [Path(default)] if default else []
+    unique = {}
+    for lib in libraries:
+        unique.setdefault(os.path.realpath(lib), Path(os.path.realpath(lib)))
+    _steam_libraries_cache[:] = [signature, list(unique.values())]
+    return _steam_libraries_cache[1]
 
 
 def _path_mtime(path):
@@ -184,6 +212,38 @@ def _path_mtime(path):
         return os.stat(path).st_mtime_ns
     except OSError:
         return None
+
+
+def steam_installed_mtime():
+    return tuple(_path_mtime(lib / "steamapps") for lib in steam_libraries())
+
+
+_steam_installed_cache = [None, {}]
+
+
+def steam_installed_game(appid):
+    if not appid:
+        return None
+    mtime = steam_installed_mtime()
+    if mtime != _steam_installed_cache[0]:
+        _steam_installed_cache[:] = [mtime, {}]
+    games = _steam_installed_cache[1]
+    if appid not in games:
+        games[appid] = _find_steam_install(appid)
+    return games[appid]
+
+
+def _find_steam_install(appid):
+    for lib in steam_libraries():
+        try:
+            with open(lib / "steamapps" / f"appmanifest_{appid}.acf", "r", errors="ignore") as f:
+                state = vdf.load(f).get("AppState", {})
+            installed = int(state.get("StateFlags", 0)) & 4
+        except (OSError, ValueError, SyntaxError, AttributeError):
+            continue
+        if installed and state.get("installdir"):
+            return {"install_path": str(lib / "steamapps" / "common" / state["installdir"]), "library": str(lib)}
+    return None
 
 
 def read_installed_games(account_id=None):

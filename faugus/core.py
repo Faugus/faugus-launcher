@@ -277,6 +277,8 @@ def sync_gog_playtime():
 def game_wm_class(game):
     if game.get("runner") == "Steam":
         return None
+    if game.get("steam_app"):
+        return f"steam_app_{game['steam_app']}"
     match = re.search(r'(?:^|\s)GAMEID=["\']?(\S+?)["\']?(?:\s|$)', game.get("launch_arguments", "") or "")
     umu_id = match.group(1) if match else umu_game_id(game.get("gameid", ""))
     if re.fullmatch(r"umu-\w+", umu_id):

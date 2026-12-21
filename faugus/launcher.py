@@ -901,7 +901,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def extract_store_icon(self, game):
         installed = store_installed_game(game)
-        exe = os.path.join(installed.get("install_path", ""), installed.get("executable", ""))
+        if not installed or not installed.get("executable"):
+            return
+        exe = os.path.join(installed["install_path"], installed["executable"])
 
         def worker():
             icon = self.extract_best_icon(exe, game.gameid)
@@ -3947,7 +3949,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
         check_prefix = Gtk.CheckButton(label=_("Delete the prefix:"))
         check_prefix.set_halign(Gtk.Align.START)
-        if os.path.basename(game.prefix) != "default" and game.runner not in ("Linux-Native", "Steam"):
+        if game.prefix and os.path.basename(game.prefix) != "default" and game.runner not in ("Linux-Native", "Steam"):
             info.append(check_prefix)
             info_label(game.prefix, Pango.WrapMode.CHAR).add_css_class("dim-label")
             pfx_count = prefixes_count(game.prefix)
@@ -5078,7 +5080,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             platform = "gog"
         elif game.bnet_app:
             platform = "battlenet"
-        elif game.runner == "Steam":
+        elif game.steam_app or game.runner == "Steam":
             platform = "steam"
         elif game.runner == "Linux-Native":
             platform = "linux"
@@ -6934,7 +6936,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         edit_game_dialog.set_title_silently(game.title)
         edit_game_dialog._artwork_title = game.title
         edit_game_dialog._steamgriddb_suggestion_id = getattr(game, "steamgriddb_id", "") or None
-        edit_game_dialog._steamgriddb_steam_appid = game.path if game_runner == "Steam" else None
+        edit_game_dialog._steamgriddb_steam_appid = game.steam_app or (game.path if game_runner == "Steam" else None)
         edit_game_dialog.entry_path.set_text(game.path)
         edit_game_dialog.entry_prefix.set_text(game.prefix)
         edit_game_dialog.launch_arguments = game.launch_arguments
@@ -7698,7 +7700,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         game_directory = os.path.dirname(expand_path(game.path))
         desktop_file_content = build_desktop_file_content(
             game.title, f'--game {game.gameid}', new_icon_path, game_directory,
-            game_wm_class({"gameid": game.gameid, "runner": game.runner, "launch_arguments": game.launch_arguments})
+            game_wm_class({"gameid": game.gameid, "runner": game.runner, "steam_app": game.steam_app, "launch_arguments": game.launch_arguments})
         )
 
         os.makedirs(APP_DIR, exist_ok=True)
@@ -8843,6 +8845,8 @@ class Game:
         bnet_app="",
         bnet_library="",
         bnet_license="",
+        steam_app="",
+        steam_library="",
         wayland="",
         wow64="",
         gpu="",
@@ -8890,6 +8894,8 @@ class Game:
         self.bnet_app = bnet_app
         self.bnet_library = bnet_library
         self.bnet_license = bnet_license
+        self.steam_app = steam_app
+        self.steam_library = steam_library
         self.wayland = wayland
         self.wow64 = wow64
         self.gpu = gpu
@@ -9865,6 +9871,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.button_store_library.set_child(Gtk.Image.new_from_icon_name("faugus-find-symbolic"))
         self.button_store_library.set_size_request(50, -1)
         self.button_store_library.connect("clicked", self.on_button_store_library_clicked)
+        self.combobox_store_library = IdComboBox()
+        self.combobox_store_library.set_hexpand(True)
+        self.combobox_store_library.connect("changed", self.on_combobox_store_library_changed)
+        self.store_libraries = {}
 
         self.label_title = Gtk.Label(label=_("Title"))
         self.label_title.set_halign(Gtk.Align.START)
@@ -10205,6 +10215,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_store_library.attach(self.label_store_library, 0, 0, 1, 1)
         self.grid_store_library.attach(self.entry_store_library, 0, 1, 3, 1)
         self.grid_store_library.attach(self.button_store_library, 3, 1, 1, 1)
+        self.grid_store_library.attach(self.combobox_store_library, 0, 2, 4, 1)
 
         self.grid_title.attach(self.label_title, 0, 0, 4, 1)
         self.grid_title.attach(self.entry_title, 0, 1, 4, 1)
@@ -10999,6 +11010,14 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.grid_store_user.set_visible(True)
             self.grid_store_title.set_visible(True)
             self.grid_store_library.set_visible(True)
+            libraries = "libraries" in STORES[active_id]
+            self.entry_store_library.set_visible(not libraries)
+            self.button_store_library.set_visible(not libraries)
+            self.combobox_store_library.set_visible(libraries)
+            if libraries:
+                self.checkbox_shortcut_steam.set_visible(False)
+                self.combobox_steam_shortcut_user.set_visible(False)
+                self.load_store_libraries(active_id)
             self.grid_runner.set_visible(True)
             self.grid_prefix.set_visible(True)
             self.button_winetricks.set_visible(True)
@@ -11177,16 +11196,19 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.popover_suggestion.popdown()
 
         self.entry_path.set_text(app)
+        if self.combobox_launcher.get_active_id() == "aurelia":
+            self._steamgriddb_steam_appid = app
         self.update_store_library(app)
         self.update_store_accounts(app)
 
         self.get_artwork()
 
-        shutil.copyfile(FAUGUS_PNG_RASTER, self.icon_temp)
+        steam_icon = get_steam_icon_path(app) if self.combobox_launcher.get_active_id() == "aurelia" else None
+        shutil.copyfile(steam_icon or FAUGUS_PNG_RASTER, self.icon_temp)
         self.refresh_icon_preview()
 
         installed = self.store_installed(app)
-        if installed and not self.steamgriddb_enabled:
+        if installed and installed.get("executable") and not self.steamgriddb_enabled:
             exe = os.path.join(installed.get("install_path", ""), installed.get("executable", ""))
             run_in_background(lambda: idle_add_while_open(self.closed_event, self.apply_shortcut_icon_status, self.extract_shortcut_icon(exe)))
 
@@ -11222,10 +11244,43 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
 
     def update_store_library(self, app, saved=""):
         installed = self.store_installed(app)
-        installed_dir = os.path.dirname(installed.get("install_path", "")) if installed else ""
+        installed_dir = installed.get("library") or os.path.dirname(installed.get("install_path", "")) if installed else ""
         store = STORES.get(self.combobox_launcher.get_active_id())
         default = ConfigManager().config.get(store["library_config"], "") if store else ""
+        if store and "libraries" in store:
+            libraries = self.store_libraries.get(self.combobox_launcher.get_active_id()) or []
+            default = installed_dir or saved or (default if default in libraries else "") or (libraries[0] if libraries else "")
+            self.entry_store_library.set_text(default)
+            self.combobox_store_library.set_active_id_silent(default)
+            self.combobox_store_library.set_sensitive(not installed)
+            return
         self.entry_store_library.set_text(expand_path(saved) or installed_dir or expand_path(default) or os.path.expanduser("~/Games"))
+
+    def load_store_libraries(self, store_id):
+        closed_event = self.closed_event
+
+        def worker():
+            libraries = STORES[store_id]["libraries"]()
+            idle_add_while_open(closed_event, self.set_store_libraries, store_id, libraries)
+
+        run_in_background(worker)
+
+    def set_store_libraries(self, store_id, libraries):
+        self.store_libraries[store_id] = libraries
+        if self.combobox_launcher.get_active_id() != store_id:
+            return False
+        saved = self.entry_store_library.get_text()
+        self.combobox_store_library.remove_all()
+        for library in libraries:
+            self.combobox_store_library.append(library, library)
+        if saved and saved not in libraries:
+            self.combobox_store_library.append(saved, saved)
+        self.update_store_library(self.store_app, saved)
+        return False
+
+    def on_combobox_store_library_changed(self, combobox):
+        if combobox.get_active_id():
+            self.entry_store_library.set_text(combobox.get_active_id())
 
     def on_button_store_library_clicked(self, widget):
         filechooser = new_file_chooser(
@@ -11253,6 +11308,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.combobox_launcher.append("egs", "Epic Games")
         self.combobox_launcher.append("gog_games", "GOG")
         self.combobox_launcher.append("steam", "Steam")
+        self.combobox_launcher.append("aurelia", _("Steam (Experimental)"))
         self.combobox_launcher.append_separator()
         self.combobox_launcher.append_header(_("Install a launcher"))
         self.combobox_launcher.append("amazon", "Amazon Games")
