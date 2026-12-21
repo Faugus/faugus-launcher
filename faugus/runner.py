@@ -1217,7 +1217,10 @@ class FaugusRun:
         while True:
             try:
                 for child in parent.children(recursive=True):
-                    name = child.name().lower()
+                    try:
+                        name = child.name().lower()
+                    except psutil.NoSuchProcess:
+                        continue
 
                     if any(x in name for x in ignore):
                         continue
