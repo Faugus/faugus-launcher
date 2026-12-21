@@ -83,6 +83,7 @@ def warm_up_gpu():
 NO_SPACE = re.compile(r"not enough (?:available )?(?:disk )?space|no space left on device|errno 28|os error 28", re.I)
 NO_SPACE_SIZES = (
     re.compile(r"(?P<free>[\d.]+) GiB < (?P<needed>[\d.]+) GiB"),
+    re.compile(r"needs (?P<needed>[\d.]+) GiB but only (?P<free>[\d.]+) GiB free"),
 )
 
 STATUS_LINE = re.compile(
@@ -1168,6 +1169,9 @@ class FaugusRun:
     def check_store_output(self, clean_line):
         progress = self.store_progress
         self.check_store_space(clean_line)
+        if clean_line.startswith("{"):
+            self.check_aurelia_output(clean_line)
+            return
         if "ERROR:" in clean_line or "CRITICAL:" in clean_line or "Failure:" in clean_line:
             progress.setdefault("errors", []).append(clean_line)
             return
@@ -1218,6 +1222,43 @@ class FaugusRun:
 
         def update_progress():
             self.splash_label(_("Downloading") + "\\n" + self.title)
+            self.splash_send(f"DETAIL {detail}")
+            self.show_progress(fraction)
+            self.splash_send("STOPPABLE")
+            return False
+
+        GLib.idle_add(update_progress)
+
+    def check_aurelia_output(self, clean_line):
+        try:
+            event = json.loads(clean_line)
+        except ValueError:
+            return
+        if not isinstance(event, dict):
+            return
+        if event.get("error"):
+            self.store_progress.setdefault("errors", []).append("ERROR: " + str(event["error"]))
+            return
+        total = event.get("total_bytes")
+        if event.get("event") != "progress" or not total:
+            return
+        verifying = event.get("state") == "verifying"
+        downloaded = int(event.get("bytes_downloaded") or 0)
+        fetch = event.get("fetch_bytes")
+        done, size = (downloaded - int(event.get("reused_bytes") or 0), fetch) if fetch else (downloaded, int(total))
+        if done <= 0:
+            return
+        action = _("Verifying") if verifying else _("Downloading") if done < size else _("Installing")
+        detail = GLib.format_size(done) + " / " + GLib.format_size(size) if done < size else ""
+        if action == _("Downloading") and event.get("speed_bps"):
+            detail += f" ({GLib.format_size(int(event['speed_bps']))}/s)"
+        if action == _("Downloading") and event.get("eta_seconds"):
+            eta = int(event["eta_seconds"])
+            detail += "\\n" + _("Time remaining: %s") % f"{eta // 3600:02}:{eta // 60 % 60:02}:{eta % 60:02}"
+        fraction = done / size if done < size else None
+
+        def update_progress():
+            self.splash_label(action + "\\n" + self.title)
             self.splash_send(f"DETAIL {detail}")
             self.show_progress(fraction)
             self.splash_send("STOPPABLE")
