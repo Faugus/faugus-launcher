@@ -9266,7 +9266,7 @@ class EpicLoginDialog(Gtk.Dialog):
 
         gi.require_version("WebKit", "6.0")
         from gi.repository import WebKit
-        self.webview = WebKit.WebView(network_session=WebKit.NetworkSession.new_ephemeral())
+        self.webview = WebKit.WebView(network_session=self.network_session())
         self.webview.set_size_request(480, 640)
         self.webview.set_vexpand(True)
         if self.user_agent:
@@ -9314,6 +9314,10 @@ class EpicLoginDialog(Gtk.Dialog):
         if code and not self.signing_in:
             self.sign_in(webview, code[0])
         return True
+
+    def network_session(self):
+        from gi.repository import WebKit
+        return WebKit.NetworkSession.new_ephemeral()
 
     def is_redirect(self, url):
         return url.hostname == "localhost"
@@ -9383,6 +9387,14 @@ class BnetLoginDialog(EpicLoginDialog):
 
     def __init__(self):
         super().__init__(title=_("Sign in to Battle.net"))
+
+    def network_session(self):
+        from gi.repository import WebKit
+        os.makedirs(BNET_WEB, mode=0o700, exist_ok=True)
+        session = WebKit.NetworkSession.new(BNET_WEB, os.path.join(BNET_WEB, "cache"))
+        session.get_cookie_manager().set_persistent_storage(os.path.join(BNET_WEB, "cookies.sqlite"),
+                                                            WebKit.CookiePersistentStorage.SQLITE)
+        return session
 
     def is_redirect(self, url):
         host = url.hostname or ""

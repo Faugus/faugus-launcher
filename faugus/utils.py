@@ -2449,8 +2449,12 @@ def login_bnet_account(token):
     return epic_error(result.stderr) or _("Sign-in failed")
 
 
+BNET_WEB = os.path.join(os.path.dirname(BNET_INSTALLED), "web")
+
+
 def logout_bnet_account():
     run_bnet("auth", "--delete")
+    shutil.rmtree(BNET_WEB, ignore_errors=True)
 
 
 def read_bnet_library():
