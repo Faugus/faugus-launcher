@@ -8,15 +8,15 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 05:30+0000\n"
-"PO-Revision-Date: 2026-09-01 13:48+0000\n"
-"Last-Translator: Han Andre <darahzmail@gmail.com>\n"
+"PO-Revision-Date: 2026-12-21 17:54+0000\n"
+"Last-Translator: mag-san <mag-san@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/nb/>\n"
 "Language: nb\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: faugus/backup.py:177 faugus/backup.py:326
@@ -38,12 +38,12 @@ msgstr "Prefix"
 #: faugus/backup.py:209 faugus/backup.py:393 faugus/launcher.py:3291
 #: faugus/launcher.py:3320
 msgid "Size"
-msgstr ""
+msgstr "Størrelse"
 
 #: faugus/backup.py:221 faugus/backup.py:284 faugus/backup.py:405
 #: faugus/backup.py:534
 msgid "Total:"
-msgstr ""
+msgstr "Totalt:"
 
 #: faugus/backup.py:347
 msgid "Game/App"
@@ -186,6 +186,8 @@ msgstr "Nei"
 #: faugus/backup.py:975 faugus/backup_daemon.py:566
 msgid "Backup failed: not enough disk space ({} needed, {} available)."
 msgstr ""
+"Sikkerhetskopiering mislyktes: ikke nok diskplass ({} trengs, {} "
+"tilgjengelig)."
 
 #: faugus/backup.py:985 faugus/backup.py:1027
 #, fuzzy
@@ -201,7 +203,7 @@ msgstr "Pakker ut..."
 
 #: faugus/backup.py:1261
 msgid "Restoring backup..."
-msgstr ""
+msgstr "Gjenoppretter sikkerhetskopi…"
 
 #: faugus/backup.py:1303
 #, fuzzy
@@ -251,7 +253,7 @@ msgstr "Ta en sikkerhetskopi nå"
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "Virtuelt tastatur"
 
 #: faugus/launcher.py:1505 faugus/launcher.py:1744 faugus/launcher.py:2118
 #: faugus/launcher.py:2139 faugus/launcher.py:2957 faugus/launcher.py:3035
@@ -272,11 +274,11 @@ msgstr "Er du sikker på du vil slette %s?"
 
 #: faugus/launcher.py:1533
 msgid "An installation is in progress."
-msgstr ""
+msgstr "En installasjon pågår."
 
 #: faugus/launcher.py:1536
 msgid "A backup is in progress."
-msgstr ""
+msgstr "En sikkerhetskopiering pågår."
 
 #: faugus/launcher.py:1715
 msgid "Kill all running games"
@@ -284,7 +286,7 @@ msgstr "Tving en stans av alle kjørende spill"
 
 #: faugus/launcher.py:1721
 msgid "Filter..."
-msgstr ""
+msgstr "Filter..."
 
 #: faugus/launcher.py:1731
 msgid "Alphabetical"
@@ -379,11 +381,11 @@ msgstr "Aksentfarge"
 
 #: faugus/launcher.py:3268
 msgid "Text/Icon"
-msgstr ""
+msgstr "Tekst/Ikon"
 
 #: faugus/launcher.py:3269 faugus/launcher.py:3334
 msgid "Overview"
-msgstr ""
+msgstr "Oversikt"
 
 #: faugus/launcher.py:3270 faugus/launcher.py:8903 faugus/launcher.py:9532
 #: faugus/launcher.py:9558 faugus/launcher.py:9586 faugus/shortcut.py:41
@@ -392,11 +394,11 @@ msgstr "Tittel"
 
 #: faugus/launcher.py:3271
 msgid "Title outline"
-msgstr ""
+msgstr "Tittelomriss"
 
 #: faugus/launcher.py:3272
 msgid "Details text"
-msgstr ""
+msgstr "Detaljer-tekst"
 
 #: faugus/launcher.py:3273
 #, fuzzy
@@ -406,35 +408,35 @@ msgstr "Bakgrunn"
 
 #: faugus/launcher.py:3274
 msgid "Details border"
-msgstr ""
+msgstr "Detaljer-ramme"
 
 #: faugus/launcher.py:3286
 msgid "Above"
-msgstr ""
+msgstr "Over"
 
 #: faugus/launcher.py:3287
 msgid "Below"
-msgstr ""
+msgstr "Under"
 
 #: faugus/launcher.py:3290 faugus/launcher.py:3318
 msgid "Position"
-msgstr ""
+msgstr "Posisjon"
 
 #: faugus/launcher.py:3296
 msgid "Top"
-msgstr ""
+msgstr "Topp"
 
 #: faugus/launcher.py:3296
 msgid "Middle"
-msgstr ""
+msgstr "Midten"
 
 #: faugus/launcher.py:3296
 msgid "Bottom"
-msgstr ""
+msgstr "Bunn"
 
 #: faugus/launcher.py:3298
 msgid "Sets how games are positioned on the screen"
-msgstr ""
+msgstr "Angir hvordan spill plasseres på skjermen"
 
 #: faugus/launcher.py:3300
 #, fuzzy
@@ -444,11 +446,11 @@ msgstr "Alfabetisk"
 
 #: faugus/launcher.py:3301
 msgid "Horizontal"
-msgstr ""
+msgstr "Horisontal"
 
 #: faugus/launcher.py:3302
 msgid "Sets how games are scrolled through"
-msgstr ""
+msgstr "Angir hvordan man ruller gjennom spill"
 
 #: faugus/launcher.py:3304
 #, fuzzy
@@ -458,19 +460,19 @@ msgstr "Karusell"
 
 #: faugus/launcher.py:3305
 msgid "Shelf"
-msgstr ""
+msgstr "Hylle"
 
 #: faugus/launcher.py:3319
 msgid "Orientation"
-msgstr ""
+msgstr "Orientering"
 
 #: faugus/launcher.py:3321
 msgid "Style"
-msgstr ""
+msgstr "Stil"
 
 #: faugus/launcher.py:3325
 msgid "Layout"
-msgstr ""
+msgstr "Oppsett"
 
 #: faugus/launcher.py:3331
 msgid "Labels"
@@ -478,15 +480,15 @@ msgstr "Etiketter"
 
 #: faugus/launcher.py:3331
 msgid "Displays the game title below the cover"
-msgstr ""
+msgstr "Viser spilltittelen under omslaget"
 
 #: faugus/launcher.py:3332
 msgid "Platform icons"
-msgstr ""
+msgstr "Plattformikoner"
 
 #: faugus/launcher.py:3332
 msgid "Displays the platform icon on each game"
-msgstr ""
+msgstr "Viser plattformikonet for hvert spill"
 
 #: faugus/launcher.py:3333
 msgid "Banner"
@@ -494,13 +496,14 @@ msgstr "Banner"
 
 #: faugus/launcher.py:3333 faugus/launcher.py:3662
 msgid "Displays a banner for the currently selected game"
-msgstr ""
+msgstr "Viser et banner for det valgte spillet"
 
 #: faugus/launcher.py:3334
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
 msgstr ""
+"Viser et panel med spilltittel, kategorier, spilletid og dato for sist spilt"
 
 #: faugus/launcher.py:3335
 msgid "Hidden games"
@@ -518,15 +521,15 @@ msgstr "Ctrl+H Viser skjulte spill"
 
 #: faugus/launcher.py:3336
 msgid "Auto-hide"
-msgstr ""
+msgstr "Skjul automatisk"
 
 #: faugus/launcher.py:3336
 msgid "Automatically hides widgets"
-msgstr ""
+msgstr "Skjuler widgeter automatisk"
 
 #: faugus/launcher.py:3337
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 #: faugus/launcher.py:3337
 #, fuzzy
@@ -536,7 +539,7 @@ msgstr "Tving en stans av alle kjørende spill"
 
 #: faugus/launcher.py:3337
 msgid "Ctrl+F opens the filter"
-msgstr ""
+msgstr "Ctrl+F åpner filteret"
 
 #: faugus/launcher.py:3338 faugus/launcher.py:5315
 msgid "Categories"
@@ -544,7 +547,7 @@ msgstr "Kategorier"
 
 #: faugus/launcher.py:3338
 msgid "Displays a button to manage game categories"
-msgstr ""
+msgstr "Viser en knapp for å administrere spillkategorier"
 
 #: faugus/launcher.py:3339
 #, fuzzy
@@ -554,7 +557,7 @@ msgstr "Blokker"
 
 #: faugus/launcher.py:3339
 msgid "Displays a clock"
-msgstr ""
+msgstr "Viser en klokke"
 
 #: faugus/launcher.py:3340
 msgid "Sort"
@@ -562,11 +565,11 @@ msgstr "Sortering"
 
 #: faugus/launcher.py:3340
 msgid "Displays a button to change the game sorting order"
-msgstr ""
+msgstr "Viser en knapp for å endre sorteringsrekkefølgen for spill"
 
 #: faugus/launcher.py:3341
 msgid "Kill"
-msgstr ""
+msgstr "Drep"
 
 #: faugus/launcher.py:3341
 #, fuzzy
@@ -576,11 +579,11 @@ msgstr "Tving en stans av alle kjørende spill"
 
 #: faugus/launcher.py:3347
 msgid "Display"
-msgstr ""
+msgstr "Visning"
 
 #: faugus/launcher.py:3372
 msgid "Done"
-msgstr ""
+msgstr "Ferdig"
 
 #: faugus/launcher.py:3384
 #, fuzzy
@@ -590,7 +593,7 @@ msgstr "Gjenopprett"
 
 #: faugus/launcher.py:3525
 msgid "Opacity"
-msgstr ""
+msgstr "Ugjennomsiktighet"
 
 #: faugus/launcher.py:3663
 #, fuzzy
@@ -600,11 +603,11 @@ msgstr "Omslag eller Karusellmodus med SteamGridDB"
 
 #: faugus/launcher.py:3672
 msgid "Maximum Rows"
-msgstr ""
+msgstr "Maksimalt antall rader"
 
 #: faugus/launcher.py:3672
 msgid "Maximum Columns"
-msgstr ""
+msgstr "Maksimalt antall kolonner"
 
 #: faugus/launcher.py:3826
 msgid "Shut down"
@@ -679,7 +682,7 @@ msgstr "Stopp"
 
 #: faugus/launcher.py:4121
 msgid "Play with logs"
-msgstr ""
+msgstr "Spill med logger"
 
 #: faugus/launcher.py:4123
 msgid "Play"
@@ -691,7 +694,7 @@ msgstr "Rediger"
 
 #: faugus/launcher.py:4181
 msgid "Repair"
-msgstr ""
+msgstr "Reparer"
 
 #: faugus/launcher.py:4182 faugus/launcher.py:5379
 #, fuzzy
@@ -757,11 +760,11 @@ msgstr "minutter"
 
 #: faugus/launcher.py:4348 faugus/launcher.py:4365
 msgid "Less than a minute"
-msgstr ""
+msgstr "Mindre enn ett minutt"
 
 #: faugus/launcher.py:4397
 msgid "Just now"
-msgstr ""
+msgstr "Akkurat nå"
 
 #: faugus/launcher.py:4402
 #, fuzzy
@@ -777,19 +780,19 @@ msgstr "minutt"
 
 #: faugus/launcher.py:4408
 msgid "An hour ago"
-msgstr ""
+msgstr "En time siden"
 
 #: faugus/launcher.py:4409
 msgid "{} hours ago"
-msgstr ""
+msgstr "{} timer siden"
 
 #: faugus/launcher.py:4414
 msgid "Yesterday"
-msgstr ""
+msgstr "I går"
 
 #: faugus/launcher.py:4415
 msgid "{} days ago"
-msgstr ""
+msgstr "{} dager siden"
 
 #: faugus/launcher.py:4420
 #, fuzzy
@@ -799,7 +802,7 @@ msgstr "minutt"
 
 #: faugus/launcher.py:4421
 msgid "{} weeks ago"
-msgstr ""
+msgstr "{} uker siden"
 
 #: faugus/launcher.py:4426
 #, fuzzy
@@ -821,7 +824,7 @@ msgstr "minutt"
 
 #: faugus/launcher.py:4432
 msgid "{} years ago"
-msgstr ""
+msgstr "{} år siden"
 
 #: faugus/launcher.py:5320
 #, fuzzy
@@ -831,11 +834,11 @@ msgstr "Spilltid"
 
 #: faugus/launcher.py:5330
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d. %b"
 
 #: faugus/launcher.py:5330
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%-d. %b, %Y"
 
 #: faugus/launcher.py:5378
 #, fuzzy, python-format
@@ -846,7 +849,7 @@ msgstr "Installerer %s..."
 #: faugus/launcher.py:5390
 #, python-format
 msgid "Failed to uninstall %s"
-msgstr ""
+msgstr "Feilet å avinstallere %s"
 
 #: faugus/launcher.py:5549
 msgid "Select a file to run in the prefix"
@@ -1012,7 +1015,7 @@ msgstr "SteamGridDB"
 
 #: faugus/launcher.py:8064
 msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
-msgstr ""
+msgstr "Henter automatisk spillikoner, omslag og bannere fra SteamGridDB"
 
 #: faugus/launcher.py:8068
 msgid "API Key"
@@ -1042,7 +1045,7 @@ msgstr "Diverse"
 
 #: faugus/launcher.py:8101 faugus/launcher.py:9669 faugus/shortcut.py:48
 msgid "GPU"
-msgstr ""
+msgstr "GPU"
 
 #: faugus/launcher.py:8110
 #, fuzzy
@@ -1052,7 +1055,7 @@ msgstr "Lukk ved oppstart"
 
 #: faugus/launcher.py:8111
 msgid "Automatically closes the application when launching a game"
-msgstr ""
+msgstr "Lukker programmet automatisk når et spill startes"
 
 #: faugus/launcher.py:8113
 msgid "Autostart"
@@ -1060,7 +1063,7 @@ msgstr "Automatisk oppstart"
 
 #: faugus/launcher.py:8114
 msgid "Automatically starts the application with the system"
-msgstr ""
+msgstr "Starter programmet automatisk sammen med systemet"
 
 #: faugus/launcher.py:8116
 msgid "System tray icon"
@@ -1068,7 +1071,7 @@ msgstr "Verktøyslinjeikon"
 
 #: faugus/launcher.py:8117
 msgid "Displays the application icon in the system tray"
-msgstr ""
+msgstr "Viser programikonet i systemstatusfeltet"
 
 #: faugus/launcher.py:8120
 msgid "Minimized startup"
@@ -1086,7 +1089,7 @@ msgstr "Svart-hvitt ikon"
 
 #: faugus/launcher.py:8125
 msgid "Displays a monochrome application icon in the system tray"
-msgstr ""
+msgstr "Viser et monokromt programikon i systemstatusfeltet"
 
 #: faugus/launcher.py:8128
 msgid "Splash window"
@@ -1097,6 +1100,8 @@ msgid ""
 "Displays a splash window with information about Proton, Steam Linux Runtime, "
 "and other required components when launching a game"
 msgstr ""
+"Viser et oppstartsvindu med informasjon om Proton, Steam Linux Runtime og "
+"andre nødvendige komponenter når et spill startes"
 
 #: faugus/launcher.py:8132
 msgid "Automatic updates"
@@ -1107,14 +1112,16 @@ msgid ""
 "Checks for and updates Proton, Steam Linux Runtime, and other required "
 "components when launching a game"
 msgstr ""
+"Sjekker og oppdaterer Proton, Steam Linux Runtime og andre nødvendige "
+"komponenter når et spill startes"
 
 #: faugus/launcher.py:8136 faugus/launcher.py:9125
 msgid "What's new"
-msgstr ""
+msgstr "Hva er nytt"
 
 #: faugus/launcher.py:8137
 msgid "Displays the release notes when the application starts"
-msgstr ""
+msgstr "Viser versjonsnotatene når applikasjonen starter"
 
 #: faugus/launcher.py:8140
 #, fuzzy
@@ -1124,17 +1131,18 @@ msgstr "Automatiske oppdateringer"
 
 #: faugus/launcher.py:8141
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr ""
+msgstr "Ser etter en ny versjon av Appimaget når applikasjonen starter"
 
 #: faugus/launcher.py:8145
 msgid "Auto-create shortcuts"
-msgstr ""
+msgstr "Opprett snarveier automatisk"
 
 #: faugus/launcher.py:8147
 msgid ""
 "Automatically creates shortcuts when installing something through the file "
 "manager"
 msgstr ""
+"Oppretter snarveier automatisk når noe installeres gjennom filbehandleren"
 
 #: faugus/launcher.py:8150
 #, fuzzy
@@ -1154,17 +1162,18 @@ msgstr "Skjulte spill"
 
 #: faugus/launcher.py:8157
 msgid "System: title bar drawn by the window manager"
-msgstr ""
+msgstr "System: Tittellinjen tegnes av vindusbehandleren"
 
 #: faugus/launcher.py:8157
 msgid "GTK: default GTK header bar"
-msgstr ""
+msgstr "GTK: standard GTK-topptittellinje"
 
 #: faugus/launcher.py:8157
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
 msgstr ""
+"Gjemt: Gjemmer tittellinjen til hovedvinduet, men beholder vindusknappene"
 
 #: faugus/launcher.py:8159
 msgid "Gamepad navigation"
@@ -1172,7 +1181,7 @@ msgstr "Kontrollnavigasjon"
 
 #: faugus/launcher.py:8160
 msgid "Allows navigation through the application using a gamepad"
-msgstr ""
+msgstr "Lar deg navigere applikasjonen med en spillkontroller"
 
 #: faugus/launcher.py:8162 faugus/launcher.py:9691 faugus/shortcut.py:71
 #, fuzzy
@@ -1182,19 +1191,20 @@ msgstr "Wayland driver (eksperimentell)"
 
 #: faugus/launcher.py:8163 faugus/launcher.py:9692 faugus/shortcut.py:72
 msgid "Runs games using the Wine Wayland driver"
-msgstr ""
+msgstr "Kjører spill med Wine Wayland-driveren"
 
 #: faugus/launcher.py:8166 faugus/launcher.py:9694 faugus/shortcut.py:74
 msgid "Runs 32-bit games using the 64-bit driver"
-msgstr ""
+msgstr "Kjører 32-bitsspill med 64-bitsdriveren"
 
 #: faugus/launcher.py:8176 faugus/launcher.py:9681
 msgid "Cloud Sync"
-msgstr ""
+msgstr "Skysynkronisering"
 
 #: faugus/launcher.py:8177 faugus/launcher.py:9682
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgstr ""
+"Synkroniserer lagringsfiler og spilletid fra GOG og Epic Games med skyen"
 
 #: faugus/launcher.py:8180 faugus/launcher.py:9686 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1210,7 +1220,7 @@ msgstr "Forhindre systemet å sette systemet i søvnmodus"
 
 #: faugus/launcher.py:8184 faugus/launcher.py:9690 faugus/shortcut.py:70
 msgid "Shows the running game as your Discord activity"
-msgstr ""
+msgstr "Viser spillet som kjører i Discord-aktivitetsstatusen din"
 
 #: faugus/launcher.py:8186
 msgid "Support the Project"
@@ -1222,7 +1232,7 @@ msgstr "Globale miljøvariabler"
 
 #: faugus/launcher.py:8240
 msgid "Version"
-msgstr ""
+msgstr "Versjon"
 
 #: faugus/launcher.py:8282
 msgid "Default Prefix Tools"
@@ -1230,16 +1240,16 @@ msgstr "Standard prefix-verktøy"
 
 #: faugus/launcher.py:8312
 msgid "A lightweight and minimalist game launcher"
-msgstr ""
+msgstr "En lite ressurskrevende og minimalistisk spillstarter"
 
 #: faugus/launcher.py:8321
 msgid "Report a Bug"
-msgstr ""
+msgstr "Rapporter et problem"
 
 #: faugus/launcher.py:8334 faugus/launcher.py:9751 faugus/launcher.py:9898
 #: faugus/shortcut.py:151
 msgid "General"
-msgstr ""
+msgstr "Generelt"
 
 #: faugus/launcher.py:8335
 #, fuzzy
@@ -1255,7 +1265,7 @@ msgstr "Grensesnitt modus"
 
 #: faugus/launcher.py:8337
 msgid "About"
-msgstr ""
+msgstr "Om"
 
 #: faugus/launcher.py:8345
 msgid "Backup"
@@ -1294,7 +1304,7 @@ msgstr "Velg sikkerhetskopi for gjenoppretting"
 
 #: faugus/launcher.py:8628
 msgid "Faugus Backup files"
-msgstr ""
+msgstr "Faugus sikkerhetskopifiler"
 
 #: faugus/launcher.py:8643 faugus/launcher.py:8677
 msgid "This is not a valid Faugus backup file."
@@ -1311,37 +1321,40 @@ msgstr "Dupliser %s"
 
 #: faugus/launcher.py:8966
 msgid "Sign in to Epic Games"
-msgstr ""
+msgstr "Logg in på Epic Games"
 
 #: faugus/launcher.py:9062
 msgid "Signing in..."
-msgstr ""
+msgstr "Logger inn..."
 
 #: faugus/launcher.py:9087
 msgid "Sign in to GOG"
-msgstr ""
+msgstr "Logg inn på GOG"
 
 #: faugus/launcher.py:9102
 msgid "Sign in to Battle.net"
-msgstr ""
+msgstr "Logg inn på Battle.net"
 
 #: faugus/launcher.py:9139
 msgid "Don't show this next time"
-msgstr ""
+msgstr "Ikke vis dette neste gang"
 
 #: faugus/launcher.py:9253
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
-msgstr ""
+msgstr "Blizzard tillater ikke tredjepartsapplikasjoner å koble til Battle.net."
 
 #: faugus/launcher.py:9254
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
 msgstr ""
+"Bruk på eget ansvar: kontoen din kan bli suspendert eller utestengt.\n"
+"Om du foretrekker et trygt alternativ, installer den offisielle Battle.net-"
+"klienten."
 
 #: faugus/launcher.py:9257 faugus/utils.py:1560
 msgid "Warning"
-msgstr ""
+msgstr "Advarsel"
 
 #: faugus/launcher.py:9258 faugus/utils.py:3910
 msgid "Continue"
@@ -1349,12 +1362,12 @@ msgstr "Fortsett"
 
 #: faugus/launcher.py:9261
 msgid "Install Battle.net"
-msgstr ""
+msgstr "Installer Battle.net"
 
 #: faugus/launcher.py:9272
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Faugus {0} er tilgjengelig."
 
 #: faugus/launcher.py:9273
 #, fuzzy
@@ -1376,7 +1389,7 @@ msgstr "Siste"
 
 #: faugus/launcher.py:9278 faugus/launcher.py:9284
 msgid "Update"
-msgstr ""
+msgstr "Oppdater"
 
 #: faugus/launcher.py:9310
 #, fuzzy, python-brace-format
@@ -1386,11 +1399,11 @@ msgstr "Laster ned %s..."
 
 #: faugus/launcher.py:9341
 msgid "Failed to install the update."
-msgstr ""
+msgstr "Installering av oppdatering feilet."
 
 #: faugus/launcher.py:9406
 msgid "New"
-msgstr ""
+msgstr "Ny"
 
 #: faugus/launcher.py:9478 faugus/shortcut.py:92
 msgid "Pre-launch"
@@ -1418,7 +1431,7 @@ msgstr "Ingen steam brukere funnet"
 
 #: faugus/launcher.py:9545
 msgid "User"
-msgstr ""
+msgstr "Bruker"
 
 #: faugus/launcher.py:9553 faugus/launcher.py:10780 faugus/launcher.py:10792
 #, fuzzy
@@ -1428,11 +1441,11 @@ msgstr "Laster ned..."
 
 #: faugus/launcher.py:9554 faugus/launcher.py:10783
 msgid "Sign in"
-msgstr ""
+msgstr "Logg inn"
 
 #: faugus/launcher.py:9571
 msgid "Account"
-msgstr ""
+msgstr "Konto"
 
 #: faugus/launcher.py:9612
 msgid "Path to the game executable"
@@ -1452,7 +1465,7 @@ msgstr "%s ble ikke installert!"
 
 #: faugus/launcher.py:9647
 msgid "Runtime"
-msgstr ""
+msgstr "Kjøretid"
 
 #: faugus/launcher.py:9657
 msgid "Path to the prefix"
@@ -1494,7 +1507,7 @@ msgstr "Tilleggsapplikasjon"
 
 #: faugus/launcher.py:9878
 msgid "Refresh"
-msgstr "Oppdater"
+msgstr "Oppfrisk"
 
 #: faugus/launcher.py:9881
 msgid "Load from file"
@@ -1519,11 +1532,11 @@ msgstr "SpillModus ikke funnet"
 
 #: faugus/launcher.py:10068
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr ""
+msgstr "For å legge til Steam-snarveier trenger Faugus tilgang til Steam."
 
 #: faugus/launcher.py:10068
 msgid "Run the commands below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "Kjør kommandoene i et terminalvindu, start deretter Faugus på nytt."
 
 #: faugus/launcher.py:10077 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1547,7 +1560,7 @@ msgstr "Fyll ut bilde-URL"
 
 #: faugus/launcher.py:10782
 msgid "Not logged in"
-msgstr ""
+msgstr "Ikke logget inn"
 
 #: faugus/launcher.py:10783
 #, fuzzy
@@ -1575,7 +1588,7 @@ msgstr "Presentasjonsmodus (Eksperimentell)"
 
 #: faugus/launcher.py:10974
 msgid "Install a launcher"
-msgstr ""
+msgstr "Installer en programstarter"
 
 #: faugus/launcher.py:11029
 #, fuzzy
@@ -1589,28 +1602,28 @@ msgstr "Velg spillfilen"
 
 #: faugus/proton_manager.py:161
 msgid "Retry"
-msgstr ""
+msgstr "Prøv på nytt"
 
 #: faugus/proton_manager.py:203
 #, python-format
 msgid "GitHub rate limit reached until %s"
-msgstr ""
+msgstr "GitHub forespørselbegrensning nådd frem til %s"
 
 #: faugus/proton_manager.py:205
 msgid "GitHub rate limit reached"
-msgstr ""
+msgstr "GitHub forespørselbegrensning nådd"
 
 #: faugus/proton_manager.py:207
 msgid "Set the GITHUB_TOKEN environment variable to raise the limit"
-msgstr ""
+msgstr "Angi miljøvariabelen GITHUB_TOKEN for å øke begrensningen"
 
 #: faugus/proton_manager.py:209
 msgid "Could not reach the server"
-msgstr ""
+msgstr "Kunne ikke nå serveren"
 
 #: faugus/proton_manager.py:235
 msgid "Could not load releases"
-msgstr ""
+msgstr "Kunne ikke laste utgivelser"
 
 #: faugus/proton_manager.py:361 faugus/proton_manager.py:379
 #: faugus/proton_manager.py:393 faugus/proton_manager.py:426
@@ -1638,7 +1651,7 @@ msgstr "Fjerning av prefix feilet"
 #: faugus/runner.py:599
 #, python-format
 msgid "%s was repaired"
-msgstr ""
+msgstr "%s ble reparert"
 
 #: faugus/runner.py:624 faugus/runner.py:763 faugus/runner.py:858
 #, fuzzy
@@ -1650,7 +1663,7 @@ msgstr "Installerer %s..."
 #: faugus/runner.py:872
 #, python-format
 msgid "Failed to install %s"
-msgstr ""
+msgstr "Installering av %s feilet"
 
 #: faugus/runner.py:641 faugus/runner.py:781 faugus/runner.py:875
 #, fuzzy
