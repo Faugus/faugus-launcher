@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-19 19:08+0000\n"
-"PO-Revision-Date: 2026-12-19 14:59+0000\n"
-"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 01:11+0000\n"
+"Last-Translator: skyhighcaterpie "
+"<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/ja/>\n"
 "Language: ja\n"
@@ -973,16 +974,12 @@ msgid "Displays the release notes when the application starts"
 msgstr "アプリの起動時にリリースノートを表示します"
 
 #: faugus/launcher.py:7939
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "AppImage update"
-msgstr "自動更新"
+msgstr "AppImageの更新"
 
 #: faugus/launcher.py:7940
-#, fuzzy
-#| msgid "Displays the release notes when the application starts"
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr "アプリの起動時にリリースノートを表示します"
+msgstr "アプリの起動時に、AppImageの新しいバージョンを確認します"
 
 #: faugus/launcher.py:7944
 msgid "Auto-create shortcuts"
@@ -1183,41 +1180,32 @@ msgstr "次回はこれを表示しない"
 #: faugus/launcher.py:9006
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Faugus {0} が利用可能です。"
 
 #: faugus/launcher.py:9007
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
-msgstr "変更を保存しますか？"
+msgstr "インストールしますか？"
 
 #: faugus/launcher.py:9009
-#, fuzzy
-#| msgid "Installed"
 msgid "Install"
-msgstr "インストール済み"
+msgstr "インストール"
 
 #: faugus/launcher.py:9010
-#, fuzzy
-#| msgid "Latest"
 msgid "Later"
-msgstr "最新版"
+msgstr "後で"
 
 #: faugus/launcher.py:9012 faugus/launcher.py:9018
 msgid "Update"
-msgstr ""
+msgstr "アップデート"
 
 #: faugus/launcher.py:9044
-#, fuzzy, python-brace-format
-#| msgid "Downloading {}..."
+#, python-brace-format
 msgid "Downloading Faugus {0}..."
-msgstr "{}をダウンロード中..."
+msgstr "Faugus{0}をダウンロード中..."
 
 #: faugus/launcher.py:9075
-#, fuzzy
-#| msgid "Failed to install %s"
 msgid "Failed to install the update."
-msgstr "%sのインストールに失敗しました"
+msgstr "アップデートのインストールに失敗しました。"
 
 #: faugus/launcher.py:9140
 msgid "New"
