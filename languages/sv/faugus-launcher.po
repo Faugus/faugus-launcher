@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 01:10+0000\n"
-"PO-Revision-Date: 2026-12-19 14:59+0000\n"
-"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 17:38+0000\n"
+"Last-Translator: bittin1ddc447d824349b2 "
+"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/sv/>\n"
 "Language: sv\n"
@@ -350,29 +351,27 @@ msgstr "Titel"
 
 #: faugus/launcher.py:3275
 msgid "Title outline"
-msgstr ""
+msgstr "Titelöversikt"
 
 #: faugus/launcher.py:3276
 msgid "Details text"
-msgstr ""
+msgstr "Detaljtext"
 
 #: faugus/launcher.py:3277
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "Bakgrund"
+msgstr "Detalj bakgrund"
 
 #: faugus/launcher.py:3278
 msgid "Details border"
-msgstr ""
+msgstr "Detaljkant"
 
 #: faugus/launcher.py:3290
 msgid "Above"
-msgstr ""
+msgstr "Över"
 
 #: faugus/launcher.py:3291
 msgid "Below"
-msgstr ""
+msgstr "Under"
 
 #: faugus/launcher.py:3294 faugus/launcher.py:3322
 msgid "Position"
@@ -732,18 +731,16 @@ msgid "{} years ago"
 msgstr "{} år sedan"
 
 #: faugus/launcher.py:5271
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "Spelar för: {}"
+msgstr "Spelar för"
 
 #: faugus/launcher.py:5281
 msgid "%B %-d"
-msgstr ""
+msgstr "%B %-d"
 
 #: faugus/launcher.py:5281
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%B %-d, %Y"
 
 #: faugus/launcher.py:5329
 #, python-format
@@ -1012,16 +1009,12 @@ msgid "Displays the release notes when the application starts"
 msgstr "Visar versionsinformationen när programmet startar"
 
 #: faugus/launcher.py:8067
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "AppImage update"
-msgstr "Automatiska uppdateringar"
+msgstr "AppImage uppdatering"
 
 #: faugus/launcher.py:8068
-#, fuzzy
-#| msgid "Displays the release notes when the application starts"
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr "Visar versionsinformationen när programmet startar"
+msgstr "Söker efter en ny version av AppImage när programmet startar"
 
 #: faugus/launcher.py:8072
 msgid "Auto-create shortcuts"
@@ -1214,41 +1207,32 @@ msgstr "Visa inte detta nästa gång"
 #: faugus/launcher.py:9133
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Faugus {0} är tillgänglig."
 
 #: faugus/launcher.py:9134
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
-msgstr "Vill du spara ändringarna?"
+msgstr "Vill du installera det?"
 
 #: faugus/launcher.py:9136
-#, fuzzy
-#| msgid "Installed"
 msgid "Install"
-msgstr "Installerad"
+msgstr "Installera"
 
 #: faugus/launcher.py:9137
-#, fuzzy
-#| msgid "Latest"
 msgid "Later"
-msgstr "Senaste"
+msgstr "Senare"
 
 #: faugus/launcher.py:9139 faugus/launcher.py:9145
 msgid "Update"
-msgstr ""
+msgstr "Uppdatera"
 
 #: faugus/launcher.py:9171
-#, fuzzy, python-brace-format
-#| msgid "Downloading {}..."
+#, python-brace-format
 msgid "Downloading Faugus {0}..."
-msgstr "Laddar ned {}..."
+msgstr "Laddar ned Faugus {0}..."
 
 #: faugus/launcher.py:9202
-#, fuzzy
-#| msgid "Failed to install %s"
 msgid "Failed to install the update."
-msgstr "Misslyckades med att installera %s"
+msgstr "Misslyckades med att installera uppdateringen."
 
 #: faugus/launcher.py:9267
 msgid "New"
