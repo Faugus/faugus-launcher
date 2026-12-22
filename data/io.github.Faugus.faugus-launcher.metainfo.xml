@@ -73,19 +73,20 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.6.6" date="2026-12-18">
+    <release version="2.7.0" date="2026-12-21">
       <description>
         <ul>
-          <li>Renamed Carrousel mode to Showcase and added a Shelf style.</li>
-          <li>Moved the main controls to a top bar in Grid/Covers/Showcase modes.</li>
-          <li>Added a zoom and fade animation to the game card when it starts or stops.</li>
-          <li>Animated the reordering of games in the Custom sort.</li>
-          <li>Renamed Cloud Saves to Cloud Sync and now it also controls the playtime sync.</li>
-          <li>Epic and GOG games can now be renamed after they are added.</li>
-          <li>Badges and the default widget color now follow the widget settings.</li>
-          <li>Clicking Backup now asks to save changed backup settings.</li>
-          <li>Reverted the game icon on the taskbar.</li>
-          <li>Added WebKit to the Debian and Ubuntu dependencies.</li>
+          <li>Redesigned the overview panel with a title and detail tiles.</li>
+          <li>Cover size can now go up to 150%.</li>
+          <li>The AppImage can now update itself.</li>
+          <li>Removed the light AppImage.</li>
+          <li>Backups now include Steam games and games without a prefix.</li>
+          <li>Setup commands are now shown when MangoHud or Steam is unavailable in Flatpak.</li>
+          <li>Removed the Faugus 2.0 migration.</li>
+          <li>Fixed invalid fields not being highlighted in Add Game.</li>
+          <li>Shows a not enough space message when a store install fails.</li>
+          <li>Added experimental Battle.net support.</li>
+          <li>Added experimental Steam support.</li>
           <li>Updated translations.</li>
         </ul>
       </description>
