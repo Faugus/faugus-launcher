@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 17:39+0000\n"
-"PO-Revision-Date: 2026-12-20 17:38+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 05:30+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -1339,18 +1339,16 @@ msgid "Remove"
 msgstr "移除"
 
 #: faugus/launcher.py:9976
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "系統未安裝 GameMode"
+msgstr "未偵測到 Steam"
 
 #: faugus/launcher.py:9977
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr ""
+msgstr "若要新增 Steam 捷徑，Faugus 必須取得 Steam 的存取權限。"
 
 #: faugus/launcher.py:9977
 msgid "Run the commands below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "請在終端機中執行下列指令，然後重新啟動 Faugus。"
 
 #: faugus/launcher.py:9986 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1560,11 +1558,11 @@ msgstr "系統未安裝 MangoHud"
 
 #: faugus/utils.py:1732
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
-msgstr ""
+msgstr "若要使用 MangoHud，Faugus 必須安裝 MangoHud 擴充功能。"
 
 #: faugus/utils.py:1732
 msgid "Run the command below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "請在終端機中執行下列指令，然後重新啟動 Faugus。"
 
 #: faugus/utils.py:1738 faugus/utils.py:1752
 msgid ""
