@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 17:39+0000\n"
-"PO-Revision-Date: 2026-12-20 01:10+0000\n"
+"PO-Revision-Date: 2026-12-21 05:30+0000\n"
 "Last-Translator: Michael Stahl <mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/de/>\n"
@@ -259,7 +259,7 @@ msgstr "Alphabetisch"
 
 #: faugus/launcher.py:1732 faugus/launcher.py:4471
 msgid "Playtime"
-msgstr "Spielzeit"
+msgstr "Spieldauer"
 
 #: faugus/launcher.py:1733 faugus/launcher.py:5329
 msgid "Last played"
@@ -349,29 +349,27 @@ msgstr "Titel"
 
 #: faugus/launcher.py:3271
 msgid "Title outline"
-msgstr ""
+msgstr "Titelumriss"
 
 #: faugus/launcher.py:3272
 msgid "Details text"
-msgstr ""
+msgstr "Detailtext"
 
 #: faugus/launcher.py:3273
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "Hintergrund"
+msgstr "Detailhintergrund"
 
 #: faugus/launcher.py:3274
 msgid "Details border"
-msgstr ""
+msgstr "Detailrahmen"
 
 #: faugus/launcher.py:3286
 msgid "Above"
-msgstr ""
+msgstr "Oberhalb"
 
 #: faugus/launcher.py:3287
 msgid "Below"
-msgstr ""
+msgstr "Unterhalb"
 
 #: faugus/launcher.py:3290 faugus/launcher.py:3318
 msgid "Position"
@@ -454,7 +452,7 @@ msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
 msgstr ""
-"Zeigt ein Paneel mit Spieltitel, Kategorien, Spielzeit und letzter Spielzeit"
+"Zeigt ein Paneel mit Spieltitel, Kategorien, Spieldauer und letzter Spielzeit"
 
 #: faugus/launcher.py:3335
 msgid "Hidden games"
@@ -580,7 +578,7 @@ msgstr "ACHTUNG: Dieses Präfix wird von einem anderen Spiel verwendet."
 
 #: faugus/launcher.py:4074
 msgid "Playtime: {}"
-msgstr "Spielzeit: {}"
+msgstr "Spieldauer: {}"
 
 #: faugus/launcher.py:4082
 msgid "Playing for: {}"
@@ -731,18 +729,16 @@ msgid "{} years ago"
 msgstr "Vor {} Jahren"
 
 #: faugus/launcher.py:5318
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "Spiele für: {}"
+msgstr "Spiele für"
 
 #: faugus/launcher.py:5328
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d.%B"
 
 #: faugus/launcher.py:5328
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%-d.%B %Y"
 
 #: faugus/launcher.py:5376
 #, python-format
@@ -1085,7 +1081,7 @@ msgstr "Cloud Synchronisierung"
 #: faugus/launcher.py:8163 faugus/launcher.py:9595
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgstr ""
-"Synchronisiert die Speicherstände und die Spielzeit von GOG- und Epic-Games "
+"Synchronisiert die Speicherstände und die Spieldauer von GOG- und Epic-Games "
 "mit der Cloud"
 
 #: faugus/launcher.py:8166 faugus/launcher.py:9599 faugus/shortcut.py:66
@@ -1355,18 +1351,18 @@ msgid "Remove"
 msgstr "Entfernen"
 
 #: faugus/launcher.py:9976
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "GameMode nicht gefunden"
+msgstr "Steam nicht gefunden"
 
 #: faugus/launcher.py:9977
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr ""
+msgstr "Um eine Steamverknüpfung hinzuzufügen benötigt Faugus Zusang zu Steam."
 
 #: faugus/launcher.py:9977
 msgid "Run the commands below in a terminal, then restart Faugus."
 msgstr ""
+"Führe die unten angegebenen Kommandos n einem Terminal aus und starte Faugus "
+"neu."
 
 #: faugus/launcher.py:9986 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1578,11 +1574,13 @@ msgstr "MangoHud nicht gefunden"
 
 #: faugus/utils.py:1732
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
-msgstr ""
+msgstr "Um MangoHud zu benutzen benötigt Faugus die MangoHud-Erweiterung."
 
 #: faugus/utils.py:1732
 msgid "Run the command below in a terminal, then restart Faugus."
 msgstr ""
+"Führe das unten angegebene Kommando in einem Terminal aus und starte Faugus "
+"neu."
 
 #: faugus/utils.py:1738 faugus/utils.py:1752
 msgid ""
