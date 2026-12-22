@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-18 17:15+0000\n"
-"PO-Revision-Date: 2026-12-19 14:44+0000\n"
+"PO-Revision-Date: 2026-12-19 19:08+0000\n"
 "Last-Translator: Ajeet Singh <awadhiworld@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Awadhi <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/awa/>\n"
@@ -29,7 +29,7 @@ msgstr "खेल"
 
 #: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9213
 msgid "Prefix"
-msgstr "प्रफिक्स"
+msgstr "प्रीफिक्स"
 
 #: faugus/backup.py:209 faugus/backup.py:393
 msgid "Size"
@@ -55,59 +55,59 @@ msgstr "प्रोटॉन"
 #: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:9136
 #: faugus/launcher.py:9168 faugus/utils.py:2635
 msgid "Path"
-msgstr ""
+msgstr "पाथ"
 
 #: faugus/backup.py:640
 msgid "Backup Destination"
-msgstr ""
+msgstr "बैकअप डेस्टिनेसन"
 
 #: faugus/backup.py:653
 msgid "Backup destination path"
-msgstr ""
+msgstr "बैकअप डेस्टिनेसन पाथ"
 
 #: faugus/backup.py:666
 msgid "No backup yet"
-msgstr ""
+msgstr "अबहीं तक बैकअप नाही"
 
 #: faugus/backup.py:667 faugus/backup.py:1019
 msgid "Last backup:"
-msgstr ""
+msgstr "अंतिम बैकअप:"
 
 #: faugus/backup.py:671 faugus/backup.py:937
 msgid "Backup now"
-msgstr ""
+msgstr "अब बैकअप लीन जाय"
 
 #: faugus/backup.py:682
 msgid "Automatic Backup"
-msgstr ""
+msgstr "आटोमैटिक बैकअप"
 
 #: faugus/backup.py:688
 msgid "Monday"
-msgstr ""
+msgstr "सुम्मार"
 
 #: faugus/backup.py:689
 msgid "Tuesday"
-msgstr ""
+msgstr "मंगर"
 
 #: faugus/backup.py:690
 msgid "Wednesday"
-msgstr ""
+msgstr "बुद्ध"
 
 #: faugus/backup.py:691
 msgid "Thursday"
-msgstr ""
+msgstr "बिफ्फय"
 
 #: faugus/backup.py:692
 msgid "Friday"
-msgstr ""
+msgstr "सूक"
 
 #: faugus/backup.py:693
 msgid "Saturday"
-msgstr ""
+msgstr "सनीचर"
 
 #: faugus/backup.py:694
 msgid "Sunday"
-msgstr ""
+msgstr "अतवार"
 
 #: faugus/backup.py:779 faugus/backup.py:1114 faugus/launcher.py:3322
 #: faugus/launcher.py:7980 faugus/launcher.py:8693 faugus/launcher.py:9295
@@ -115,190 +115,190 @@ msgstr ""
 #: faugus/proton_manager.py:490 faugus/shortcut.py:77 faugus/utils.py:1269
 #: faugus/utils.py:1280
 msgid "Cancel"
-msgstr ""
+msgstr "रद्द"
 
 #: faugus/backup.py:783 faugus/backup.py:1118 faugus/backup.py:1306
 #: faugus/launcher.py:7984 faugus/launcher.py:8502 faugus/launcher.py:8697
 #: faugus/launcher.py:9299 faugus/launcher.py:9814 faugus/shortcut.py:81
 #: faugus/utils.py:1599
 msgid "Ok"
-msgstr ""
+msgstr "ठीक"
 
 #: faugus/backup.py:825 faugus/backup.py:856 faugus/launcher.py:10495
 msgid "Disabled"
-msgstr ""
+msgstr "डिसेबल्ड"
 
 #: faugus/backup.py:826 faugus/backup.py:858
 msgid "Daily"
-msgstr ""
+msgstr "रोजाना"
 
 #: faugus/backup.py:831 faugus/backup.py:852
 msgid "Weekly"
-msgstr ""
+msgstr "हफ्ता कै"
 
 #: faugus/backup.py:837 faugus/backup.py:854
 msgid "Monthly"
-msgstr ""
+msgstr "महीना कै"
 
 #: faugus/backup.py:854
 msgid "Day"
-msgstr ""
+msgstr "दिनु"
 
 #: faugus/backup.py:900
 msgid "Select the backup destination"
-msgstr ""
+msgstr "बैकअप डेस्टिनेसन कै चयन करा"
 
 #: faugus/backup.py:943
 msgid "Cancelling..."
-msgstr ""
+msgstr "रद्द कीन जात है..."
 
 #: faugus/backup.py:960
 msgid "Do you want to save the backup settings?"
-msgstr ""
+msgstr "का तू बैकअप सेटिंग्स सहेजै चाहत अहा?"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1508
 #: faugus/launcher.py:3060 faugus/launcher.py:3894 faugus/launcher.py:5210
 #: faugus/launcher.py:7155 faugus/launcher.py:8502
 msgid "Yes"
-msgstr ""
+msgstr "हाँ"
 
 #: faugus/backup.py:963 faugus/backup.py:1321 faugus/launcher.py:1509
 #: faugus/launcher.py:3061 faugus/launcher.py:3894 faugus/launcher.py:5211
 #: faugus/launcher.py:7156 faugus/launcher.py:8503
 msgid "No"
-msgstr ""
+msgstr "नाही"
 
 #: faugus/backup.py:975 faugus/backup_daemon.py:573
 msgid "Backup failed: not enough disk space ({} needed, {} available)."
-msgstr ""
+msgstr "बैकअप फेल भवा: जरुरी डिस्क जगह नाहीं ({} जरुरी है, {} मौजूद है)।"
 
 #: faugus/backup.py:985 faugus/backup.py:1027
 msgid "Cancel backup"
-msgstr ""
+msgstr "बैकअप रद्द करा"
 
 #: faugus/backup.py:1104
 msgid "Extracting backup..."
-msgstr ""
+msgstr "बैकअप निकालत अहै..."
 
 #: faugus/backup.py:1261
 msgid "Restoring backup..."
-msgstr ""
+msgstr "बैकअप रिस्टोर कीन जात है..."
 
 #: faugus/backup.py:1303
 msgid "Failed to restore backup:"
-msgstr ""
+msgstr "बैकअप रिस्टोर करै मा फेल भवा:"
 
 #: faugus/backup.py:1304 faugus/backup.py:1318 faugus/launcher.py:8443
 msgid "Restore Backup"
-msgstr ""
+msgstr "बैकअप रिस्टोर करा"
 
 #: faugus/backup.py:1317 faugus/launcher.py:8489
 msgid "Are you sure you want to overwrite the settings?"
-msgstr ""
+msgstr "का आप निश्चित हैं कि आप सेटिंग्स का ओवरराइट करै चाहत है?"
 
 #: faugus/backup_daemon.py:165
 msgid "Default Prefix"
-msgstr ""
+msgstr "डिफ़ॉल्ट प्रीफिक्स"
 
 #: faugus/backup_daemon.py:524
 msgid "Backup started"
-msgstr ""
+msgstr "बैकअप शुरू होइ गवा"
 
 #: faugus/backup_daemon.py:536
 msgid "Backup cancelled"
-msgstr ""
+msgstr "बैकअप रद्द होइ गवा"
 
 #: faugus/backup_daemon.py:538
 msgid "Backup completed"
-msgstr ""
+msgstr "बैकअप पूरा होइ गवा"
 
 #: faugus/backup_daemon.py:596 faugus/backup_daemon.py:791
 msgid "Backup failed."
-msgstr ""
+msgstr "बैकअप फेल भवा।"
 
 #: faugus/keyboard.py:34
 msgid "Virtual Keyboard"
-msgstr ""
+msgstr "वरचुअल कीबोर्ड"
 
 #: faugus/launcher.py:1487 faugus/launcher.py:1726 faugus/launcher.py:2103
 #: faugus/launcher.py:2124 faugus/launcher.py:2944 faugus/launcher.py:3022
 #: faugus/launcher.py:3043 faugus/launcher.py:3106
 msgid "All"
-msgstr ""
+msgstr "सगरौ"
 
 #: faugus/launcher.py:1489 faugus/launcher.py:1728 faugus/launcher.py:2117
 #: faugus/launcher.py:2944 faugus/launcher.py:3022
 msgid "Uncategorized"
-msgstr ""
+msgstr "बिना कटेगरी कै"
 
 #: faugus/launcher.py:1506
 msgid "Are you sure you want to quit?"
-msgstr ""
+msgstr "का तू निस्चित हौ कि तू बाहर आवा चाहत हौ?"
 
 #: faugus/launcher.py:1515
 msgid "An installation is in progress."
-msgstr ""
+msgstr "एक इनस्टालेसन प्रोगरेस मा है।"
 
 #: faugus/launcher.py:1518
 msgid "A backup is in progress."
-msgstr ""
+msgstr "एक बैकअप प्रोगरेस मा है।"
 
 #: faugus/launcher.py:1697
 msgid "Kill all running games"
-msgstr ""
+msgstr "चलत सब खेलन का बन्द कइ डारौ"
 
 #: faugus/launcher.py:1703
 msgid "Filter..."
-msgstr ""
+msgstr "फिल्टर..."
 
 #: faugus/launcher.py:1713
 msgid "Alphabetical"
-msgstr ""
+msgstr "वर्णमाला"
 
 #: faugus/launcher.py:1714
 msgid "Playtime"
-msgstr ""
+msgstr "खेलै कै समय"
 
 #: faugus/launcher.py:1715
 msgid "Last played"
-msgstr ""
+msgstr "आखिरी बार खेला गा रहा"
 
 #: faugus/launcher.py:1716 faugus/launcher.py:3223
 msgid "Custom"
-msgstr ""
+msgstr "कस्टम"
 
 #: faugus/launcher.py:2118 faugus/launcher.py:2119 faugus/launcher.py:3022
 #: faugus/launcher.py:3042 faugus/launcher.py:4051 faugus/launcher.py:4062
 #: faugus/launcher.py:5282
 msgid "None"
-msgstr ""
+msgstr "कवनो नाय"
 
 #: faugus/launcher.py:2967
 msgid "Manage categories"
-msgstr ""
+msgstr "कटेगरिन का मैनेज करा"
 
 #: faugus/launcher.py:3001
 msgid "Manage Categories"
-msgstr ""
+msgstr "कटेगरिन का मैनेज करा"
 
 #: faugus/launcher.py:3057 faugus/launcher.py:3865
 msgid "Are you sure you want to delete?"
-msgstr ""
+msgstr "का आप निश्चित हंय कि आप हटावै चाहत हंय?"
 
 #: faugus/launcher.py:3058 faugus/launcher.py:4102
 msgid "Delete"
-msgstr ""
+msgstr "मिटावा"
 
 #: faugus/launcher.py:3220 faugus/launcher.py:3233 faugus/launcher.py:3240
 #: faugus/launcher.py:7842 faugus/launcher.py:7898 faugus/launcher.py:9232
 #: faugus/launcher.py:10491 faugus/shortcut.py:52 faugus/utils.py:2130
 #: faugus/utils.py:2809
 msgid "Default"
-msgstr ""
+msgstr "डिफाल्ट"
 
 #: faugus/launcher.py:3221
 msgid "Accent color"
-msgstr ""
+msgstr "एक्सेंट रंग"
 
 #: faugus/launcher.py:3222
 msgid "Dominant color"
