@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 01:10+0000\n"
+"POT-Creation-Date: 2026-12-20 17:39+0000\n"
 "PO-Revision-Date: 2026-10-03 21:51+0000\n"
 "Last-Translator: Luka Ogadze <lukaogadze@live.com>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -27,12 +27,12 @@ msgstr "მიმდინარეობს გამოთვლა..."
 msgid "Game"
 msgstr "თამაში"
 
-#: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9507
+#: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9566
 msgid "Prefix"
 msgstr "პრეფიქსი"
 
-#: faugus/backup.py:209 faugus/backup.py:393 faugus/launcher.py:3295
-#: faugus/launcher.py:3324
+#: faugus/backup.py:209 faugus/backup.py:393 faugus/launcher.py:3291
+#: faugus/launcher.py:3320
 msgid "Size"
 msgstr "ზომა"
 
@@ -49,12 +49,12 @@ msgstr "თამაში/აპლიკაცია"
 msgid "Shortcuts"
 msgstr "მალსახმობები"
 
-#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:8018
+#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:8077
 msgid "Proton"
 msgstr "პროტონი"
 
-#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:9430
-#: faugus/launcher.py:9462 faugus/utils.py:2635
+#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:9489
+#: faugus/launcher.py:9521 faugus/utils.py:2710
 msgid "Path"
 msgstr "ბილიკი"
 
@@ -110,22 +110,22 @@ msgstr "შაბათი"
 msgid "Sunday"
 msgstr "კვირა"
 
-#: faugus/backup.py:779 faugus/backup.py:1114 faugus/launcher.py:3373
-#: faugus/launcher.py:8118 faugus/launcher.py:8831 faugus/launcher.py:9176
-#: faugus/launcher.py:9589 faugus/launcher.py:10112
+#: faugus/backup.py:779 faugus/backup.py:1114 faugus/launcher.py:3369
+#: faugus/launcher.py:8177 faugus/launcher.py:8890 faugus/launcher.py:9235
+#: faugus/launcher.py:9648 faugus/launcher.py:10176
 #: faugus/proton_manager.py:401 faugus/proton_manager.py:490
 #: faugus/shortcut.py:76 faugus/utils.py:1269 faugus/utils.py:1280
 msgid "Cancel"
 msgstr "გაუქმება"
 
 #: faugus/backup.py:783 faugus/backup.py:1118 faugus/backup.py:1306
-#: faugus/launcher.py:8122 faugus/launcher.py:8640 faugus/launcher.py:8835
-#: faugus/launcher.py:9593 faugus/launcher.py:10108 faugus/shortcut.py:80
-#: faugus/utils.py:1599
+#: faugus/launcher.py:8181 faugus/launcher.py:8699 faugus/launcher.py:8894
+#: faugus/launcher.py:9652 faugus/launcher.py:10172 faugus/shortcut.py:80
+#: faugus/utils.py:1615
 msgid "Ok"
 msgstr "დიახ"
 
-#: faugus/backup.py:825 faugus/backup.py:856 faugus/launcher.py:10789
+#: faugus/backup.py:825 faugus/backup.py:856 faugus/launcher.py:10853
 msgid "Disabled"
 msgstr "გათიშულია"
 
@@ -159,15 +159,15 @@ msgstr "გაუქმება..."
 msgid "Do you want to save the backup settings?"
 msgstr "გნებავთ ცვლილებების შენახვა?"
 
-#: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1528
-#: faugus/launcher.py:3076 faugus/launcher.py:3970 faugus/launcher.py:5332
-#: faugus/launcher.py:7287 faugus/launcher.py:8640
+#: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1526
+#: faugus/launcher.py:3073 faugus/launcher.py:3970 faugus/launcher.py:5379
+#: faugus/launcher.py:7346 faugus/launcher.py:8699
 msgid "Yes"
 msgstr "დიახ"
 
-#: faugus/backup.py:963 faugus/backup.py:1321 faugus/launcher.py:1529
-#: faugus/launcher.py:3077 faugus/launcher.py:3970 faugus/launcher.py:5333
-#: faugus/launcher.py:7288 faugus/launcher.py:8641
+#: faugus/backup.py:963 faugus/backup.py:1321 faugus/launcher.py:1527
+#: faugus/launcher.py:3074 faugus/launcher.py:3970 faugus/launcher.py:5380
+#: faugus/launcher.py:7347 faugus/launcher.py:8700
 msgid "No"
 msgstr "არა"
 
@@ -193,11 +193,11 @@ msgstr "სარეზერვო ასლის აღდგენა..."
 msgid "Failed to restore backup:"
 msgstr "სარეზერვო ასლის აღდგენა წარუმატებლობით დასრულდა:"
 
-#: faugus/backup.py:1304 faugus/backup.py:1318 faugus/launcher.py:8581
+#: faugus/backup.py:1304 faugus/backup.py:1318 faugus/launcher.py:8640
 msgid "Restore Backup"
 msgstr "სარეზერვო ასლის აღდგენა"
 
-#: faugus/backup.py:1317 faugus/launcher.py:8627
+#: faugus/backup.py:1317 faugus/launcher.py:8686
 msgid "Are you sure you want to overwrite the settings?"
 msgstr "მართლა გნებავთ, თავზე გადააწეროთ პარამეტრები?"
 
@@ -225,368 +225,368 @@ msgstr "სარეზერვო ასლის შექმნა წარ
 msgid "Virtual Keyboard"
 msgstr ""
 
-#: faugus/launcher.py:1507 faugus/launcher.py:1746 faugus/launcher.py:2121
-#: faugus/launcher.py:2142 faugus/launcher.py:2960 faugus/launcher.py:3038
-#: faugus/launcher.py:3059 faugus/launcher.py:3122
+#: faugus/launcher.py:1505 faugus/launcher.py:1744 faugus/launcher.py:2118
+#: faugus/launcher.py:2139 faugus/launcher.py:2957 faugus/launcher.py:3035
+#: faugus/launcher.py:3056 faugus/launcher.py:3119
 msgid "All"
 msgstr "ყველა"
 
-#: faugus/launcher.py:1509 faugus/launcher.py:1748 faugus/launcher.py:2135
-#: faugus/launcher.py:2960 faugus/launcher.py:3038
+#: faugus/launcher.py:1507 faugus/launcher.py:1746 faugus/launcher.py:2132
+#: faugus/launcher.py:2957 faugus/launcher.py:3035
 msgid "Uncategorized"
 msgstr "არაკატეგორირებული"
 
-#: faugus/launcher.py:1526
+#: faugus/launcher.py:1524
 #, fuzzy
 #| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to quit?"
 msgstr "მართლა გნებავთ, წაშალოთ %s?"
 
-#: faugus/launcher.py:1535
+#: faugus/launcher.py:1533
 msgid "An installation is in progress."
 msgstr ""
 
-#: faugus/launcher.py:1538
+#: faugus/launcher.py:1536
 msgid "A backup is in progress."
 msgstr ""
 
-#: faugus/launcher.py:1717
+#: faugus/launcher.py:1715
 msgid "Kill all running games"
 msgstr "მოკალი ყველა გაშვებული თამაში"
 
-#: faugus/launcher.py:1723
+#: faugus/launcher.py:1721
 msgid "Filter..."
 msgstr ""
 
-#: faugus/launcher.py:1733
+#: faugus/launcher.py:1731
 msgid "Alphabetical"
 msgstr "ანბანის მიხედვით"
 
-#: faugus/launcher.py:1734 faugus/launcher.py:4471
+#: faugus/launcher.py:1732 faugus/launcher.py:4471
 msgid "Playtime"
 msgstr "თამაშის დროის ოდენობა"
 
-#: faugus/launcher.py:1735 faugus/launcher.py:5282
+#: faugus/launcher.py:1733 faugus/launcher.py:5329
 msgid "Last played"
 msgstr "ბოლოს ითამაშა"
 
-#: faugus/launcher.py:1736 faugus/launcher.py:3252
+#: faugus/launcher.py:1734 faugus/launcher.py:3249
 msgid "Custom"
 msgstr "სპეციალური"
 
-#: faugus/launcher.py:2136 faugus/launcher.py:2137 faugus/launcher.py:3038
-#: faugus/launcher.py:3058 faugus/launcher.py:3255 faugus/launcher.py:4127
-#: faugus/launcher.py:4138 faugus/launcher.py:5404
+#: faugus/launcher.py:2133 faugus/launcher.py:2134 faugus/launcher.py:3035
+#: faugus/launcher.py:3055 faugus/launcher.py:4127 faugus/launcher.py:4138
+#: faugus/launcher.py:5451
 msgid "None"
 msgstr "არცერთი"
 
-#: faugus/launcher.py:2983
+#: faugus/launcher.py:2980
 #, fuzzy
 #| msgid "Manage Categories"
 msgid "Manage categories"
 msgstr "კატეგორიების მენეჯმენტი"
 
-#: faugus/launcher.py:3017
+#: faugus/launcher.py:3014
 msgid "Manage Categories"
 msgstr "კატეგორიების მენეჯმენტი"
 
-#: faugus/launcher.py:3073 faugus/launcher.py:3941
+#: faugus/launcher.py:3070 faugus/launcher.py:3941
 #, fuzzy
 #| msgid "Are you sure you want to delete %s?"
 msgid "Are you sure you want to delete?"
 msgstr "მართლა გნებავთ, წაშალოთ %s?"
 
-#: faugus/launcher.py:3074 faugus/launcher.py:4178
+#: faugus/launcher.py:3071 faugus/launcher.py:4178
 msgid "Delete"
 msgstr "წაშლა"
 
-#: faugus/launcher.py:3249 faugus/launcher.py:3263 faugus/launcher.py:3270
-#: faugus/launcher.py:7975 faugus/launcher.py:8031 faugus/launcher.py:9526
-#: faugus/launcher.py:10785 faugus/shortcut.py:51 faugus/utils.py:2130
-#: faugus/utils.py:2809
+#: faugus/launcher.py:3246 faugus/launcher.py:3259 faugus/launcher.py:3266
+#: faugus/launcher.py:8034 faugus/launcher.py:8090 faugus/launcher.py:9585
+#: faugus/launcher.py:10849 faugus/shortcut.py:51 faugus/utils.py:2205
+#: faugus/utils.py:2884
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
-#: faugus/launcher.py:3250
+#: faugus/launcher.py:3247
 msgid "Accent color"
 msgstr "აქცენტის ფერი"
 
-#: faugus/launcher.py:3251
+#: faugus/launcher.py:3248
 msgid "Dominant color"
 msgstr "დომინანტი ფერი"
 
-#: faugus/launcher.py:3254
+#: faugus/launcher.py:3251
 #, fuzzy
 #| msgid "Background Color"
 msgid "Background color"
 msgstr "ფონის ფერი"
 
-#: faugus/launcher.py:3264
+#: faugus/launcher.py:3260
 msgid "Light"
 msgstr "ნათელი"
 
-#: faugus/launcher.py:3265
+#: faugus/launcher.py:3261
 msgid "Dark"
 msgstr "ბნელი"
 
-#: faugus/launcher.py:3267
+#: faugus/launcher.py:3263
 msgid "Color Scheme"
 msgstr "ფერის სქემა"
 
-#: faugus/launcher.py:3270
+#: faugus/launcher.py:3266
 msgid "Accent Color"
 msgstr "აქცენტის ფერი"
 
-#: faugus/launcher.py:3271 faugus/launcher.py:3272
+#: faugus/launcher.py:3267 faugus/launcher.py:3268
 #, fuzzy
 #| msgid "Background Color"
 msgid "Background"
 msgstr "ფონის ფერი"
 
-#: faugus/launcher.py:3272
+#: faugus/launcher.py:3268
 #, fuzzy
 #| msgid "Widget Color"
 msgid "Widgets"
 msgstr "ვიჯეტის ფერი"
 
-#: faugus/launcher.py:3272
+#: faugus/launcher.py:3268
 msgid "Text/Icon"
 msgstr ""
 
-#: faugus/launcher.py:3273 faugus/launcher.py:3338
+#: faugus/launcher.py:3269 faugus/launcher.py:3334
 msgid "Overview"
 msgstr "მიმოხილვა"
 
-#: faugus/launcher.py:3274 faugus/launcher.py:8824 faugus/launcher.py:9391
-#: faugus/launcher.py:9417 faugus/launcher.py:9440 faugus/shortcut.py:41
+#: faugus/launcher.py:3270 faugus/launcher.py:8883 faugus/launcher.py:9450
+#: faugus/launcher.py:9476 faugus/launcher.py:9499 faugus/shortcut.py:41
 msgid "Title"
 msgstr "სათაური"
 
-#: faugus/launcher.py:3275
+#: faugus/launcher.py:3271
 msgid "Title outline"
 msgstr ""
 
-#: faugus/launcher.py:3276
+#: faugus/launcher.py:3272
 msgid "Details text"
 msgstr ""
 
-#: faugus/launcher.py:3277
+#: faugus/launcher.py:3273
 #, fuzzy
 #| msgid "Background Color"
 msgid "Details background"
 msgstr "ფონის ფერი"
 
-#: faugus/launcher.py:3278
+#: faugus/launcher.py:3274
 msgid "Details border"
 msgstr ""
 
-#: faugus/launcher.py:3290
+#: faugus/launcher.py:3286
 msgid "Above"
 msgstr ""
 
-#: faugus/launcher.py:3291
+#: faugus/launcher.py:3287
 msgid "Below"
 msgstr ""
 
-#: faugus/launcher.py:3294 faugus/launcher.py:3322
+#: faugus/launcher.py:3290 faugus/launcher.py:3318
 msgid "Position"
 msgstr "პოზიცია"
 
-#: faugus/launcher.py:3300
+#: faugus/launcher.py:3296
 msgid "Top"
 msgstr "ზემოთ"
 
-#: faugus/launcher.py:3300
+#: faugus/launcher.py:3296
 msgid "Middle"
 msgstr "შუაში"
 
-#: faugus/launcher.py:3300
+#: faugus/launcher.py:3296
 msgid "Bottom"
 msgstr "ქვემოთ"
 
-#: faugus/launcher.py:3302
+#: faugus/launcher.py:3298
 msgid "Sets how games are positioned on the screen"
 msgstr ""
 
-#: faugus/launcher.py:3304
+#: faugus/launcher.py:3300
 msgid "Vertical"
 msgstr "ვერტიკალური"
 
-#: faugus/launcher.py:3305
+#: faugus/launcher.py:3301
 msgid "Horizontal"
 msgstr "ჰორიზონტალური"
 
-#: faugus/launcher.py:3306
+#: faugus/launcher.py:3302
 msgid "Sets how games are scrolled through"
 msgstr ""
 
-#: faugus/launcher.py:3308
+#: faugus/launcher.py:3304
 #, fuzzy
 #| msgid "Carrousel"
 msgid "Carousel"
 msgstr "კარუსელი"
 
-#: faugus/launcher.py:3309
+#: faugus/launcher.py:3305
 msgid "Shelf"
 msgstr ""
 
-#: faugus/launcher.py:3323
+#: faugus/launcher.py:3319
 msgid "Orientation"
 msgstr "ორიენტაცია"
 
-#: faugus/launcher.py:3325
+#: faugus/launcher.py:3321
 msgid "Style"
 msgstr ""
 
-#: faugus/launcher.py:3329
+#: faugus/launcher.py:3325
 msgid "Layout"
 msgstr ""
 
-#: faugus/launcher.py:3335
+#: faugus/launcher.py:3331
 msgid "Labels"
 msgstr "იარლიყები"
 
-#: faugus/launcher.py:3335
+#: faugus/launcher.py:3331
 msgid "Displays the game title below the cover"
 msgstr ""
 
-#: faugus/launcher.py:3336
+#: faugus/launcher.py:3332
 msgid "Platform icons"
 msgstr ""
 
-#: faugus/launcher.py:3336
+#: faugus/launcher.py:3332
 msgid "Displays the platform icon on each game"
 msgstr ""
 
-#: faugus/launcher.py:3337
+#: faugus/launcher.py:3333
 msgid "Banner"
 msgstr "ბანერები"
 
-#: faugus/launcher.py:3337 faugus/launcher.py:3666
+#: faugus/launcher.py:3333 faugus/launcher.py:3662
 msgid "Displays a banner for the currently selected game"
 msgstr ""
 
-#: faugus/launcher.py:3338
+#: faugus/launcher.py:3334
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
 msgstr ""
 
-#: faugus/launcher.py:3339
+#: faugus/launcher.py:3335
 msgid "Hidden games"
 msgstr "დამალული თამაშები"
 
-#: faugus/launcher.py:3339
+#: faugus/launcher.py:3335
 #, fuzzy
 #| msgid "Hidden games"
 msgid "Displays hidden games"
 msgstr "დამალული თამაშები"
 
-#: faugus/launcher.py:3339
+#: faugus/launcher.py:3335
 msgid "Ctrl+H toggles hidden games"
 msgstr "Ctrl+H გადართავს დამალულ თამაშებს"
 
-#: faugus/launcher.py:3340
+#: faugus/launcher.py:3336
 msgid "Auto-hide"
 msgstr ""
 
-#: faugus/launcher.py:3340
+#: faugus/launcher.py:3336
 msgid "Automatically hides widgets"
 msgstr ""
 
-#: faugus/launcher.py:3341
+#: faugus/launcher.py:3337
 msgid "Filter"
 msgstr ""
 
-#: faugus/launcher.py:3341
+#: faugus/launcher.py:3337
 #, fuzzy
 #| msgid "Kill all running games"
 msgid "Displays a button to filter games"
 msgstr "მოკალი ყველა გაშვებული თამაში"
 
-#: faugus/launcher.py:3341
+#: faugus/launcher.py:3337
 msgid "Ctrl+F opens the filter"
 msgstr ""
 
-#: faugus/launcher.py:3342 faugus/launcher.py:5266
+#: faugus/launcher.py:3338 faugus/launcher.py:5313
 msgid "Categories"
 msgstr "კატეგორიები"
 
-#: faugus/launcher.py:3342
+#: faugus/launcher.py:3338
 msgid "Displays a button to manage game categories"
 msgstr ""
 
-#: faugus/launcher.py:3343
+#: faugus/launcher.py:3339
 #, fuzzy
 #| msgid "Blocks"
 msgid "Clock"
 msgstr "ბლოკები"
 
-#: faugus/launcher.py:3343
+#: faugus/launcher.py:3339
 #, fuzzy
 #| msgid "Display"
 msgid "Displays a clock"
 msgstr "ეკრანი"
 
-#: faugus/launcher.py:3344
+#: faugus/launcher.py:3340
 msgid "Sort"
 msgstr "დახარისხება"
 
-#: faugus/launcher.py:3344
+#: faugus/launcher.py:3340
 msgid "Displays a button to change the game sorting order"
 msgstr ""
 
-#: faugus/launcher.py:3345
+#: faugus/launcher.py:3341
 msgid "Kill"
 msgstr ""
 
-#: faugus/launcher.py:3345
+#: faugus/launcher.py:3341
 #, fuzzy
 #| msgid "Kill all running games"
 msgid "Displays a button to kill all running games"
 msgstr "მოკალი ყველა გაშვებული თამაში"
 
-#: faugus/launcher.py:3351
+#: faugus/launcher.py:3347
 msgid "Display"
 msgstr "ეკრანი"
 
-#: faugus/launcher.py:3376
+#: faugus/launcher.py:3372
 msgid "Done"
 msgstr ""
 
-#: faugus/launcher.py:3388
+#: faugus/launcher.py:3384
 #, fuzzy
 #| msgid "Restore Backup"
 msgid "Restore Defaults"
 msgstr "სარეზერვო ასლის აღდგენა"
 
-#: faugus/launcher.py:3529
+#: faugus/launcher.py:3525
 msgid "Opacity"
 msgstr ""
 
-#: faugus/launcher.py:3667
+#: faugus/launcher.py:3663
 #, fuzzy
 #| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
 msgstr "ყდების ან კარუსელის რეჟიმი SteamGridDB-ით"
 
-#: faugus/launcher.py:3676
+#: faugus/launcher.py:3672
 msgid "Maximum Rows"
 msgstr "მაქსიმალური რიგები"
 
-#: faugus/launcher.py:3676
+#: faugus/launcher.py:3672
 msgid "Maximum Columns"
 msgstr "მაქსიმალური სვეტები"
 
-#: faugus/launcher.py:3830
+#: faugus/launcher.py:3826
 msgid "Shut down"
 msgstr "გამორთვა"
 
-#: faugus/launcher.py:3831
+#: faugus/launcher.py:3827
 msgid "Reboot"
 msgstr "გადატვირთვა"
 
-#: faugus/launcher.py:3832
+#: faugus/launcher.py:3828
 #, fuzzy
 #| msgid "Open Faugus"
 msgid "Close Faugus"
@@ -625,7 +625,7 @@ msgstr "თამაშობს: {}"
 msgid "Last played: {}"
 msgstr "ბოლოს ითამაშა: {}"
 
-#: faugus/launcher.py:4088 faugus/launcher.py:5283
+#: faugus/launcher.py:4088 faugus/launcher.py:5330
 msgid "Never played"
 msgstr "არასდროს უთამაშია"
 
@@ -637,7 +637,7 @@ msgstr "მოაშორე დამალულიდან"
 msgid "Hide"
 msgstr "დამალვა"
 
-#: faugus/launcher.py:4119 faugus/utils.py:3635
+#: faugus/launcher.py:4119 faugus/utils.py:3710
 msgid "Stop"
 msgstr "გაჩერება"
 
@@ -657,7 +657,7 @@ msgstr "ჩასწორება"
 msgid "Repair"
 msgstr ""
 
-#: faugus/launcher.py:4182 faugus/launcher.py:5330
+#: faugus/launcher.py:4182 faugus/launcher.py:5377
 #, fuzzy
 #| msgid "Run an installer"
 msgid "Uninstall"
@@ -667,7 +667,7 @@ msgstr "დამყენებლის გაშვება"
 msgid "Duplicate"
 msgstr "დუბლირება"
 
-#: faugus/launcher.py:4188 faugus/launcher.py:5266
+#: faugus/launcher.py:4188 faugus/launcher.py:5313
 msgid "Category"
 msgstr "კატეგორია"
 
@@ -767,309 +767,309 @@ msgstr "წლის წინ"
 msgid "{} years ago"
 msgstr "{} წლების წინ"
 
-#: faugus/launcher.py:5271
+#: faugus/launcher.py:5318
 #, fuzzy
 #| msgid "Playing for: {}"
 msgid "Playing for"
 msgstr "თამაშობს: {}"
 
-#: faugus/launcher.py:5281
+#: faugus/launcher.py:5328
 msgid "%B %-d"
 msgstr ""
 
-#: faugus/launcher.py:5281
+#: faugus/launcher.py:5328
 msgid "%B %-d, %Y"
 msgstr ""
 
-#: faugus/launcher.py:5329
+#: faugus/launcher.py:5376
 #, fuzzy, python-format
 #| msgid "Installing %s..."
 msgid "Uninstall %s?"
 msgstr "მიმდინარეობს %s-ის დაყენება..."
 
-#: faugus/launcher.py:5341
+#: faugus/launcher.py:5388
 #, python-format
 msgid "Failed to uninstall %s"
 msgstr ""
 
-#: faugus/launcher.py:5500
+#: faugus/launcher.py:5547
 msgid "Select a file to run in the prefix"
 msgstr "აირჩიეთ ფაილი პრეფისში გასაშვებად"
 
-#: faugus/launcher.py:5543
+#: faugus/launcher.py:5590
 #, python-format
 msgid "%s Logs"
 msgstr "%s-ის ლოგები"
 
-#: faugus/launcher.py:5580
+#: faugus/launcher.py:5627 faugus/utils.py:1609
 msgid "Copy to clipboard"
 msgstr "ბუფერში კოპირება"
 
-#: faugus/launcher.py:5584
+#: faugus/launcher.py:5631
 msgid "Open file location"
 msgstr "ფაილის მდებარეობის გახსნა"
 
-#: faugus/launcher.py:5634 faugus/launcher.py:7100
+#: faugus/launcher.py:5681 faugus/launcher.py:7159
 #, python-format
 msgid "%s already exists"
 msgstr "%s უკვე არსებობს"
 
-#: faugus/launcher.py:5773 faugus/launcher.py:6943
+#: faugus/launcher.py:5820 faugus/launcher.py:7002
 #, python-format
 msgid "%s is running"
 msgstr "%s გაშვებულია"
 
-#: faugus/launcher.py:6254 faugus/launcher.py:8638
+#: faugus/launcher.py:6312 faugus/launcher.py:8697
 msgid "Settings"
 msgstr "პარამეტრები"
 
-#: faugus/launcher.py:6875
+#: faugus/launcher.py:6934
 #, python-format
 msgid "Edit %s"
 msgstr "%s-ის ჩასწორება"
 
-#: faugus/launcher.py:7000
+#: faugus/launcher.py:7059
 msgid "Failed to remove prefix"
 msgstr "პრეფიქსის წაშლა წარუმატებლობით დასრულდა"
 
-#: faugus/launcher.py:7239
+#: faugus/launcher.py:7298
 msgid "No internet connection"
 msgstr "ინტერნეტთან კავშირი არ არის"
 
-#: faugus/launcher.py:7273
+#: faugus/launcher.py:7332
 msgid "Do you want to discard these prefixes?"
 msgstr "გნებავთ ამ პრეფიქსების მოშორება?"
 
-#: faugus/launcher.py:7274
+#: faugus/launcher.py:7333
 msgid "Do you want to discard this prefix?"
 msgstr "გნებავთ ამ პრეფიქსის მოშორება?"
 
-#: faugus/launcher.py:7335 faugus/runner.py:1095 faugus/runner.py:1102
+#: faugus/launcher.py:7394 faugus/runner.py:1095 faugus/runner.py:1102
 #, fuzzy
 #| msgid "Downloading %s..."
 msgid "Downloading {}..."
 msgstr "%s-ის გადმოწერა..."
 
-#: faugus/launcher.py:7394
+#: faugus/launcher.py:7453
 #, python-format
 msgid "%s was not installed!"
 msgstr "%s არ იყო დაყენებული!"
 
-#: faugus/launcher.py:7441
+#: faugus/launcher.py:7500
 msgid "Download complete"
 msgstr "გადმოწერა დასრულებულია"
 
-#: faugus/launcher.py:7448
+#: faugus/launcher.py:7507
 #, python-format
 msgid "Error during download: %s"
 msgstr "შეცდომა გადმოწერისას: %s"
 
-#: faugus/launcher.py:7453
+#: faugus/launcher.py:7512
 #, python-format
 msgid "Installing %s..."
 msgstr "მიმდინარეობს %s-ის დაყენება..."
 
-#: faugus/launcher.py:7455 faugus/launcher.py:7458 faugus/launcher.py:7461
-#: faugus/launcher.py:7465
+#: faugus/launcher.py:7514 faugus/launcher.py:7517 faugus/launcher.py:7520
+#: faugus/launcher.py:7524
 msgid "Please close the login window and wait."
 msgstr "გთხოვთ დახურეთ შესვლის ფანჯარა და მოიცადეთ."
 
-#: faugus/launcher.py:7464
+#: faugus/launcher.py:7523
 msgid "Please don't change the installation path."
 msgstr "გთხოვთ ნუ შეცვლით დაყენების ბილიკს."
 
-#: faugus/launcher.py:7471
+#: faugus/launcher.py:7530
 msgid "Please close Wargaming to finish the installation."
 msgstr "გთხოვთ დაყენების დასასრულებლად დახურეთ Wargaming."
 
-#: faugus/launcher.py:7956
+#: faugus/launcher.py:8015
 msgid "Language"
 msgstr "ენა"
 
-#: faugus/launcher.py:7960
+#: faugus/launcher.py:8019
 msgid "Interface Mode"
 msgstr "ინტერფეისის რეჟიმი"
 
-#: faugus/launcher.py:7964
+#: faugus/launcher.py:8023
 msgid "List"
 msgstr "სია"
 
-#: faugus/launcher.py:7965
+#: faugus/launcher.py:8024
 msgid "Grid"
 msgstr "გრიდი"
 
-#: faugus/launcher.py:7966
+#: faugus/launcher.py:8025
 msgid "Covers"
 msgstr "ყდები"
 
-#: faugus/launcher.py:7967
+#: faugus/launcher.py:8026
 #, fuzzy
 #| msgid "Show labels"
 msgid "Showcase"
 msgstr "ჭდეების ჩვენება"
 
-#: faugus/launcher.py:7969
+#: faugus/launcher.py:8028
 #, fuzzy
 #| msgid "Custom"
 msgid "Customize"
 msgstr "სპეციალური"
 
-#: faugus/launcher.py:7972
+#: faugus/launcher.py:8031
 msgid "Theme"
 msgstr "თემა"
 
-#: faugus/launcher.py:7976
+#: faugus/launcher.py:8035
 msgid "System Theme"
 msgstr "სისტემის თემა"
 
-#: faugus/launcher.py:7980
+#: faugus/launcher.py:8039
 msgid "Startup Window Size"
 msgstr "საწყისი ფანჯრის ზომა"
 
-#: faugus/launcher.py:7984
+#: faugus/launcher.py:8043
 msgid "Default size"
 msgstr "ნაგულისხმევი ზომა"
 
-#: faugus/launcher.py:7985
+#: faugus/launcher.py:8044
 msgid "Remember size"
 msgstr "დაიმახსოვრე ზომა"
 
-#: faugus/launcher.py:7986
+#: faugus/launcher.py:8045
 msgid "Maximized"
 msgstr "გაშლილად გაშვება"
 
-#: faugus/launcher.py:7987
+#: faugus/launcher.py:8046
 msgid "Fullscreen"
 msgstr "სრული ეკრანი"
 
-#: faugus/launcher.py:7988 faugus/launcher.py:8395
+#: faugus/launcher.py:8047 faugus/launcher.py:8454
 msgid "Alt+Enter toggles fullscreen"
 msgstr "Alt+Enter გადართავს სრულეკრანიან რეჟიმს"
 
-#: faugus/launcher.py:7990
+#: faugus/launcher.py:8049
 msgid "SteamGridDB"
 msgstr "SteamGridDB"
 
-#: faugus/launcher.py:7991
+#: faugus/launcher.py:8050
 msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
 msgstr ""
 
-#: faugus/launcher.py:7995
+#: faugus/launcher.py:8054
 msgid "API Key"
 msgstr "API გასაღები"
 
-#: faugus/launcher.py:8002
+#: faugus/launcher.py:8061
 #, fuzzy
 #| msgid "Default Prefixes Location"
 msgid "Prefixes Location"
 msgstr "ნაგულისხმევი პრეფიქსების მდებარეობა"
 
-#: faugus/launcher.py:8006
+#: faugus/launcher.py:8065
 msgid "The location where prefixes are created"
 msgstr "პრეფიქსების შექმნის ლოკაცია"
 
-#: faugus/launcher.py:8015 faugus/launcher.py:9606
+#: faugus/launcher.py:8074 faugus/launcher.py:9665
 msgid "Tools"
 msgstr "ხელსაწყოები"
 
-#: faugus/launcher.py:8022 faugus/launcher.py:8467
+#: faugus/launcher.py:8081 faugus/launcher.py:8526
 msgid "Proton Manager"
 msgstr "Proton-ის მენეჯერი"
 
-#: faugus/launcher.py:8025
+#: faugus/launcher.py:8084
 msgid "Miscellaneous"
 msgstr "სხვადასხვა"
 
-#: faugus/launcher.py:8028 faugus/launcher.py:9523 faugus/shortcut.py:48
+#: faugus/launcher.py:8087 faugus/launcher.py:9582 faugus/shortcut.py:48
 msgid "GPU"
 msgstr ""
 
-#: faugus/launcher.py:8037
+#: faugus/launcher.py:8096
 #, fuzzy
 #| msgid "Auto-close on launch"
 msgid "Auto-close"
 msgstr "აუტომატურად დახურე ჩართვისას"
 
-#: faugus/launcher.py:8038
+#: faugus/launcher.py:8097
 msgid "Automatically closes the application when launching a game"
 msgstr ""
 
-#: faugus/launcher.py:8040
+#: faugus/launcher.py:8099
 msgid "Autostart"
 msgstr "აუტომატურად დაიწყე"
 
-#: faugus/launcher.py:8041
+#: faugus/launcher.py:8100
 msgid "Automatically starts the application with the system"
 msgstr ""
 
-#: faugus/launcher.py:8043
+#: faugus/launcher.py:8102
 msgid "System tray icon"
 msgstr "სისტემური პანელის ხატულა"
 
-#: faugus/launcher.py:8044
+#: faugus/launcher.py:8103
 msgid "Displays the application icon in the system tray"
 msgstr ""
 
-#: faugus/launcher.py:8047
+#: faugus/launcher.py:8106
 msgid "Minimized startup"
 msgstr "ჩაკეცილი დაწყება"
 
-#: faugus/launcher.py:8048
+#: faugus/launcher.py:8107
 #, fuzzy
 msgid "Starts the application minimized to the system tray"
 msgstr "გაშლილად გაშვება"
 
-#: faugus/launcher.py:8051
+#: faugus/launcher.py:8110
 msgid "Monochrome icon"
 msgstr "მონოქრომული ხატულა"
 
-#: faugus/launcher.py:8052
+#: faugus/launcher.py:8111
 msgid "Displays a monochrome application icon in the system tray"
 msgstr ""
 
-#: faugus/launcher.py:8055
+#: faugus/launcher.py:8114
 msgid "Splash window"
 msgstr "გაშვების ფანჯარა"
 
-#: faugus/launcher.py:8056
+#: faugus/launcher.py:8115
 msgid ""
 "Displays a splash window with information about Proton, Steam Linux Runtime, "
 "and other required components when launching a game"
 msgstr ""
 
-#: faugus/launcher.py:8059
+#: faugus/launcher.py:8118
 msgid "Automatic updates"
 msgstr "ავტომატური განახლებები"
 
-#: faugus/launcher.py:8060
+#: faugus/launcher.py:8119
 msgid ""
 "Checks for and updates Proton, Steam Linux Runtime, and other required "
 "components when launching a game"
 msgstr ""
 
-#: faugus/launcher.py:8063 faugus/launcher.py:9004
+#: faugus/launcher.py:8122 faugus/launcher.py:9063
 msgid "What's new"
 msgstr ""
 
-#: faugus/launcher.py:8064
+#: faugus/launcher.py:8123
 msgid "Displays the release notes when the application starts"
 msgstr ""
 
-#: faugus/launcher.py:8067
+#: faugus/launcher.py:8126
 #, fuzzy
 #| msgid "Automatic updates"
 msgid "AppImage update"
 msgstr "ავტომატური განახლებები"
 
-#: faugus/launcher.py:8068
+#: faugus/launcher.py:8127
 msgid "Checks for a new version of the AppImage when the application starts"
 msgstr ""
 
-#: faugus/launcher.py:8072
+#: faugus/launcher.py:8131
 msgid "Auto-create shortcuts"
 msgstr "აუტომატურად შექმენი მალსახმობები"
 
-#: faugus/launcher.py:8074
+#: faugus/launcher.py:8133
 msgid ""
 "Automatically creates shortcuts when installing something through the file "
 "manager"
@@ -1077,394 +1077,408 @@ msgstr ""
 "ფაილების მენეჯერის მეშვეობით რაიმეს დაყენებისას ავტომატურად ქმნის "
 "მალსახმობებს"
 
-#: faugus/launcher.py:8077
+#: faugus/launcher.py:8136
 #, fuzzy
 #| msgid "Title"
 msgid "Title Bar"
 msgstr "სათაური"
 
-#: faugus/launcher.py:8080 faugus/utils.py:2136
+#: faugus/launcher.py:8139 faugus/utils.py:2211
 msgid "System"
 msgstr "სისტემა"
 
-#: faugus/launcher.py:8082
+#: faugus/launcher.py:8141
 #, fuzzy
 #| msgid "Hidden games"
 msgid "Hidden"
 msgstr "დამალული თამაშები"
 
-#: faugus/launcher.py:8084
+#: faugus/launcher.py:8143
 msgid "System: title bar drawn by the window manager"
 msgstr ""
 
-#: faugus/launcher.py:8084
+#: faugus/launcher.py:8143
 msgid "GTK: default GTK header bar"
 msgstr ""
 
-#: faugus/launcher.py:8084
+#: faugus/launcher.py:8143
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
 msgstr ""
 
-#: faugus/launcher.py:8086
+#: faugus/launcher.py:8145
 msgid "Gamepad navigation"
 msgstr "გეიმპედით ნავიგაცია"
 
-#: faugus/launcher.py:8087
+#: faugus/launcher.py:8146
 msgid "Allows navigation through the application using a gamepad"
 msgstr ""
 
-#: faugus/launcher.py:8089 faugus/launcher.py:9545 faugus/shortcut.py:71
+#: faugus/launcher.py:8148 faugus/launcher.py:9604 faugus/shortcut.py:71
 #, fuzzy
 #| msgid "Wayland driver (experimental)"
 msgid "Wayland driver"
 msgstr "Wayland დრაივერი (ექსპერიმენტული)"
 
-#: faugus/launcher.py:8090 faugus/launcher.py:9546 faugus/shortcut.py:72
+#: faugus/launcher.py:8149 faugus/launcher.py:9605 faugus/shortcut.py:72
 msgid "Runs games using the Wine Wayland driver"
 msgstr ""
 
-#: faugus/launcher.py:8093 faugus/launcher.py:9548 faugus/shortcut.py:74
+#: faugus/launcher.py:8152 faugus/launcher.py:9607 faugus/shortcut.py:74
 msgid "Runs 32-bit games using the 64-bit driver"
 msgstr ""
 
-#: faugus/launcher.py:8103 faugus/launcher.py:9535
+#: faugus/launcher.py:8162 faugus/launcher.py:9594
 msgid "Cloud Sync"
 msgstr ""
 
-#: faugus/launcher.py:8104 faugus/launcher.py:9536
+#: faugus/launcher.py:8163 faugus/launcher.py:9595
 msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgstr ""
 
-#: faugus/launcher.py:8107 faugus/launcher.py:9540 faugus/shortcut.py:66
+#: faugus/launcher.py:8166 faugus/launcher.py:9599 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
 msgstr "შეიძლება გამოასწოროს გეიმპედის პრობლემები ზოგიერთი თამაშისთვის"
 
-#: faugus/launcher.py:8108 faugus/launcher.py:9541 faugus/shortcut.py:67
+#: faugus/launcher.py:8167 faugus/launcher.py:9600 faugus/shortcut.py:67
 msgid "No Sleep"
 msgstr "ძილის გარეშე"
 
-#: faugus/launcher.py:8109 faugus/launcher.py:9542 faugus/shortcut.py:68
+#: faugus/launcher.py:8168 faugus/launcher.py:9601 faugus/shortcut.py:68
 msgid "Prevents the system from suspending while gaming"
 msgstr "თამაშის დროს სისტემის ლოდინის რეჟიმში გადასვლის თავიდან აცილება"
 
-#: faugus/launcher.py:8111 faugus/launcher.py:9544 faugus/shortcut.py:70
+#: faugus/launcher.py:8170 faugus/launcher.py:9603 faugus/shortcut.py:70
 msgid "Shows the running game as your Discord activity"
 msgstr ""
 
-#: faugus/launcher.py:8113
+#: faugus/launcher.py:8172
 msgid "Support the Project"
 msgstr "პროექტის მხარდაჭერა"
 
-#: faugus/launcher.py:8131
+#: faugus/launcher.py:8190
 msgid "Global Environment Variables"
 msgstr "გლობალური გარემოს ცვლადები"
 
-#: faugus/launcher.py:8167
+#: faugus/launcher.py:8226
 msgid "Version"
 msgstr ""
 
-#: faugus/launcher.py:8209
+#: faugus/launcher.py:8268
 msgid "Default Prefix Tools"
 msgstr "ნაგულისხმევი პრეფიქსის ხელსაწყოები"
 
-#: faugus/launcher.py:8239
+#: faugus/launcher.py:8298
 msgid "A lightweight and minimalist game launcher"
 msgstr ""
 
-#: faugus/launcher.py:8248
+#: faugus/launcher.py:8307
 msgid "Report a Bug"
 msgstr ""
 
-#: faugus/launcher.py:8261 faugus/launcher.py:9605 faugus/launcher.py:9752
+#: faugus/launcher.py:8320 faugus/launcher.py:9664 faugus/launcher.py:9811
 #: faugus/shortcut.py:151
 msgid "General"
 msgstr "ზოგადი"
 
-#: faugus/launcher.py:8262
+#: faugus/launcher.py:8321
 #, fuzzy
 #| msgid "Default"
 msgid "Defaults"
 msgstr "ნაგულისხმევი"
 
-#: faugus/launcher.py:8263
+#: faugus/launcher.py:8322
 msgid "Interface"
 msgstr "ინტერფეისი"
 
-#: faugus/launcher.py:8264
+#: faugus/launcher.py:8323
 msgid "About"
 msgstr ""
 
-#: faugus/launcher.py:8272
+#: faugus/launcher.py:8331
 msgid "Backup"
 msgstr "სარეზერვო ასლის შექმნა"
 
-#: faugus/launcher.py:8272
+#: faugus/launcher.py:8331
 msgid "Restore"
 msgstr "აღდგენა"
 
-#: faugus/launcher.py:8346
+#: faugus/launcher.py:8405
 #, python-format
 msgid "Clear Logs (%s)"
 msgstr "ლოგების გასუფთავება (%s)"
 
-#: faugus/launcher.py:8349
+#: faugus/launcher.py:8408
 msgid "Clear Logs"
 msgstr "ლოგების გასუფთავება"
 
-#: faugus/launcher.py:8395
+#: faugus/launcher.py:8454
 #, fuzzy
 #| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
 msgstr "გრიდი, ყდები ან კარუსელის რეჟიმი"
 
-#: faugus/launcher.py:8512
+#: faugus/launcher.py:8571
 msgid "Do you want to save the changes?"
 msgstr "გნებავთ ცვლილებების შენახვა?"
 
-#: faugus/launcher.py:8542
+#: faugus/launcher.py:8601
 msgid "Backup Settings"
 msgstr "სარეზერვო ასლის პარამეტრები"
 
-#: faugus/launcher.py:8549
+#: faugus/launcher.py:8608
 msgid "Select a backup file to restore"
 msgstr "აღსადგენად აირჩიეთ სარეზერვო ასლის ფაილი"
 
-#: faugus/launcher.py:8555
+#: faugus/launcher.py:8614
 msgid "Faugus Backup files"
 msgstr "Faugus-ის სარეზერვო ასლის ფაილები"
 
-#: faugus/launcher.py:8570 faugus/launcher.py:8604
+#: faugus/launcher.py:8629 faugus/launcher.py:8663
 msgid "This is not a valid Faugus backup file."
 msgstr "ეს არ არის Faugus-ის სარეზერვო ასლის ვალიდური ფაილი."
 
-#: faugus/launcher.py:8648 faugus/launcher.py:11062
+#: faugus/launcher.py:8707 faugus/launcher.py:11126
 msgid "Select a prefix location"
 msgstr "პრეფიქსის მდებარეობის არჩევა"
 
-#: faugus/launcher.py:8822
+#: faugus/launcher.py:8881
 #, python-format
 msgid "Duplicate %s"
 msgstr "%s-ის დუბლირება"
 
-#: faugus/launcher.py:8886
+#: faugus/launcher.py:8945
 msgid "Sign in to Epic Games"
 msgstr ""
 
-#: faugus/launcher.py:8968
+#: faugus/launcher.py:9027
 msgid "Signing in..."
 msgstr ""
 
-#: faugus/launcher.py:8993
+#: faugus/launcher.py:9052
 msgid "Sign in to GOG"
 msgstr ""
 
-#: faugus/launcher.py:9018
+#: faugus/launcher.py:9077
 msgid "Don't show this next time"
 msgstr ""
 
-#: faugus/launcher.py:9133
+#: faugus/launcher.py:9192
 #, python-brace-format
 msgid "Faugus {0} is available."
 msgstr ""
 
-#: faugus/launcher.py:9134
+#: faugus/launcher.py:9193
 #, fuzzy
 #| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
 msgstr "გნებავთ ცვლილებების შენახვა?"
 
-#: faugus/launcher.py:9136
+#: faugus/launcher.py:9195
 #, fuzzy
 #| msgid "Installing %s..."
 msgid "Install"
 msgstr "მიმდინარეობს %s-ის დაყენება..."
 
-#: faugus/launcher.py:9137
+#: faugus/launcher.py:9196
 #, fuzzy
 #| msgid "Latest"
 msgid "Later"
 msgstr "უახლესი"
 
-#: faugus/launcher.py:9139 faugus/launcher.py:9145
+#: faugus/launcher.py:9198 faugus/launcher.py:9204
 msgid "Update"
 msgstr ""
 
-#: faugus/launcher.py:9171
+#: faugus/launcher.py:9230
 #, fuzzy, python-brace-format
 #| msgid "Downloading %s..."
 msgid "Downloading Faugus {0}..."
 msgstr "%s-ის გადმოწერა..."
 
-#: faugus/launcher.py:9202
+#: faugus/launcher.py:9261
 msgid "Failed to install the update."
 msgstr ""
 
-#: faugus/launcher.py:9267
+#: faugus/launcher.py:9326
 msgid "New"
 msgstr ""
 
-#: faugus/launcher.py:9337 faugus/shortcut.py:92
+#: faugus/launcher.py:9396 faugus/shortcut.py:92
 msgid "Pre-launch"
 msgstr "გაშვებამდე"
 
-#: faugus/launcher.py:9337 faugus/shortcut.py:92
+#: faugus/launcher.py:9396 faugus/shortcut.py:92
 msgid "Command or script to run before the game"
 msgstr "თამაშის გაშვებამდე შესასრულებელი ბრძანება ან სკრიპტი"
 
-#: faugus/launcher.py:9339 faugus/shortcut.py:94
+#: faugus/launcher.py:9398 faugus/shortcut.py:94
 msgid "Post-launch"
 msgstr "გაშვების შემდეგ"
 
-#: faugus/launcher.py:9339 faugus/shortcut.py:94
+#: faugus/launcher.py:9398 faugus/shortcut.py:94
 msgid "Command or script to run after the game"
 msgstr "თამაშის შემდეგ გასაშვები ბრძანება ან სკრიპტი"
 
-#: faugus/launcher.py:9371
+#: faugus/launcher.py:9430
 msgid "Steam User"
 msgstr "Steam-ის მომხმარებელი"
 
-#: faugus/launcher.py:9388 faugus/launcher.py:9916 faugus/launcher.py:9918
+#: faugus/launcher.py:9447 faugus/launcher.py:9980 faugus/launcher.py:9982
 msgid "No Steam users found"
 msgstr "Steam-ის მომხმარებლები ვერ მოიძებნა"
 
-#: faugus/launcher.py:9404
+#: faugus/launcher.py:9463
 msgid "User"
 msgstr ""
 
-#: faugus/launcher.py:9412 faugus/launcher.py:10622 faugus/launcher.py:10634
+#: faugus/launcher.py:9471 faugus/launcher.py:10686 faugus/launcher.py:10698
 #, fuzzy
 #| msgid "Downloading..."
 msgid "Loading..."
 msgstr "გადმოწერა..."
 
-#: faugus/launcher.py:9413 faugus/launcher.py:10625
+#: faugus/launcher.py:9472 faugus/launcher.py:10689
 msgid "Sign in"
 msgstr ""
 
-#: faugus/launcher.py:9466
+#: faugus/launcher.py:9525
 msgid "Path to the game executable"
 msgstr "ბილიკი თამაშის გამშვებ ფაილამდე"
 
-#: faugus/launcher.py:9483
+#: faugus/launcher.py:9542
 msgid "Select an executable"
 msgstr "აირჩიეთ გამშვები ფაილი"
 
-#: faugus/launcher.py:9484
+#: faugus/launcher.py:9543
 msgid "Run an installer"
 msgstr "დამყენებლის გაშვება"
 
-#: faugus/launcher.py:9501
+#: faugus/launcher.py:9560
 msgid "Runtime"
 msgstr "რანთაიმი"
 
-#: faugus/launcher.py:9511
+#: faugus/launcher.py:9570
 msgid "Path to the prefix"
 msgstr "ბილიკი პრეფიქსამდე"
 
-#: faugus/launcher.py:9519
+#: faugus/launcher.py:9578
 msgid "Specific Proton"
 msgstr "კონკრეტული პროტონი"
 
-#: faugus/launcher.py:9530 faugus/shortcut.py:55
+#: faugus/launcher.py:9589 faugus/shortcut.py:55
 msgid "Game Arguments"
 msgstr "თამაშის არგუმენტები"
 
-#: faugus/launcher.py:9558
+#: faugus/launcher.py:9617
 msgid "Shortcut"
 msgstr "მალსახმობი"
 
-#: faugus/launcher.py:9563
+#: faugus/launcher.py:9622
 msgid "Desktop"
 msgstr "სამუშაო მაგიდა"
 
-#: faugus/launcher.py:9564
+#: faugus/launcher.py:9623
 msgid "App Menu"
 msgstr "აპის მენიუ"
 
-#: faugus/launcher.py:9565
+#: faugus/launcher.py:9624
 msgid "Steam"
 msgstr "Steam"
 
-#: faugus/launcher.py:9607 faugus/shortcut.py:152 faugus/utils.py:2465
+#: faugus/launcher.py:9666 faugus/shortcut.py:152 faugus/utils.py:2540
 msgid "Launch Arguments"
 msgstr "გაშვების არგუმენტები"
 
-#: faugus/launcher.py:9608 faugus/shortcut.py:153
+#: faugus/launcher.py:9667 faugus/shortcut.py:153
 msgid "Additional Application"
 msgstr "დამატებითი აპლიკაცია"
 
-#: faugus/launcher.py:9732
+#: faugus/launcher.py:9791
 msgid "Refresh"
 msgstr "განახლება"
 
-#: faugus/launcher.py:9735
+#: faugus/launcher.py:9794
 msgid "Load from file"
 msgstr "ფაილიდან ჩატვირთვა"
 
-#: faugus/launcher.py:9738
+#: faugus/launcher.py:9797
 msgid "Load from URL"
 msgstr "ჩატვირთვა URL-დან"
 
-#: faugus/launcher.py:9741 faugus/proton_manager.py:334
+#: faugus/launcher.py:9800 faugus/proton_manager.py:334
 #: faugus/proton_manager.py:361 faugus/proton_manager.py:379
 #: faugus/proton_manager.py:426 faugus/proton_manager.py:453
 #: faugus/proton_manager.py:521
 msgid "Remove"
 msgstr "მოშორება"
 
-#: faugus/launcher.py:9922 faugus/shortcut.py:169
+#: faugus/launcher.py:9976
+#, fuzzy
+#| msgid "GameMode not found"
+msgid "Steam not found"
+msgstr "GameMode არ მოიძებნა"
+
+#: faugus/launcher.py:9977
+msgid "To add Steam shortcuts, Faugus needs access to Steam."
+msgstr ""
+
+#: faugus/launcher.py:9977
+msgid "Run the commands below in a terminal, then restart Faugus."
+msgstr ""
+
+#: faugus/launcher.py:9986 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
 msgstr "Vulkan-ის ფენა ვერ მოიძებნა"
 
-#: faugus/launcher.py:10072
+#: faugus/launcher.py:10136
 msgid "Select an image for the cover"
 msgstr "აირჩიეთ სურათი ყდისთვის"
 
-#: faugus/launcher.py:10073
+#: faugus/launcher.py:10137
 msgid "Select an image for the banner"
 msgstr "აირჩიეთ სურათი ბანერისთვის"
 
-#: faugus/launcher.py:10074
+#: faugus/launcher.py:10138
 msgid "Select an image for the icon"
 msgstr "აირჩიეთ სურათი ხატულისთვის"
 
-#: faugus/launcher.py:10104
+#: faugus/launcher.py:10168
 msgid "Enter the image URL"
 msgstr "შეიყვანეთ სურათის URL"
 
-#: faugus/launcher.py:10624
+#: faugus/launcher.py:10688
 msgid "Not logged in"
 msgstr ""
 
-#: faugus/launcher.py:10625
+#: faugus/launcher.py:10689
 #, fuzzy
 #| msgid "Steam User"
 msgid "Switch User"
 msgstr "Steam-ის მომხმარებელი"
 
-#: faugus/launcher.py:10753
+#: faugus/launcher.py:10817
 #, fuzzy
 #| msgid "Select a prefix location"
 msgid "Select an install location"
 msgstr "პრეფიქსის მდებარეობის არჩევა"
 
-#: faugus/launcher.py:10769
+#: faugus/launcher.py:10833
 #, fuzzy
 #| msgid "Steam Game"
 msgid "Add a game"
 msgstr "Steam-ის თამაში"
 
-#: faugus/launcher.py:10776
+#: faugus/launcher.py:10840
 msgid "Install a launcher"
 msgstr ""
 
-#: faugus/launcher.py:10831
+#: faugus/launcher.py:10895
 msgid "Select the game installer"
 msgstr "აირჩიეთ თამაშის დამყენებელი"
 
-#: faugus/launcher.py:11039
+#: faugus/launcher.py:11103
 msgid "Select the game executable"
 msgstr "აირჩიეთ თამაშის გამშვები"
 
@@ -1631,207 +1645,215 @@ msgstr "პოზიცია"
 msgid "Warning"
 msgstr ""
 
-#: faugus/utils.py:1620
+#: faugus/utils.py:1636
 msgid "The selected file is not a valid image."
 msgstr "არჩეული ფაილი სწორი სურათი არაა."
 
-#: faugus/utils.py:1621
+#: faugus/utils.py:1637
 msgid "Please choose another one."
 msgstr "გთხოვთ აირჩიეთ სხვა."
 
-#: faugus/utils.py:1663 faugus/utils.py:1677
+#: faugus/utils.py:1731 faugus/utils.py:1739
+msgid "MangoHud not found"
+msgstr "MangoHud ვერ მოიძებნა"
+
+#: faugus/utils.py:1732
+msgid "To use MangoHud, Faugus needs the MangoHud extension."
+msgstr ""
+
+#: faugus/utils.py:1732
+msgid "Run the command below in a terminal, then restart Faugus."
+msgstr ""
+
+#: faugus/utils.py:1738 faugus/utils.py:1752
 msgid ""
 "Shows an overlay for monitoring FPS, temperatures, CPU/GPU load and more"
 msgstr ""
 "აჩვენებს ზედდებას FPS-ს, ტემპერატურას, CPU/GPU-ის დატვირთვას და ა.შ. "
 "მონიტორინგისთვის"
 
-#: faugus/utils.py:1664
-msgid "MangoHud not found"
-msgstr "MangoHud ვერ მოიძებნა"
-
-#: faugus/utils.py:1671 faugus/utils.py:1679
+#: faugus/utils.py:1746 faugus/utils.py:1754
 msgid "Tweaks your system to improve performance"
 msgstr "ასწორებს თქვენს სისტემას მუშაობის გასაუმჯობესებლად"
 
-#: faugus/utils.py:1671
+#: faugus/utils.py:1746
 msgid "GameMode not found"
 msgstr "GameMode არ მოიძებნა"
 
-#: faugus/utils.py:1685
+#: faugus/utils.py:1760
 msgid "Select an icon for the shortcut"
 msgstr "ხატულას არჩევა მალსახმობისთვის"
 
-#: faugus/utils.py:2130 faugus/utils.py:2131 faugus/utils.py:2132
-#: faugus/utils.py:2133
+#: faugus/utils.py:2205 faugus/utils.py:2206 faugus/utils.py:2207
+#: faugus/utils.py:2208
 msgid "Latest"
 msgstr "უახლესი"
 
-#: faugus/utils.py:2157 faugus/utils.py:2163
+#: faugus/utils.py:2232 faugus/utils.py:2238
 msgid "Flatpak"
 msgstr ""
 
-#: faugus/utils.py:2198
+#: faugus/utils.py:2273
 msgid "Failed to download Legendary"
 msgstr ""
 
-#: faugus/utils.py:2201 faugus/utils.py:2265 faugus/utils.py:2272
+#: faugus/utils.py:2276 faugus/utils.py:2340 faugus/utils.py:2347
 msgid "Sign-in failed"
 msgstr ""
 
-#: faugus/utils.py:2262
+#: faugus/utils.py:2337
 msgid "Failed to download GOGDL"
 msgstr ""
 
-#: faugus/utils.py:2311
+#: faugus/utils.py:2386
 #, python-format
 msgid "Could not remove %s"
 msgstr ""
 
-#: faugus/utils.py:2323
+#: faugus/utils.py:2398
 #, fuzzy
 #| msgid "Run an installer"
 msgid "Uninstall failed"
 msgstr "დამყენებლის გაშვება"
 
-#: faugus/utils.py:2414
+#: faugus/utils.py:2489
 msgid "Select a command or script"
 msgstr "აირჩიეთ ბრძანება ან სკრიპტი"
 
-#: faugus/utils.py:2463
+#: faugus/utils.py:2538
 msgid "Presets"
 msgstr "წინასწარი პარამეტრები"
 
-#: faugus/utils.py:2632 faugus/utils.py:2777
+#: faugus/utils.py:2707 faugus/utils.py:2852
 msgid "Enable"
 msgstr "ჩართვა"
 
-#: faugus/utils.py:2639
+#: faugus/utils.py:2714
 msgid "Path to the application"
 msgstr "ბილიკი აპლიკაციამდე"
 
-#: faugus/utils.py:2651
+#: faugus/utils.py:2726
 msgid "Select an additional application"
 msgstr "აირჩიეთ დამატებითი აპლიკაცია"
 
-#: faugus/utils.py:2669
+#: faugus/utils.py:2744
 msgid "Delay (seconds)"
 msgstr "დაყოვნება (წამები)"
 
-#: faugus/utils.py:2678
+#: faugus/utils.py:2753
 msgid "Run the application first"
 msgstr "ჯერ აპლიკაციის გაშვება"
 
-#: faugus/utils.py:2734
+#: faugus/utils.py:2809
 msgid "Lossless Scaling Location"
 msgstr "Lossless Scaling მდებარეობა"
 
-#: faugus/utils.py:2740
+#: faugus/utils.py:2815
 msgid "Lossless.dll location"
 msgstr "Lossless.dll მდებარეობა"
 
-#: faugus/utils.py:2752
+#: faugus/utils.py:2827
 msgid "Select the Lossless.dll file"
 msgstr "აირჩიეთ Lossless.dll ფაილი"
 
-#: faugus/utils.py:2780
+#: faugus/utils.py:2855
 msgid "Multiplier"
 msgstr "მამრავლი"
 
-#: faugus/utils.py:2785
+#: faugus/utils.py:2860
 msgid "Multiply the FPS"
 msgstr "FPS-ის მამრავლი"
 
-#: faugus/utils.py:2787
+#: faugus/utils.py:2862
 msgid "Flow Scale"
 msgstr "დინების მასშტაბი"
 
-#: faugus/utils.py:2796
+#: faugus/utils.py:2871
 msgid "Lower the internal motion estimation resolution"
 msgstr "შიდა მოძრაობის დადგენის გარჩევადობის დაწევა"
 
-#: faugus/utils.py:2798
+#: faugus/utils.py:2873
 msgid "Performance Mode"
 msgstr "წარმადობის რეჟიმი"
 
-#: faugus/utils.py:2799
+#: faugus/utils.py:2874
 msgid "Massively improve performance at the cost of quality"
 msgstr "წარმადობის საგრძნობი გაზრდა ხარისხის ხარჯზე"
 
-#: faugus/utils.py:2801
+#: faugus/utils.py:2876
 msgid "HDR Mode"
 msgstr "HDR რეჟიმი"
 
-#: faugus/utils.py:2802
+#: faugus/utils.py:2877
 msgid "Enable special HDR-only behavior"
 msgstr "სპეციალური, მხოლოდ-HDR ქცევის ჩართვა"
 
-#: faugus/utils.py:2804
+#: faugus/utils.py:2879
 msgid "Present Mode (Experimental)"
 msgstr "პრეზენტაციის რეჟიმი (ექსპერიმენტული)"
 
-#: faugus/utils.py:2808
+#: faugus/utils.py:2883
 msgid "Override the present mode"
 msgstr "პრეზენტაციის რეჟიმის გადაფარვა"
 
-#: faugus/utils.py:3219
+#: faugus/utils.py:3294
 msgid "No SteamGridDB API key configured."
 msgstr "SteamGridDB-ის API-ის გასაღები არ არის კონფიგურირებული."
 
-#: faugus/utils.py:3220
+#: faugus/utils.py:3295
 msgid "Add your API key in Settings first."
 msgstr "ჯერ „პარამეტრებში“ დაამატეთ თქვენი API გასაღები."
 
-#: faugus/utils.py:3233
+#: faugus/utils.py:3308
 msgid "Choose a cover"
 msgstr "აირჩიე ყდა"
 
-#: faugus/utils.py:3234
+#: faugus/utils.py:3309
 msgid "Choose a banner"
 msgstr "აირჩიე ბანერი"
 
-#: faugus/utils.py:3235
+#: faugus/utils.py:3310
 msgid "Choose an icon"
 msgstr "აირჩიეთ ხატულა"
 
-#: faugus/utils.py:3369
+#: faugus/utils.py:3444
 msgid "No results found"
 msgstr "შედეგები ვერ მოიძებნა"
 
-#: faugus/utils.py:3727
+#: faugus/utils.py:3802
 msgid "Are you enjoying Faugus?"
 msgstr "მოგწონთ Faugus?"
 
-#: faugus/utils.py:3731
+#: faugus/utils.py:3806
 msgid "Please consider donating"
 msgstr "გთხოვთ, განიხილოთ შემოწირულობის გაღება"
 
-#: faugus/utils.py:3737
+#: faugus/utils.py:3812
 msgid "Never show this message again"
 msgstr "აღარ მაჩვენო ეს შეტყობინება"
 
-#: faugus/utils.py:3747
+#: faugus/utils.py:3822
 msgid "Continue"
 msgstr "გაგრძელება"
 
-#: faugus/utils.py:3779
+#: faugus/utils.py:3854
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
 msgstr ""
 
-#: faugus/utils.py:3780
+#: faugus/utils.py:3855
 msgid "Which saves do you want to keep?"
 msgstr ""
 
-#: faugus/utils.py:3781
+#: faugus/utils.py:3856
 msgid "Keep cloud saves"
 msgstr ""
 
-#: faugus/utils.py:3782
+#: faugus/utils.py:3857
 msgid "Keep local saves"
 msgstr ""
 
-#: faugus/utils.py:3784
+#: faugus/utils.py:3859
 msgid "Save conflict"
 msgstr ""
 
