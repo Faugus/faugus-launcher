@@ -6754,14 +6754,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             if status == 0 and STORES[store_id]["account"]():
                 self.on_button_play_clicked(None, game, with_logs)
 
-        def open_login(confirmed):
-            if not confirmed:
-                self._store_login_open = False
-                return
-            tray_only_spawn(["faugus.launcher", STORES[store_id]["login"]], on_exit=on_exit)
-
         self._store_login_open = True
-        confirm_store_login(self, store_id, open_login)
+        tray_only_spawn(["faugus.launcher", STORES[store_id]["login"]], on_exit=on_exit)
 
     def stop_running_game(self, gameid):
         request_game_stop(gameid)
