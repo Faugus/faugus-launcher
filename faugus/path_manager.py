@@ -9,6 +9,11 @@ IS_FLATPAK = 'FLATPAK_ID' in os.environ or os.path.exists('/.flatpak-info')
 APPIMAGE_PATH = os.environ.get('APPIMAGE')
 APP_ID = 'io.github.Faugus.faugus-launcher'
 TRAY_BUS_NAME = f'{APP_ID}.Tray'
+
+if IS_FLATPAK:
+    os.environ.setdefault('AURELIA_DAEMON_SOCKET', os.path.join(os.environ.get('XDG_RUNTIME_DIR', f'/run/user/{os.getuid()}'), 'app', APP_ID, 'aurelia.sock'))
+    os.environ.setdefault('AURELIA_NO_SPAWN', '1')
+
 TRAY_OBJECT_PATH = '/io/github/Faugus/faugus_launcher/Tray'
 TRAY_INTERFACE = 'io.github.Faugus.Tray'
 

@@ -19,7 +19,7 @@ from threading import Thread, Event
 from faugus.config_manager import *
 from faugus.core import *
 from faugus.ea_fix import *
-from faugus.steam_setup import IS_STEAM_FLATPAK, steam_installed_game
+from faugus.steam_setup import IS_STEAM_FLATPAK, aurelia_config_dir, steam_installed_game
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -917,7 +917,14 @@ class FaugusRun:
         protonpath = os.environ.get("PROTONPATH", "")
         if not native and protonpath:
             play += ["--proton", os.path.basename(protonpath.rstrip("/"))]
-        set_env("AURELIA_NO_DAEMON", "1")
+        if IS_FLATPAK:
+            env = {key: os.environ[key] for key in _env_set if key in os.environ}
+            env.update(_child_only_env)
+            env["AURELIA_CONFIG_DIR"] = aurelia_config_dir()
+            env["AURELIA_DAEMON_SOCKET"] = os.environ["AURELIA_DAEMON_SOCKET"]
+            play = ["flatpak-spawn", "--host"] + [f"--env={key}={value}" for key, value in env.items()] + play
+        else:
+            set_env("AURELIA_NO_DAEMON", "1")
         self.message = shlex.join(tokens[:position] + play)
         return True
 

@@ -1715,6 +1715,18 @@ def steam_setup_commands():
     ]
 
 
+def host_access_commands():
+    return [flatpak_command("override", FLATPAK_APP_ID, "--talk-name=org.freedesktop.Flatpak")]
+
+
+def has_host_access():
+    try:
+        return subprocess.run(["flatpak-spawn", "--host", "true"], stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL, timeout=5).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def guard_unavailable_checkbox(checkbox, available, message, instructions="", commands=None):
     def on_toggled(button):
         if not button.get_active() or available():
