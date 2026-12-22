@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:54+0000\n"
-"PO-Revision-Date: 2026-12-21 13:58+0000\n"
+"PO-Revision-Date: 2026-12-22 01:29+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -1079,11 +1079,10 @@ msgid "Cloud Sync"
 msgstr "Molnsynkronisering"
 
 #: faugus/launcher.py:8179 faugus/launcher.py:9975
-#, fuzzy
-#| msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
-msgstr "Synkroniserar sparfiler och speltid från GOG och Epic Games med molnet"
+msgstr ""
+"Synkroniserar sparfiler och speltid från Steam, GOG och Epic Games med molnet"
 
 #: faugus/launcher.py:8182 faugus/launcher.py:9979 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1193,20 +1192,16 @@ msgid "Duplicate %s"
 msgstr "Duplicera %s"
 
 #: faugus/launcher.py:8968
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Steam"
-msgstr "Logga in till GOG"
+msgstr "Logga in till Steam"
 
 #: faugus/launcher.py:8993
-#, fuzzy
-#| msgid "User"
 msgid "Username"
-msgstr "Användare"
+msgstr "Användarnamn"
 
 #: faugus/launcher.py:8993
 msgid "Password"
-msgstr ""
+msgstr "Lösenord"
 
 #: faugus/launcher.py:9049 faugus/launcher.py:9843 faugus/launcher.py:11085
 msgid "Sign in"
@@ -1218,18 +1213,16 @@ msgid "Loading..."
 msgstr "Laddar..."
 
 #: faugus/launcher.py:9069
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Aurelia"
-msgstr "Misslyckades med att ladda ner Legendary"
+msgstr "Misslyckades med att ladda ner Aurelia"
 
 #: faugus/launcher.py:9121 faugus/launcher.py:9200
 msgid "Approve this sign-in in your Steam Mobile app."
-msgstr ""
+msgstr "Godkänn den här inloggningen i din Steam-mobilapp."
 
 #: faugus/launcher.py:9136
 msgid "QR sign-in is unavailable"
-msgstr ""
+msgstr "Inloggning via QR-kod är inte tillgänglig"
 
 #: faugus/launcher.py:9162 faugus/launcher.py:9173 faugus/launcher.py:9351
 msgid "Signing in..."
@@ -1237,15 +1230,16 @@ msgstr "Loggar in..."
 
 #: faugus/launcher.py:9203
 msgid "Steam Guard code sent to your email"
-msgstr ""
+msgstr "Steam Guard-kod har skickats till din e-post"
 
 #: faugus/launcher.py:9205
 msgid "Steam Guard code from your Steam Mobile app"
-msgstr ""
+msgstr "Steam Guard-kod från din Steam-mobilapp"
 
 #: faugus/launcher.py:9215
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
+"Godkänn den här inloggningen i din Steam-mobilapp och logga sedan in igen."
 
 #: faugus/launcher.py:9235 faugus/utils.py:2286 faugus/utils.py:2350
 #: faugus/utils.py:2357 faugus/utils.py:2449
@@ -1484,10 +1478,8 @@ msgid "Install a launcher"
 msgstr "Installera en startare"
 
 #: faugus/launcher.py:11319
-#, fuzzy
-#| msgid "WOW64 (experimental)"
 msgid "Experimental"
-msgstr "WOW64 (experimentellt)"
+msgstr "Experimentell"
 
 #: faugus/launcher.py:11370
 msgid "Select the game installer"
@@ -1543,15 +1535,14 @@ msgid "Failed to install %s"
 msgstr "Misslyckades med att installera %s"
 
 #: faugus/runner.py:612 faugus/runner.py:615
-#, fuzzy, python-format
-#| msgid "Do you want to install it?"
+#, python-format
 msgid "Not enough space to install %s"
-msgstr "Vill du installera det?"
+msgstr "Inte tillräckligt med utrymme för att installera %s"
 
 #: faugus/runner.py:613
 #, python-format
 msgid "It needs %s, but only %s is free."
-msgstr ""
+msgstr "Det krävs %s, men endast %s är ledigt."
 
 #: faugus/runner.py:629
 #, python-format
