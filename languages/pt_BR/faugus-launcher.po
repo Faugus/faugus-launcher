@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 01:10+0000\n"
-"PO-Revision-Date: 2026-12-19 14:59+0000\n"
+"PO-Revision-Date: 2026-12-20 17:38+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -350,29 +350,27 @@ msgstr "Título"
 
 #: faugus/launcher.py:3275
 msgid "Title outline"
-msgstr ""
+msgstr "Contorno do título"
 
 #: faugus/launcher.py:3276
 msgid "Details text"
-msgstr ""
+msgstr "Texto dos detalhes"
 
 #: faugus/launcher.py:3277
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "Fundo"
+msgstr "Fundo dos detalhes"
 
 #: faugus/launcher.py:3278
 msgid "Details border"
-msgstr ""
+msgstr "Borda dos detalhes"
 
 #: faugus/launcher.py:3290
 msgid "Above"
-msgstr ""
+msgstr "Acima"
 
 #: faugus/launcher.py:3291
 msgid "Below"
-msgstr ""
+msgstr "Abaixo"
 
 #: faugus/launcher.py:3294 faugus/launcher.py:3322
 msgid "Position"
@@ -732,18 +730,16 @@ msgid "{} years ago"
 msgstr "{} anos atrás"
 
 #: faugus/launcher.py:5271
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "Jogando há: {}"
+msgstr "Jogando há"
 
 #: faugus/launcher.py:5281
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d de %B"
 
 #: faugus/launcher.py:5281
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%-d de %B de %Y"
 
 #: faugus/launcher.py:5329
 #, python-format
@@ -1012,16 +1008,12 @@ msgid "Displays the release notes when the application starts"
 msgstr "Exibe as notas da versão ao iniciar o aplicativo"
 
 #: faugus/launcher.py:8067
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "AppImage update"
-msgstr "Atualizações automáticas"
+msgstr "Atualização do AppImage"
 
 #: faugus/launcher.py:8068
-#, fuzzy
-#| msgid "Displays the release notes when the application starts"
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr "Exibe as notas da versão ao iniciar o aplicativo"
+msgstr "Verifica se há uma nova versão do AppImage ao iniciar o aplicativo"
 
 #: faugus/launcher.py:8072
 msgid "Auto-create shortcuts"
@@ -1217,41 +1209,32 @@ msgstr "Não exibir isto da próxima vez"
 #: faugus/launcher.py:9133
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Faugus {0} está disponível."
 
 #: faugus/launcher.py:9134
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
-msgstr "Você deseja salvar as alterações?"
+msgstr "Você deseja instalar?"
 
 #: faugus/launcher.py:9136
-#, fuzzy
-#| msgid "Installed"
 msgid "Install"
-msgstr "Instalado"
+msgstr "Instalar"
 
 #: faugus/launcher.py:9137
-#, fuzzy
-#| msgid "Latest"
 msgid "Later"
-msgstr "Último"
+msgstr "Depois"
 
 #: faugus/launcher.py:9139 faugus/launcher.py:9145
 msgid "Update"
-msgstr ""
+msgstr "Atualizar"
 
 #: faugus/launcher.py:9171
-#, fuzzy, python-brace-format
-#| msgid "Downloading {}..."
+#, python-brace-format
 msgid "Downloading Faugus {0}..."
-msgstr "Baixando {}..."
+msgstr "Baixando o Faugus {0}..."
 
 #: faugus/launcher.py:9202
-#, fuzzy
-#| msgid "Failed to install %s"
 msgid "Failed to install the update."
-msgstr "Falha ao instalar %s"
+msgstr "Falha ao instalar a atualização."
 
 #: faugus/launcher.py:9267
 msgid "New"
