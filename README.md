@@ -82,6 +82,24 @@ meson ninja pygobject requests pillow vdf psutil icoextract gtk4 libadwaita libm
 [![YouTube](http://i.ytimg.com/vi/Ay6C2f55Pc8/hqdefault.jpg)](https://www.youtube.com/watch?v=Ay6C2f55Pc8)
 
 # Information
+### Migrating from Lutris
+Faugus does not import Lutris games natively, but the standalone
+[`tools/lutris_to_faugus.py`](tools/lutris_to_faugus.py) script converts an
+existing Lutris library into Faugus entries. It reads Lutris' `pga.db` and
+per-game YAML configs (native and Flatpak layouts) and carries over the
+executable, prefix, arguments, environment variables, DLL overrides,
+MangoHud/GameMode flags, playtime, cover art and the working directory.
+It is a dry-run by default and only writes with `--apply`, after backing up
+`games.json`:
+
+```
+python3 tools/lutris_to_faugus.py           # preview
+python3 tools/lutris_to_faugus.py --apply   # write the entries
+```
+
+Prefixes are reused in place by default (`--prefix-mode copy` copies them
+into `~/Faugus/` instead). Note that reused prefixes will be run through
+UMU/Proton, so the first launch may update them.
 ### Default prefixes location
 ```
 ~/Faugus/
