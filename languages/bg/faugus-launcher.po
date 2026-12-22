@@ -9,8 +9,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:54+0000\n"
 "PO-Revision-Date: 2026-12-22 11:33+0000\n"
-"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Любомир Василев "
+"<lyubomirv@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -1878,7 +1878,6 @@ msgstr "Конфликт със запазените игри"
 #~ msgstr "Търсене…"
 
 #, fuzzy
-#~| msgid "Search..."
 #~ msgid "Search"
 #~ msgstr "Търсене…"
 
@@ -1992,7 +1991,6 @@ msgstr "Конфликт със запазените игри"
 #~ msgstr "Информация"
 
 #, fuzzy
-#~| msgid "Automatic Backup"
 #~ msgid "Automatic backup failed."
 #~ msgstr "Автоматични резервни копия"
 
@@ -2009,7 +2007,6 @@ msgstr "Конфликт със запазените игри"
 #~ msgstr "Включване на журналите"
 
 #, fuzzy
-#~| msgid "Playtime"
 #~ msgid "Playtime: —"
 #~ msgstr "Игрално време"
 
@@ -2032,7 +2029,6 @@ msgstr "Конфликт със запазените игри"
 #~ msgstr "Долу вдясно"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "{} played"
 #~ msgstr "Последно пускане"
 
@@ -2058,17 +2054,14 @@ msgstr "Конфликт със запазените игри"
 #~ msgstr "години"
 
 #, fuzzy
-#~| msgid "Day"
 #~ msgid "day"
 #~ msgstr "Ден"
 
 #, fuzzy
-#~| msgid "Last backup:"
 #~ msgid "Faugus Backup"
 #~ msgstr "Последно резервно копие:"
 
 #, fuzzy
-#~| msgid "Backup now"
 #~ msgid "Backup now ({})"
 #~ msgstr "Създаване на резервно копие сега"
 
@@ -2080,7 +2073,6 @@ msgstr "Конфликт със запазените игри"
 #~ msgstr "Файлове ZIP"
 
 #, fuzzy
-#~| msgid "Select a file to run in the prefix"
 #~ msgid "Select an installer to run in the prefix"
 #~ msgstr "Изберете файл за изпълнение в префикса"
 
@@ -2104,3 +2096,11 @@ msgstr "Конфликт със запазените игри"
 
 #~ msgid "Categories and sort"
 #~ msgstr "Категории и подредба"
+
+#~ msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
+#~ msgstr ""
+#~ "Синхронизиране на файловете на запазените игри и игралното време за GOG и "
+#~ "Epic Games с облака"
+
+#~ msgid "WOW64 (experimental)"
+#~ msgstr "WOW64 (експериментално)"

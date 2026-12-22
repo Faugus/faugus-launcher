@@ -1240,8 +1240,8 @@ msgstr "SteamモバイルアプリからのSteamガードコード"
 #: faugus/launcher.py:9215
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
-"Steamモバイルアプリでこのサインインを承認してから、再度サインインしてください"
-"。"
+"Steamモバイルアプリでこのサインインを承認してから、再度サインインしてくださ"
+"い。"
 
 #: faugus/launcher.py:9235 faugus/utils.py:2286 faugus/utils.py:2350
 #: faugus/utils.py:2357 faugus/utils.py:2449
@@ -1857,7 +1857,6 @@ msgid "Save conflict"
 msgstr "競合データを保存する"
 
 #, fuzzy
-#~| msgid "Present Mode (Experimental)"
 #~ msgid "Battle.net (Experimental)"
 #~ msgstr "プレゼンモード（実験的）"
 
@@ -1871,7 +1870,6 @@ msgstr "競合データを保存する"
 #~ msgstr "検索..."
 
 #, fuzzy
-#~| msgid "Search..."
 #~ msgid "Search"
 #~ msgstr "検索..."
 
@@ -1931,7 +1929,6 @@ msgstr "競合データを保存する"
 #~ msgstr "ヘッダーバー（最上部のタイトルバー）"
 
 #, fuzzy
-#~| msgid "System title bar"
 #~ msgid "Hide title bar"
 #~ msgstr "システムタイトルバーを非表示にする"
 
@@ -1985,12 +1982,10 @@ msgstr "競合データを保存する"
 #~ msgstr "インターネット接続にエラーが発生しました"
 
 #, fuzzy
-#~| msgid "Automatic Backup"
 #~ msgid "Automatic backup failed."
 #~ msgstr "自動バックアップ"
 
 #, fuzzy
-#~| msgid "Backup"
 #~ msgid "Backing up..."
 #~ msgstr "バックアップ"
 
@@ -2004,52 +1999,42 @@ msgstr "競合データを保存する"
 #~ msgstr "ログ記録"
 
 #, fuzzy
-#~| msgid "Playtime"
 #~ msgid "Playtime: —"
 #~ msgstr "遊んだ時間"
 
 #, fuzzy
-#~| msgid "Light"
 #~ msgid "Right"
 #~ msgstr "ライト"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "{} played"
 #~ msgstr "最後に遊んだ日"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last week"
 #~ msgstr "最後に遊んだ日"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "Last month"
 #~ msgstr "毎月"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "months"
 #~ msgstr "毎月"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last year"
 #~ msgstr "最後に遊んだ日"
 
 #, fuzzy
-#~| msgid "Daily"
 #~ msgid "day"
 #~ msgstr "毎日"
 
 #, fuzzy
-#~| msgid "Last backup:"
 #~ msgid "Faugus Backup"
 #~ msgstr "前回のバックアップ："
 
 #, fuzzy
-#~| msgid "Backup now"
 #~ msgid "Backup now ({})"
 #~ msgstr "今すぐバックアップ"
 
@@ -2061,12 +2046,10 @@ msgstr "競合データを保存する"
 #~ msgstr "ZIPファイル"
 
 #, fuzzy
-#~| msgid "Select a file to run in the prefix"
 #~ msgid "Select an installer to run in the prefix"
 #~ msgstr "Prefix内で実行するファイルを選択してください"
 
 #, fuzzy
-#~| msgid "Steam"
 #~ msgid "SteamRT4"
 #~ msgstr "Steam"
 
@@ -2250,3 +2233,9 @@ msgstr "競合データを保存する"
 #~ msgstr ""
 #~ "一部のゲームにおけるコントローラーの問題が解決される可能性があります。GE-"
 #~ "Proton10またはProton-EM-10でのみ動作します。"
+
+#~ msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
+#~ msgstr "GOGとEpic Gamesのセーブデータと遊んだ時間をクラウドと同期します"
+
+#~ msgid "WOW64 (experimental)"
+#~ msgstr "WOW64（†32bit版アプリの実験的機能）"

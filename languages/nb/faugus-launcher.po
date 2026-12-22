@@ -1852,7 +1852,6 @@ msgid "Save conflict"
 msgstr "Lagringskonflikt"
 
 #, fuzzy
-#~| msgid "Present Mode (Experimental)"
 #~ msgid "Battle.net (Experimental)"
 #~ msgstr "Presentasjonsmodus (Eksperimentell)"
 
@@ -1863,7 +1862,6 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Søk..."
 
 #, fuzzy
-#~| msgid "Search..."
 #~ msgid "Search"
 #~ msgstr "Søk..."
 
@@ -1892,7 +1890,6 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Lossless Scaling Frame Generation"
 
 #, fuzzy
-#~| msgid "Dominant color"
 #~ msgid "Solid color"
 #~ msgstr "Dominant farge"
 
@@ -1903,7 +1900,6 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Omslag eller Karusellmodus"
 
 #, fuzzy
-#~| msgid "Grid, Covers or Carrousel mode"
 #~ msgid "Grid or Covers mode"
 #~ msgstr "Rutenett, Omglag eller karusellmodus"
 
@@ -1927,22 +1923,18 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Sikkerhetskopier/Gjenopprette instillinger"
 
 #, fuzzy
-#~| msgid "Interface Mode"
 #~ msgid "Interface Sounds"
 #~ msgstr "Grensesnitt modus"
 
 #, fuzzy
-#~| msgid "Windows files"
 #~ msgid "Sound file"
 #~ msgstr "Windows-filer"
 
 #, fuzzy
-#~| msgid "Select the Lossless.dll file"
 #~ msgid "Select a sound file"
 #~ msgstr "Velg Lossless.dll-fil"
 
 #, fuzzy
-#~| msgid "All files"
 #~ msgid "Audio files"
 #~ msgstr "Alle filer"
 
@@ -1962,12 +1954,10 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Problemer med internett tilkoblingen"
 
 #, fuzzy
-#~| msgid "Automatic Backup"
 #~ msgid "Automatic backup failed."
 #~ msgstr "Automatisk sikkerhetskopi"
 
 #, fuzzy
-#~| msgid "Backup"
 #~ msgid "Backing up..."
 #~ msgstr "Sikkerhetskopier"
 
@@ -1981,52 +1971,42 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Logging"
 
 #, fuzzy
-#~| msgid "Playtime"
 #~ msgid "Playtime: —"
 #~ msgstr "Spilltid"
 
 #, fuzzy
-#~| msgid "Light"
 #~ msgid "Right"
 #~ msgstr "Lyst"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "{} played"
 #~ msgstr "Sist spilt"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last week"
 #~ msgstr "Sist spilt"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "Last month"
 #~ msgstr "Månedlig"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "months"
 #~ msgstr "Månedlig"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last year"
 #~ msgstr "Sist spilt"
 
 #, fuzzy
-#~| msgid "Daily"
 #~ msgid "day"
 #~ msgstr "Daglig"
 
 #, fuzzy
-#~| msgid "Last backup:"
 #~ msgid "Faugus Backup"
 #~ msgstr "Siste sikkerhetskopi:"
 
 #, fuzzy
-#~| msgid "Backup now"
 #~ msgid "Backup now ({})"
 #~ msgstr "Ta en sikkerhetskopi nå"
 
@@ -2037,12 +2017,10 @@ msgstr "Lagringskonflikt"
 #~ msgstr "ZIP-filer"
 
 #, fuzzy
-#~| msgid "Select a file to run in the prefix"
 #~ msgid "Select an installer to run in the prefix"
 #~ msgstr "Velg en fil å kjøre i prefikset"
 
 #, fuzzy
-#~| msgid "Steam"
 #~ msgid "SteamRT4"
 #~ msgstr "Steam"
 
@@ -2193,3 +2171,6 @@ msgstr "Lagringskonflikt"
 
 #~ msgid "Error during extraction"
 #~ msgstr "Feil ved utpakking"
+
+#~ msgid "WOW64 (experimental)"
+#~ msgstr "WOW64 (Eksperimentell)"

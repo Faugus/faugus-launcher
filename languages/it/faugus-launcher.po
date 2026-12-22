@@ -1242,7 +1242,8 @@ msgstr "Codice Steam Guard dalla tua app Steam Mobile"
 
 #: faugus/launcher.py:9215
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
-msgstr "Approva questo accesso nella tua app Steam Mobile, poi accedi di nuovo."
+msgstr ""
+"Approva questo accesso nella tua app Steam Mobile, poi accedi di nuovo."
 
 #: faugus/launcher.py:9235 faugus/utils.py:2286 faugus/utils.py:2350
 #: faugus/utils.py:2357 faugus/utils.py:2449
@@ -1869,7 +1870,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Cerca..."
 
 #, fuzzy
-#~| msgid "Search..."
 #~ msgid "Search"
 #~ msgstr "Cerca..."
 
@@ -1930,7 +1930,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Barra del titolo"
 
 #, fuzzy
-#~| msgid "System title bar"
 #~ msgid "Hide title bar"
 #~ msgstr "Barra del titolo di sistema"
 
@@ -1986,7 +1985,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Info"
 
 #, fuzzy
-#~| msgid "Automatic Backup"
 #~ msgid "Automatic backup failed."
 #~ msgstr "Backup Automatico"
 
@@ -2004,7 +2002,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Salvataggio registri"
 
 #, fuzzy
-#~| msgid "Playtime: {}"
 #~ msgid "Playtime: —"
 #~ msgstr "Tempo di gioco: {}"
 
@@ -2027,7 +2024,6 @@ msgstr "Salva conflitto"
 #~ msgstr "In basso a destra"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "{} played"
 #~ msgstr "Ultimo utilizzo"
 
@@ -2056,7 +2052,6 @@ msgstr "Salva conflitto"
 #~ msgstr "anni"
 
 #, fuzzy
-#~| msgid "Day"
 #~ msgid "day"
 #~ msgstr "Giorno"
 
@@ -2076,7 +2071,6 @@ msgstr "Salva conflitto"
 #~ msgstr "File ZIP"
 
 #, fuzzy
-#~| msgid "Select a file to run in the prefix"
 #~ msgid "Select an installer to run in the prefix"
 #~ msgstr "Seleziona un file da avviare all'interno del prefix"
 
@@ -2332,3 +2326,10 @@ msgstr "Salva conflitto"
 #, python-format
 #~ msgid "Using %s"
 #~ msgstr "%s in uso"
+
+#~ msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
+#~ msgstr ""
+#~ "Sincronizza i salvataggi e i tempi di gioco di GOG e Epic Games online"
+
+#~ msgid "WOW64 (experimental)"
+#~ msgstr "WOW64 (sperimentale)"
