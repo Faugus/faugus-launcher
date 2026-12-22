@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:54+0000\n"
-"PO-Revision-Date: 2026-12-20 01:11+0000\n"
+"PO-Revision-Date: 2026-12-22 11:33+0000\n"
 "Last-Translator: skyhighcaterpie "
 "<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -352,29 +352,27 @@ msgstr "タイトル"
 
 #: faugus/launcher.py:3273
 msgid "Title outline"
-msgstr ""
+msgstr "タイトルのアウトライン"
 
 #: faugus/launcher.py:3274
 msgid "Details text"
-msgstr ""
+msgstr "詳細のテキスト"
 
 #: faugus/launcher.py:3275
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "背景"
+msgstr "詳細の背景"
 
 #: faugus/launcher.py:3276
 msgid "Details border"
-msgstr ""
+msgstr "詳細のボーダー"
 
 #: faugus/launcher.py:3288
 msgid "Above"
-msgstr ""
+msgstr "上に"
 
 #: faugus/launcher.py:3289
 msgid "Below"
-msgstr ""
+msgstr "下に"
 
 #: faugus/launcher.py:3292 faugus/launcher.py:3320
 msgid "Position"
@@ -733,18 +731,16 @@ msgid "{} years ago"
 msgstr "{}年前"
 
 #: faugus/launcher.py:5322
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "遊び中：{}"
+msgstr "遊び中"
 
 #: faugus/launcher.py:5332
 msgid "%B %-d"
-msgstr ""
+msgstr "%B %-d"
 
 #: faugus/launcher.py:5332
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%Y %B %-d"
 
 #: faugus/launcher.py:5380
 #, python-format
@@ -1085,11 +1081,9 @@ msgid "Cloud Sync"
 msgstr "クラウド同期"
 
 #: faugus/launcher.py:8179 faugus/launcher.py:9975
-#, fuzzy
-#| msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
-msgstr "GOGとEpic Gamesのセーブデータと遊んだ時間をクラウドと同期します"
+msgstr "Steam、GOG、Epic Gamesのセーブデータと遊んだ時間をクラウドと同期します"
 
 #: faugus/launcher.py:8182 faugus/launcher.py:9979 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1199,20 +1193,16 @@ msgid "Duplicate %s"
 msgstr "%s を複製する"
 
 #: faugus/launcher.py:8968
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Steam"
-msgstr "GOGにサインイン"
+msgstr "Steamにサインイン"
 
 #: faugus/launcher.py:8993
-#, fuzzy
-#| msgid "User"
 msgid "Username"
-msgstr "ユーザー"
+msgstr "ユーザーネーム"
 
 #: faugus/launcher.py:8993
 msgid "Password"
-msgstr ""
+msgstr "パスワード"
 
 #: faugus/launcher.py:9049 faugus/launcher.py:9843 faugus/launcher.py:11085
 msgid "Sign in"
@@ -1224,18 +1214,16 @@ msgid "Loading..."
 msgstr "読み込み中..."
 
 #: faugus/launcher.py:9069
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Aurelia"
-msgstr "Legendaryのダウンロードに失敗しました"
+msgstr "Aureliaのダウンロードに失敗しました"
 
 #: faugus/launcher.py:9121 faugus/launcher.py:9200
 msgid "Approve this sign-in in your Steam Mobile app."
-msgstr ""
+msgstr "Steamモバイルアプリで、このサインインを承認してください。"
 
 #: faugus/launcher.py:9136
 msgid "QR sign-in is unavailable"
-msgstr ""
+msgstr "QRコードによるサインインは利用できません"
 
 #: faugus/launcher.py:9162 faugus/launcher.py:9173 faugus/launcher.py:9351
 msgid "Signing in..."
@@ -1243,15 +1231,17 @@ msgstr "サインイン中..."
 
 #: faugus/launcher.py:9203
 msgid "Steam Guard code sent to your email"
-msgstr ""
+msgstr "Steamガードコードがメールアドレスに送信されました"
 
 #: faugus/launcher.py:9205
 msgid "Steam Guard code from your Steam Mobile app"
-msgstr ""
+msgstr "SteamモバイルアプリからのSteamガードコード"
 
 #: faugus/launcher.py:9215
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
+"Steamモバイルアプリでこのサインインを承認してから、再度サインインしてくださ"
+"い。"
 
 #: faugus/launcher.py:9235 faugus/utils.py:2286 faugus/utils.py:2350
 #: faugus/utils.py:2357 faugus/utils.py:2449
@@ -1267,10 +1257,8 @@ msgid "Sign in to GOG"
 msgstr "GOGにサインイン"
 
 #: faugus/launcher.py:9391
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Battle.net"
-msgstr "GOGにサインイン"
+msgstr "Battle.netにサインイン"
 
 #: faugus/launcher.py:9428
 msgid "Don't show this next time"
@@ -1279,12 +1267,18 @@ msgstr "次回はこれを表示しない"
 #: faugus/launcher.py:9542
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
 msgstr ""
+"Blizzardは、サードパーティ製アプリがBattle.netに接続することを許可していませ"
+"ん。"
 
 #: faugus/launcher.py:9543
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
 msgstr ""
+"ご利用は自己責任でお願いします。アカウントが凍結または追放される可能性があり"
+"ます。\n"
+"安全な方法をお望みの場合は、公式のBattle.netクライアントをインストールしてく"
+"ださい。"
 
 #: faugus/launcher.py:9546 faugus/utils.py:1561
 msgid "Warning"
@@ -1295,10 +1289,8 @@ msgid "Continue"
 msgstr "続ける"
 
 #: faugus/launcher.py:9550
-#, fuzzy
-#| msgid "Install a launcher"
 msgid "Install Battle.net"
-msgstr "ランチャーをインストールする"
+msgstr "Battle.netをインストールする"
 
 #: faugus/launcher.py:9561
 #, python-brace-format
@@ -1364,7 +1356,7 @@ msgstr "ユーザー"
 
 #: faugus/launcher.py:9860
 msgid "Account"
-msgstr ""
+msgstr "アカウント"
 
 #: faugus/launcher.py:9905
 msgid "Path to the game executable"
@@ -1438,18 +1430,18 @@ msgid "Remove"
 msgstr "削除する"
 
 #: faugus/launcher.py:10361
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "GameModeが見つかりません"
+msgstr "Steamが見つかりません"
 
 #: faugus/launcher.py:10362
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgstr ""
+"Steamショートカットを追加するには、FaugusがSteamにアクセスできる必要がありま"
+"す。"
 
 #: faugus/launcher.py:10362
 msgid "Run the commands below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "ターミナルで以下のコマンドを実行し、その後Faugusを再起動してください。"
 
 #: faugus/launcher.py:10371 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1492,10 +1484,8 @@ msgid "Install a launcher"
 msgstr "ランチャーをインストールする"
 
 #: faugus/launcher.py:11319
-#, fuzzy
-#| msgid "WOW64 (experimental)"
 msgid "Experimental"
-msgstr "WOW64（†32bit版アプリの実験的機能）"
+msgstr "実験的機能"
 
 #: faugus/launcher.py:11370
 msgid "Select the game installer"
@@ -1551,15 +1541,14 @@ msgid "Failed to install %s"
 msgstr "%sのインストールに失敗しました"
 
 #: faugus/runner.py:612 faugus/runner.py:615
-#, fuzzy, python-format
-#| msgid "Do you want to install it?"
+#, python-format
 msgid "Not enough space to install %s"
-msgstr "インストールしますか？"
+msgstr "%sをインストールするための空き容量が足りません"
 
 #: faugus/runner.py:613
 #, python-format
 msgid "It needs %s, but only %s is free."
-msgstr ""
+msgstr "%sが必要ですが、%sしか空いていません。"
 
 #: faugus/runner.py:629
 #, python-format
@@ -1676,11 +1665,11 @@ msgstr "MangoHudが見つかりません"
 
 #: faugus/utils.py:1742
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
-msgstr ""
+msgstr "MangoHudを使用するには、FaugusにMangoHud拡張機能が必要です。"
 
 #: faugus/utils.py:1742
 msgid "Run the command below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "ターミナルで以下のコマンドを実行し、その後Faugusを再起動してください。"
 
 #: faugus/utils.py:1748 faugus/utils.py:1762
 msgid ""
@@ -1726,10 +1715,8 @@ msgid "Uninstall failed"
 msgstr "アンインストールに失敗しました"
 
 #: faugus/utils.py:2446
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Battle.net"
-msgstr "Legendaryのダウンロードに失敗しました"
+msgstr "Battle.netのダウンロードに失敗しました"
 
 #: faugus/utils.py:2634
 msgid "Select a command or script"
@@ -1870,7 +1857,6 @@ msgid "Save conflict"
 msgstr "競合データを保存する"
 
 #, fuzzy
-#~| msgid "Present Mode (Experimental)"
 #~ msgid "Battle.net (Experimental)"
 #~ msgstr "プレゼンモード（実験的）"
 
@@ -1884,7 +1870,6 @@ msgstr "競合データを保存する"
 #~ msgstr "検索..."
 
 #, fuzzy
-#~| msgid "Search..."
 #~ msgid "Search"
 #~ msgstr "検索..."
 
@@ -1944,7 +1929,6 @@ msgstr "競合データを保存する"
 #~ msgstr "ヘッダーバー（最上部のタイトルバー）"
 
 #, fuzzy
-#~| msgid "System title bar"
 #~ msgid "Hide title bar"
 #~ msgstr "システムタイトルバーを非表示にする"
 
@@ -1998,12 +1982,10 @@ msgstr "競合データを保存する"
 #~ msgstr "インターネット接続にエラーが発生しました"
 
 #, fuzzy
-#~| msgid "Automatic Backup"
 #~ msgid "Automatic backup failed."
 #~ msgstr "自動バックアップ"
 
 #, fuzzy
-#~| msgid "Backup"
 #~ msgid "Backing up..."
 #~ msgstr "バックアップ"
 
@@ -2017,52 +1999,42 @@ msgstr "競合データを保存する"
 #~ msgstr "ログ記録"
 
 #, fuzzy
-#~| msgid "Playtime"
 #~ msgid "Playtime: —"
 #~ msgstr "遊んだ時間"
 
 #, fuzzy
-#~| msgid "Light"
 #~ msgid "Right"
 #~ msgstr "ライト"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "{} played"
 #~ msgstr "最後に遊んだ日"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last week"
 #~ msgstr "最後に遊んだ日"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "Last month"
 #~ msgstr "毎月"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "months"
 #~ msgstr "毎月"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last year"
 #~ msgstr "最後に遊んだ日"
 
 #, fuzzy
-#~| msgid "Daily"
 #~ msgid "day"
 #~ msgstr "毎日"
 
 #, fuzzy
-#~| msgid "Last backup:"
 #~ msgid "Faugus Backup"
 #~ msgstr "前回のバックアップ："
 
 #, fuzzy
-#~| msgid "Backup now"
 #~ msgid "Backup now ({})"
 #~ msgstr "今すぐバックアップ"
 
@@ -2074,12 +2046,10 @@ msgstr "競合データを保存する"
 #~ msgstr "ZIPファイル"
 
 #, fuzzy
-#~| msgid "Select a file to run in the prefix"
 #~ msgid "Select an installer to run in the prefix"
 #~ msgstr "Prefix内で実行するファイルを選択してください"
 
 #, fuzzy
-#~| msgid "Steam"
 #~ msgid "SteamRT4"
 #~ msgstr "Steam"
 
@@ -2263,3 +2233,9 @@ msgstr "競合データを保存する"
 #~ msgstr ""
 #~ "一部のゲームにおけるコントローラーの問題が解決される可能性があります。GE-"
 #~ "Proton10またはProton-EM-10でのみ動作します。"
+
+#~ msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
+#~ msgstr "GOGとEpic Gamesのセーブデータと遊んだ時間をクラウドと同期します"
+
+#~ msgid "WOW64 (experimental)"
+#~ msgstr "WOW64（†32bit版アプリの実験的機能）"

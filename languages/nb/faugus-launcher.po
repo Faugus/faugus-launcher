@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:54+0000\n"
-"PO-Revision-Date: 2026-12-22 01:29+0000\n"
+"PO-Revision-Date: 2026-12-22 11:33+0000\n"
 "Last-Translator: mag-san <mag-san@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/nb/>\n"
@@ -29,7 +29,7 @@ msgstr "Spill"
 
 #: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9946
 msgid "Prefix"
-msgstr "Prefix"
+msgstr "Prefiks"
 
 #: faugus/backup.py:209 faugus/backup.py:393 faugus/launcher.py:3293
 #: faugus/launcher.py:3322
@@ -198,7 +198,7 @@ msgstr "Gjenopprett sikkerhetskopi"
 
 #: faugus/backup.py:1317 faugus/launcher.py:8702
 msgid "Are you sure you want to overwrite the settings?"
-msgstr "Sikker på at du vil overskrive konfigurasjon?"
+msgstr "Er du sikker på at du vil overskrive konfigurasjonen?"
 
 #: faugus/backup_daemon.py:158
 msgid "Default Prefix"
@@ -283,7 +283,7 @@ msgstr "Administrer kategorier"
 
 #: faugus/launcher.py:3016
 msgid "Manage Categories"
-msgstr "Tilpass Kategorier"
+msgstr "Tilpass kategorier"
 
 #: faugus/launcher.py:3072 faugus/launcher.py:3943
 msgid "Are you sure you want to delete?"
@@ -322,7 +322,7 @@ msgstr "Mørkt"
 
 #: faugus/launcher.py:3265
 msgid "Color Scheme"
-msgstr "Farge palett"
+msgstr "Fargepalett"
 
 #: faugus/launcher.py:3268
 msgid "Accent Color"
@@ -1852,7 +1852,6 @@ msgid "Save conflict"
 msgstr "Lagringskonflikt"
 
 #, fuzzy
-#~| msgid "Present Mode (Experimental)"
 #~ msgid "Battle.net (Experimental)"
 #~ msgstr "Presentasjonsmodus (Eksperimentell)"
 
@@ -1863,7 +1862,6 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Søk..."
 
 #, fuzzy
-#~| msgid "Search..."
 #~ msgid "Search"
 #~ msgstr "Søk..."
 
@@ -1892,7 +1890,6 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Lossless Scaling Frame Generation"
 
 #, fuzzy
-#~| msgid "Dominant color"
 #~ msgid "Solid color"
 #~ msgstr "Dominant farge"
 
@@ -1903,7 +1900,6 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Omslag eller Karusellmodus"
 
 #, fuzzy
-#~| msgid "Grid, Covers or Carrousel mode"
 #~ msgid "Grid or Covers mode"
 #~ msgstr "Rutenett, Omglag eller karusellmodus"
 
@@ -1927,22 +1923,18 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Sikkerhetskopier/Gjenopprette instillinger"
 
 #, fuzzy
-#~| msgid "Interface Mode"
 #~ msgid "Interface Sounds"
 #~ msgstr "Grensesnitt modus"
 
 #, fuzzy
-#~| msgid "Windows files"
 #~ msgid "Sound file"
 #~ msgstr "Windows-filer"
 
 #, fuzzy
-#~| msgid "Select the Lossless.dll file"
 #~ msgid "Select a sound file"
 #~ msgstr "Velg Lossless.dll-fil"
 
 #, fuzzy
-#~| msgid "All files"
 #~ msgid "Audio files"
 #~ msgstr "Alle filer"
 
@@ -1962,12 +1954,10 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Problemer med internett tilkoblingen"
 
 #, fuzzy
-#~| msgid "Automatic Backup"
 #~ msgid "Automatic backup failed."
 #~ msgstr "Automatisk sikkerhetskopi"
 
 #, fuzzy
-#~| msgid "Backup"
 #~ msgid "Backing up..."
 #~ msgstr "Sikkerhetskopier"
 
@@ -1981,52 +1971,42 @@ msgstr "Lagringskonflikt"
 #~ msgstr "Logging"
 
 #, fuzzy
-#~| msgid "Playtime"
 #~ msgid "Playtime: —"
 #~ msgstr "Spilltid"
 
 #, fuzzy
-#~| msgid "Light"
 #~ msgid "Right"
 #~ msgstr "Lyst"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "{} played"
 #~ msgstr "Sist spilt"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last week"
 #~ msgstr "Sist spilt"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "Last month"
 #~ msgstr "Månedlig"
 
 #, fuzzy
-#~| msgid "Monthly"
 #~ msgid "months"
 #~ msgstr "Månedlig"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "Last year"
 #~ msgstr "Sist spilt"
 
 #, fuzzy
-#~| msgid "Daily"
 #~ msgid "day"
 #~ msgstr "Daglig"
 
 #, fuzzy
-#~| msgid "Last backup:"
 #~ msgid "Faugus Backup"
 #~ msgstr "Siste sikkerhetskopi:"
 
 #, fuzzy
-#~| msgid "Backup now"
 #~ msgid "Backup now ({})"
 #~ msgstr "Ta en sikkerhetskopi nå"
 
@@ -2037,12 +2017,10 @@ msgstr "Lagringskonflikt"
 #~ msgstr "ZIP-filer"
 
 #, fuzzy
-#~| msgid "Select a file to run in the prefix"
 #~ msgid "Select an installer to run in the prefix"
 #~ msgstr "Velg en fil å kjøre i prefikset"
 
 #, fuzzy
-#~| msgid "Steam"
 #~ msgid "SteamRT4"
 #~ msgstr "Steam"
 
@@ -2193,3 +2171,6 @@ msgstr "Lagringskonflikt"
 
 #~ msgid "Error during extraction"
 #~ msgstr "Feil ved utpakking"
+
+#~ msgid "WOW64 (experimental)"
+#~ msgstr "WOW64 (Eksperimentell)"

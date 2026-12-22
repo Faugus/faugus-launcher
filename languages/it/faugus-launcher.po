@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:54+0000\n"
-"PO-Revision-Date: 2026-12-21 13:58+0000\n"
+"PO-Revision-Date: 2026-12-22 11:33+0000\n"
 "Last-Translator: cas9 <cas9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
@@ -1082,11 +1082,10 @@ msgid "Cloud Sync"
 msgstr "Sincronizza Cloud"
 
 #: faugus/launcher.py:8179 faugus/launcher.py:9975
-#, fuzzy
-#| msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
-msgstr "Sincronizza i salvataggi e i tempi di gioco di GOG e Epic Games online"
+msgstr ""
+"Sincronizza i salvataggi e i tempi di gioco di Steam, GOG e Epic Games online"
 
 #: faugus/launcher.py:8182 faugus/launcher.py:9979 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1197,20 +1196,16 @@ msgid "Duplicate %s"
 msgstr "Duplica %s"
 
 #: faugus/launcher.py:8968
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Steam"
-msgstr "Accedi a GOG"
+msgstr "Accedi a Steam"
 
 #: faugus/launcher.py:8993
-#, fuzzy
-#| msgid "User"
 msgid "Username"
-msgstr "Utente"
+msgstr "Nome Utente"
 
 #: faugus/launcher.py:8993
 msgid "Password"
-msgstr ""
+msgstr "Password"
 
 #: faugus/launcher.py:9049 faugus/launcher.py:9843 faugus/launcher.py:11085
 msgid "Sign in"
@@ -1222,18 +1217,16 @@ msgid "Loading..."
 msgstr "Caricamento..."
 
 #: faugus/launcher.py:9069
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Aurelia"
-msgstr "Scaricamento di Legendary fallito"
+msgstr "Scaricamento di Aurelia fallito"
 
 #: faugus/launcher.py:9121 faugus/launcher.py:9200
 msgid "Approve this sign-in in your Steam Mobile app."
-msgstr ""
+msgstr "Approva questo accesso nella tua app Steam Mobile."
 
 #: faugus/launcher.py:9136
 msgid "QR sign-in is unavailable"
-msgstr ""
+msgstr "Login QR non è disponibile"
 
 #: faugus/launcher.py:9162 faugus/launcher.py:9173 faugus/launcher.py:9351
 msgid "Signing in..."
@@ -1241,15 +1234,16 @@ msgstr "Accesso in corso..."
 
 #: faugus/launcher.py:9203
 msgid "Steam Guard code sent to your email"
-msgstr ""
+msgstr "Codice Steam Guard inviato alla tua email"
 
 #: faugus/launcher.py:9205
 msgid "Steam Guard code from your Steam Mobile app"
-msgstr ""
+msgstr "Codice Steam Guard dalla tua app Steam Mobile"
 
 #: faugus/launcher.py:9215
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
+"Approva questo accesso nella tua app Steam Mobile, poi accedi di nuovo."
 
 #: faugus/launcher.py:9235 faugus/utils.py:2286 faugus/utils.py:2350
 #: faugus/utils.py:2357 faugus/utils.py:2449
@@ -1488,10 +1482,8 @@ msgid "Install a launcher"
 msgstr "Installa un launcher"
 
 #: faugus/launcher.py:11319
-#, fuzzy
-#| msgid "WOW64 (experimental)"
 msgid "Experimental"
-msgstr "WOW64 (sperimentale)"
+msgstr "Sperimentale"
 
 #: faugus/launcher.py:11370
 msgid "Select the game installer"
@@ -1547,15 +1539,14 @@ msgid "Failed to install %s"
 msgstr "Installazione di %s fallita"
 
 #: faugus/runner.py:612 faugus/runner.py:615
-#, fuzzy, python-format
-#| msgid "Do you want to install it?"
+#, python-format
 msgid "Not enough space to install %s"
-msgstr "Vuoi installarla?"
+msgstr "Non abbastanza spazio per installare %s"
 
 #: faugus/runner.py:613
 #, python-format
 msgid "It needs %s, but only %s is free."
-msgstr ""
+msgstr "Necessita di %s, ma solo %s è disponibile."
 
 #: faugus/runner.py:629
 #, python-format
@@ -1879,7 +1870,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Cerca..."
 
 #, fuzzy
-#~| msgid "Search..."
 #~ msgid "Search"
 #~ msgstr "Cerca..."
 
@@ -1940,7 +1930,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Barra del titolo"
 
 #, fuzzy
-#~| msgid "System title bar"
 #~ msgid "Hide title bar"
 #~ msgstr "Barra del titolo di sistema"
 
@@ -1996,7 +1985,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Info"
 
 #, fuzzy
-#~| msgid "Automatic Backup"
 #~ msgid "Automatic backup failed."
 #~ msgstr "Backup Automatico"
 
@@ -2014,7 +2002,6 @@ msgstr "Salva conflitto"
 #~ msgstr "Salvataggio registri"
 
 #, fuzzy
-#~| msgid "Playtime: {}"
 #~ msgid "Playtime: —"
 #~ msgstr "Tempo di gioco: {}"
 
@@ -2037,7 +2024,6 @@ msgstr "Salva conflitto"
 #~ msgstr "In basso a destra"
 
 #, fuzzy
-#~| msgid "Last played"
 #~ msgid "{} played"
 #~ msgstr "Ultimo utilizzo"
 
@@ -2066,7 +2052,6 @@ msgstr "Salva conflitto"
 #~ msgstr "anni"
 
 #, fuzzy
-#~| msgid "Day"
 #~ msgid "day"
 #~ msgstr "Giorno"
 
@@ -2086,7 +2071,6 @@ msgstr "Salva conflitto"
 #~ msgstr "File ZIP"
 
 #, fuzzy
-#~| msgid "Select a file to run in the prefix"
 #~ msgid "Select an installer to run in the prefix"
 #~ msgstr "Seleziona un file da avviare all'interno del prefix"
 
@@ -2342,3 +2326,10 @@ msgstr "Salva conflitto"
 #, python-format
 #~ msgid "Using %s"
 #~ msgstr "%s in uso"
+
+#~ msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
+#~ msgstr ""
+#~ "Sincronizza i salvataggi e i tempi di gioco di GOG e Epic Games online"
+
+#~ msgid "WOW64 (experimental)"
+#~ msgstr "WOW64 (sperimentale)"
