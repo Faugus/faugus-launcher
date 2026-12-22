@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 05:30+0000\n"
-"PO-Revision-Date: 2026-12-20 19:14+0000\n"
+"PO-Revision-Date: 2026-12-21 17:54+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -1203,10 +1203,8 @@ msgid "Sign in to GOG"
 msgstr "Entrar no GOG"
 
 #: faugus/launcher.py:9102
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Battle.net"
-msgstr "Entrar no GOG"
+msgstr "Entrar no Battle.net"
 
 #: faugus/launcher.py:9139
 msgid "Don't show this next time"
@@ -1215,12 +1213,16 @@ msgstr "Não exibir isto da próxima vez"
 #: faugus/launcher.py:9253
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
 msgstr ""
+"A Blizzard não permite que aplicativos de terceiros se conectem ao "
+"Battle.net."
 
 #: faugus/launcher.py:9254
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
 msgstr ""
+"Use por sua conta e risco: sua conta pode ser suspensa ou banida.\n"
+"Se preferir uma opção segura, instale o cliente oficial do Battle.net."
 
 #: faugus/launcher.py:9257 faugus/utils.py:1560
 msgid "Warning"
@@ -1231,10 +1233,8 @@ msgid "Continue"
 msgstr "Continuar"
 
 #: faugus/launcher.py:9261
-#, fuzzy
-#| msgid "Install a launcher"
 msgid "Install Battle.net"
-msgstr "Instalar um lançador"
+msgstr "Instalar o Battle.net"
 
 #: faugus/launcher.py:9272
 #, python-brace-format
@@ -1308,7 +1308,7 @@ msgstr "Entrar"
 
 #: faugus/launcher.py:9571
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #: faugus/launcher.py:9612
 msgid "Path to the game executable"
@@ -1430,10 +1430,8 @@ msgid "Add a game"
 msgstr "Adicionar um jogo"
 
 #: faugus/launcher.py:10969
-#, fuzzy
-#| msgid "Present Mode (Experimental)"
 msgid "Battle.net (Experimental)"
-msgstr "Modo de Apresentação (Experimental)"
+msgstr "Battle.net (Experimental)"
 
 #: faugus/launcher.py:10974
 msgid "Install a launcher"
@@ -1660,10 +1658,8 @@ msgid "Uninstall failed"
 msgstr "Falha ao desinstalar"
 
 #: faugus/utils.py:2445
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Battle.net"
-msgstr "Falha ao baixar o Legendary"
+msgstr "Falha ao baixar o Battle.net"
 
 #: faugus/utils.py:2577
 msgid "Select a command or script"
