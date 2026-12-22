@@ -9244,6 +9244,7 @@ class EpicLoginDialog(Gtk.Dialog):
     login_url = EPIC_LOGIN_URL
     user_agent = EPIC_USER_AGENT
     code_parameter = "code"
+    hidden = False
 
     def __init__(self, title=None):
         super().__init__(title=title or _("Sign in to Epic Games"))
@@ -9280,7 +9281,8 @@ class EpicLoginDialog(Gtk.Dialog):
         content_area.append(self.label_status)
         content_area.append(self.webview)
         self.maximize()
-        self.present()
+        if not self.hidden:
+            self.present()
         style_webview_scrollbars(self.webview)
 
     def show_status(self, text):
@@ -9386,7 +9388,18 @@ class BnetLoginDialog(EpicLoginDialog):
     code_parameter = "ST"
 
     def __init__(self):
+        page = next((arg for arg in sys.argv if arg.startswith("https://")), "")
+        if self.is_battle_net(urllib.parse.urlsplit(page)):
+            self.login_url = page
+            self.hidden = True
         super().__init__(title=_("Sign in to Battle.net"))
+        if self.hidden:
+            GLib.timeout_add_seconds(10, self.reveal)
+
+    def reveal(self):
+        if not self.closed_event.is_set() and not self.signing_in:
+            self.present()
+        return False
 
     def network_session(self):
         from gi.repository import WebKit
@@ -9396,16 +9409,20 @@ class BnetLoginDialog(EpicLoginDialog):
                                                             WebKit.CookiePersistentStorage.SQLITE)
         return session
 
-    def is_redirect(self, url):
+    def is_battle_net(self, url):
         host = url.hostname or ""
-        battle_net = url.scheme == "https" and (host == "battle.net" or host.endswith(".battle.net"))
-        loopback = url.scheme == "http" and host in ("localhost", "127.0.0.1", "::1")
-        return (battle_net or loopback) and "ST" in urllib.parse.parse_qs(url.query)
+        return url.scheme == "https" and (host == "battle.net" or host.endswith(".battle.net"))
+
+    def is_redirect(self, url):
+        loopback = url.scheme == "http" and url.hostname in ("localhost", "127.0.0.1", "::1")
+        return (self.is_battle_net(url) or loopback) and "ST" in urllib.parse.parse_qs(url.query)
 
     def login(self, code):
         return login_bnet_account(code)
 
     def on_login_finished(self, error):
+        if error:
+            self.present()
         if error.startswith("CHECKPOINT "):
             self.signing_in = False
             self.webview.set_visible(True)

@@ -820,6 +820,13 @@ class FaugusRun:
             if self.bnet_license:
                 command += ["--license", self.bnet_license]
             result = subprocess.run(command, capture_output=True, text=True, env=child_env())
+            page = epic_error(result.stderr)
+            if page.startswith(("CHECKPOINT ", "SIGN_IN ")):
+                login = [sys.executable, "-m", "faugus.launcher", "--bnet-login"]
+                if page.startswith("CHECKPOINT "):
+                    login.append(page.split(" ", 1)[1].strip())
+                if subprocess.run(login, env=subprocess_env()).returncode == 0:
+                    result = subprocess.run(command, capture_output=True, text=True, env=child_env())
             print(result.stderr, end="")
             try:
                 params = json.loads(result.stdout)
