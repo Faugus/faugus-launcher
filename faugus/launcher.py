@@ -576,6 +576,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             monitor = Gio.File.new_for_path(path).monitor_file(Gio.FileMonitorFlags.NONE, None)
             monitor.connect("changed", lambda *_args: self.check_running())
             self.file_monitors.append(monitor)
+        for library in steam_libraries():
+            monitor = Gio.File.new_for_path(str(library / "steamapps")).monitor_directory(Gio.FileMonitorFlags.NONE, None)
+            monitor.connect("changed", lambda *_args: self.check_running())
+            self.file_monitors.append(monitor)
         GLib.timeout_add(1000, self.check_running)
 
         if any((game.epic_app or game.gog_app or game.steam_app) and game.cloud_saves for game in self.games):
