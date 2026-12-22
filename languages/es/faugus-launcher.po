@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 17:39+0000\n"
-"PO-Revision-Date: 2026-12-19 14:59+0000\n"
-"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 05:30+0000\n"
+"Last-Translator: grego9 <grego9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/es/>\n"
 "Language: es\n"
@@ -350,29 +350,27 @@ msgstr "Título"
 
 #: faugus/launcher.py:3271
 msgid "Title outline"
-msgstr ""
+msgstr "Contorno del título"
 
 #: faugus/launcher.py:3272
 msgid "Details text"
-msgstr ""
+msgstr "Texto de los detalles"
 
 #: faugus/launcher.py:3273
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "Fondo"
+msgstr "Fondo de los detalles"
 
 #: faugus/launcher.py:3274
 msgid "Details border"
-msgstr ""
+msgstr "Borde de los detalles"
 
 #: faugus/launcher.py:3286
 msgid "Above"
-msgstr ""
+msgstr "Arriba"
 
 #: faugus/launcher.py:3287
 msgid "Below"
-msgstr ""
+msgstr "Abajo"
 
 #: faugus/launcher.py:3290 faugus/launcher.py:3318
 msgid "Position"
@@ -733,18 +731,16 @@ msgid "{} years ago"
 msgstr "Hace {} años"
 
 #: faugus/launcher.py:5318
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "Jugando durante: {}"
+msgstr "Jugando durante"
 
 #: faugus/launcher.py:5328
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d de %B"
 
 #: faugus/launcher.py:5328
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%-d de %B de %Y"
 
 #: faugus/launcher.py:5376
 #, python-format
@@ -1015,16 +1011,12 @@ msgid "Displays the release notes when the application starts"
 msgstr "Muestra las notas de la versión al iniciar la aplicación"
 
 #: faugus/launcher.py:8126
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "AppImage update"
-msgstr "Actualizaciones automáticas"
+msgstr "Actualización del AppImage"
 
 #: faugus/launcher.py:8127
-#, fuzzy
-#| msgid "Displays the release notes when the application starts"
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr "Muestra las notas de la versión al iniciar la aplicación"
+msgstr "Busca una nueva versión del AppImage al iniciar la aplicación"
 
 #: faugus/launcher.py:8131
 msgid "Auto-create shortcuts"
@@ -1222,41 +1214,32 @@ msgstr "No mostrar esto la próxima vez"
 #: faugus/launcher.py:9192
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Faugus {0} está disponible."
 
 #: faugus/launcher.py:9193
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
-msgstr "¿Quieres guardar los cambios?"
+msgstr "¿Quieres instalarlo?"
 
 #: faugus/launcher.py:9195
-#, fuzzy
-#| msgid "Installed"
 msgid "Install"
-msgstr "Instalado"
+msgstr "Instalar"
 
 #: faugus/launcher.py:9196
-#, fuzzy
-#| msgid "Latest"
 msgid "Later"
-msgstr "Más reciente"
+msgstr "Más tarde"
 
 #: faugus/launcher.py:9198 faugus/launcher.py:9204
 msgid "Update"
-msgstr ""
+msgstr "Actualización"
 
 #: faugus/launcher.py:9230
-#, fuzzy, python-brace-format
-#| msgid "Downloading {}..."
+#, python-brace-format
 msgid "Downloading Faugus {0}..."
-msgstr "Descargando {}..."
+msgstr "Descargando Faugus {0}..."
 
 #: faugus/launcher.py:9261
-#, fuzzy
-#| msgid "Failed to install %s"
 msgid "Failed to install the update."
-msgstr "No se pudo instalar %s"
+msgstr "No se pudo instalar la actualización."
 
 #: faugus/launcher.py:9326
 msgid "New"
@@ -1370,18 +1353,17 @@ msgid "Remove"
 msgstr "Eliminar"
 
 #: faugus/launcher.py:9976
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "No se encontró GameMode"
+msgstr "No se encontró Steam"
 
 #: faugus/launcher.py:9977
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr ""
+msgstr "Para agregar accesos directos en Steam, Faugus necesita acceso a Steam."
 
 #: faugus/launcher.py:9977
 msgid "Run the commands below in a terminal, then restart Faugus."
 msgstr ""
+"Ejecuta los siguientes comandos en una terminal y luego reinicia Faugus."
 
 #: faugus/launcher.py:9986 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1591,11 +1573,11 @@ msgstr "No se encontró MangoHud"
 
 #: faugus/utils.py:1732
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
-msgstr ""
+msgstr "Para usar MangoHud, Faugus necesita la extensión de MangoHud."
 
 #: faugus/utils.py:1732
 msgid "Run the command below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "Ejecuta el siguiente comando en una terminal y luego reinicia Faugus."
 
 #: faugus/utils.py:1738 faugus/utils.py:1752
 msgid ""
