@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-19 19:08+0000\n"
-"PO-Revision-Date: 2026-12-19 14:59+0000\n"
-"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 01:11+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -968,16 +969,12 @@ msgid "Displays the release notes when the application starts"
 msgstr "啟動應用程式時顯示版本更新說明"
 
 #: faugus/launcher.py:7939
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "AppImage update"
-msgstr "自動檢查更新"
+msgstr "AppImage 更新"
 
 #: faugus/launcher.py:7940
-#, fuzzy
-#| msgid "Displays the release notes when the application starts"
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr "啟動應用程式時顯示版本更新說明"
+msgstr "啟動應用程式時檢查是否有新版 AppImage"
 
 #: faugus/launcher.py:7944
 msgid "Auto-create shortcuts"
@@ -1174,41 +1171,32 @@ msgstr "下次不再顯示"
 #: faugus/launcher.py:9006
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Faugus {0} 已推出新版本。"
 
 #: faugus/launcher.py:9007
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
-msgstr "是否儲存變更？"
+msgstr "要安裝此更新嗎？"
 
 #: faugus/launcher.py:9009
-#, fuzzy
-#| msgid "Installed"
 msgid "Install"
-msgstr "已安裝"
+msgstr "安裝"
 
 #: faugus/launcher.py:9010
-#, fuzzy
-#| msgid "Latest"
 msgid "Later"
-msgstr "最新版本"
+msgstr "稍後"
 
 #: faugus/launcher.py:9012 faugus/launcher.py:9018
 msgid "Update"
-msgstr ""
+msgstr "更新"
 
 #: faugus/launcher.py:9044
-#, fuzzy, python-brace-format
-#| msgid "Downloading {}..."
+#, python-brace-format
 msgid "Downloading Faugus {0}..."
-msgstr "正在下載 {}..."
+msgstr "正在下載 Faugus {0}..."
 
 #: faugus/launcher.py:9075
-#, fuzzy
-#| msgid "Failed to install %s"
 msgid "Failed to install the update."
-msgstr "無法安裝 %s"
+msgstr "更新安裝失敗。"
 
 #: faugus/launcher.py:9140
 msgid "New"
