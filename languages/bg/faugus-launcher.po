@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 05:30+0000\n"
-"PO-Revision-Date: 2026-12-20 17:38+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 13:58+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -1209,10 +1209,8 @@ msgid "Sign in to GOG"
 msgstr "Вписване в GOG"
 
 #: faugus/launcher.py:9102
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Battle.net"
-msgstr "Вписване в GOG"
+msgstr "Вписване в Battle.net"
 
 #: faugus/launcher.py:9139
 msgid "Don't show this next time"
@@ -1220,13 +1218,17 @@ msgstr "Това да не се показва следващия път"
 
 #: faugus/launcher.py:9253
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
-msgstr ""
+msgstr "Blizzard не позволява на чужди приложения да се свързват с Battle.net."
 
 #: faugus/launcher.py:9254
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
 msgstr ""
+"Използвайте на собствена отговорност: акаунтът Ви може да получи временна "
+"или постоянна забрана.\n"
+"Ако предпочитате по-безопасен вариант, инсталирайте официалния клиент за "
+"Battle.net."
 
 #: faugus/launcher.py:9257 faugus/utils.py:1560
 msgid "Warning"
@@ -1237,10 +1239,8 @@ msgid "Continue"
 msgstr "Продължаване"
 
 #: faugus/launcher.py:9261
-#, fuzzy
-#| msgid "Install a launcher"
 msgid "Install Battle.net"
-msgstr "Инсталиране на стартираща програма"
+msgstr "Инсталиране на Battle.net"
 
 #: faugus/launcher.py:9272
 #, python-brace-format
@@ -1314,7 +1314,7 @@ msgstr "Вписване"
 
 #: faugus/launcher.py:9571
 msgid "Account"
-msgstr ""
+msgstr "Акаунт"
 
 #: faugus/launcher.py:9612
 msgid "Path to the game executable"
@@ -1388,18 +1388,18 @@ msgid "Remove"
 msgstr "Премахване"
 
 #: faugus/launcher.py:10067
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "GameMode не е намерен"
+msgstr "Steam не е намерен"
 
 #: faugus/launcher.py:10068
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgstr ""
+"За да добавяте преки пътища в Steam, Faugus трябва да има достъп до Steam."
 
 #: faugus/launcher.py:10068
 msgid "Run the commands below in a terminal, then restart Faugus."
 msgstr ""
+"Изпълнете командите по-долу в терминал, а след това рестартирайте Faugus."
 
 #: faugus/launcher.py:10077 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1438,10 +1438,8 @@ msgid "Add a game"
 msgstr "Добавяне на игра"
 
 #: faugus/launcher.py:10969
-#, fuzzy
-#| msgid "Present Mode (Experimental)"
 msgid "Battle.net (Experimental)"
-msgstr "Режим на презентацията (експериментално)"
+msgstr "Battle.net (експериментално)"
 
 #: faugus/launcher.py:10974
 msgid "Install a launcher"
@@ -1613,10 +1611,11 @@ msgstr "MangoHud не е намерен"
 #: faugus/utils.py:1741
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
 msgstr ""
+"За да използвате MangoHud, Faugus се нуждае от разширението за MangoHud."
 
 #: faugus/utils.py:1741
 msgid "Run the command below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "Изпълнете команда по-долу в терминал, а след това рестартирайте Faugus."
 
 #: faugus/utils.py:1747 faugus/utils.py:1761
 msgid ""
@@ -1670,10 +1669,8 @@ msgid "Uninstall failed"
 msgstr "Деинсталирането беше неуспешно"
 
 #: faugus/utils.py:2445
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Battle.net"
-msgstr "Свалянето на Legendary беше неуспешно"
+msgstr "Свалянето на Battle.net беше неуспешно"
 
 #: faugus/utils.py:2577
 msgid "Select a command or script"
