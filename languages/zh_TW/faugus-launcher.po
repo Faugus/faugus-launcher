@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 01:10+0000\n"
-"PO-Revision-Date: 2026-12-20 01:11+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 17:38+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -349,29 +349,27 @@ msgstr "標題"
 
 #: faugus/launcher.py:3275
 msgid "Title outline"
-msgstr ""
+msgstr "標題外框"
 
 #: faugus/launcher.py:3276
 msgid "Details text"
-msgstr ""
+msgstr "詳細資訊文字"
 
 #: faugus/launcher.py:3277
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "背景"
+msgstr "詳細資訊背景"
 
 #: faugus/launcher.py:3278
 msgid "Details border"
-msgstr ""
+msgstr "詳細資訊邊框"
 
 #: faugus/launcher.py:3290
 msgid "Above"
-msgstr ""
+msgstr "上方"
 
 #: faugus/launcher.py:3291
 msgid "Below"
-msgstr ""
+msgstr "下方"
 
 #: faugus/launcher.py:3294 faugus/launcher.py:3322
 msgid "Position"
@@ -729,18 +727,16 @@ msgid "{} years ago"
 msgstr "{} 年前"
 
 #: faugus/launcher.py:5271
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "本次遊玩時間：{}"
+msgstr "本次遊玩時間"
 
 #: faugus/launcher.py:5281
 msgid "%B %-d"
-msgstr ""
+msgstr "%B %-d"
 
 #: faugus/launcher.py:5281
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%B %-d, %Y"
 
 #: faugus/launcher.py:5329
 #, python-format
