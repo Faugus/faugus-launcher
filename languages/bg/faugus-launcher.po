@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:54+0000\n"
-"PO-Revision-Date: 2026-12-21 13:58+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-22 11:33+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -1085,13 +1085,11 @@ msgid "Cloud Sync"
 msgstr "Синхронизиране с облака"
 
 #: faugus/launcher.py:8179 faugus/launcher.py:9975
-#, fuzzy
-#| msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
 msgstr ""
-"Синхронизиране на файловете на запазените игри и игралното време за GOG и "
-"Epic Games с облака"
+"Синхронизиране на файловете на запазените игри и игралното време за Steam, "
+"GOG и Epic Games с облака"
 
 #: faugus/launcher.py:8182 faugus/launcher.py:9979 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1201,20 +1199,16 @@ msgid "Duplicate %s"
 msgstr "Дублиране на %s"
 
 #: faugus/launcher.py:8968
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Steam"
-msgstr "Вписване в GOG"
+msgstr "Вписване в Steam"
 
 #: faugus/launcher.py:8993
-#, fuzzy
-#| msgid "User"
 msgid "Username"
-msgstr "Потребител"
+msgstr "Потребителско име"
 
 #: faugus/launcher.py:8993
 msgid "Password"
-msgstr ""
+msgstr "Парола"
 
 #: faugus/launcher.py:9049 faugus/launcher.py:9843 faugus/launcher.py:11085
 msgid "Sign in"
@@ -1226,18 +1220,16 @@ msgid "Loading..."
 msgstr "Зареждане…"
 
 #: faugus/launcher.py:9069
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Aurelia"
-msgstr "Свалянето на Legendary беше неуспешно"
+msgstr "Свалянето на Aurelia беше неуспешно"
 
 #: faugus/launcher.py:9121 faugus/launcher.py:9200
 msgid "Approve this sign-in in your Steam Mobile app."
-msgstr ""
+msgstr "Одобрете това вписване в мобилното приложение на Steam."
 
 #: faugus/launcher.py:9136
 msgid "QR sign-in is unavailable"
-msgstr ""
+msgstr "Вписването чрез QR код не е възможно"
 
 #: faugus/launcher.py:9162 faugus/launcher.py:9173 faugus/launcher.py:9351
 msgid "Signing in..."
@@ -1245,15 +1237,17 @@ msgstr "Вписване…"
 
 #: faugus/launcher.py:9203
 msgid "Steam Guard code sent to your email"
-msgstr ""
+msgstr "Кодът от Steam Guard е изпратен на е-пощата Ви"
 
 #: faugus/launcher.py:9205
 msgid "Steam Guard code from your Steam Mobile app"
-msgstr ""
+msgstr "Код от Steam Guard от мобилното приложение на Steam"
 
 #: faugus/launcher.py:9215
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
+"Одобрете това вписване в мобилното приложение на Steam, а след това се "
+"впишете отново."
 
 #: faugus/launcher.py:9235 faugus/utils.py:2286 faugus/utils.py:2350
 #: faugus/utils.py:2357 faugus/utils.py:2449
@@ -1494,10 +1488,8 @@ msgid "Install a launcher"
 msgstr "Инсталиране на стартираща програма"
 
 #: faugus/launcher.py:11319
-#, fuzzy
-#| msgid "WOW64 (experimental)"
 msgid "Experimental"
-msgstr "WOW64 (експериментално)"
+msgstr "Експериментално"
 
 #: faugus/launcher.py:11370
 msgid "Select the game installer"
@@ -1553,15 +1545,14 @@ msgid "Failed to install %s"
 msgstr "Инсталирането на %s беше неуспешно"
 
 #: faugus/runner.py:612 faugus/runner.py:615
-#, fuzzy, python-format
-#| msgid "Do you want to install it?"
+#, python-format
 msgid "Not enough space to install %s"
-msgstr "Искате ли да го инсталирате?"
+msgstr "Няма достатъчно място за инсталиране на %s"
 
 #: faugus/runner.py:613
 #, python-format
 msgid "It needs %s, but only %s is free."
-msgstr ""
+msgstr "Необходимото място е %s, но свободното е само %s."
 
 #: faugus/runner.py:629
 #, python-format
