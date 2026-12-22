@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 05:30+0000\n"
-"PO-Revision-Date: 2026-12-13 16:07+0000\n"
+"PO-Revision-Date: 2026-12-21 13:58+0000\n"
 "Last-Translator: Михайло Щетінін "
 "<karnemorkon@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/faugus-"
@@ -156,10 +156,8 @@ msgid "Cancelling..."
 msgstr "Скасування..."
 
 #: faugus/backup.py:960
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to save the backup settings?"
-msgstr "Ви хочете зберегти зміни?"
+msgstr "Ви хочете зберегти налаштування резервної копії?"
 
 #: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1526
 #: faugus/launcher.py:3073 faugus/launcher.py:3970 faugus/launcher.py:5381
@@ -256,7 +254,7 @@ msgstr "Зупинити всі запущені ігри"
 
 #: faugus/launcher.py:1721
 msgid "Filter..."
-msgstr ""
+msgstr "Фільтр..."
 
 #: faugus/launcher.py:1731
 msgid "Alphabetical"
@@ -354,17 +352,15 @@ msgstr "Назва"
 
 #: faugus/launcher.py:3271
 msgid "Title outline"
-msgstr ""
+msgstr "Структура заголовка"
 
 #: faugus/launcher.py:3272
 msgid "Details text"
-msgstr ""
+msgstr "Детальніше"
 
 #: faugus/launcher.py:3273
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "Фон"
+msgstr "Деталі фону"
 
 #: faugus/launcher.py:3274
 msgid "Details border"
