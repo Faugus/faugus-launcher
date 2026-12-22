@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 17:39+0000\n"
-"PO-Revision-Date: 2026-12-20 17:38+0000\n"
+"PO-Revision-Date: 2026-12-20 19:14+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -1348,18 +1348,16 @@ msgid "Remove"
 msgstr "Remover"
 
 #: faugus/launcher.py:9976
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "GameMode não encontrado"
+msgstr "Steam não encontrada"
 
 #: faugus/launcher.py:9977
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr ""
+msgstr "Para adicionar atalhos à Steam, o Faugus precisa ter acesso à Steam."
 
 #: faugus/launcher.py:9977
 msgid "Run the commands below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "Execute os comandos abaixo em um terminal, então reinicie o Faugus."
 
 #: faugus/launcher.py:9986 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1569,11 +1567,11 @@ msgstr "MangoHud não encontrado"
 
 #: faugus/utils.py:1732
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
-msgstr ""
+msgstr "Para usar o MangoHud, o Faugus precisa da extensão do MangoHud."
 
 #: faugus/utils.py:1732
 msgid "Run the command below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "Execute o comando abaixo em um terminal, então reinicie o Faugus."
 
 #: faugus/utils.py:1738 faugus/utils.py:1752
 msgid ""
