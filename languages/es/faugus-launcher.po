@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:54+0000\n"
-"PO-Revision-Date: 2026-12-21 05:30+0000\n"
+"PO-Revision-Date: 2026-12-22 01:29+0000\n"
 "Last-Translator: grego9 <grego9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/es/>\n"
@@ -1084,13 +1084,11 @@ msgid "Cloud Sync"
 msgstr "Sincronización en la nube"
 
 #: faugus/launcher.py:8179 faugus/launcher.py:9975
-#, fuzzy
-#| msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
 msgstr ""
-"Sincroniza las partidas guardadas y el tiempo de juego de GOG y Epic Games "
-"con la nube"
+"Sincroniza las partidas guardadas y el tiempo de juego de Steam, GOG y Epic "
+"Games con la nube"
 
 #: faugus/launcher.py:8182 faugus/launcher.py:9979 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1200,20 +1198,16 @@ msgid "Duplicate %s"
 msgstr "Duplicar %s"
 
 #: faugus/launcher.py:8968
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Steam"
-msgstr "Iniciar sesión en GOG"
+msgstr "Iniciar sesión en Steam"
 
 #: faugus/launcher.py:8993
-#, fuzzy
-#| msgid "User"
 msgid "Username"
-msgstr "Usuario"
+msgstr "Nombre de usuario"
 
 #: faugus/launcher.py:8993
 msgid "Password"
-msgstr ""
+msgstr "Contraseña"
 
 #: faugus/launcher.py:9049 faugus/launcher.py:9843 faugus/launcher.py:11085
 msgid "Sign in"
@@ -1225,18 +1219,16 @@ msgid "Loading..."
 msgstr "Cargando..."
 
 #: faugus/launcher.py:9069
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Aurelia"
-msgstr "No se pudo descargar Legendary"
+msgstr "No se pudo descargar Aurelia"
 
 #: faugus/launcher.py:9121 faugus/launcher.py:9200
 msgid "Approve this sign-in in your Steam Mobile app."
-msgstr ""
+msgstr "Aprueba este inicio de sesión en la aplicación móvil de Steam."
 
 #: faugus/launcher.py:9136
 msgid "QR sign-in is unavailable"
-msgstr ""
+msgstr "El inicio de sesión con QR no está disponible"
 
 #: faugus/launcher.py:9162 faugus/launcher.py:9173 faugus/launcher.py:9351
 msgid "Signing in..."
@@ -1244,15 +1236,17 @@ msgstr "Iniciando sesión..."
 
 #: faugus/launcher.py:9203
 msgid "Steam Guard code sent to your email"
-msgstr ""
+msgstr "Código de Steam Guard enviado a tu correo electrónico"
 
 #: faugus/launcher.py:9205
 msgid "Steam Guard code from your Steam Mobile app"
-msgstr ""
+msgstr "Código de Steam Guard de la aplicación móvil de Steam"
 
 #: faugus/launcher.py:9215
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
+"Aprueba este inicio de sesión en la aplicación móvil de Steam y luego vuelve "
+"a iniciar sesión."
 
 #: faugus/launcher.py:9235 faugus/utils.py:2286 faugus/utils.py:2350
 #: faugus/utils.py:2357 faugus/utils.py:2449
@@ -1268,10 +1262,8 @@ msgid "Sign in to GOG"
 msgstr "Iniciar sesión en GOG"
 
 #: faugus/launcher.py:9391
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Battle.net"
-msgstr "Iniciar sesión en GOG"
+msgstr "Iniciar sesión en Battle.net"
 
 #: faugus/launcher.py:9428
 msgid "Don't show this next time"
@@ -1280,12 +1272,15 @@ msgstr "No mostrar esto la próxima vez"
 #: faugus/launcher.py:9542
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
 msgstr ""
+"Blizzard no permite que aplicaciones de terceros se conecten a Battle.net."
 
 #: faugus/launcher.py:9543
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
 msgstr ""
+"Úsalo bajo tu propio riesgo: podrían suspender o bloquear tu cuenta.\n"
+"Si prefieres una opción segura, instala el cliente oficial de Battle.net."
 
 #: faugus/launcher.py:9546 faugus/utils.py:1561
 msgid "Warning"
@@ -1296,10 +1291,8 @@ msgid "Continue"
 msgstr "Continuar"
 
 #: faugus/launcher.py:9550
-#, fuzzy
-#| msgid "Install a launcher"
 msgid "Install Battle.net"
-msgstr "Instalar un lanzador"
+msgstr "Instalar Battle.net"
 
 #: faugus/launcher.py:9561
 #, python-brace-format
@@ -1365,7 +1358,7 @@ msgstr "Usuario"
 
 #: faugus/launcher.py:9860
 msgid "Account"
-msgstr ""
+msgstr "Cuenta"
 
 #: faugus/launcher.py:9905
 msgid "Path to the game executable"
@@ -1493,10 +1486,8 @@ msgid "Install a launcher"
 msgstr "Instalar un lanzador"
 
 #: faugus/launcher.py:11319
-#, fuzzy
-#| msgid "WOW64 (experimental)"
 msgid "Experimental"
-msgstr "WOW64 (experimental)"
+msgstr "Experimental"
 
 #: faugus/launcher.py:11370
 msgid "Select the game installer"
@@ -1552,15 +1543,14 @@ msgid "Failed to install %s"
 msgstr "No se pudo instalar %s"
 
 #: faugus/runner.py:612 faugus/runner.py:615
-#, fuzzy, python-format
-#| msgid "Do you want to install it?"
+#, python-format
 msgid "Not enough space to install %s"
-msgstr "¿Quieres instalarlo?"
+msgstr "No hay suficiente espacio para instalar %s"
 
 #: faugus/runner.py:613
 #, python-format
 msgid "It needs %s, but only %s is free."
-msgstr ""
+msgstr "Se necesitan %s, pero solo hay %s disponibles."
 
 #: faugus/runner.py:629
 #, python-format
@@ -1728,10 +1718,8 @@ msgid "Uninstall failed"
 msgstr "La desinstalación falló"
 
 #: faugus/utils.py:2446
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Battle.net"
-msgstr "No se pudo descargar Legendary"
+msgstr "No se pudo descargar Battle.net"
 
 #: faugus/utils.py:2634
 msgid "Select a command or script"
