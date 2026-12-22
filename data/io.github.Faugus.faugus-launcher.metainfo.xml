@@ -85,8 +85,8 @@
           <li>Removed the Faugus 2.0 migration.</li>
           <li>Fixed invalid fields not being highlighted in Add Game.</li>
           <li>Shows a not enough space message when a store install fails.</li>
-          <li>Added experimental Battle.net support.</li>
-          <li>Added experimental Steam support.</li>
+          <li>Added experimental support for running Battle.net games without the Battle.net client.</li>
+          <li>Added experimental support for running Steam games without the Steam client.</li>
           <li>Updated translations.</li>
         </ul>
       </description>
