@@ -140,7 +140,7 @@ jobs:
       - name: Install build dependencies
         run: |
           pacman -Syu --noconfirm --needed git openssh curl jq \
-            python-gobject python-requests python-pillow python-vdf python-psutil \
+            python-gobject python-requests python-pillow python-vdf python-psutil python-qrcode \
             icoextract gtk4 libadwaita libmanette webkitgtk-6.0 meson
 
       - name: Prepare PKGBUILD
