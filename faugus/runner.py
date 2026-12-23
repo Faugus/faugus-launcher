@@ -1633,8 +1633,8 @@ def build_launch_command(game):
     lossless_hdr = game.get("lossless_hdr", "")
     lossless_present = game.get("lossless_present", "")
     icon = game.get("icon", "")
-    disable_umu = bool(game.get("disable_umu", "")) and runner == "Linux-Native"
-    linux_runtime = game.get("runtime","")
+    linux_runtime = resolve_game_runtime(game.get("runtime", ""))
+    disable_umu = runner == "Linux-Native" and (bool(game.get("disable_umu", "")) or linux_runtime == "disable-runtime")
     epic_app = game.get("epic_app", "")
     gog_app = game.get("gog_app", "")
     bnet_app = game.get("bnet_app", "")

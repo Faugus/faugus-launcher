@@ -6913,9 +6913,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if game_runner == "Linux-Native":
             edit_game_dialog.combobox_launcher.set_active_id_silent("linux")
             edit_game_dialog.on_combobox_changed(edit_game_dialog.combobox_launcher, skip_cleanup=True)
-            edit_game_dialog.combobox_runtime.set_active_id_silent(
-                game.runtime or ("disable-runtime" if game.disable_umu else "umu-steamrt4")
-            )
+            if game.runtime != "Default":
+                edit_game_dialog.checkbox_custom_runtime.set_active(True)
+                edit_game_dialog.combobox_runtime.set_active_id_silent(
+                    game.runtime or ("disable-runtime" if game.disable_umu else "umu-steamrt4")
+                )
         if game_runner == "Steam":
             edit_game_dialog.combobox_launcher.set_active_id_silent("steam")
             edit_game_dialog.on_combobox_changed(edit_game_dialog.combobox_launcher, skip_cleanup=True)
@@ -7254,7 +7256,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 gpu = add_game_dialog.combobox_gpu.get_active_id() or ""
 
             disable_umu = True if (
-                launcher_id == "linux" and add_game_dialog.combobox_runtime.get_active_id() == "disable-runtime"
+                launcher_id == "linux" and add_game_dialog.selected_runtime() == "disable-runtime"
             ) else ""
 
             game = Game(
@@ -7291,7 +7293,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 steam_user=add_game_dialog.combobox_steam_user.get_active_id() if launcher_id == "steam" else "",
                 disable_umu=disable_umu,
                 discord_rpc=discord_rpc,
-                runtime=add_game_dialog.combobox_runtime.get_active_id(),
+                runtime=add_game_dialog.selected_runtime(),
                 wayland=wayland,
                 wow64=wow64,
                 gpu=gpu,
@@ -7624,7 +7626,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
             if edit_game_dialog.combobox_launcher.get_active_id() == "linux":
                 game.runner = "Linux-Native"
-                game.runtime = edit_game_dialog.combobox_runtime.get_active_id()
+                game.runtime = edit_game_dialog.selected_runtime()
                 game.disable_umu = True if game.runtime == "disable-runtime" else ""
             else:
                 game.disable_umu = ""
@@ -8104,6 +8106,11 @@ class Settings(Gtk.Box):
         self.label_runner.set_halign(Gtk.Align.START)
         self.combobox_runner = IdComboBox()
 
+        self.label_runtime = Gtk.Label(label=_("Runtime"))
+        self.label_runtime.set_halign(Gtk.Align.START)
+        self.combobox_runtime = IdComboBox()
+        populate_combobox_with_runtimes(self.combobox_runtime)
+
         self.button_proton_manager = Gtk.Button(label=_("Proton Manager"))
         self.button_proton_manager.connect("clicked", self.on_button_proton_manager_clicked)
 
@@ -8291,6 +8298,7 @@ class Settings(Gtk.Box):
             section_column(
                 titled_section(self.label_default_prefix, (prefix_row,)),
                 titled_section(self.label_runner, (self.combobox_runner, self.button_proton_manager)),
+                titled_section(self.label_runtime, (self.combobox_runtime,)),
                 titled_section(_("Default Prefix Tools"), (section_row(self.button_winetricks_default, self.button_winecfg_default),)),
             ),
         )
@@ -8516,6 +8524,7 @@ class Settings(Gtk.Box):
         config.set_value("language", self.combobox_language.get_active_id())
         config.set_value("default-prefix", self.entry_default_prefix.get_text())
         config.set_value("default-runner", self.get_default_runner())
+        config.set_value("default-runtime", self.combobox_runtime.get_active_id())
         config.set_value("gpu", self.combobox_gpu.get_active_id())
         config.set_value("interface-mode", self.combobox_interface.get_active_id())
         config.set_value("steamgriddb-api-key", self.entry_steamgriddb_key.get_text().strip())
@@ -8762,6 +8771,8 @@ class Settings(Gtk.Box):
 
         if not self.combobox_runner.set_active_id(default_runner):
             self.combobox_runner.set_active(0)
+        if not self.combobox_runtime.set_active_id(cfg.config.get('default-runtime', '').strip('"')):
+            self.combobox_runtime.set_active(0)
         if not self.combobox_gpu.set_active_id(cfg.config.get('gpu', '').strip('"')):
             self.combobox_gpu.set_active(0)
         self.entry_steamgriddb_key.set_text(steamgriddb_api_key)
@@ -9976,11 +9987,9 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.box_path_action.append(self.button_path_action)
         self.box_path_action.append(self.button_search)
 
-        self.label_runtime = Gtk.Label(label=_("Runtime"))
-        self.label_runtime.set_halign(Gtk.Align.START)
-        self.label_runtime.set_visible(False)
+        self.checkbox_custom_runtime = Gtk.CheckButton(label=_("Specific Runtime"))
+        self.checkbox_custom_runtime.connect("toggled", self.on_checkbox_custom_runtime_toggled)
         self.combobox_runtime = IdComboBox()
-        self.combobox_runtime.set_visible(False)
 
         self.label_prefix = Gtk.Label(label=_("Prefix"))
         self.label_prefix.set_halign(Gtk.Align.START)
@@ -10265,7 +10274,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_path.set_hexpand(True)
         self.grid_path.attach(self.box_path_action, 3, 1, 1, 1)
 
-        self.grid_runtime.attach(self.label_runtime, 0, 0, 1, 1)
+        self.grid_runtime.attach(self.checkbox_custom_runtime, 0, 0, 1, 1)
         self.grid_runtime.attach(self.combobox_runtime, 0, 1, 1, 1)
         self.combobox_runtime.set_hexpand(True)
 
@@ -10365,7 +10374,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         load_section_css()
         for label in (
             self.label_steam_user, self.label_steam_title, self.label_store_user, self.label_store_title,
-            self.label_store_library, self.label_title, self.label_path, self.label_runtime, self.label_prefix,
+            self.label_store_library, self.label_title, self.label_path, self.label_prefix,
             self.label_shortcut, self.label_gpu, self.label_game_arguments,
             self.grid_pre_launch.get_child_at(0, 0), self.grid_post_launch.get_child_at(0, 0),
         ):
@@ -10376,10 +10385,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.combobox_launcher.connect("changed", self.on_combobox_changed)
 
         self.populate_combobox_with_runners()
-        self.populate_combobox_with_runtimes()
-        self.combobox_runtime.set_active_id("umu-steamrt4")
+        populate_combobox_with_runtimes(self.combobox_runtime)
 
         self.on_checkbox_custom_runner_toggled(self.checkbox_custom_runner)
+        self.on_checkbox_custom_runtime_toggled(self.checkbox_custom_runtime)
 
         self.checkbox_mangohud.set_active(self.default_mangohud)
         self.checkbox_gamemode.set_active(self.default_gamemode)
@@ -11012,7 +11021,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_no_sleep.set_visible(True)
         self.checkbox_shortcut_steam.set_visible(True)
         self.combobox_steam_shortcut_user.set_visible(True)
-        self.combobox_runtime.set_visible(False)
         self.set_settings_tabs(True, show_addapp=active_id == "windows")
         self.tab_switcher.set_reveal_child(True)
         self.button_shortcut_icon.set_visible(True)
@@ -11034,8 +11042,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.grid_title.set_visible(True)
             self.grid_path.set_visible(True)
             self.grid_runtime.set_visible(True)
-            self.label_runtime.set_visible(True)
-            self.combobox_runtime.set_visible(True)
 
         elif active_id == "steam":
             self.grid_steam_title.set_visible(True)
@@ -11359,13 +11365,6 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.combobox_launcher.append("battlenet", "Battle.net")
         self.combobox_launcher.append("aurelia", "Steam")
 
-    def populate_combobox_with_runtimes(self):
-        self.combobox_runtime.append("umu-steamrt4", "SteamRT4 ({})".format(_("Default")), "SteamRT4")
-        self.combobox_runtime.append("umu-sniper", "Sniper")
-        self.combobox_runtime.append("umu-soldier", "Soldier")
-        self.combobox_runtime.append("umu-scout", "Scout")
-        self.combobox_runtime.append("disable-runtime", _("Disabled"))
-
     def populate_combobox_with_runners(self):
         populate_combobox_with_runners(self.combobox_runner)
 
@@ -11378,10 +11377,20 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
     def selected_runner(self):
         return self.combobox_runner.get_active_id() if self.checkbox_custom_runner.get_active() else "Default"
 
+    def on_checkbox_custom_runtime_toggled(self, checkbox):
+        custom = checkbox.get_active()
+        self.combobox_runtime.set_sensitive(custom)
+        if not custom and not self.combobox_runtime.set_active_id(self.default_runtime):
+            self.combobox_runtime.set_active(0)
+
+    def selected_runtime(self):
+        return self.combobox_runtime.get_active_id() if self.checkbox_custom_runtime.get_active() else "Default"
+
     def load_config(self):
         cfg = ConfigManager()
 
         self.default_runner = cfg.config.get('default-runner', '')
+        self.default_runtime = cfg.config.get('default-runtime', '')
         self.default_prefix = cfg.config.get('default-prefix', '')
         self.default_mangohud = cfg.config.get('mangohud') == 'True'
         self.default_gamemode = cfg.config.get('gamemode') == 'True'

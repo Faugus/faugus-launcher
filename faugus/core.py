@@ -424,6 +424,13 @@ def resolve_game_runner(runner):
     return ConfigManager().config.get('default-runner', '').strip('"')
 
 
+def resolve_game_runtime(runtime):
+    if runtime != "Default":
+        return runtime
+    from faugus.config_manager import ConfigManager
+    return ConfigManager().config.get('default-runtime', '').strip('"')
+
+
 _gpus_cache = None
 
 

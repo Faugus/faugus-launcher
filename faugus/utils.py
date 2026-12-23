@@ -2266,6 +2266,15 @@ def populate_combobox_with_runners(combobox):
     combobox.configure_ellipsize(20)
 
 
+def populate_combobox_with_runtimes(combobox):
+    combobox.append("umu-steamrt4", "SteamRT4 ({})".format(_("Default")), "SteamRT4")
+    combobox.append("umu-sniper", "Sniper")
+    combobox.append("umu-soldier", "Soldier")
+    combobox.append("umu-scout", "Scout")
+    combobox.append("disable-runtime", _("Disabled"))
+    combobox.set_active(0)
+
+
 EPIC_LOGIN_URL = "https://www.epicgames.com/id/login?responseType=code"
 EPIC_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EpicGamesLauncher"
 
