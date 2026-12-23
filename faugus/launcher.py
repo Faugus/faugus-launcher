@@ -6166,7 +6166,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def update_covers_margin(self):
         margin = max(50, 40 + math.ceil(self.cover_dimensions(self.cover_size)[1] * 0.025))
-        for widget, value in ((self.scroll_box, 0), (self.flowbox, margin)):
+        for widget, value in ((self.scroll_box, 10), (self.flowbox, margin - 10)):
             widget.set_margin_top(value)
             widget.set_margin_bottom(value)
             widget.set_margin_start(value)
