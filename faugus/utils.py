@@ -1400,10 +1400,6 @@ def parse_lnk_target_path(lnk_path):
 
     if local_base_path_offset_unicode:
         start = link_info_start + local_base_path_offset_unicode
-        # Scan for the UTF-16 NUL terminator on code-unit boundaries:
-        # a plain find(b"\x00\x00") also matches across units (e.g. the
-        # high byte of "\\" followed by the low byte of "一", U+4E00),
-        # truncating paths containing such characters.
         end = start
         while data[end:end + 2] not in (b"", b"\x00\x00"):
             end += 2
