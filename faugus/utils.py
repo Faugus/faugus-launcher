@@ -1400,11 +1400,11 @@ def parse_lnk_target_path(lnk_path):
 
     if local_base_path_offset_unicode:
         start = link_info_start + local_base_path_offset_unicode
-        end = data.find(b"\x00\x00", start)
-        if end == -1:
+        end = start
+        while data[end:end + 2] not in (b"", b"\x00\x00"):
+            end += 2
+        if end + 2 > len(data):
             return None
-        if (end - start) % 2 != 0:
-            end += 1
         try:
             return data[start:end].decode("utf-16-le")
         except UnicodeDecodeError:
