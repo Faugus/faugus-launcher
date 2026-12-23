@@ -62,6 +62,7 @@ export VERSION="$TAG-$PKGREL"
 ninja -C "$MESON_BUILD_DIR" install
 
 PY_DYNLOAD=$(python3 -c 'import sysconfig; print(sysconfig.get_path("platstdlib"))')/lib-dynload
+PIL_DIR=$(python3 -c 'import PIL, os; print(os.path.dirname(PIL.__file__))')
 
 export APPDIR="$BUILD_ROOT/AppDir"
 export OUTNAME="Faugus-$TAG-$PKGREL-$ARCH.AppImage"
@@ -75,6 +76,7 @@ sh "$QUICK_SHARUN" \
 	/usr/bin/faugus-launcher \
 	"$PY_DYNLOAD"/_ssl.* \
 	"$PY_DYNLOAD"/_hashlib.* \
+	"$PIL_DIR"/*.so \
 	/usr/lib/libgtk-4.so* \
 	/usr/lib/libadwaita-1.so* \
 	/usr/lib/libmanette-0.2.so* \
