@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 15:27+0000\n"
-"PO-Revision-Date: 2026-12-22 01:29+0000\n"
+"PO-Revision-Date: 2026-12-23 19:21+0000\n"
 "Last-Translator: Michael Stahl <mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/de/>\n"
@@ -735,11 +735,11 @@ msgstr "Spiele für"
 
 #: faugus/launcher.py:5336
 msgid "%B %-d"
-msgstr "%-d.%B"
+msgstr "%-d. %B"
 
 #: faugus/launcher.py:5336
 msgid "%B %-d, %Y"
-msgstr "%-d.%B %Y"
+msgstr "%-d. %B %Y"
 
 #: faugus/launcher.py:5384
 #, python-format
@@ -783,16 +783,12 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: faugus/launcher.py:6708
-#, fuzzy
-#| msgid "Steam not found"
 msgid "Steam games can't run"
-msgstr "Steam nicht gefunden"
+msgstr "Steam-Spiele können nicht ausgeführt werden"
 
 #: faugus/launcher.py:6709
-#, fuzzy
-#| msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgid "To run Steam games, Faugus needs access to the host system."
-msgstr "Um eine Steamverknüpfung hinzuzufügen benötigt Faugus Zusang zu Steam."
+msgstr "Um ein Steamspiel auszuführen, benötigt Faugus Zugang zu Steam."
 
 #: faugus/launcher.py:6709 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
@@ -1456,7 +1452,7 @@ msgstr "Steam nicht gefunden"
 
 #: faugus/launcher.py:10400
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr "Um eine Steamverknüpfung hinzuzufügen benötigt Faugus Zusang zu Steam."
+msgstr "Um eine Steamverknüpfung hinzuzufügen benötigt Faugus Zugang zu Steam."
 
 #: faugus/launcher.py:10400
 msgid "Run the commands below in a terminal, then restart Faugus."
