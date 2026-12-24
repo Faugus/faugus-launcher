@@ -258,6 +258,7 @@ class FaugusRun:
         set_env("PROTON_BATTLEYE_RUNTIME", BE_DIR)
         set_env("PROTON_VOICE_FILES", VOICES_DIR)
 
+        set_env("UMU_USE_STEAM", "1")
         set_env("UMU_CONTAINER_NSENTER", "1")
 
         self.extract_env_from_message()
