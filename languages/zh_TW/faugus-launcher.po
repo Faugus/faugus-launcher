@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 22:58+0000\n"
-"PO-Revision-Date: 2026-12-23 01:14+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 23:26+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -1372,10 +1372,8 @@ msgid "Run an installer"
 msgstr "執行遊戲安裝程式"
 
 #: faugus/launcher.py:9990
-#, fuzzy
-#| msgid "Specific Proton"
 msgid "Specific Runtime"
-msgstr "指定 Proton"
+msgstr "指定執行環境"
 
 #: faugus/launcher.py:9998
 msgid "Path to the prefix"
