@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 22:58+0000\n"
-"PO-Revision-Date: 2026-12-23 01:14+0000\n"
+"PO-Revision-Date: 2026-12-23 23:26+0000\n"
 "Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "faugus-launcher/faugus-launcher/pt_BR/>\n"
@@ -1388,10 +1388,8 @@ msgid "Run an installer"
 msgstr "Executar um instalador"
 
 #: faugus/launcher.py:9990
-#, fuzzy
-#| msgid "Specific Proton"
 msgid "Specific Runtime"
-msgstr "Proton Específico"
+msgstr "Ambiente Específico"
 
 #: faugus/launcher.py:9998
 msgid "Path to the prefix"
