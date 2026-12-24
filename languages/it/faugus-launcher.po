@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 15:27+0000\n"
-"PO-Revision-Date: 2026-12-22 11:33+0000\n"
+"PO-Revision-Date: 2026-12-23 01:14+0000\n"
 "Last-Translator: cas9 <cas9@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
@@ -784,17 +784,14 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #: faugus/launcher.py:6708
-#, fuzzy
-#| msgid "Steam not found"
 msgid "Steam games can't run"
-msgstr "Steam non trovato"
+msgstr "Giochi di Steam non possono essere eseguiti"
 
 #: faugus/launcher.py:6709
-#, fuzzy
-#| msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgid "To run Steam games, Faugus needs access to the host system."
 msgstr ""
-"Per aggiungere scorciatoie a Steam, Faugus ha bisogno di accesso a Steam."
+"Per eseguire i giochi di Steam, Faugus ha bisogno dell'accesso al sistema "
+"host."
 
 #: faugus/launcher.py:6709 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
