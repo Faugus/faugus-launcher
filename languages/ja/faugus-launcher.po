@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 22:58+0000\n"
-"PO-Revision-Date: 2026-12-23 07:43+0000\n"
+"PO-Revision-Date: 2026-12-24 17:04+0000\n"
 "Last-Translator: skyhighcaterpie "
 "<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -471,7 +471,7 @@ msgstr "Ctrl+Hキーで隠されたゲームの表示を切り替え"
 
 #: faugus/launcher.py:3342
 msgid "Auto-hide"
-msgstr "最下部のフッターバーを自動的に隠す"
+msgstr "コントロールバーを自動的に隠す"
 
 #: faugus/launcher.py:3342
 msgid "Automatically hides widgets"
@@ -479,7 +479,7 @@ msgstr "ウィジェットを自動的に非表示にします"
 
 #: faugus/launcher.py:3343
 msgid "Filter"
-msgstr "フィルター"
+msgstr "フィルターボタン"
 
 #: faugus/launcher.py:3343
 msgid "Displays a button to filter games"
@@ -1389,10 +1389,8 @@ msgid "Run an installer"
 msgstr "インストーラーを実行する"
 
 #: faugus/launcher.py:9990
-#, fuzzy
-#| msgid "Specific Proton"
 msgid "Specific Runtime"
-msgstr "特定のProton（Windows互換レイヤー）"
+msgstr "特定のRuntime"
 
 #: faugus/launcher.py:9998
 msgid "Path to the prefix"
