@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 15:27+0000\n"
-"PO-Revision-Date: 2026-12-21 13:58+0000\n"
+"PO-Revision-Date: 2026-12-23 19:21+0000\n"
 "Last-Translator: Михайло Щетінін "
 "<karnemorkon@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/faugus-"
@@ -365,15 +365,15 @@ msgstr "Деталі фону"
 
 #: faugus/launcher.py:3280
 msgid "Details border"
-msgstr ""
+msgstr "Рамка деталей"
 
 #: faugus/launcher.py:3292
 msgid "Above"
-msgstr ""
+msgstr "Вище"
 
 #: faugus/launcher.py:3293
 msgid "Below"
-msgstr ""
+msgstr "Нижче"
 
 #: faugus/launcher.py:3296 faugus/launcher.py:3324
 msgid "Position"
@@ -408,14 +408,12 @@ msgid "Sets how games are scrolled through"
 msgstr "Визначає спосіб перегляду ігор"
 
 #: faugus/launcher.py:3310
-#, fuzzy
-#| msgid "Carrousel"
 msgid "Carousel"
 msgstr "Карусель"
 
 #: faugus/launcher.py:3311
 msgid "Shelf"
-msgstr ""
+msgstr "Полиця"
 
 #: faugus/launcher.py:3325
 msgid "Orientation"
@@ -423,7 +421,7 @@ msgstr "Орієнтація"
 
 #: faugus/launcher.py:3327
 msgid "Style"
-msgstr ""
+msgstr "Стиль"
 
 #: faugus/launcher.py:3331
 msgid "Layout"
@@ -483,17 +481,15 @@ msgstr "Автоматично приховує віджети"
 
 #: faugus/launcher.py:3343
 msgid "Filter"
-msgstr ""
+msgstr "Фільтр"
 
 #: faugus/launcher.py:3343
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to filter games"
-msgstr "Відображає кнопку для керування категоріями ігор"
+msgstr "Відображає кнопку для фільтрування ігор"
 
 #: faugus/launcher.py:3343
 msgid "Ctrl+F opens the filter"
-msgstr ""
+msgstr "Ctrl+F відкриває фільтр"
 
 #: faugus/launcher.py:3344 faugus/launcher.py:5321
 msgid "Categories"
@@ -505,13 +501,11 @@ msgstr "Відображає кнопку для керування катего
 
 #: faugus/launcher.py:3345
 msgid "Clock"
-msgstr ""
+msgstr "Годинник"
 
 #: faugus/launcher.py:3345
-#, fuzzy
-#| msgid "Display"
 msgid "Displays a clock"
-msgstr "Показати"
+msgstr "Відображає годинник"
 
 #: faugus/launcher.py:3346
 msgid "Sort"
@@ -523,13 +517,11 @@ msgstr "Відображає кнопку для зміни порядку со�
 
 #: faugus/launcher.py:3347
 msgid "Kill"
-msgstr ""
+msgstr "Вбити"
 
 #: faugus/launcher.py:3347
-#, fuzzy
-#| msgid "Displays a button to manage game categories"
 msgid "Displays a button to kill all running games"
-msgstr "Відображає кнопку для керування категоріями ігор"
+msgstr "Відображає кнопку для завершення всіх запущених ігор"
 
 #: faugus/launcher.py:3353
 msgid "Display"
@@ -548,10 +540,8 @@ msgid "Opacity"
 msgstr "Непрозорість"
 
 #: faugus/launcher.py:3669
-#, fuzzy
-#| msgid "Covers or Carrousel mode with SteamGridDB"
 msgid "Covers or Showcase mode with SteamGridDB"
-msgstr "Обкладинки або режим каруселі зі SteamGridDB"
+msgstr "Обкладинки або режим «Вітрина» за допомогою SteamGridDB"
 
 #: faugus/launcher.py:3678
 msgid "Maximum Rows"
@@ -743,18 +733,16 @@ msgid "{} years ago"
 msgstr "{} років тому"
 
 #: faugus/launcher.py:5326
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "Грає за: {}"
+msgstr "Грає за"
 
 #: faugus/launcher.py:5336
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d %B"
 
 #: faugus/launcher.py:5336
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%-d %B %Y"
 
 #: faugus/launcher.py:5384
 #, python-format
@@ -798,18 +786,17 @@ msgid "Settings"
 msgstr "Налаштування"
 
 #: faugus/launcher.py:6708
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam games can't run"
-msgstr "GameMode не знайдено"
+msgstr "Ігри Steam не запускались"
 
 #: faugus/launcher.py:6709
 msgid "To run Steam games, Faugus needs access to the host system."
-msgstr ""
+msgstr "Щоб запускати ігри Steam, Faugus потребує доступу до хост-системи."
 
 #: faugus/launcher.py:6709 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
 msgstr ""
+"Виконайте наведену нижче команду в терміналі, а потім перезапустіть Faugus."
 
 #: faugus/launcher.py:6955
 #, python-format
@@ -833,10 +820,8 @@ msgid "Do you want to discard this prefix?"
 msgstr "Ви дійсно хочете видалити цей префікс?"
 
 #: faugus/launcher.py:7417 faugus/runner.py:1323 faugus/runner.py:1330
-#, fuzzy
-#| msgid "Downloading"
 msgid "Downloading {}..."
-msgstr "Завантаження"
+msgstr "Завантаження {}..."
 
 #: faugus/launcher.py:7476
 #, python-format
@@ -892,7 +877,7 @@ msgstr "Обкладинки"
 
 #: faugus/launcher.py:8051
 msgid "Showcase"
-msgstr ""
+msgstr "Вітрина"
 
 #: faugus/launcher.py:8053
 msgid "Customize"
@@ -1039,16 +1024,12 @@ msgid "Displays the release notes when the application starts"
 msgstr "Відображає інформацію про версію під час запуску програми"
 
 #: faugus/launcher.py:8151
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "AppImage update"
-msgstr "Автоматичні оновлення"
+msgstr "Оновлення AppImage"
 
 #: faugus/launcher.py:8152
-#, fuzzy
-#| msgid "Displays the release notes when the application starts"
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr "Відображає інформацію про версію під час запуску програми"
+msgstr "Під час запуску програми перевіряється наявність нової версії AppImage"
 
 #: faugus/launcher.py:8156
 msgid "Auto-create shortcuts"
@@ -1112,12 +1093,12 @@ msgstr "Запускає 32-бітні ігри за допомогою 64-бі�
 
 #: faugus/launcher.py:8187 faugus/launcher.py:10012
 msgid "Cloud Sync"
-msgstr ""
+msgstr "Хмарна синхронізація"
 
 #: faugus/launcher.py:8188 faugus/launcher.py:10013
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
-msgstr ""
+msgstr "Синхронізує збереження та час гри із хмарою Steam, GOG та Epic Games"
 
 #: faugus/launcher.py:8191 faugus/launcher.py:10017 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1194,10 +1175,8 @@ msgid "Clear Logs"
 msgstr "Очистити журнали"
 
 #: faugus/launcher.py:8479
-#, fuzzy
-#| msgid "Grid, Covers or Carrousel mode"
 msgid "Grid, Covers or Showcase mode"
-msgstr "Режим сітки, обкладинок або каруселі"
+msgstr "Режим сітки, обкладинок або вітрини"
 
 #: faugus/launcher.py:8596
 msgid "Do you want to save the changes?"
@@ -1229,20 +1208,16 @@ msgid "Duplicate %s"
 msgstr "Дублікати %s"
 
 #: faugus/launcher.py:8977
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Steam"
-msgstr "Увійти в GOG"
+msgstr "Увійти в Steam"
 
 #: faugus/launcher.py:9002
-#, fuzzy
-#| msgid "User"
 msgid "Username"
-msgstr "Користувач"
+msgstr "Ім'я користувача"
 
 #: faugus/launcher.py:9002
 msgid "Password"
-msgstr ""
+msgstr "Пароль"
 
 #: faugus/launcher.py:9058 faugus/launcher.py:9881 faugus/launcher.py:11123
 msgid "Sign in"
@@ -1254,18 +1229,16 @@ msgid "Loading..."
 msgstr "Завантаження..."
 
 #: faugus/launcher.py:9078
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Aurelia"
-msgstr "Не вдалося завантажити «Legendary»"
+msgstr "Не вдалося завантажити Aurelia"
 
 #: faugus/launcher.py:9130 faugus/launcher.py:9209
 msgid "Approve this sign-in in your Steam Mobile app."
-msgstr ""
+msgstr "Підтвердьте цей вхід у мобільному додатку Steam."
 
 #: faugus/launcher.py:9145
 msgid "QR sign-in is unavailable"
-msgstr ""
+msgstr "Реєстрація за допомогою QR-коду недоступна"
 
 #: faugus/launcher.py:9171 faugus/launcher.py:9182 faugus/launcher.py:9366
 msgid "Signing in..."
@@ -1273,15 +1246,16 @@ msgstr "Вхід..."
 
 #: faugus/launcher.py:9212
 msgid "Steam Guard code sent to your email"
-msgstr ""
+msgstr "Код Steam Guard надіслано на вашу електронну пошту"
 
 #: faugus/launcher.py:9214
 msgid "Steam Guard code from your Steam Mobile app"
-msgstr ""
+msgstr "Код Steam Guard із мобільного додатка Steam"
 
 #: faugus/launcher.py:9224
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
+"Підтвердьте цей вхід у мобільному додатку Steam, а потім увійдіть знову."
 
 #: faugus/launcher.py:9244 faugus/utils.py:2298 faugus/utils.py:2362
 #: faugus/utils.py:2369 faugus/utils.py:2461
@@ -1297,10 +1271,8 @@ msgid "Sign in to GOG"
 msgstr "Увійти в GOG"
 
 #: faugus/launcher.py:9410
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Battle.net"
-msgstr "Увійти в GOG"
+msgstr "Увійдіть у Battle.net"
 
 #: faugus/launcher.py:9466
 msgid "Don't show this next time"
@@ -1308,13 +1280,17 @@ msgstr "Наступного разу не показувати це"
 
 #: faugus/launcher.py:9580
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
-msgstr ""
+msgstr "Blizzard не дозволяє стороннім додаткам підключатися до Battle.net."
 
 #: faugus/launcher.py:9581
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
 msgstr ""
+"Користуйтеся ним на власний ризик: ваш обліковий запис може бути тимчасово "
+"заблоковано або назавжди заблоковано.\n"
+"Якщо ви віддаєте перевагу безпечному варіанту, встановіть офіційний клієнт "
+"Battle.net."
 
 #: faugus/launcher.py:9584 faugus/utils.py:1561
 msgid "Warning"
@@ -1326,46 +1302,37 @@ msgstr "Продовжити"
 
 #: faugus/launcher.py:9588
 msgid "Install Battle.net"
-msgstr ""
+msgstr "Встановити Battle.net"
 
 #: faugus/launcher.py:9599
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Faugus {0} є в наявності."
 
 #: faugus/launcher.py:9600
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
-msgstr "Ви хочете зберегти зміни?"
+msgstr "Ви хочете його встановити?"
 
 #: faugus/launcher.py:9602
-#, fuzzy
-#| msgid "Installed"
 msgid "Install"
-msgstr "Встановлено"
+msgstr "Встановити"
 
 #: faugus/launcher.py:9603
-#, fuzzy
-#| msgid "Latest"
 msgid "Later"
-msgstr "Останній"
+msgstr "Пізніше"
 
 #: faugus/launcher.py:9605 faugus/launcher.py:9611
 msgid "Update"
-msgstr ""
+msgstr "Оновлення"
 
 #: faugus/launcher.py:9637
-#, fuzzy, python-brace-format
-#| msgid "Downloading"
+#, python-brace-format
 msgid "Downloading Faugus {0}..."
-msgstr "Завантаження"
+msgstr "Завантаження Faugus {0}..."
 
 #: faugus/launcher.py:9668
-#, fuzzy
-#| msgid "Failed to install %s"
 msgid "Failed to install the update."
-msgstr "Не вдалося встановити %s"
+msgstr "Не вдалося встановити оновлення."
 
 #: faugus/launcher.py:9733
 msgid "New"
@@ -1401,7 +1368,7 @@ msgstr "Користувач"
 
 #: faugus/launcher.py:9898
 msgid "Account"
-msgstr ""
+msgstr "Обліковий запис"
 
 #: faugus/launcher.py:9943
 msgid "Path to the game executable"
@@ -1475,18 +1442,17 @@ msgid "Remove"
 msgstr "Видалити"
 
 #: faugus/launcher.py:10399
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "GameMode не знайдено"
+msgstr "Steam не знайдено"
 
 #: faugus/launcher.py:10400
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr ""
+msgstr "Щоб додати ярлики Steam, програмі Faugus потрібен доступ до Steam."
 
 #: faugus/launcher.py:10400
 msgid "Run the commands below in a terminal, then restart Faugus."
 msgstr ""
+"Виконайте наведені нижче команди в терміналі, а потім перезапустіть Faugus."
 
 #: faugus/launcher.py:10409 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1521,20 +1487,16 @@ msgid "Select an install location"
 msgstr "Виберіть місце встановлення"
 
 #: faugus/launcher.py:11342
-#, fuzzy
-#| msgid "Steam Game"
 msgid "Add a game"
-msgstr "Steam гра"
+msgstr "Додати гру"
 
 #: faugus/launcher.py:11349
 msgid "Install a launcher"
-msgstr ""
+msgstr "Встановити програму запуску"
 
 #: faugus/launcher.py:11357
-#, fuzzy
-#| msgid "WOW64 (experimental)"
 msgid "Experimental"
-msgstr "WOW64 (експертиментальні)"
+msgstr "Експериментальний"
 
 #: faugus/launcher.py:11408
 msgid "Select the game installer"
@@ -1590,15 +1552,14 @@ msgid "Failed to install %s"
 msgstr "Не вдалося встановити %s"
 
 #: faugus/runner.py:612 faugus/runner.py:615
-#, fuzzy, python-format
-#| msgid "Do you want to save the changes?"
+#, python-format
 msgid "Not enough space to install %s"
-msgstr "Ви хочете зберегти зміни?"
+msgstr "Недостатньо місця для встановлення %s"
 
 #: faugus/runner.py:613
 #, python-format
 msgid "It needs %s, but only %s is free."
-msgstr ""
+msgstr "Для цього потрібно %s, але вільним є лише %s."
 
 #: faugus/runner.py:629
 #, python-format
@@ -1622,7 +1583,7 @@ msgstr "Встановлено"
 
 #: faugus/runner.py:680 faugus/runner.py:903 faugus/runner.py:993
 msgid "Syncing saves"
-msgstr ""
+msgstr "Синхронізація збережених даних"
 
 #: faugus/runner.py:697 faugus/runner.py:838 faugus/runner.py:980
 #, python-format
@@ -1630,10 +1591,8 @@ msgid "Failed to launch %s"
 msgstr "Не вдалося запустити %s"
 
 #: faugus/runner.py:723
-#, fuzzy
-#| msgid "Installing %s..."
 msgid "Installing prerequisites"
-msgstr "Встановлення %s..."
+msgstr "Встановлення необхідних компонентів"
 
 #: faugus/runner.py:798 faugus/runner.py:885 faugus/runner.py:958
 #: faugus/runner.py:1200 faugus/runner.py:1267
@@ -1660,22 +1619,16 @@ msgid "Downloading"
 msgstr "Завантаження"
 
 #: faugus/runner.py:1320 faugus/runner.py:1339
-#, fuzzy
-#| msgid "is up to date"
 msgid "{} is up to date"
-msgstr "не потребує оновлення"
+msgstr "{} не потребує оновлення"
 
 #: faugus/runner.py:1323 faugus/runner.py:1328
-#, fuzzy
-#| msgid "Updating"
 msgid "Updating {}..."
-msgstr "Оновлення"
+msgstr "Оновлення {}..."
 
 #: faugus/runner.py:1332
-#, fuzzy
-#| msgid "are up to date"
 msgid "{} are up to date"
-msgstr "є актуальними"
+msgstr "{} є актуальними"
 
 #: faugus/runner.py:1394
 msgid "The keys and values were successfully added to the registry."
@@ -1723,7 +1676,7 @@ msgstr "MangoHud не знайдено"
 
 #: faugus/utils.py:1754
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
-msgstr ""
+msgstr "Щоб користуватися MangoHud, Faugus потребує розширення MangoHud."
 
 #: faugus/utils.py:1760 faugus/utils.py:1774
 msgid ""
@@ -1771,10 +1724,8 @@ msgid "Uninstall failed"
 msgstr "Видалення не вдалося"
 
 #: faugus/utils.py:2458
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Battle.net"
-msgstr "Не вдалося завантажити «Legendary»"
+msgstr "Не вдалося завантажити Battle.net"
 
 #: faugus/utils.py:2650
 msgid "Select a command or script"
@@ -1895,23 +1846,23 @@ msgstr "Ніколи більше не показувати це повідом�
 #: faugus/utils.py:4015
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
-msgstr ""
+msgstr "Локальні збереження %s відрізняються від хмарних збережень."
 
 #: faugus/utils.py:4016
 msgid "Which saves do you want to keep?"
-msgstr ""
+msgstr "Які заощадження ви хочете зберегти?"
 
 #: faugus/utils.py:4017
 msgid "Keep cloud saves"
-msgstr ""
+msgstr "Зберігати збереження в хмарі"
 
 #: faugus/utils.py:4018
 msgid "Keep local saves"
-msgstr ""
+msgstr "Зберігати локальні збереження"
 
 #: faugus/utils.py:4020
 msgid "Save conflict"
-msgstr ""
+msgstr "Зберегти конфлікт"
 
 #, fuzzy
 #~| msgid "Present Mode (Experimental)"
