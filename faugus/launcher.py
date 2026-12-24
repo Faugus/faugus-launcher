@@ -31,7 +31,7 @@ from faugus.core import github_api_headers, update_games_json, version_key
 from faugus.main_screen_nav import adjust_widget_value, carousel_move_coalesced, focus_bottom_bar_by_column, focus_flowbox_child, focus_top_bar, navigate_focus
 from faugus.tray_only import spawn as tray_only_spawn
 
-VERSION = "2.7.0"
+VERSION = "2.7.1"
 
 GLib.set_prgname(APP_ID)
 

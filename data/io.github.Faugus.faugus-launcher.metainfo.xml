@@ -73,20 +73,18 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.7.0" date="2026-12-21">
+    <release version="2.7.1" date="2026-12-24">
       <description>
         <ul>
-          <li>Redesigned the overview panel with a title and detail tiles.</li>
-          <li>Cover size can now go up to 150%.</li>
-          <li>The AppImage can now update itself.</li>
-          <li>Removed the light AppImage.</li>
-          <li>Backups now include Steam games and games without a prefix.</li>
-          <li>Setup commands are now shown when MangoHud or Steam is unavailable in Flatpak.</li>
-          <li>Removed the Faugus 2.0 migration.</li>
-          <li>Fixed invalid fields not being highlighted in Add Game.</li>
-          <li>Shows a not enough space message when a store install fails.</li>
-          <li>Added experimental support for running Battle.net games without the Battle.net client.</li>
-          <li>Added experimental support for running Steam games without the Steam client.</li>
+          <li>Added a default Runtime option and a per-game Specific Runtime.</li>
+          <li>Redesigned the app icon.</li>
+          <li>Steam games now run on the host from Flatpak.</li>
+          <li>Fixed .lnk target paths being truncated with some non-Latin characters.</li>
+          <li>Fixed missing Pillow dependencies in the AppImage.</li>
+          <li>Fixed Steam not being detected when which is not installed.</li>
+          <li>Fixed the settings page resizing the window in a loop across monitors.</li>
+          <li>Fixed the missing gap below the top bar in Covers mode.</li>
+          <li>Restored the UMU_USE_STEAM environment variable.</li>
           <li>Updated translations.</li>
         </ul>
       </description>
