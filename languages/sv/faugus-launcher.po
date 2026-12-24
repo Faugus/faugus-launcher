@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 15:27+0000\n"
-"PO-Revision-Date: 2026-12-22 01:29+0000\n"
+"PO-Revision-Date: 2026-12-23 01:14+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -785,16 +785,12 @@ msgid "Settings"
 msgstr "Inställningar"
 
 #: faugus/launcher.py:6708
-#, fuzzy
-#| msgid "Steam not found"
 msgid "Steam games can't run"
-msgstr "Steam hittades inte"
+msgstr "Steam-spel går inte att köra"
 
 #: faugus/launcher.py:6709
-#, fuzzy
-#| msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgid "To run Steam games, Faugus needs access to the host system."
-msgstr "För att lägga till Steam-genvägar behöver Faugus åtkomst till Steam."
+msgstr "För att köra Steam-spel behöver Faugus åtkomst till värdsystemet."
 
 #: faugus/launcher.py:6709 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
