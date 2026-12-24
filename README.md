@@ -1,34 +1,52 @@
-# Faugus
-A lightweight and minimalist game launcher
+<div align="center">
+  <img src="assets/io.github.Faugus.faugus-launcher.svg" width="96" alt="">
+  <h1>Faugus</h1>
+  <p>A lightweight and minimalist game launcher</p>
 
-### Support the project
-<a href='https://ko-fi.com/K3K210EMDU' target='_blank'><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-29ABE0?logo=kofi&logoColor=white&style=for-the-badge" height="35"/></a>&nbsp;&nbsp;
-<a href='https://www.paypal.com/donate/?business=57PP9DVD3VWAN&no_recurring=0&currency_code=USD' target='_blank'><img src="https://img.shields.io/badge/PayPal-Donate-003087?logo=paypal&logoColor=white&style=for-the-badge" height="35"/></a>
+  <a href="https://discord.gg/WMYtXdkDy9"><img src="https://img.shields.io/badge/Discord-145374?style=for-the-badge&logo=discord&logoColor=white" height="30" alt="Discord"></a>
+  <a href="https://ko-fi.com/K3K210EMDU"><img src="https://img.shields.io/badge/Ko--fi-145374?style=for-the-badge&logo=kofi&logoColor=white" height="30" alt="Ko-fi"></a>
+  <a href="https://www.paypal.com/donate/?business=57PP9DVD3VWAN&no_recurring=0&currency_code=USD"><img src="https://img.shields.io/badge/PayPal-145374?style=for-the-badge&logo=paypal&logoColor=white" height="30" alt="PayPal"></a>
 
-### Join the community
-<a href='https://discord.gg/WMYtXdkDy9' target='_blank'><img src="https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white&style=for-the-badge" height="35"/></a>
+  <br><br>
+  <img src="screenshots/main-showcase.png" alt="Showcase">
+</div>
 
-# Installation
-## Arch-based distributions (AUR)
+## Installation
+
+<details>
+<summary><b>Arch (AUR)</b></summary>
+
 ```
 yay -S --noconfirm faugus-launcher
 ```
 
-## Fedora / Nobara (Copr)
+</details>
+
+<details>
+<summary><b>Fedora / Nobara (Copr)</b></summary>
+
 ```
 sudo dnf -y copr enable faugus/faugus-launcher
 sudo dnf -y install faugus-launcher
 ```
 
-## Debian-based distributions
-### PPA (Ubuntu, Mint, KDE Neon...)
+</details>
+
+<details>
+<summary><b>Ubuntu / Mint / Pop!_OS / Zorin (PPA)</b></summary>
+
 ```
 sudo dpkg --add-architecture i386
 sudo add-apt-repository -y ppa:faugus/faugus-launcher
 sudo apt update
 sudo apt install -y faugus-launcher
 ```
-### .deb package
+
+</details>
+
+<details>
+<summary><b>Debian (.deb)</b></summary>
+
 ```
 sudo dpkg --add-architecture i386
 sudo apt update
@@ -39,81 +57,45 @@ sudo apt install -y ~/faugus-launcher/*.deb
 sudo rm -r ~/faugus-launcher
 ```
 
-## [Flatpak](https://flathub.org/apps/io.github.Faugus.faugus-launcher)
-### Installation:
+</details>
+
+<details>
+<summary><b>Flatpak</b></summary>
+
+Available on [Flathub](https://flathub.org/apps/io.github.Faugus.faugus-launcher).
+
 ```
 flatpak install flathub io.github.Faugus.faugus-launcher
-```
-### Running:
-```
 flatpak run io.github.Faugus.faugus-launcher
 ```
-### MangoHud installation:
-```
-flatpak install org.freedesktop.Platform.VulkanLayer.MangoHud/x86_64/26.08
-```
-### Important permissions:
-```
-# Allow Faugus Launcher to detect Steam users and games
-sudo flatpak override io.github.Faugus.faugus-launcher --filesystem=~/.var/app/com.valvesoftware.Steam/
-sudo flatpak override io.github.Faugus.faugus-launcher --talk-name=org.freedesktop.Flatpak
 
-# Allow Steam to run Faugus Launcher shortcuts
-sudo flatpak override com.valvesoftware.Steam --talk-name=org.freedesktop.Flatpak
+</details>
 
-# Allow Steam to see Faugus Launcher games icons
-sudo flatpak override com.valvesoftware.Steam --filesystem=~/.var/app/io.github.Faugus.faugus-launcher/config/faugus-launcher/
-sudo flatpak override com.valvesoftware.Steam --filesystem=~/.config/faugus-launcher/
+<details>
+<summary><b>Build from source</b></summary>
+
+Dependencies:
+```
+meson ninja pygobject requests pillow vdf psutil icoextract gtk4 libadwaita libmanette webkitgtk-6.0
 ```
 
-## Build from source
+Build:
 ```
 meson setup builddir --prefix=/usr
 cd builddir
 ninja
 sudo ninja install
 ```
-### Dependencies:
-```
-meson ninja pygobject requests pillow vdf psutil icoextract gtk4 libadwaita libmanette webkitgtk-6.0
-```
 
-# Usage
-[![YouTube](http://i.ytimg.com/vi/Ay6C2f55Pc8/hqdefault.jpg)](https://www.youtube.com/watch?v=Ay6C2f55Pc8)
+</details>
 
-# Information
-### Default prefixes location
-```
-~/Faugus/
-```
+## Usage
 
-### Protons location
-```
-~/.local/share/Steam/compatibilitytools.d/
-```
+[Watch the video guide](https://www.youtube.com/watch?v=Ay6C2f55Pc8)
 
-### Themes location
-Native and Flatpak.
-```
-~/.themes
-```
-Native. Flatpak needs permission.
-```
-~/.local/share/themes
-```
-```
-sudo flatpak override io.github.Faugus.faugus-launcher --filesystem=xdg-data/themes:ro
-```
+<details>
+<summary><b>Gamepad</b></summary>
 
-Native only.
-```
-/usr/share/themes
-```
-
-### GitHub API limit
-The Proton Manager and the "Latest" runners look up releases through the GitHub API, which allows 60 requests an hour without a token. Set `GITHUB_TOKEN` in the environment Faugus starts with (not in Global Environment Variables) to a GitHub access token to raise this to 5,000 an hour. A fine-grained token with no permissions is enough.
-
-### Gamepad mapping
 | Action        | Playstation | Xbox     |
 |---------------|-------------|----------|
 | Confirm       | Cross       | A        |
@@ -124,28 +106,50 @@ The Proton Manager and the "Latest" runners look up releases through the GitHub 
 | Settings      | R1          | RB       |
 | Power options | Options     | Menu     |
 
-# Translations
-[![Translation status](https://hosted.weblate.org/widget/faugus-launcher/faugus-launcher/svg-badge.svg)](https://hosted.weblate.org/engage/faugus-launcher/)
+</details>
 
-Translations are managed on [Weblate](https://hosted.weblate.org/projects/faugus-launcher/faugus-launcher/) — Sign in, pick your language, and translate directly in the browser.
+<details>
+<summary><b>File locations</b></summary>
 
-# Screenshots
+| | |
+|---|---|
+| Prefixes | `~/Faugus/` |
+| Protons | `~/.local/share/Steam/compatibilitytools.d/` |
+| Themes | `~/.themes` |
+| Themes (Flatpak needs permission) | `~/.local/share/themes` |
+| Themes (native only) | `/usr/share/themes` |
+
+Flatpak permission for `~/.local/share/themes`:
+```
+sudo flatpak override io.github.Faugus.faugus-launcher --filesystem=xdg-data/themes:ro
+```
+
+</details>
+
+<details>
+<summary><b>GitHub API limit</b></summary>
+
+The Proton Manager and the "Latest" runners look up releases through the GitHub API, which allows 60 requests an hour without a token.<br>
+Set `GITHUB_TOKEN` in the environment Faugus starts with (not in Global Environment Variables) to a GitHub access token to raise this to 5,000 an hour.<br>
+A fine-grained token with no permissions is enough.
+
+</details>
+
+## Screenshots
 
 <table>
   <tr>
     <th>List</th>
     <th>Grid</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/main-list.png" height="320"></td>
-    <td align="center"><img src="screenshots/main-grid.png" height="320"></td>
-  </tr>
-  <tr>
     <th>Covers</th>
-    <th>Carousel</th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/main-covers.png" width="100%"></td>
-    <td align="center"><img src="screenshots/main-showcase.png" width="100%"></td>
+    <td align="center"><img src="screenshots/main-list.png" height="180" alt="List"></td>
+    <td align="center"><img src="screenshots/main-grid.png" height="180" alt="Grid"></td>
+    <td align="center"><img src="screenshots/main-covers.png" height="180" alt="Covers"></td>
   </tr>
 </table>
+
+## Translations
+
+Help translate Faugus on [Weblate](https://hosted.weblate.org/engage/faugus-launcher/).
