@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 22:58+0000\n"
-"PO-Revision-Date: 2026-12-23 19:21+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-24 17:04+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -1392,10 +1392,8 @@ msgid "Run an installer"
 msgstr "Стартиране на инсталатор"
 
 #: faugus/launcher.py:9990
-#, fuzzy
-#| msgid "Specific Proton"
 msgid "Specific Runtime"
-msgstr "Конкретна версия на Proton"
+msgstr "Конкретна среда за изпълнение"
 
 #: faugus/launcher.py:9998
 msgid "Path to the prefix"
