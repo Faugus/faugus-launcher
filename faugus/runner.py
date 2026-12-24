@@ -955,7 +955,8 @@ class FaugusRun:
             command = gogdl + ["download", self.gog_app, "--platform", "windows", "--path", library]
             self.show_store_status(_("Installing"))
         elif self.store_repair or imported:
-            command = gogdl + ["repair", self.gog_app, "--platform", "windows", "--path", installed["install_path"]]
+            command = gogdl + ["repair", self.gog_app, "--platform", "windows", "--path", installed["install_path"],
+                               "--support", os.path.join(installed["install_path"], "gog-support")]
             self.show_store_status(_("Verifying"), stoppable=True)
         elif not force_off:
             command = gogdl + ["update", self.gog_app, "--platform", "windows", "--path", installed["install_path"]]
@@ -981,6 +982,9 @@ class FaugusRun:
             self.show_message(_("Failed to launch %s") % self.title)
             return False
 
+        if not self.setup_gog_prefix(start_and_watch, gogdl, path):
+            return False
+
         exe = os.path.join(path, task["path"].replace("\\", "/"))
         arguments = task.get("arguments") or []
         if isinstance(arguments, str):
@@ -994,6 +998,81 @@ class FaugusRun:
                 self.show_store_status(_("Syncing saves"))
             self.sync_gog_saves("--skip-upload")
         return self.insert_game_command(exe, arguments)
+
+    def setup_gog_prefix(self, start_and_watch, gogdl, path):
+        prefix = os.environ.get("WINEPREFIX")
+        tokens = shlex.split(self.message)
+        manifest = load_json_file(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", self.gog_app), {})
+        if not prefix or UMU_RUN not in tokens or not manifest:
+            return True
+        marker = os.path.join(prefix, "faugus_gog_games.json")
+        done = load_json_file(marker, {})
+        if done.get(self.gog_app) == path:
+            return True
+
+        support = os.path.join(path, "gog-support")
+        products = [self.gog_app] + [dlc.get("id") for dlc in manifest.get("HGLdlcs") or []]
+        interpreter = os.path.join(GOG_REDIST, "__redist", "ISI", "scriptinterpreter.exe")
+        product_info = manifest.get("product") or {}
+        if manifest.get("version") == 1:
+            dependencies = [depot["redist"] for depot in product_info.get("depots") or [] if "redist" in depot]
+            setups = [(command["gameID"], os.path.join(support, command["gameID"], command["executable"].replace("\\", "/").lstrip("/")))
+                      for command in product_info.get("support_commands") or []
+                      if command.get("executable") and command.get("gameID") in products
+                      and {"English", "Neutral"} & set(command.get("languages") or [])]
+        else:
+            dependencies = list(manifest.get("dependencies") or [])
+            installed_products = [product for product in manifest.get("products") or [] if product["productId"] in products]
+            if manifest.get("scriptInterpreter"):
+                dependencies.append("ISI")
+                setups = [(product["productId"], interpreter) for product in installed_products]
+            else:
+                setups = [(product["productId"], os.path.join(support, product["productId"], product["temp_executable"]))
+                          for product in installed_products if product.get("temp_executable")]
+
+        if dependencies or setups:
+            self.show_store_status(_("Installing prerequisites"))
+        commands = []
+        if any(exe != interpreter and not os.path.isfile(exe) for _product, exe in setups):
+            commands.append(gogdl + ["repair", self.gog_app, "--platform", "windows", "--path", path, "--support", support])
+        redist_manifest = os.path.join(GOG_REDIST, ".gogdl-redist-manifest")
+        if dependencies:
+            os.makedirs(GOG_REDIST, exist_ok=True)
+            downloaded = load_json_file(redist_manifest, {}).get("HGLInstalled") or []
+            commands.append(gogdl + ["redist", "--ids", ",".join(sorted({*dependencies, *downloaded})), "--path", GOG_REDIST])
+        for command in commands:
+            process, error = self.run_store_command(start_and_watch, command)
+            if self.store_stopped or self.clear_stop_request():
+                return False
+            if process.returncode != 0:
+                print(f"Failed to download the GOG prerequisites: {error}")
+                return True
+
+        def windows_path(unix_path):
+            return "Z:" + unix_path.replace("/", "\\")
+
+        build = manifest.get("buildId") or product_info.get("timestamp") or ""
+        installers = [[exe, "/VERYSILENT", "/SUPPRESSMSGBOXES", f"/DIR={windows_path(path)}", "/Language=English", "/LANG=English",
+                       "/lang-code=en-US", f"/ProductId={product}", "/galaxyclient", f"/buildId={build}",
+                       f"/supportDir={windows_path(support)}", "/nodesktopshorctut", "/nodesktopshortcut"]
+                      for product, exe in setups]
+        for depot in load_json_file(redist_manifest, {}).get("depots") or []:
+            executable = depot["executable"]["path"]
+            if depot["dependencyId"] not in dependencies or depot["dependencyId"] == "ISI" or not executable.startswith("__redist"):
+                continue
+            exe = os.path.join(GOG_REDIST, executable)
+            arguments = ["/q"] if depot["dependencyId"].startswith("MSVC2005") else shlex.split(depot["executable"]["arguments"])
+            installers.append(["msiexec", "/i", windows_path(exe)] + arguments if exe.endswith(".msi") else [exe] + arguments)
+        runner = tokens[:tokens.index(UMU_RUN) + 1]
+        if installers:
+            self.show_store_status(_("Installing prerequisites"))
+        for installer in installers:
+            self.run_store_command(start_and_watch, runner + installer)
+            if self.store_stopped or self.clear_stop_request():
+                return False
+        os.makedirs(prefix, exist_ok=True)
+        save_json_file({**done, self.gog_app: path}, marker)
+        return True
 
     def gog_save_locations(self, install_path):
         prefix = os.environ.get("WINEPREFIX")

@@ -199,6 +199,7 @@ os.environ['LEGENDARY_CONFIG_PATH'] = LEGENDARY_CONFIG
 GOGDL = PathManager.user_data('faugus-launcher/gogdl')
 FAKE_EPIC_EXE = PathManager.user_data('faugus-launcher/EpicGamesLauncher.exe')
 GOG_CONFIG = PathManager.user_config('faugus-launcher/gog')
+GOG_REDIST = PathManager.user_data('faugus-launcher/gog-redist')
 SAVES_STATE = PathManager.user_state('faugus-launcher/saves.json')
 os.environ['GOGDL_CONFIG_PATH'] = GOG_CONFIG
 LAZYPEON = PathManager.user_data('faugus-launcher/lazypeon')
