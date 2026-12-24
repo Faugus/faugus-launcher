@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 15:27+0000\n"
-"PO-Revision-Date: 2026-12-22 01:29+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 01:14+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -781,16 +781,12 @@ msgid "Settings"
 msgstr "設定"
 
 #: faugus/launcher.py:6708
-#, fuzzy
-#| msgid "Steam not found"
 msgid "Steam games can't run"
-msgstr "未偵測到 Steam"
+msgstr "無法執行 Steam 遊戲"
 
 #: faugus/launcher.py:6709
-#, fuzzy
-#| msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgid "To run Steam games, Faugus needs access to the host system."
-msgstr "若要新增 Steam 捷徑，Faugus 必須取得 Steam 的存取權限。"
+msgstr "若要執行 Steam 遊戲，Faugus 必須取得主機系統的存取權限。"
 
 #: faugus/launcher.py:6709 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
