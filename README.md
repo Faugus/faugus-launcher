@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/io.github.Faugus.faugus-launcher.svg" width="96" alt="">
+  <img src="assets/faugus-launcher.svg" width="96" alt="">
   <h1>Faugus</h1>
   <p>A lightweight and minimalist game launcher</p>
 
