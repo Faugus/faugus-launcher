@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 import zlib
 
@@ -25,7 +26,7 @@ def has_steam_flatpak():
 def has_steam_native():
     if IS_FLATPAK:
         return any(Path("/run/host/share/icons/hicolor").glob("*/apps/steam.png"))
-    return _check_command(["which", "steam"])
+    return shutil.which("steam") is not None
 
 
 def detect_steam_version():
