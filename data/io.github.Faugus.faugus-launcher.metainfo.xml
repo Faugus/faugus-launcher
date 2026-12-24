@@ -73,7 +73,7 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.7.1" date="2026-12-24">
+    <release version="2.7.2" date="2026-12-24">
       <description>
         <ul>
           <li>Added a default Runtime option and a per-game Specific Runtime.</li>
@@ -84,6 +84,7 @@
           <li>Fixed Steam not being detected when which is not installed.</li>
           <li>Fixed the settings page resizing the window in a loop across monitors.</li>
           <li>Fixed the missing gap below the top bar in Covers mode.</li>
+          <li>Fixed GOG games that need prerequisites.</li>
           <li>Restored the UMU_USE_STEAM environment variable.</li>
           <li>Updated translations.</li>
         </ul>
