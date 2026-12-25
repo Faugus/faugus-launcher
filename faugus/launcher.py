@@ -268,6 +268,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.running = load_json_file(RUNNING_GAMES, {})
         if not isinstance(self.running, dict):
             self.running = {}
+        self.shadow_under_children = []
 
         add_css_once("main_window", """
             .list-row-entry {
@@ -309,23 +310,32 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.25);
             }
             entry.flowbox-entry.cover-container {
-                box-shadow: 0 6px 14px alpha(black, 0.65);
                 transition: transform 150ms steps(32, end);
             }
+            .cover-container > overlay,
+            .cover-container .cover-shadow,
+            .cover-container .cover-content {
+                border-radius: inherit;
+            }
+            .cover-container .cover-shadow {
+                margin: 1px;
+                box-shadow: 0 6px 14px 1px alpha(black, 0.65);
+            }
             entry.flowbox-entry.cover-container .game {
-                border: none;
+                margin-top: -1px;
+                padding: 1px 10px 0 10px;
             }
             entry.flowbox-entry.cover-container:hover:not(:selected):not(.carousel-cover-box) {
-                transform: scale(1.02);
-                box-shadow: 0 6px 14px alpha(black, 0.65),
-                            0 0 0 2px @theme_selected_bg_color;
+                outline: 2px solid @theme_selected_bg_color;
+                outline-offset: -1px;
             }
             entry.flowbox-entry.cover-container:selected {
-                background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.5);
                 transform: scale(1.05);
-                box-shadow: 0 6px 14px alpha(black, 0.65),
-                            0 0 8px 2px alpha(@theme_selected_bg_color, 0.5),
-                            0 0 30px 10px alpha(@theme_selected_bg_color, 0.25);
+            }
+            entry.flowbox-entry.cover-container:selected .cover-shadow.under-card {
+                box-shadow: 0 6px 14px 1px alpha(black, 0.65),
+                            0 0 8px 3px alpha(@theme_selected_bg_color, 0.5),
+                            0 0 30px 11px alpha(@theme_selected_bg_color, 0.25);
             }
             entry.flowbox-entry.cover-container:selected .game,
             entry.flowbox-entry.carousel-current .game {
@@ -336,31 +346,20 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             entry.flowbox-entry.carousel-current .game-label {
                 color: @theme_selected_fg_color;
             }
-            entry.flowbox-entry.cover-container:selected:focus {
-                background-color: @theme_selected_bg_color;
-                box-shadow: 0 6px 14px alpha(black, 0.65),
-                            0 0 8px 2px alpha(@theme_selected_bg_color, 1),
-                            0 0 30px 10px alpha(@theme_selected_bg_color, 0.5);
+            entry.flowbox-entry.cover-container:selected:focus .cover-shadow.under-card {
+                box-shadow: 0 6px 14px 1px alpha(black, 0.65),
+                            0 0 8px 3px alpha(@theme_selected_bg_color, 1),
+                            0 0 30px 11px alpha(@theme_selected_bg_color, 0.5);
             }
             entry.flowbox-entry.cover-container:selected:focus .game,
             entry.flowbox-entry.carousel-current.carousel-focused .game {
                 background-color: @theme_selected_bg_color;
             }
-            entry.flowbox-entry.cover-container:selected:backdrop {
-                background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.25);
-                box-shadow: 0 6px 14px alpha(black, 0.65);
+            entry.flowbox-entry.cover-container:selected:backdrop .cover-shadow.under-card {
+                box-shadow: 0 6px 14px 1px alpha(black, 0.65);
             }
             entry.flowbox-entry.cover-container:selected:backdrop .game,
             entry.flowbox-entry.carousel-current:backdrop .game {
-                background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.25);
-            }
-            entry.flowbox-entry.carousel-current {
-                background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.5);
-            }
-            entry.flowbox-entry.carousel-current.carousel-focused {
-                background-color: @theme_selected_bg_color;
-            }
-            entry.flowbox-entry.carousel-current:backdrop {
                 background-color: mix(@theme_bg_color, @theme_selected_bg_color, 0.25);
             }
             entry.flowbox-entry.carousel-cover-box .game {
@@ -547,6 +546,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.add_controller(file_drop_target)
 
         def on_selected_children_changed(*_):
+            self.update_selected_shadow()
             GLib.idle_add(self.update_icon)
             GLib.idle_add(self.queue_background_sync)
 
@@ -797,6 +797,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if {self.widget_color_mode, self.widget_text_color_mode} & {"dominant_color", "background"}:
             self.update_widget_color_css()
 
+    def update_cover_shadow_css(self):
+        see_through = self.labels_enabled and self.widget_opacity < 100
+        add_css_once(
+            "cover_shadow",
+            f".cover-container .cover-shadow:not(.under-card) {{ margin: 0; transition: margin 0ms {ANIMATION_MS}ms; }}" if see_through else "",
+            Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
+        )
+
     def update_widget_color_css(self):
         control_buttons = "window.main-window windowcontrols.main-window-controls > button"
         controls = control_buttons + (" > image" if self.theme_engine == "adwaita" else "")
@@ -817,6 +825,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         badge_css = ""
         if self.interface_mode in ("Covers", "Carousel"):
             badge_css = f"entry.platform-badge, window.main-window button.main-control.play-badge:not(.flashing) {{ background-color: alpha({widget_base}, {self.widget_opacity / 100}); }}"
+        self.update_cover_shadow_css()
         add_css_once("badge_widget_color", badge_css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
         text_css = ""
         if text_rgb:
@@ -838,6 +847,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             popover.widget-color-popover > arrow {{
                 background: {color};
                 transition: all {ANIMATION_MS}ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            }}
+            entry.flowbox-entry.cover-container:not(:selected):not(.carousel-cover-box) .game {{
+                transition-property: background-color;
             }}
             window.main-window .main-control:hover:not(.flashing),
             window.main-window button.power-menu-option:hover,
@@ -2137,6 +2149,21 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             return self.game_in_category(game, self.current_category)
         return True
 
+    def set_shadow_under_card(self, overlay, under):
+        shadow = overlay.get_first_child()
+        if under != shadow.has_css_class("under-card"):
+            (shadow.add_css_class if under else shadow.remove_css_class)("under-card")
+
+    def new_cover_overlay(self, content):
+        shadow = Gtk.Box()
+        shadow.add_css_class("cover-shadow")
+        content.add_css_class("cover-content")
+        content.set_overflow(Gtk.Overflow.HIDDEN)
+        overlay = Gtk.Overlay(child=shadow, hexpand=True)
+        overlay.add_overlay(content)
+        overlay.set_measure_overlay(content, True)
+        return overlay
+
     def build_carousel_slot(self, offset):
         picture = new_picture()
         picture.set_can_shrink(True)
@@ -2148,11 +2175,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         label.set_ellipsize(Pango.EllipsizeMode.END)
         label.set_max_width_chars(1)
         label.set_justify(Gtk.Justification.CENTER)
+        label.add_css_class("game")
         label.set_size_request(-1, 50)
-        label.set_margin_start(10)
-        label.set_margin_end(10)
         label.set_vexpand(True)
-        label.set_valign(Gtk.Align.CENTER)
 
         play_badge = self.new_play_badge()
         picture_overlay = Gtk.Overlay(child=picture)
@@ -2161,19 +2186,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         hbox.append(picture_overlay)
         hbox.append(label)
 
-        deco_entry = GObject.new(Gtk.Box, css_name="entry")
-        deco_entry.set_can_target(False)
-        deco_entry.set_focusable(False)
-        deco_entry.set_hexpand(True)
-        deco_entry.set_vexpand(True)
-        deco_entry.set_size_request(1, 1)
-        deco_entry.add_css_class("game")
-        deco_entry.add_css_class("list-row-entry")
-
-        card_overlay = Gtk.Overlay()
-        card_overlay.set_child(deco_entry)
-        card_overlay.add_overlay(hbox)
-        card_overlay.set_measure_overlay(hbox, True)
+        card_overlay = self.new_cover_overlay(hbox)
         platform_badge = self.new_platform_badge()
         platform_badge.set_visible(False)
         card_overlay.add_overlay(platform_badge)
@@ -2183,12 +2196,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         card.add_css_class("flowbox-entry")
         card.add_css_class("cover-container")
         card.add_css_class("carousel-cover-box")
-        card.set_overflow(Gtk.Overflow.HIDDEN)
         make_descendants_untargetable(card)
         self.make_targetable_up_to(play_badge, card)
 
         style_provider = Gtk.CssProvider()
         card.get_style_context().add_provider(style_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+
+        shadow_provider = Gtk.CssProvider()
+        card_overlay.get_child().get_style_context().add_provider(shadow_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
 
         slot = {
             "box": card,
@@ -2198,6 +2213,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "play_badge": play_badge,
             "card_overlay": card_overlay,
             "style_provider": style_provider,
+            "shadow_provider": shadow_provider,
             "offset": offset,
             "gameid": None,
         }
@@ -2271,7 +2287,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         transition = "transform 150ms steps(32, end)" if animated else "none"
         self.load_css_if_changed(provider, (
             f"entry.flowbox-entry {{ transform: {offset}; transition: {transition}; }} "
-            f"entry.flowbox-entry.cover-container:hover:not(:selected) {{ transform: {offset}; box-shadow: 0 6px 14px alpha(black, 0.65); }} "
+            f"entry.flowbox-entry.cover-container:hover:not(:selected) {{ transform: {offset}; outline: none; }} "
             f"entry.flowbox-entry.cover-container:selected {{ transform: {offset} scale(1.05); }}"
         ))
 
@@ -2419,8 +2435,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def place_carousel_slot_base(self, slot):
         _, natural_w, _, _ = slot["box"].measure(Gtk.Orientation.HORIZONTAL, -1)
         _, natural_h, _, _ = slot["box"].measure(Gtk.Orientation.VERTICAL, natural_w)
-        base_x = self.carousel_center_x - natural_w / 2
-        base_y = self.carousel_center_y - natural_h / 2
+        base_x = round(self.carousel_center_x - natural_w / 2)
+        base_y = round(self.carousel_center_y - natural_h / 2)
         self.carousel_fixed.move(slot["box"], base_x, base_y)
 
     def carousel_layout_extent(self):
@@ -2483,7 +2499,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 opacity *= max(0.0, radius + 1 - d)
             translate_x = offset * self.carousel_step
             can_target = d <= radius + 0.5
-        scale = (int(scale * 400) + 0.5) / 400
+        if scale != 1.0:
+            scale = (int(scale * 400) + 0.5) / 400
+        elif abs(offset - round(offset)) < 1e-6:
+            translate_x = round(translate_x)
         slot["box"].set_opacity(opacity)
 
         if slot.get("_can_target") != can_target:
@@ -2493,6 +2512,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         carousel_fixed = getattr(self, 'carousel_fixed', None)
         is_focused = carousel_fixed is not None and carousel_fixed.get_property("has-focus")
 
+        self.set_shadow_under_card(slot["card_overlay"], d < 1 - 1e-6)
         classes = (d < 0.5, is_focused)
         if slot.get("_classes") != classes:
             slot["_classes"] = classes
@@ -2505,23 +2525,25 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         glow_t = self.carousel_glow_alpha(offset)
         if not is_focused:
             glow_t *= 0.5
-        box_shadow = "0 6px 14px alpha(black, 0.65)"
+        box_shadow = "0 6px 14px 1px alpha(black, 0.65)"
         if glow_t > 0.0:
             box_shadow += (
-                f", 0 0 8px 2px alpha(@theme_selected_bg_color, {glow_t:.3f}), "
-                f"0 0 30px 10px alpha(@theme_selected_bg_color, {glow_t * 0.5:.3f})"
+                f", 0 0 8px 3px alpha(@theme_selected_bg_color, {glow_t:.3f}), "
+                f"0 0 30px 11px alpha(@theme_selected_bg_color, {glow_t * 0.5:.3f})"
             )
         sliding = self._carousel_anim_id is not None or slot.get("_dragging")
-        transition = "background-color 150ms" if sliding else "transform 150ms steps(32, end), background-color 150ms"
+        transition = "none" if sliding else "transform 150ms steps(32, end)"
         css = (
             f"entry.flowbox-entry.cover-container.carousel-cover-box {{ "
             f"transition: {transition}; "
-            f"transform: translate({translate_x:.3f}px, 0.000px) scale({scale:.4f}); "
-            f"box-shadow: {box_shadow}; }}"
+            f"transform: translate({translate_x:.3f}px, 0.000px) scale({scale:.4f}); }}"
         )
         if slot.get("_css") != css:
             slot["_css"] = css
             slot["style_provider"].load_from_data(css.encode("utf-8"))
+        if slot.get("_box_shadow") != box_shadow:
+            slot["_box_shadow"] = box_shadow
+            slot["shadow_provider"].load_from_data(f".cover-container .cover-shadow {{ box-shadow: {box_shadow}; }}".encode("utf-8"))
 
         slot["visual_offset"] = offset
 
@@ -2630,7 +2652,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 slot["_can_target"] = False
                 slot["_css"] = None
                 slot["style_provider"].load_from_data(
-                    b"entry.flowbox-entry.cover-container.carousel-cover-box { transition: none; box-shadow: none; }"
+                    b"entry.flowbox-entry.cover-container.carousel-cover-box { transition: none; }"
                 )
             self.schedule_background_update()
             self.update_icon()
@@ -5145,6 +5167,17 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 return
             widget = widget.get_parent()
 
+    def update_selected_shadow(self):
+        if self.interface_mode != "Covers":
+            return
+        selected = self.flowbox.get_selected_children()
+        for child in self.shadow_under_children:
+            if child not in selected:
+                self.set_shadow_under_card(child.get_child(), False)
+        for child in selected:
+            self.set_shadow_under_card(child.get_child(), True)
+        self.shadow_under_children = selected
+
     def update_play_badges(self, selected_id):
         if self.interface_mode == "List":
             return
@@ -5171,6 +5204,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             badge.set_margin_end(round(10 * scale))
 
     def apply_labels_visibility(self):
+        self.update_cover_shadow_css()
         if self.interface_mode in ("Covers", "Carousel"):
             for child in self.flowbox:
                 child.label.set_visible(self.labels_enabled)
@@ -6063,9 +6097,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             image2 = new_picture()
             child.cover = image2
 
+            game_label.add_css_class("game")
             game_label.set_size_request(-1, 50)
-            game_label.set_margin_start(10)
-            game_label.set_margin_end(10)
 
             child.set_margin_start(10)
             child.set_margin_end(10)
@@ -6084,24 +6117,24 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             cover_overlay.add_overlay(child.play_badge)
             hbox.append(cover_overlay)
 
-            child.set_overflow(Gtk.Overflow.HIDDEN)
-
             game_label.set_visible(self.labels_enabled)
             game_label.set_vexpand(True)
-            game_label.set_valign(Gtk.Align.CENTER)
             hbox.append(game_label)
 
-        overlay = Gtk.Overlay()
-        deco_entry = GObject.new(Gtk.Box, css_name="entry")
-        deco_entry.set_can_target(False)
-        deco_entry.set_focusable(False)
-        deco_entry.set_hexpand(True)
-        deco_entry.set_vexpand(True)
-        deco_entry.add_css_class("game")
-        deco_entry.add_css_class("list-row-entry")
-        overlay.set_child(deco_entry)
-        overlay.add_overlay(hbox)
-        overlay.set_measure_overlay(hbox, True)
+        if self.interface_mode in ("Covers", "Carousel"):
+            overlay = self.new_cover_overlay(hbox)
+        else:
+            overlay = Gtk.Overlay()
+            deco_entry = GObject.new(Gtk.Box, css_name="entry")
+            deco_entry.set_can_target(False)
+            deco_entry.set_focusable(False)
+            deco_entry.set_hexpand(True)
+            deco_entry.set_vexpand(True)
+            deco_entry.add_css_class("game")
+            deco_entry.add_css_class("list-row-entry")
+            overlay.set_child(deco_entry)
+            overlay.add_overlay(hbox)
+            overlay.set_measure_overlay(hbox, True)
         if self.interface_mode != "List":
             overlay.add_overlay(child.platform_badge)
         if self.interface_mode == "Grid":
@@ -6138,7 +6171,15 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.lazy_images.schedule()
 
     def update_covers_margin(self):
-        margin = max(50, 40 + math.ceil(self.cover_dimensions(self.cover_size)[1] * 0.025))
+        cover_height = self.cover_dimensions(self.cover_size)[1]
+        label_edge = cover_height / 2 - 26
+        hover_scale = 1 + max(1, round(label_edge * 0.02)) / label_edge
+        add_css_once(
+            "cover_hover_scale",
+            f"entry.flowbox-entry.cover-container:hover:not(:selected):not(.carousel-cover-box) {{ transform: scale({hover_scale:.6f}); }}",
+            Gtk.STYLE_PROVIDER_PRIORITY_USER + 1,
+        )
+        margin = max(50, 40 + math.ceil(cover_height * 0.025))
         for widget, value in ((self.scroll_box, 10), (self.flowbox, margin - 10)):
             widget.set_margin_top(value)
             widget.set_margin_bottom(value)
