@@ -131,7 +131,8 @@ sudo flatpak override io.github.Faugus.faugus-launcher --filesystem=xdg-data/the
 
 The Proton Manager and the "Latest" runners look up releases through the GitHub API, which allows 60 requests an hour without a token.<br>
 Set `GITHUB_TOKEN` in the environment Faugus starts with (not in Global Environment Variables) to a GitHub access token to raise this to 5,000 an hour.<br>
-A fine-grained token with no permissions is enough.
+A fine-grained token with no permissions is enough.<br>
+https://github.com/settings/personal-access-tokens
 
 </details>
 
