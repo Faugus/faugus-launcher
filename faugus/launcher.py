@@ -379,15 +379,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 font-size: 20px;
                 font-weight: bold;
             }
-            .launch-overlay {
-                background-color: @theme_text_color;
-                opacity: 0;
-                transition: opacity 0.8s ease-out;
-            }
-            .launch-overlay.playing {
-                opacity: 0.5;
-                transition: opacity 0.05s ease-in;
-            }
             button.flash-btn {
                 transition: background-color 0.3s ease-out, opacity 0.3s ease-out;
             }
@@ -2179,12 +2170,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         deco_entry.add_css_class("game")
         deco_entry.add_css_class("list-row-entry")
 
-        anim_box = Gtk.Box()
-        anim_box.add_css_class("launch-overlay")
-        anim_box.set_hexpand(True)
-        anim_box.set_vexpand(True)
-        anim_box.set_can_target(False)
-
         card_overlay = Gtk.Overlay()
         card_overlay.set_child(deco_entry)
         card_overlay.add_overlay(hbox)
@@ -2192,7 +2177,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         platform_badge = self.new_platform_badge()
         platform_badge.set_visible(False)
         card_overlay.add_overlay(platform_badge)
-        card_overlay.add_overlay(anim_box)
 
         card = GObject.new(Gtk.Box, css_name="entry")
         card.append(card_overlay)
@@ -2212,7 +2196,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             "label": label,
             "platform_badge": platform_badge,
             "play_badge": play_badge,
-            "anim_box": anim_box,
+            "card_overlay": card_overlay,
             "style_provider": style_provider,
             "offset": offset,
             "gameid": None,
@@ -6014,12 +5998,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         child.add_css_class("flowbox-entry")
         child.set_css_name("entry")
 
-        anim_box = Gtk.Box()
-        anim_box.add_css_class("launch-overlay")
-        anim_box.set_hexpand(True)
-        anim_box.set_vexpand(True)
-        child.anim_box = anim_box
-
         if self.interface_mode == "List":
             image = Gtk.Image()
             image.set_pixel_size(40)
@@ -6134,8 +6112,6 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             child.play_badge = self.new_play_badge()
             child.play_badge.set_valign(Gtk.Align.START)
             overlay.add_overlay(child.play_badge)
-        overlay.add_overlay(anim_box)
-        anim_box.set_can_target(False)
         child.set_child(overlay)
 
         make_descendants_untargetable(child)
@@ -6643,8 +6619,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
     def launch_card(self, gameid):
         if self.carousel_active():
             for slot in getattr(self, 'carousel_slots', []):
-                if slot["gameid"] == gameid and slot.get("anim_box"):
-                    return slot["anim_box"].get_parent()
+                if slot["gameid"] == gameid:
+                    return slot["card_overlay"]
             return None
         for child in self.flowbox:
             if getattr(child, 'game', None) is not None and child.game.gameid == gameid:
