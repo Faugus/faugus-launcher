@@ -2364,10 +2364,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.flowbox.invalidate_sort()
 
     def carousel_slot_size(self):
-        zoom_pct = self.cover_size
-        max_width = max(1, int(230 * (zoom_pct / 100.0)))
-        max_height = int(max_width * 1.5)
-        return max_width, max_height
+        return self.cover_dimensions(self.cover_size)
 
     def carousel_scale_opacity(self, offset):
         anchors = (
@@ -6149,8 +6146,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             widget.set_margin_end(value)
 
     def cover_dimensions(self, zoom_pct):
-        zoom_width = int(230 * (zoom_pct / 100.0))
-        return zoom_width, int(zoom_width * 1.5)
+        zoom_width = int(115 * (zoom_pct / 100.0)) * 2
+        return zoom_width, zoom_width * 3 // 2
 
     def icon_path(self, game):
         return game.icon if os.path.isfile(game.icon) else FAUGUS_PNG
