@@ -6222,7 +6222,8 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.icon_textures.trim(keep, len(keep) if tight else len(keep) * 2 + 64)
 
     def get_cover_placeholder(self, width, height):
-        rgb = self.placeholder_rgb
+        background = self.get_named_rgb("theme_bg_color")
+        rgb = [round(a * 0.4 + b * 0.6) for a, b in zip(self.placeholder_rgb, background)]
         scale = self.device_scale()
         key = (width, height, tuple(rgb), scale)
         if not hasattr(self, '_cover_placeholders'):
@@ -6230,7 +6231,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         placeholder = self._cover_placeholders.get(key)
         if placeholder is None:
             self._cover_placeholders.clear()
-            placeholder = create_accent_placeholder_paintable(width, height, scale, rgb=rgb)
+            placeholder = create_accent_placeholder_paintable(width, height, scale, alpha=1, rgb=rgb)
             self._cover_placeholders[key] = placeholder
         return placeholder
 
