@@ -60,6 +60,23 @@ sudo rm -r ~/faugus-launcher
 </details>
 
 <details>
+<summary><b>NixOS / Nix (nixpkgs)</b></summary>
+
+Available in [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=faugus-launcher&query=faugus-launcher). It is maintained by the nixpkgs community, so please report packaging issues [there](https://github.com/NixOS/nixpkgs/issues).
+
+NixOS (`configuration.nix`):
+```nix
+environment.systemPackages = [ pkgs.faugus-launcher ];
+```
+
+Try it without installing:
+```
+nix-shell -p faugus-launcher --run faugus-launcher
+```
+
+</details>
+
+<details>
 <summary><b>Flatpak</b></summary>
 
 Available on [Flathub](https://flathub.org/apps/io.github.Faugus.faugus-launcher).
