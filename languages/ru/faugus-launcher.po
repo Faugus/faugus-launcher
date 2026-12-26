@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 22:58+0000\n"
-"PO-Revision-Date: 2026-12-19 14:59+0000\n"
-"Last-Translator: Faugus <faugus@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-25 11:49+0000\n"
+"Last-Translator: Alexander Berg "
+"<wehrwolfmann@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/ru/>\n"
 "Language: ru\n"
@@ -352,29 +353,27 @@ msgstr "Название"
 
 #: faugus/launcher.py:3277
 msgid "Title outline"
-msgstr ""
+msgstr "Обводка заголовка"
 
 #: faugus/launcher.py:3278
 msgid "Details text"
-msgstr ""
+msgstr "Текст сведений"
 
 #: faugus/launcher.py:3279
-#, fuzzy
-#| msgid "Background"
 msgid "Details background"
-msgstr "Фон"
+msgstr "Фон сведений"
 
 #: faugus/launcher.py:3280
 msgid "Details border"
-msgstr ""
+msgstr "Рамка сведений"
 
 #: faugus/launcher.py:3292
 msgid "Above"
-msgstr ""
+msgstr "Сверху"
 
 #: faugus/launcher.py:3293
 msgid "Below"
-msgstr ""
+msgstr "Снизу"
 
 #: faugus/launcher.py:3296 faugus/launcher.py:3324
 msgid "Position"
@@ -734,18 +733,16 @@ msgid "{} years ago"
 msgstr "{} лет назад"
 
 #: faugus/launcher.py:5326
-#, fuzzy
-#| msgid "Playing for: {}"
 msgid "Playing for"
-msgstr "Время в игре: {}"
+msgstr "В игре"
 
 #: faugus/launcher.py:5336
 msgid "%B %-d"
-msgstr ""
+msgstr "%-d %B"
 
 #: faugus/launcher.py:5336
 msgid "%B %-d, %Y"
-msgstr ""
+msgstr "%-d %B %Y"
 
 #: faugus/launcher.py:5384
 #, python-format
@@ -789,18 +786,16 @@ msgid "Settings"
 msgstr "Настройки"
 
 #: faugus/launcher.py:6709
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam games can't run"
-msgstr "GameMode не найден"
+msgstr "Игры Steam не запускаются"
 
 #: faugus/launcher.py:6710
 msgid "To run Steam games, Faugus needs access to the host system."
-msgstr ""
+msgstr "Чтобы запускать игры Steam, Faugus нужен доступ к основной системе."
 
 #: faugus/launcher.py:6710 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "Выполните команду ниже в терминале, затем перезапустите Faugus."
 
 #: faugus/launcher.py:6958
 #, python-format
@@ -1032,16 +1027,12 @@ msgid "Displays the release notes when the application starts"
 msgstr "Показывает примечания к обновлению при запуске приложения"
 
 #: faugus/launcher.py:8159
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "AppImage update"
-msgstr "Автообновление"
+msgstr "Обновление AppImage"
 
 #: faugus/launcher.py:8160
-#, fuzzy
-#| msgid "Displays the release notes when the application starts"
 msgid "Checks for a new version of the AppImage when the application starts"
-msgstr "Показывает примечания к обновлению при запуске приложения"
+msgstr "Проверяет наличие новой версии AppImage при запуске приложения"
 
 #: faugus/launcher.py:8164
 msgid "Auto-create shortcuts"
@@ -1104,12 +1095,11 @@ msgid "Cloud Sync"
 msgstr "Облачная синхронизация"
 
 #: faugus/launcher.py:8196 faugus/launcher.py:10023
-#, fuzzy
-#| msgid "Syncs the saves and playtime of GOG and Epic Games with the cloud"
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
 msgstr ""
-"Синхронизирует сохранения и игровое время из GOG и Epic Games с облаком"
+"Синхронизирует сохранения и игровое время из Steam, GOG и Epic Games с "
+"облаком"
 
 #: faugus/launcher.py:8199 faugus/launcher.py:10027 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1219,20 +1209,16 @@ msgid "Duplicate %s"
 msgstr "Создать копию %s"
 
 #: faugus/launcher.py:8989
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Steam"
-msgstr "Вход в GOG"
+msgstr "Вход в Steam"
 
 #: faugus/launcher.py:9014
-#, fuzzy
-#| msgid "User"
 msgid "Username"
-msgstr "Пользователь"
+msgstr "Имя пользователя"
 
 #: faugus/launcher.py:9014
 msgid "Password"
-msgstr ""
+msgstr "Пароль"
 
 #: faugus/launcher.py:9070 faugus/launcher.py:9893 faugus/launcher.py:11130
 msgid "Sign in"
@@ -1244,18 +1230,16 @@ msgid "Loading..."
 msgstr "Загрузка..."
 
 #: faugus/launcher.py:9090
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Aurelia"
-msgstr "Не удалось загрузить Legendary"
+msgstr "Не удалось загрузить Aurelia"
 
 #: faugus/launcher.py:9142 faugus/launcher.py:9221
 msgid "Approve this sign-in in your Steam Mobile app."
-msgstr ""
+msgstr "Подтвердите этот вход в мобильном приложении Steam."
 
 #: faugus/launcher.py:9157
 msgid "QR sign-in is unavailable"
-msgstr ""
+msgstr "Вход по QR-коду недоступен"
 
 #: faugus/launcher.py:9183 faugus/launcher.py:9194 faugus/launcher.py:9378
 msgid "Signing in..."
@@ -1263,15 +1247,16 @@ msgstr "Идет вход..."
 
 #: faugus/launcher.py:9224
 msgid "Steam Guard code sent to your email"
-msgstr ""
+msgstr "Код Steam Guard отправлен на вашу почту"
 
 #: faugus/launcher.py:9226
 msgid "Steam Guard code from your Steam Mobile app"
-msgstr ""
+msgstr "Код Steam Guard из мобильного приложения Steam"
 
 #: faugus/launcher.py:9236
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
+"Подтвердите этот вход в мобильном приложении Steam, затем войдите снова."
 
 #: faugus/launcher.py:9256 faugus/utils.py:2307 faugus/utils.py:2371
 #: faugus/utils.py:2378 faugus/utils.py:2470
@@ -1287,10 +1272,8 @@ msgid "Sign in to GOG"
 msgstr "Вход в GOG"
 
 #: faugus/launcher.py:9422
-#, fuzzy
-#| msgid "Sign in to GOG"
 msgid "Sign in to Battle.net"
-msgstr "Вход в GOG"
+msgstr "Вход в Battle.net"
 
 #: faugus/launcher.py:9478
 msgid "Don't show this next time"
@@ -1298,13 +1281,15 @@ msgstr "Больше не показывать"
 
 #: faugus/launcher.py:9592
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
-msgstr ""
+msgstr "Blizzard не разрешает сторонним приложениям подключаться к Battle.net."
 
 #: faugus/launcher.py:9593
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
 msgstr ""
+"Используйте на свой страх и риск: вашу учётную запись могут заблокировать.\n"
+"Если нужен безопасный вариант, установите официальный клиент Battle.net."
 
 #: faugus/launcher.py:9596 faugus/utils.py:1561
 msgid "Warning"
@@ -1315,49 +1300,38 @@ msgid "Continue"
 msgstr "Продолжить"
 
 #: faugus/launcher.py:9600
-#, fuzzy
-#| msgid "Install a launcher"
 msgid "Install Battle.net"
-msgstr "Установить лаунчер"
+msgstr "Установить Battle.net"
 
 #: faugus/launcher.py:9611
 #, python-brace-format
 msgid "Faugus {0} is available."
-msgstr ""
+msgstr "Доступна версия Faugus {0}."
 
 #: faugus/launcher.py:9612
-#, fuzzy
-#| msgid "Do you want to save the changes?"
 msgid "Do you want to install it?"
-msgstr "Вы уверены, что хотите сохранить настройки?"
+msgstr "Установить её?"
 
 #: faugus/launcher.py:9614
-#, fuzzy
-#| msgid "Installed"
 msgid "Install"
-msgstr "Установлено"
+msgstr "Установить"
 
 #: faugus/launcher.py:9615
-#, fuzzy
-#| msgid "Latest"
 msgid "Later"
-msgstr "Последний"
+msgstr "Позже"
 
 #: faugus/launcher.py:9617 faugus/launcher.py:9623
 msgid "Update"
-msgstr ""
+msgstr "Обновить"
 
 #: faugus/launcher.py:9649
-#, fuzzy, python-brace-format
-#| msgid "Downloading {}..."
+#, python-brace-format
 msgid "Downloading Faugus {0}..."
-msgstr "Загрузка {}..."
+msgstr "Загрузка Faugus {0}..."
 
 #: faugus/launcher.py:9680
-#, fuzzy
-#| msgid "Failed to install %s"
 msgid "Failed to install the update."
-msgstr "Не удалось установить %s"
+msgstr "Не удалось установить обновление."
 
 #: faugus/launcher.py:9745
 msgid "New"
@@ -1393,7 +1367,7 @@ msgstr "Пользователь"
 
 #: faugus/launcher.py:9910
 msgid "Account"
-msgstr ""
+msgstr "Учётная запись"
 
 #: faugus/launcher.py:9955
 msgid "Path to the game executable"
@@ -1408,10 +1382,8 @@ msgid "Run an installer"
 msgstr "Запустить установщик"
 
 #: faugus/launcher.py:9990
-#, fuzzy
-#| msgid "Specific Proton"
 msgid "Specific Runtime"
-msgstr "Выбранная версия Proton"
+msgstr "Определённая среда выполнения"
 
 #: faugus/launcher.py:9998
 msgid "Path to the prefix"
@@ -1469,18 +1441,16 @@ msgid "Remove"
 msgstr "Удалить"
 
 #: faugus/launcher.py:10409
-#, fuzzy
-#| msgid "GameMode not found"
 msgid "Steam not found"
-msgstr "GameMode не найден"
+msgstr "Steam не найден"
 
 #: faugus/launcher.py:10410
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
-msgstr ""
+msgstr "Чтобы добавлять ярлыки в Steam, Faugus нужен доступ к Steam."
 
 #: faugus/launcher.py:10410
 msgid "Run the commands below in a terminal, then restart Faugus."
-msgstr ""
+msgstr "Выполните команды ниже в терминале, затем перезапустите Faugus."
 
 #: faugus/launcher.py:10419 faugus/shortcut.py:169
 msgid "Vulkan Layer not found"
@@ -1523,10 +1493,8 @@ msgid "Install a launcher"
 msgstr "Установить лаунчер"
 
 #: faugus/launcher.py:11364
-#, fuzzy
-#| msgid "WOW64 (experimental)"
 msgid "Experimental"
-msgstr "Включить WOW64 (экспериментально)"
+msgstr "Экспериментально"
 
 #: faugus/launcher.py:11418
 msgid "Select the game installer"
@@ -1582,15 +1550,14 @@ msgid "Failed to install %s"
 msgstr "Не удалось установить %s"
 
 #: faugus/runner.py:612 faugus/runner.py:615
-#, fuzzy, python-format
-#| msgid "Do you want to save the changes?"
+#, python-format
 msgid "Not enough space to install %s"
-msgstr "Вы уверены, что хотите сохранить настройки?"
+msgstr "Недостаточно места для установки %s"
 
 #: faugus/runner.py:613
 #, python-format
 msgid "It needs %s, but only %s is free."
-msgstr ""
+msgstr "Нужно %s, а свободно только %s."
 
 #: faugus/runner.py:629
 #, python-format
@@ -1707,7 +1674,7 @@ msgstr "MangoHud не найден"
 
 #: faugus/utils.py:1754
 msgid "To use MangoHud, Faugus needs the MangoHud extension."
-msgstr ""
+msgstr "Чтобы использовать MangoHud, Faugus нужно расширение MangoHud."
 
 #: faugus/utils.py:1760 faugus/utils.py:1774
 msgid ""
@@ -1754,10 +1721,8 @@ msgid "Uninstall failed"
 msgstr "Ошибка установки"
 
 #: faugus/utils.py:2467
-#, fuzzy
-#| msgid "Failed to download Legendary"
 msgid "Failed to download Battle.net"
-msgstr "Не удалось загрузить Legendary"
+msgstr "Не удалось загрузить Battle.net"
 
 #: faugus/utils.py:2659
 msgid "Select a command or script"
