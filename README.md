@@ -7,7 +7,7 @@
   <a href="https://ko-fi.com/K3K210EMDU"><img src="https://img.shields.io/badge/Ko--fi-145374?style=for-the-badge&logo=kofi&logoColor=white" height="30" alt="Ko-fi"></a>
   <a href="https://www.paypal.com/donate/?business=57PP9DVD3VWAN&no_recurring=0&currency_code=USD"><img src="https://img.shields.io/badge/PayPal-145374?style=for-the-badge&logo=paypal&logoColor=white" height="30" alt="PayPal"></a>
 
-  <br><br>
+  <br>
   <img src="screenshots/main-showcase.png" alt="Showcase">
 </div>
 
