@@ -72,6 +72,8 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.checkbox_wayland.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
         self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
         self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
+        self.checkbox_optiscaler = Gtk.CheckButton(label="OptiScaler")
+        self.checkbox_optiscaler.set_tooltip_text(_("Replaces the upscaler of supported games with FSR, XeSS or DLSS"))
 
         self.button_cancel = Gtk.Button(label=_("Cancel"))
         self.button_cancel.connect("clicked", self.on_cancel_clicked)
@@ -116,9 +118,10 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.grid_tools.attach(self.checkbox_discord_rpc, 0, 2, 1, 1)
         self.grid_tools.attach(self.checkbox_no_sleep, 0, 3, 1, 1)
         self.grid_tools.attach(self.checkbox_sdl, 0, 4, 1, 1)
+        self.grid_tools.attach(self.checkbox_optiscaler, 0, 5, 1, 1)
         self.grid_tools.attach(self.checkbox_wayland, 1, 0, 1, 1)
         self.grid_tools.attach(self.checkbox_wow64, 1, 1, 1, 1)
-        self.grid_tools.attach(self.button_shortcut_icon, 1, 2, 1, 3)
+        self.grid_tools.attach(self.button_shortcut_icon, 1, 2, 1, 4)
         self.button_shortcut_icon.set_hexpand(True)
         self.button_shortcut_icon.set_valign(Gtk.Align.CENTER)
 
@@ -211,6 +214,7 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         discord_rpc = cfg.config.get('discord-rpc-enabled', 'False') == 'True'
         wayland = cfg.config.get('wayland', 'False') == 'True'
         wow64 = cfg.config.get('wow64', 'False') == 'True'
+        optiscaler = cfg.config.get('optiscaler', 'False') == 'True'
 
         if not self.combobox_gpu.set_active_id(cfg.config.get('gpu', '').strip('"')):
             self.combobox_gpu.set_active(0)
@@ -221,6 +225,7 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
         self.checkbox_discord_rpc.set_active(discord_rpc)
         self.checkbox_wayland.set_active(wayland)
         self.checkbox_wow64.set_active(wow64)
+        self.checkbox_optiscaler.set_active(optiscaler)
 
     def _cleanup_icon_temp(self):
         if os.path.isfile(self.icon_temp):
@@ -283,6 +288,8 @@ class CreateShortcut(Gtk.ApplicationWindow, HiDpiMixin, HookEntriesMixin, Launch
             command_parts.append("PROTON_ENABLE_WAYLAND=1")
         if self.checkbox_wow64.get_active():
             command_parts.append("PROTON_USE_WOW64=1")
+        if self.checkbox_optiscaler.get_active():
+            command_parts.append("PROTON_USE_OPTISCALER=nightly")
         if self.combobox_gpu.get_active_id():
             command_parts.append(f"FAUGUS_GPU={self.combobox_gpu.get_active_id()}")
         if launch_arguments:

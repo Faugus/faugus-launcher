@@ -2614,7 +2614,7 @@ GAME_FIELDS = [
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
     "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library", "bnet_license",
     "steam_app", "steam_library",
-    "wayland", "wow64", "gpu", "cloud_saves",
+    "wayland", "wow64", "optiscaler", "gpu", "cloud_saves",
 ]
 
 
@@ -2630,6 +2630,7 @@ def game_to_save_dict(game):
             "discord_rpc": True if game.discord_rpc else "",
             "wayland": True if game.wayland else "",
             "wow64": True if game.wow64 else "",
+            "optiscaler": True if game.optiscaler else "",
             "cloud_saves": True if game.cloud_saves else "",
             "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
             "disable_umu": True if game.disable_umu else ""}

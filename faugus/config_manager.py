@@ -27,6 +27,7 @@ class ConfigManager:
             'auto-create-shortcuts': 'False',
             'wayland': 'False',
             'wow64': 'False',
+            'optiscaler': 'False',
             'language': lang,
             'show-hidden': 'False',
             'automatic-updates': 'True',

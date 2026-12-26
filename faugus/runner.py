@@ -1367,7 +1367,7 @@ class FaugusRun:
             self.check_store_output(clean_line)
             return False
 
-        if "Downloading upscaler file" in clean_line:
+        if "ProtonFixes[" in clean_line or "Downloading upscaler file" in clean_line:
             return False
 
         if not clean_line.startswith("PROGRESS ") and not STATUS_LINE.search(clean_line):
@@ -1702,6 +1702,7 @@ def build_launch_command(game):
     sdl_enabled = game.get("sdl_enabled", "")
     wayland = game.get("wayland", "")
     wow64 = game.get("wow64", "")
+    optiscaler = game.get("optiscaler", "")
     gpu = game.get("gpu", "")
     no_sleep = game.get("no_sleep", "")
     discord_rpc = game.get("discord_rpc", "")
@@ -1751,6 +1752,8 @@ def build_launch_command(game):
         command_parts.append("PROTON_ENABLE_WAYLAND=1")
     if wow64:
         command_parts.append("PROTON_USE_WOW64=1")
+    if optiscaler:
+        command_parts.append("PROTON_USE_OPTISCALER=nightly")
     if gpu:
         command_parts.append(f"FAUGUS_GPU={shlex.quote(gpu)}")
     if no_sleep:

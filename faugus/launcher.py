@@ -7019,6 +7019,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         edit_game_dialog.checkbox_discord_rpc.set_active(game.discord_rpc == True)
         edit_game_dialog.checkbox_wayland.set_active(game.wayland == True)
         edit_game_dialog.checkbox_wow64.set_active(game.wow64 == True)
+        edit_game_dialog.checkbox_optiscaler.set_active(game.optiscaler == True)
         if not edit_game_dialog.combobox_gpu.set_active_id(game.gpu or ""):
             edit_game_dialog.combobox_gpu.set_active(0)
 
@@ -7258,6 +7259,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 discord_rpc = ""
                 wayland = ""
                 wow64 = ""
+                optiscaler = ""
                 gpu = ""
             else:
                 mangohud = True if add_game_dialog.checkbox_mangohud.get_active() else ""
@@ -7268,6 +7270,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 discord_rpc = True if add_game_dialog.checkbox_discord_rpc.get_active() else ""
                 wayland = True if add_game_dialog.checkbox_wayland.get_active() and launcher_id != "linux" else ""
                 wow64 = True if add_game_dialog.checkbox_wow64.get_active() and launcher_id != "linux" else ""
+                optiscaler = True if add_game_dialog.checkbox_optiscaler.get_active() and launcher_id != "linux" else ""
                 gpu = add_game_dialog.combobox_gpu.get_active_id() or ""
 
             disable_umu = True if (
@@ -7311,6 +7314,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 runtime=add_game_dialog.selected_runtime(),
                 wayland=wayland,
                 wow64=wow64,
+                optiscaler=optiscaler,
                 gpu=gpu,
                 cloud_saves=STORES.get(launcher_id, {}).get("cloud", False) and add_game_dialog.checkbox_cloud_saves.get_active(),
             )
@@ -7601,6 +7605,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game.sdl_enabled = edit_game_dialog.checkbox_sdl.get_active()
             game.wayland = edit_game_dialog.checkbox_wayland.get_active()
             game.wow64 = edit_game_dialog.checkbox_wow64.get_active()
+            game.optiscaler = edit_game_dialog.checkbox_optiscaler.get_active()
             game.gpu = edit_game_dialog.combobox_gpu.get_active_id() or ""
             game.runner = edit_game_dialog.selected_runner()
             game.addapp_enabled = edit_game_dialog.addapp_enabled
@@ -7947,6 +7952,7 @@ class Settings(Gtk.Box):
         ("gamepad-navigation", "checkbox_gamepad_navigation", False),
         ("wayland", "checkbox_wayland", False),
         ("wow64", "checkbox_wow64", False),
+        ("optiscaler", "checkbox_optiscaler", False),
         ("minimized-startup-enabled", "checkbox_minimized_startup", False),
         ("whats-new-enabled", "checkbox_whats_new", True),
         ("appimage-update-check", "checkbox_appimage_update", True),
@@ -8198,6 +8204,8 @@ class Settings(Gtk.Box):
 
         self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
         self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
+        self.checkbox_optiscaler = Gtk.CheckButton(label="OptiScaler")
+        self.checkbox_optiscaler.set_tooltip_text(_("Replaces the upscaler of supported games with FSR, XeSS or DLSS"))
 
         self.button_winetricks_default = Gtk.Button(label="Winetricks")
         self.button_winetricks_default.connect("clicked", self.on_button_winetricks_default_clicked)
@@ -8307,7 +8315,7 @@ class Settings(Gtk.Box):
                 titled_section(self.label_gpu, (self.combobox_gpu,)),
                 titled_section(self.label_tools, (
                     self.checkbox_mangohud, self.checkbox_gamemode, self.checkbox_discord_rpc, self.checkbox_no_sleep,
-                    self.checkbox_cloud_saves, self.checkbox_sdl, self.checkbox_wayland, self.checkbox_wow64,
+                    self.checkbox_cloud_saves, self.checkbox_sdl, self.checkbox_optiscaler, self.checkbox_wayland, self.checkbox_wow64,
                 ), spacing=4),
             ),
             section_column(
@@ -8885,6 +8893,7 @@ class Game:
         steam_library="",
         wayland="",
         wow64="",
+        optiscaler="",
         gpu="",
         cloud_saves=True,
     ):
@@ -8934,6 +8943,7 @@ class Game:
         self.steam_library = steam_library
         self.wayland = wayland
         self.wow64 = wow64
+        self.optiscaler = optiscaler
         self.gpu = gpu
         self.cloud_saves = cloud_saves
 
@@ -10048,6 +10058,8 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_wayland.set_tooltip_text(_("Runs games using the Wine Wayland driver"))
         self.checkbox_wow64 = Gtk.CheckButton(label="WOW64")
         self.checkbox_wow64.set_tooltip_text(_("Runs 32-bit games using the 64-bit driver"))
+        self.checkbox_optiscaler = Gtk.CheckButton(label="OptiScaler")
+        self.checkbox_optiscaler.set_tooltip_text(_("Replaces the upscaler of supported games with FSR, XeSS or DLSS"))
 
         self.button_winecfg = Gtk.Button(label="Winecfg")
         self.button_winecfg.set_size_request(120, -1)
@@ -10352,10 +10364,11 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_no_sleep.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_cloud_saves, 1, 0, 1, 1)
         self.grid_tools.attach(self.checkbox_sdl, 1, 0, 1, 1)
-        self.grid_tools.attach(self.checkbox_wayland, 1, 1, 1, 1)
-        self.grid_tools.attach(self.checkbox_wow64, 1, 2, 1, 1)
-        self.grid_tools.attach(self.button_winetricks, 0, 4, 1, 1)
-        self.grid_tools.attach(self.button_winecfg, 1, 4, 1, 1)
+        self.grid_tools.attach(self.checkbox_optiscaler, 1, 1, 1, 1)
+        self.grid_tools.attach(self.checkbox_wayland, 1, 2, 1, 1)
+        self.grid_tools.attach(self.checkbox_wow64, 1, 3, 1, 1)
+        self.grid_tools.attach(self.button_winetricks, 0, 5, 1, 1)
+        self.grid_tools.attach(self.button_winecfg, 1, 5, 1, 1)
 
         box_tools = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_tools.append(self.grid_gpu)
@@ -10413,6 +10426,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
         self.checkbox_wayland.set_active(self.default_wayland)
         self.checkbox_wow64.set_active(self.default_wow64)
+        self.checkbox_optiscaler.set_active(self.default_optiscaler)
         if not self.combobox_gpu.set_active_id(self.default_gpu):
             self.combobox_gpu.set_active(0)
 
@@ -10977,6 +10991,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_wayland.set_active(self.default_wayland)
         self.checkbox_wow64.set_active(self.default_wow64)
+        self.checkbox_optiscaler.set_active(self.default_optiscaler)
         if not self.combobox_gpu.set_active_id(self.default_gpu):
             self.combobox_gpu.set_active(0)
         self.button_shortcut_icon.set_child(self.set_image_shortcut_icon())
@@ -11024,10 +11039,11 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.button_winecfg.set_visible(False)
         self.checkbox_wayland.set_visible(False)
         self.checkbox_wow64.set_visible(False)
+        self.checkbox_optiscaler.set_visible(False)
         self.checkbox_sdl.set_visible(False)
         cloud = STORES.get(active_id, {}).get("cloud", False)
         self.checkbox_cloud_saves.set_visible(cloud)
-        right_column = [self.checkbox_sdl, self.checkbox_wayland, self.checkbox_wow64]
+        right_column = [self.checkbox_sdl, self.checkbox_optiscaler, self.checkbox_wayland, self.checkbox_wow64]
         if cloud:
             right_column.insert(0, self.checkbox_cloud_saves)
         for row, widget in enumerate(right_column):
@@ -11051,6 +11067,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.button_winecfg.set_visible(True)
             self.checkbox_wayland.set_visible(True)
             self.checkbox_wow64.set_visible(True)
+            self.checkbox_optiscaler.set_visible(True)
             self.checkbox_sdl.set_visible(True)
 
         elif active_id == "linux":
@@ -11084,6 +11101,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.button_winecfg.set_visible(True)
             self.checkbox_wayland.set_visible(True)
             self.checkbox_wow64.set_visible(True)
+            self.checkbox_optiscaler.set_visible(True)
             self.checkbox_sdl.set_visible(True)
 
         else:
@@ -11093,6 +11111,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
             self.button_winecfg.set_visible(True)
             self.checkbox_wayland.set_visible(True)
             self.checkbox_wow64.set_visible(True)
+            self.checkbox_optiscaler.set_visible(True)
             self.checkbox_sdl.set_visible(True)
             self.button_shortcut_icon.set_visible(self.steamgriddb_enabled)
 
@@ -11415,6 +11434,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.default_discord_rpc = cfg.config.get('discord-rpc-enabled') == 'True'
         self.default_wayland = cfg.config.get('wayland') == 'True'
         self.default_wow64 = cfg.config.get('wow64') == 'True'
+        self.default_optiscaler = cfg.config.get('optiscaler') == 'True'
         self.default_gpu = cfg.config.get('gpu', '').strip('"')
 
     def apply_detected_path(self, path):
@@ -11765,6 +11785,7 @@ def run_file(file_path):
     no_sleep = cfg.config.get('no-sleep-enabled', 'False') == 'True'
     wayland = cfg.config.get('wayland', 'False') == 'True'
     wow64 = cfg.config.get('wow64', 'False') == 'True'
+    optiscaler = cfg.config.get('optiscaler', 'False') == 'True'
     gpu = cfg.config.get('gpu', '').strip('"')
     default_runner = cfg.config.get('default-runner', '').strip('"')
     auto_create_shortcuts = cfg.config.get('auto-create-shortcuts', 'False') == 'True'
@@ -11774,6 +11795,7 @@ def run_file(file_path):
         gamemode = False
         sdl_enabled = False
         no_sleep = False
+        optiscaler = False
 
     file_dir = os.path.dirname(os.path.abspath(file_path))
     prefix = f"{expand_path(default_prefix)}/default"
@@ -11787,6 +11809,8 @@ def run_file(file_path):
         command_parts.append("PROTON_ENABLE_WAYLAND=1")
     if wow64:
         command_parts.append("PROTON_USE_WOW64=1")
+    if optiscaler:
+        command_parts.append("PROTON_USE_OPTISCALER=nightly")
     if gpu:
         command_parts.append(f'FAUGUS_GPU="{gpu}"')
     command_parts.append(f'WINEPREFIX="{prefix}"')
