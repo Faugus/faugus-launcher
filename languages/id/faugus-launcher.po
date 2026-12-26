@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 22:58+0000\n"
+"POT-Creation-Date: 2026-12-26 15:31+0000\n"
 "PO-Revision-Date: 2026-12-23 23:26+0000\n"
 "Last-Translator: gilpra <gilpra@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/faugus-"
@@ -27,12 +27,12 @@ msgstr "Menghitung..."
 msgid "Game"
 msgstr "Game"
 
-#: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:9994
+#: faugus/backup.py:204 faugus/backup.py:368 faugus/launcher.py:10019
 msgid "Prefix"
 msgstr "Prefix"
 
-#: faugus/backup.py:209 faugus/backup.py:393 faugus/launcher.py:3297
-#: faugus/launcher.py:3326
+#: faugus/backup.py:209 faugus/backup.py:393 faugus/launcher.py:3300
+#: faugus/launcher.py:3329
 msgid "Size"
 msgstr "Ukuran"
 
@@ -49,12 +49,12 @@ msgstr "Game/Aplikasi"
 msgid "Shortcuts"
 msgstr "Pintasan"
 
-#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:8105
+#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:8126
 msgid "Proton"
 msgstr "Proton"
 
-#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:9915
-#: faugus/launcher.py:9951 faugus/utils.py:2880
+#: faugus/backup.py:606 faugus/backup.py:1209 faugus/launcher.py:9940
+#: faugus/launcher.py:9976 faugus/utils.py:2881
 msgid "Path"
 msgstr "Lokasi"
 
@@ -110,18 +110,18 @@ msgstr "Sabtu"
 msgid "Sunday"
 msgstr "Minggu"
 
-#: faugus/backup.py:779 faugus/backup.py:1114 faugus/launcher.py:3375
-#: faugus/launcher.py:8210 faugus/launcher.py:8937 faugus/launcher.py:9068
-#: faugus/launcher.py:9598 faugus/launcher.py:9654 faugus/launcher.py:10076
-#: faugus/launcher.py:10610 faugus/proton_manager.py:401
-#: faugus/proton_manager.py:490 faugus/shortcut.py:76 faugus/utils.py:1270
+#: faugus/backup.py:779 faugus/backup.py:1114 faugus/launcher.py:3378
+#: faugus/launcher.py:8233 faugus/launcher.py:8962 faugus/launcher.py:9093
+#: faugus/launcher.py:9623 faugus/launcher.py:9679 faugus/launcher.py:10103
+#: faugus/launcher.py:10639 faugus/proton_manager.py:401
+#: faugus/proton_manager.py:490 faugus/shortcut.py:78 faugus/utils.py:1270
 #: faugus/utils.py:1281
 msgid "Cancel"
 msgstr "Batal"
 
 #: faugus/backup.py:783 faugus/backup.py:1118 faugus/backup.py:1306
-#: faugus/launcher.py:8214 faugus/launcher.py:8734 faugus/launcher.py:8941
-#: faugus/launcher.py:10080 faugus/launcher.py:10606 faugus/shortcut.py:80
+#: faugus/launcher.py:8237 faugus/launcher.py:8757 faugus/launcher.py:8966
+#: faugus/launcher.py:10107 faugus/launcher.py:10635 faugus/shortcut.py:82
 #: faugus/utils.py:1623
 msgid "Ok"
 msgstr "Oke"
@@ -158,15 +158,15 @@ msgstr "Membatalkan..."
 msgid "Do you want to save the backup settings?"
 msgstr "Apakah anda ingin menyimpan pengaturan cadangan?"
 
-#: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1532
-#: faugus/launcher.py:3079 faugus/launcher.py:3976 faugus/launcher.py:5387
-#: faugus/launcher.py:7372 faugus/launcher.py:8734
+#: faugus/backup.py:962 faugus/backup.py:1320 faugus/launcher.py:1535
+#: faugus/launcher.py:3082 faugus/launcher.py:3979 faugus/launcher.py:5402
+#: faugus/launcher.py:7391 faugus/launcher.py:8757
 msgid "Yes"
 msgstr "Ya"
 
-#: faugus/backup.py:963 faugus/backup.py:1321 faugus/launcher.py:1533
-#: faugus/launcher.py:3080 faugus/launcher.py:3976 faugus/launcher.py:5388
-#: faugus/launcher.py:7373 faugus/launcher.py:8735
+#: faugus/backup.py:963 faugus/backup.py:1321 faugus/launcher.py:1536
+#: faugus/launcher.py:3083 faugus/launcher.py:3979 faugus/launcher.py:5403
+#: faugus/launcher.py:7392 faugus/launcher.py:8758
 msgid "No"
 msgstr "Tidak"
 
@@ -191,11 +191,11 @@ msgstr "Memulihkan cadangan..."
 msgid "Failed to restore backup:"
 msgstr "Gagal memulihkan cadangan:"
 
-#: faugus/backup.py:1304 faugus/backup.py:1318 faugus/launcher.py:8675
+#: faugus/backup.py:1304 faugus/backup.py:1318 faugus/launcher.py:8698
 msgid "Restore Backup"
 msgstr "Memulihkan cadangan"
 
-#: faugus/backup.py:1317 faugus/launcher.py:8721
+#: faugus/backup.py:1317 faugus/launcher.py:8744
 msgid "Are you sure you want to overwrite the settings?"
 msgstr "Apakah anda yakin ingin menimpa pengaturan ini?"
 
@@ -223,232 +223,232 @@ msgstr "Pencadangan gagal."
 msgid "Virtual Keyboard"
 msgstr "Keyboard Virtual"
 
-#: faugus/launcher.py:1511 faugus/launcher.py:1750 faugus/launcher.py:2124
-#: faugus/launcher.py:2145 faugus/launcher.py:2963 faugus/launcher.py:3041
-#: faugus/launcher.py:3062 faugus/launcher.py:3125
+#: faugus/launcher.py:1514 faugus/launcher.py:1753 faugus/launcher.py:2127
+#: faugus/launcher.py:2148 faugus/launcher.py:2966 faugus/launcher.py:3044
+#: faugus/launcher.py:3065 faugus/launcher.py:3128
 msgid "All"
 msgstr "Semua"
 
-#: faugus/launcher.py:1513 faugus/launcher.py:1752 faugus/launcher.py:2138
-#: faugus/launcher.py:2963 faugus/launcher.py:3041
+#: faugus/launcher.py:1516 faugus/launcher.py:1755 faugus/launcher.py:2141
+#: faugus/launcher.py:2966 faugus/launcher.py:3044
 msgid "Uncategorized"
 msgstr "Tanpa Kategori"
 
-#: faugus/launcher.py:1530
+#: faugus/launcher.py:1533
 msgid "Are you sure you want to quit?"
 msgstr "Apakah anda yakin ingin keluar?"
 
-#: faugus/launcher.py:1539
+#: faugus/launcher.py:1542
 msgid "An installation is in progress."
 msgstr "Instalasi sedang berlangsung."
 
-#: faugus/launcher.py:1542
+#: faugus/launcher.py:1545
 msgid "A backup is in progress."
 msgstr "Proses pencadangan sedang berlangsung."
 
-#: faugus/launcher.py:1721
+#: faugus/launcher.py:1724
 msgid "Kill all running games"
 msgstr "Hentikan semua game yang sedang berjalan"
 
-#: faugus/launcher.py:1727
+#: faugus/launcher.py:1730
 msgid "Filter..."
 msgstr "Filter..."
 
-#: faugus/launcher.py:1737
+#: faugus/launcher.py:1740
 msgid "Alphabetical"
 msgstr "Menurut abjad"
 
-#: faugus/launcher.py:1738 faugus/launcher.py:4477
+#: faugus/launcher.py:1741 faugus/launcher.py:4480
 msgid "Playtime"
 msgstr "Waktu bermain"
 
-#: faugus/launcher.py:1739 faugus/launcher.py:5337
+#: faugus/launcher.py:1742 faugus/launcher.py:5352
 msgid "Last played"
 msgstr "Terakhir dimainkan"
 
-#: faugus/launcher.py:1740 faugus/launcher.py:3255
+#: faugus/launcher.py:1743 faugus/launcher.py:3258
 msgid "Custom"
 msgstr "Kustom"
 
-#: faugus/launcher.py:2139 faugus/launcher.py:2140 faugus/launcher.py:3041
-#: faugus/launcher.py:3061 faugus/launcher.py:4133 faugus/launcher.py:4144
-#: faugus/launcher.py:5459
+#: faugus/launcher.py:2142 faugus/launcher.py:2143 faugus/launcher.py:3044
+#: faugus/launcher.py:3064 faugus/launcher.py:4136 faugus/launcher.py:4147
+#: faugus/launcher.py:5474
 msgid "None"
 msgstr "Tidak ada"
 
-#: faugus/launcher.py:2986
+#: faugus/launcher.py:2989
 msgid "Manage categories"
 msgstr "Kelola kategori"
 
-#: faugus/launcher.py:3020
+#: faugus/launcher.py:3023
 msgid "Manage Categories"
 msgstr "Kelola Kategori"
 
-#: faugus/launcher.py:3076 faugus/launcher.py:3947
+#: faugus/launcher.py:3079 faugus/launcher.py:3950
 msgid "Are you sure you want to delete?"
 msgstr "Apakah anda yakin ingin menghapusnya?"
 
-#: faugus/launcher.py:3077 faugus/launcher.py:4184
+#: faugus/launcher.py:3080 faugus/launcher.py:4187
 msgid "Delete"
 msgstr "Hapus"
 
-#: faugus/launcher.py:3252 faugus/launcher.py:3265 faugus/launcher.py:3272
-#: faugus/launcher.py:8062 faugus/launcher.py:8123 faugus/launcher.py:10013
+#: faugus/launcher.py:3255 faugus/launcher.py:3268 faugus/launcher.py:3275
+#: faugus/launcher.py:8083 faugus/launcher.py:8144 faugus/launcher.py:10038
 #: faugus/shortcut.py:51 faugus/utils.py:2227 faugus/utils.py:2270
-#: faugus/utils.py:3054
+#: faugus/utils.py:3055
 msgid "Default"
 msgstr "Bawaan"
 
-#: faugus/launcher.py:3253
+#: faugus/launcher.py:3256
 msgid "Accent color"
 msgstr "Warna aksen"
 
-#: faugus/launcher.py:3254
+#: faugus/launcher.py:3257
 msgid "Dominant color"
 msgstr "Warna Dominan"
 
-#: faugus/launcher.py:3257
+#: faugus/launcher.py:3260
 msgid "Background color"
 msgstr "Warna latar"
 
-#: faugus/launcher.py:3266
+#: faugus/launcher.py:3269
 msgid "Light"
 msgstr "Terang"
 
-#: faugus/launcher.py:3267
+#: faugus/launcher.py:3270
 msgid "Dark"
 msgstr "Gelap"
 
-#: faugus/launcher.py:3269
+#: faugus/launcher.py:3272
 msgid "Color Scheme"
 msgstr "Skema Warna"
 
-#: faugus/launcher.py:3272
+#: faugus/launcher.py:3275
 msgid "Accent Color"
 msgstr "Warna Aksen"
 
-#: faugus/launcher.py:3273 faugus/launcher.py:3274
+#: faugus/launcher.py:3276 faugus/launcher.py:3277
 msgid "Background"
 msgstr "Latar"
 
-#: faugus/launcher.py:3274
+#: faugus/launcher.py:3277
 msgid "Widgets"
 msgstr "Widget"
 
-#: faugus/launcher.py:3274
+#: faugus/launcher.py:3277
 msgid "Text/Icon"
 msgstr "Teks/Ikon"
 
-#: faugus/launcher.py:3275 faugus/launcher.py:3340
+#: faugus/launcher.py:3278 faugus/launcher.py:3343
 msgid "Overview"
 msgstr "Ringkasan"
 
-#: faugus/launcher.py:3276 faugus/launcher.py:8930 faugus/launcher.py:9871
-#: faugus/launcher.py:9897 faugus/launcher.py:9929 faugus/shortcut.py:41
+#: faugus/launcher.py:3279 faugus/launcher.py:8955 faugus/launcher.py:9896
+#: faugus/launcher.py:9922 faugus/launcher.py:9954 faugus/shortcut.py:41
 msgid "Title"
 msgstr "Judul"
 
-#: faugus/launcher.py:3277
+#: faugus/launcher.py:3280
 msgid "Title outline"
 msgstr "Garis tepi judul"
 
-#: faugus/launcher.py:3278
+#: faugus/launcher.py:3281
 msgid "Details text"
 msgstr "Teks detail"
 
-#: faugus/launcher.py:3279
+#: faugus/launcher.py:3282
 msgid "Details background"
 msgstr "Latar belakang detail"
 
-#: faugus/launcher.py:3280
+#: faugus/launcher.py:3283
 msgid "Details border"
 msgstr "Garis tepi detail"
 
-#: faugus/launcher.py:3292
+#: faugus/launcher.py:3295
 msgid "Above"
 msgstr "Di atas"
 
-#: faugus/launcher.py:3293
+#: faugus/launcher.py:3296
 msgid "Below"
 msgstr "Di bawah"
 
-#: faugus/launcher.py:3296 faugus/launcher.py:3324
+#: faugus/launcher.py:3299 faugus/launcher.py:3327
 msgid "Position"
 msgstr "Posisi"
 
-#: faugus/launcher.py:3302
+#: faugus/launcher.py:3305
 msgid "Top"
 msgstr "Atas"
 
-#: faugus/launcher.py:3302
+#: faugus/launcher.py:3305
 msgid "Middle"
 msgstr "Tengah"
 
-#: faugus/launcher.py:3302
+#: faugus/launcher.py:3305
 msgid "Bottom"
 msgstr "Bawah"
 
-#: faugus/launcher.py:3304
+#: faugus/launcher.py:3307
 msgid "Sets how games are positioned on the screen"
 msgstr "Mengatur posisi game di layar"
 
-#: faugus/launcher.py:3306
+#: faugus/launcher.py:3309
 msgid "Vertical"
 msgstr "Vertikal"
 
-#: faugus/launcher.py:3307
+#: faugus/launcher.py:3310
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: faugus/launcher.py:3308
+#: faugus/launcher.py:3311
 msgid "Sets how games are scrolled through"
 msgstr "Mengatur cara daftra game digulir"
 
-#: faugus/launcher.py:3310
+#: faugus/launcher.py:3313
 msgid "Carousel"
 msgstr "Karosel"
 
-#: faugus/launcher.py:3311
+#: faugus/launcher.py:3314
 msgid "Shelf"
 msgstr "Rak"
 
-#: faugus/launcher.py:3325
+#: faugus/launcher.py:3328
 msgid "Orientation"
 msgstr "Orientasi"
 
-#: faugus/launcher.py:3327
+#: faugus/launcher.py:3330
 msgid "Style"
 msgstr "Gaya"
 
-#: faugus/launcher.py:3331
+#: faugus/launcher.py:3334
 msgid "Layout"
 msgstr "Tata letak"
 
-#: faugus/launcher.py:3337
+#: faugus/launcher.py:3340
 msgid "Labels"
 msgstr "Label"
 
-#: faugus/launcher.py:3337
+#: faugus/launcher.py:3340
 msgid "Displays the game title below the cover"
 msgstr "Menampilkan judul game di bawah sampul"
 
-#: faugus/launcher.py:3338
+#: faugus/launcher.py:3341
 msgid "Platform icons"
 msgstr "Ikon platform"
 
-#: faugus/launcher.py:3338
+#: faugus/launcher.py:3341
 msgid "Displays the platform icon on each game"
 msgstr "Menampilkan ikon platform pada setiap game"
 
-#: faugus/launcher.py:3339
+#: faugus/launcher.py:3342
 msgid "Banner"
 msgstr "Banner"
 
-#: faugus/launcher.py:3339 faugus/launcher.py:3668
+#: faugus/launcher.py:3342 faugus/launcher.py:3671
 msgid "Displays a banner for the currently selected game"
 msgstr "Menampilkan banner untuk game yang dipilih"
 
-#: faugus/launcher.py:3340
+#: faugus/launcher.py:3343
 msgid ""
 "Displays a panel with the game title, categories, playtime, and last played "
 "date"
@@ -456,547 +456,547 @@ msgstr ""
 "Menampilkan panel berisi judul game, kategori, waktu bermain, dan tanggal "
 "terakhir dimainkan"
 
-#: faugus/launcher.py:3341
+#: faugus/launcher.py:3344
 msgid "Hidden games"
 msgstr "Game tersembunyi"
 
-#: faugus/launcher.py:3341
+#: faugus/launcher.py:3344
 msgid "Displays hidden games"
 msgstr "Menampilkan game tersembuyi"
 
-#: faugus/launcher.py:3341
+#: faugus/launcher.py:3344
 msgid "Ctrl+H toggles hidden games"
 msgstr "Ctrl+H untuk menampilkan/menyembunyikan game tersembunyi"
 
-#: faugus/launcher.py:3342
+#: faugus/launcher.py:3345
 msgid "Auto-hide"
 msgstr "Sembunyikan otomatis"
 
-#: faugus/launcher.py:3342
+#: faugus/launcher.py:3345
 msgid "Automatically hides widgets"
 msgstr "Menyembunyikan widget secara otomatis"
 
-#: faugus/launcher.py:3343
+#: faugus/launcher.py:3346
 msgid "Filter"
 msgstr "Filter"
 
-#: faugus/launcher.py:3343
+#: faugus/launcher.py:3346
 msgid "Displays a button to filter games"
 msgstr "Menampilkan tombol untuk memfilter game"
 
-#: faugus/launcher.py:3343
+#: faugus/launcher.py:3346
 msgid "Ctrl+F opens the filter"
 msgstr "Ctrl+F untuk membuka filter"
 
-#: faugus/launcher.py:3344 faugus/launcher.py:5321
+#: faugus/launcher.py:3347 faugus/launcher.py:5336
 msgid "Categories"
 msgstr "Kategori"
 
-#: faugus/launcher.py:3344
+#: faugus/launcher.py:3347
 msgid "Displays a button to manage game categories"
 msgstr "Menampilkan tombol untuk mengelola kategori game"
 
-#: faugus/launcher.py:3345
+#: faugus/launcher.py:3348
 msgid "Clock"
 msgstr "Jam"
 
-#: faugus/launcher.py:3345
+#: faugus/launcher.py:3348
 msgid "Displays a clock"
 msgstr "Menampilkan jam"
 
-#: faugus/launcher.py:3346
+#: faugus/launcher.py:3349
 msgid "Sort"
 msgstr "Urutkan"
 
-#: faugus/launcher.py:3346
+#: faugus/launcher.py:3349
 msgid "Displays a button to change the game sorting order"
 msgstr "Menampilkan tombol untuk mengubah cara game diurutkan"
 
-#: faugus/launcher.py:3347
+#: faugus/launcher.py:3350
 msgid "Kill"
 msgstr "Hentikan Semua"
 
-#: faugus/launcher.py:3347
+#: faugus/launcher.py:3350
 msgid "Displays a button to kill all running games"
 msgstr "Menampilkan tombol untuk menghentikan semua game yang sedang berjalan"
 
-#: faugus/launcher.py:3353
+#: faugus/launcher.py:3356
 msgid "Display"
 msgstr "Tampilan"
 
-#: faugus/launcher.py:3378
+#: faugus/launcher.py:3381
 msgid "Done"
 msgstr "Selesai"
 
-#: faugus/launcher.py:3390
+#: faugus/launcher.py:3393
 msgid "Restore Defaults"
 msgstr "Reset ke bawaan"
 
-#: faugus/launcher.py:3531
+#: faugus/launcher.py:3534
 msgid "Opacity"
 msgstr "Opasitas"
 
-#: faugus/launcher.py:3669
+#: faugus/launcher.py:3672
 msgid "Covers or Showcase mode with SteamGridDB"
 msgstr "Mode Sampul atau Showcase dengan SteamGridDB"
 
-#: faugus/launcher.py:3678
+#: faugus/launcher.py:3681
 msgid "Maximum Rows"
 msgstr "Jumlah Baris Maksimal"
 
-#: faugus/launcher.py:3678
+#: faugus/launcher.py:3681
 msgid "Maximum Columns"
 msgstr "Jumlah Kolom Maksimal"
 
-#: faugus/launcher.py:3832
+#: faugus/launcher.py:3835
 msgid "Shut down"
 msgstr "Matikan"
 
-#: faugus/launcher.py:3833
+#: faugus/launcher.py:3836
 msgid "Reboot"
 msgstr "Boot Ulang"
 
-#: faugus/launcher.py:3834
+#: faugus/launcher.py:3837
 msgid "Close Faugus"
 msgstr "Tutup Faugus"
 
-#: faugus/launcher.py:3949
+#: faugus/launcher.py:3952
 msgid "Uninstall the game"
 msgstr "Uninstal game"
 
-#: faugus/launcher.py:3954
+#: faugus/launcher.py:3957
 msgid "Delete the prefix:"
 msgstr "Hapus prefix:"
 
-#: faugus/launcher.py:3961
+#: faugus/launcher.py:3964
 #, python-format
 msgid "WARNING: This prefix is used by %d other games."
 msgstr "PERINGATAN: Prefix ini juga digunakan oleh %d game lain."
 
-#: faugus/launcher.py:3963
+#: faugus/launcher.py:3966
 msgid "WARNING: This prefix is used by 1 other game."
 msgstr "PERINGATAN: Prefix ini juga digunakan oleh 1 game lain."
 
-#: faugus/launcher.py:4080
+#: faugus/launcher.py:4083
 msgid "Playtime: {}"
 msgstr "Waktu bermain: {}"
 
-#: faugus/launcher.py:4088
+#: faugus/launcher.py:4091
 msgid "Playing for: {}"
 msgstr "Telah berjalan selama: {}"
 
-#: faugus/launcher.py:4093
+#: faugus/launcher.py:4096
 msgid "Last played: {}"
 msgstr "Terakhir dimainkan: {}"
 
-#: faugus/launcher.py:4094 faugus/launcher.py:5338
+#: faugus/launcher.py:4097 faugus/launcher.py:5353
 msgid "Never played"
 msgstr "Belum pernah dimainkan"
 
-#: faugus/launcher.py:4122
+#: faugus/launcher.py:4125
 msgid "Remove from hidden"
 msgstr "Tampilkan kembali"
 
-#: faugus/launcher.py:4122
+#: faugus/launcher.py:4125
 msgid "Hide"
 msgstr "Sembunyikan"
 
-#: faugus/launcher.py:4125 faugus/utils.py:3880
+#: faugus/launcher.py:4128 faugus/utils.py:3881
 msgid "Stop"
 msgstr "Hentikan"
 
-#: faugus/launcher.py:4127
+#: faugus/launcher.py:4130
 msgid "Play with logs"
 msgstr "Mainkan dengan log"
 
-#: faugus/launcher.py:4129
+#: faugus/launcher.py:4132
 msgid "Play"
 msgstr "Mainkan"
 
-#: faugus/launcher.py:4183
+#: faugus/launcher.py:4186
 msgid "Edit"
 msgstr "Ubah"
 
-#: faugus/launcher.py:4187
+#: faugus/launcher.py:4190
 msgid "Repair"
 msgstr "Perbaiki"
 
-#: faugus/launcher.py:4188 faugus/launcher.py:5385
+#: faugus/launcher.py:4191 faugus/launcher.py:5400
 msgid "Uninstall"
 msgstr "Uninstal"
 
-#: faugus/launcher.py:4191
+#: faugus/launcher.py:4194
 msgid "Duplicate"
 msgstr "Gandakan"
 
-#: faugus/launcher.py:4194 faugus/launcher.py:5321
+#: faugus/launcher.py:4197 faugus/launcher.py:5336
 msgid "Category"
 msgstr "Kategori"
 
-#: faugus/launcher.py:4196
+#: faugus/launcher.py:4199
 msgid "Open game location"
 msgstr "Buka folder game"
 
-#: faugus/launcher.py:4199
+#: faugus/launcher.py:4202
 msgid "Open prefix location"
 msgstr "Buka folder prefix"
 
-#: faugus/launcher.py:4202
+#: faugus/launcher.py:4205
 msgid "Show logs"
 msgstr "Tampilkan log"
 
-#: faugus/launcher.py:4209
+#: faugus/launcher.py:4212
 msgid "Run file in the prefix"
 msgstr "Jalankan file di dalam prefix"
 
-#: faugus/launcher.py:4223
+#: faugus/launcher.py:4226
 msgid "Clear recent"
 msgstr "Hapus riwayat terbaru"
 
-#: faugus/launcher.py:4226 faugus/launcher.py:4274
+#: faugus/launcher.py:4229 faugus/launcher.py:4277
 msgid "Recent"
 msgstr "Terbaru"
 
-#: faugus/launcher.py:4344
+#: faugus/launcher.py:4347
 msgid "{} hour"
 msgstr "{} jam"
 
-#: faugus/launcher.py:4344
+#: faugus/launcher.py:4347
 msgid "{} hours"
 msgstr "{} jam"
 
-#: faugus/launcher.py:4347
+#: faugus/launcher.py:4350
 msgid "{} minute"
 msgstr "{} menit"
 
-#: faugus/launcher.py:4347
+#: faugus/launcher.py:4350
 msgid "{} minutes"
 msgstr "{} menit"
 
-#: faugus/launcher.py:4354 faugus/launcher.py:4371
+#: faugus/launcher.py:4357 faugus/launcher.py:4374
 msgid "Less than a minute"
 msgstr "Kurang dari satu menit"
 
-#: faugus/launcher.py:4403
+#: faugus/launcher.py:4406
 msgid "Just now"
 msgstr "Baru saja"
 
-#: faugus/launcher.py:4408
+#: faugus/launcher.py:4411
 msgid "A minute ago"
 msgstr "Satu menit yang lalu"
 
-#: faugus/launcher.py:4409
+#: faugus/launcher.py:4412
 msgid "{} minutes ago"
 msgstr "{} menit yang lalu"
 
-#: faugus/launcher.py:4414
+#: faugus/launcher.py:4417
 msgid "An hour ago"
 msgstr "Satu jam yang lalu"
 
-#: faugus/launcher.py:4415
+#: faugus/launcher.py:4418
 msgid "{} hours ago"
 msgstr "{} jam yang lalu"
 
-#: faugus/launcher.py:4420
+#: faugus/launcher.py:4423
 msgid "Yesterday"
 msgstr "Kemarin"
 
-#: faugus/launcher.py:4421
+#: faugus/launcher.py:4424
 msgid "{} days ago"
 msgstr "{} hari yang lalu"
 
-#: faugus/launcher.py:4426
+#: faugus/launcher.py:4429
 msgid "A week ago"
 msgstr "Satu minggu yang lalu"
 
-#: faugus/launcher.py:4427
+#: faugus/launcher.py:4430
 msgid "{} weeks ago"
 msgstr "{} minggu yang lalu"
 
-#: faugus/launcher.py:4432
+#: faugus/launcher.py:4435
 msgid "A month ago"
 msgstr "Satu bulan yang lalu"
 
-#: faugus/launcher.py:4433
+#: faugus/launcher.py:4436
 msgid "{} months ago"
 msgstr "{} bulan yang lalu"
 
-#: faugus/launcher.py:4437
+#: faugus/launcher.py:4440
 msgid "A year ago"
 msgstr "Satu tahu yang lalu"
 
-#: faugus/launcher.py:4438
+#: faugus/launcher.py:4441
 msgid "{} years ago"
 msgstr "{} tahun yang lalu"
 
-#: faugus/launcher.py:5326
+#: faugus/launcher.py:5341
 msgid "Playing for"
 msgstr "Dimainkan selama"
 
-#: faugus/launcher.py:5336
+#: faugus/launcher.py:5351
 msgid "%B %-d"
 msgstr "%-d %B"
 
-#: faugus/launcher.py:5336
+#: faugus/launcher.py:5351
 msgid "%B %-d, %Y"
 msgstr "%-d %B %Y"
 
-#: faugus/launcher.py:5384
+#: faugus/launcher.py:5399
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Uninstal %s?"
 
-#: faugus/launcher.py:5396
+#: faugus/launcher.py:5411
 #, python-format
 msgid "Failed to uninstall %s"
 msgstr "Gagal menguninstal %s"
 
-#: faugus/launcher.py:5555
+#: faugus/launcher.py:5570
 msgid "Select a file to run in the prefix"
 msgstr "Pilih file untuk dijalankan di dalam prefix"
 
-#: faugus/launcher.py:5598
+#: faugus/launcher.py:5613
 #, python-format
 msgid "%s Logs"
 msgstr "%s Log"
 
-#: faugus/launcher.py:5635 faugus/utils.py:1617
+#: faugus/launcher.py:5650 faugus/utils.py:1617
 msgid "Copy to clipboard"
 msgstr "Salin ke papan klip"
 
-#: faugus/launcher.py:5639
+#: faugus/launcher.py:5654
 msgid "Open file location"
 msgstr "Buka lokasi file"
 
-#: faugus/launcher.py:5689 faugus/launcher.py:7183
+#: faugus/launcher.py:5704 faugus/launcher.py:7199
 #, python-format
 msgid "%s already exists"
 msgstr "%s sudah ada"
 
-#: faugus/launcher.py:5828 faugus/launcher.py:7026
+#: faugus/launcher.py:5843 faugus/launcher.py:7042
 #, python-format
 msgid "%s is running"
 msgstr "%s sedang berjalan"
 
-#: faugus/launcher.py:6320 faugus/launcher.py:8732
+#: faugus/launcher.py:6335 faugus/launcher.py:8755
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: faugus/launcher.py:6709
+#: faugus/launcher.py:6724
 msgid "Steam games can't run"
 msgstr "Game Steam tidak bisa dijalankan"
 
-#: faugus/launcher.py:6710
+#: faugus/launcher.py:6725
 msgid "To run Steam games, Faugus needs access to the host system."
 msgstr "Untuk menjalankan game Steam, Faugus memerlukan akses ke sistem host."
 
-#: faugus/launcher.py:6710 faugus/utils.py:1754
+#: faugus/launcher.py:6725 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
 msgstr "Jalankan perintah di bawah ini di terminal, lalu mulai ulang Faugus."
 
-#: faugus/launcher.py:6958
+#: faugus/launcher.py:6973
 #, python-format
 msgid "Edit %s"
 msgstr "Ubah %s"
 
-#: faugus/launcher.py:7083
+#: faugus/launcher.py:7099
 msgid "Failed to remove prefix"
 msgstr "Gagal menghapus prefix"
 
-#: faugus/launcher.py:7324
+#: faugus/launcher.py:7343
 msgid "No internet connection"
 msgstr "Tidak ada koneksi internet"
 
-#: faugus/launcher.py:7358
+#: faugus/launcher.py:7377
 msgid "Do you want to discard these prefixes?"
 msgstr "Yakin ingin membuang prefix yang dipilih?"
 
-#: faugus/launcher.py:7359
+#: faugus/launcher.py:7378
 msgid "Do you want to discard this prefix?"
 msgstr "Yakin ingin membuang prefix ini?"
 
-#: faugus/launcher.py:7420 faugus/runner.py:1323 faugus/runner.py:1330
+#: faugus/launcher.py:7439 faugus/runner.py:1403 faugus/runner.py:1410
 msgid "Downloading {}..."
 msgstr "Sedang mengunduh {}..."
 
-#: faugus/launcher.py:7479
+#: faugus/launcher.py:7498
 #, python-format
 msgid "%s was not installed!"
 msgstr "%s gagal terinstal!"
 
-#: faugus/launcher.py:7526
+#: faugus/launcher.py:7545
 msgid "Download complete"
 msgstr "Unduhan selesai"
 
-#: faugus/launcher.py:7533
+#: faugus/launcher.py:7552
 #, python-format
 msgid "Error during download: %s"
 msgstr "Terjadi kesalahan saat mengunduh: %s"
 
-#: faugus/launcher.py:7538
+#: faugus/launcher.py:7557
 #, python-format
 msgid "Installing %s..."
 msgstr "Sedang menginstal %s..."
 
-#: faugus/launcher.py:7540 faugus/launcher.py:7543 faugus/launcher.py:7546
-#: faugus/launcher.py:7550
+#: faugus/launcher.py:7559 faugus/launcher.py:7562 faugus/launcher.py:7565
+#: faugus/launcher.py:7569
 msgid "Please close the login window and wait."
 msgstr "Silahkan tutup jendela login dan tunggu."
 
-#: faugus/launcher.py:7549
+#: faugus/launcher.py:7568
 msgid "Please don't change the installation path."
 msgstr "Jangan ubah lokasi instalasi."
 
-#: faugus/launcher.py:7556
+#: faugus/launcher.py:7575
 msgid "Please close Wargaming to finish the installation."
 msgstr "Tutup Wargaming untuk menyelesaikan instalasi."
 
-#: faugus/launcher.py:8043
+#: faugus/launcher.py:8064
 msgid "Language"
 msgstr "Bahasa"
 
-#: faugus/launcher.py:8047
+#: faugus/launcher.py:8068
 msgid "Interface Mode"
 msgstr "Mode antarmuka"
 
-#: faugus/launcher.py:8051
+#: faugus/launcher.py:8072
 msgid "List"
 msgstr "Daftar"
 
-#: faugus/launcher.py:8052
+#: faugus/launcher.py:8073
 msgid "Grid"
 msgstr "Kisi"
 
-#: faugus/launcher.py:8053
+#: faugus/launcher.py:8074
 msgid "Covers"
 msgstr "Sampul"
 
-#: faugus/launcher.py:8054
+#: faugus/launcher.py:8075
 msgid "Showcase"
 msgstr "Showcase"
 
-#: faugus/launcher.py:8056
+#: faugus/launcher.py:8077
 msgid "Customize"
 msgstr "Sesuaikan"
 
-#: faugus/launcher.py:8059
+#: faugus/launcher.py:8080
 msgid "Theme"
 msgstr "Tema"
 
-#: faugus/launcher.py:8063
+#: faugus/launcher.py:8084
 msgid "System Theme"
 msgstr "Tema Sistem"
 
-#: faugus/launcher.py:8067
+#: faugus/launcher.py:8088
 msgid "Startup Window Size"
 msgstr "Ukuran Awal Jendela"
 
-#: faugus/launcher.py:8071
+#: faugus/launcher.py:8092
 msgid "Default size"
 msgstr "Ukuran bawaan"
 
-#: faugus/launcher.py:8072
+#: faugus/launcher.py:8093
 msgid "Remember size"
 msgstr "Ingat ukuran"
 
-#: faugus/launcher.py:8073
+#: faugus/launcher.py:8094
 msgid "Maximized"
 msgstr "Dimaksimalkan"
 
-#: faugus/launcher.py:8074
+#: faugus/launcher.py:8095
 msgid "Fullscreen"
 msgstr "Layar Penuh"
 
-#: faugus/launcher.py:8075 faugus/launcher.py:8488
+#: faugus/launcher.py:8096 faugus/launcher.py:8511
 msgid "Alt+Enter toggles fullscreen"
 msgstr "Alt+Enter untuk beralih ke layar penuh"
 
-#: faugus/launcher.py:8077
+#: faugus/launcher.py:8098
 msgid "SteamGridDB"
 msgstr "SteamGridDB"
 
-#: faugus/launcher.py:8078
+#: faugus/launcher.py:8099
 msgid "Automatically fetches game icons, covers, and banners from SteamGridDB"
 msgstr ""
 "Mengambil ikon, sampul, dan banner game secara otomatis dari SteamGridDB"
 
-#: faugus/launcher.py:8082
+#: faugus/launcher.py:8103
 msgid "API Key"
 msgstr "Kunci API"
 
-#: faugus/launcher.py:8089
+#: faugus/launcher.py:8110
 msgid "Prefixes Location"
 msgstr "Lokasi Prefix"
 
-#: faugus/launcher.py:8093
+#: faugus/launcher.py:8114
 msgid "The location where prefixes are created"
 msgstr "Lokasi tempat prefix dibuat"
 
-#: faugus/launcher.py:8102 faugus/launcher.py:10093
+#: faugus/launcher.py:8123 faugus/launcher.py:10120
 msgid "Tools"
 msgstr "Alat"
 
-#: faugus/launcher.py:8109
+#: faugus/launcher.py:8130
 msgid "Runtime"
 msgstr "Runtime"
 
-#: faugus/launcher.py:8114 faugus/launcher.py:8561
+#: faugus/launcher.py:8135 faugus/launcher.py:8584
 msgid "Proton Manager"
 msgstr "Pengelola Proton"
 
-#: faugus/launcher.py:8117
+#: faugus/launcher.py:8138
 msgid "Miscellaneous"
 msgstr "Lain-lain"
 
-#: faugus/launcher.py:8120 faugus/launcher.py:10010 faugus/shortcut.py:48
+#: faugus/launcher.py:8141 faugus/launcher.py:10035 faugus/shortcut.py:48
 msgid "GPU"
 msgstr "GPU"
 
-#: faugus/launcher.py:8129
+#: faugus/launcher.py:8150
 msgid "Auto-close"
 msgstr "Tutup otomatis"
 
-#: faugus/launcher.py:8130
+#: faugus/launcher.py:8151
 msgid "Automatically closes the application when launching a game"
 msgstr "Menutup aplikasi secara otomatis saat menjalankan game"
 
-#: faugus/launcher.py:8132
+#: faugus/launcher.py:8153
 msgid "Autostart"
 msgstr "Mulai otomatis"
 
-#: faugus/launcher.py:8133
+#: faugus/launcher.py:8154
 msgid "Automatically starts the application with the system"
 msgstr "Menjalankan aplikasi secara otomatis saat sistem dimulai"
 
-#: faugus/launcher.py:8135
+#: faugus/launcher.py:8156
 msgid "System tray icon"
 msgstr "Ikon system tray"
 
-#: faugus/launcher.py:8136
+#: faugus/launcher.py:8157
 msgid "Displays the application icon in the system tray"
 msgstr "Menampilkan ikon aplikasi di system tray"
 
-#: faugus/launcher.py:8139
+#: faugus/launcher.py:8160
 msgid "Minimized startup"
 msgstr "Minimalkan saat mulai"
 
-#: faugus/launcher.py:8140
+#: faugus/launcher.py:8161
 msgid "Starts the application minimized to the system tray"
 msgstr "Memulai aplikasi dalam keadaan diminimalkan ke system tray"
 
-#: faugus/launcher.py:8143
+#: faugus/launcher.py:8164
 msgid "Monochrome icon"
 msgstr "Ikon monokrom"
 
-#: faugus/launcher.py:8144
+#: faugus/launcher.py:8165
 msgid "Displays a monochrome application icon in the system tray"
 msgstr "Menampilkan ikon aplikasi monokrom di system tray"
 
-#: faugus/launcher.py:8147
+#: faugus/launcher.py:8168
 msgid "Splash window"
 msgstr "Jendela pembuka"
 
-#: faugus/launcher.py:8148
+#: faugus/launcher.py:8169
 msgid ""
 "Displays a splash window with information about Proton, Steam Linux Runtime, "
 "and other required components when launching a game"
@@ -1004,11 +1004,11 @@ msgstr ""
 "Menampilkan jendela pembuka berisi info tentang Proton, Steam Linux Runtime, "
 "dan komponen lain yang diperlukan saat menjalankan game"
 
-#: faugus/launcher.py:8151
+#: faugus/launcher.py:8172
 msgid "Automatic updates"
 msgstr "Pembaruan otomatis"
 
-#: faugus/launcher.py:8152
+#: faugus/launcher.py:8173
 msgid ""
 "Checks for and updates Proton, Steam Linux Runtime, and other required "
 "components when launching a game"
@@ -1016,27 +1016,27 @@ msgstr ""
 "Memerikan dan memperbarui Proton, Steam Linux Runtime, dan komponen lain "
 "yang diperlukan saat menjalankan game"
 
-#: faugus/launcher.py:8155 faugus/launcher.py:9464
+#: faugus/launcher.py:8176 faugus/launcher.py:9489
 msgid "What's new"
 msgstr "Apa yang baru"
 
-#: faugus/launcher.py:8156
+#: faugus/launcher.py:8177
 msgid "Displays the release notes when the application starts"
 msgstr "Menampilkan catatan rilis saat aplikasi dimulai"
 
-#: faugus/launcher.py:8159
+#: faugus/launcher.py:8180
 msgid "AppImage update"
 msgstr "Pembaruan AppImage"
 
-#: faugus/launcher.py:8160
+#: faugus/launcher.py:8181
 msgid "Checks for a new version of the AppImage when the application starts"
 msgstr "Memerikan versi terbaru AppImage saat aplikasi dimulai"
 
-#: faugus/launcher.py:8164
+#: faugus/launcher.py:8185
 msgid "Auto-create shortcuts"
 msgstr "Buat pintasan otomatis"
 
-#: faugus/launcher.py:8166
+#: faugus/launcher.py:8187
 msgid ""
 "Automatically creates shortcuts when installing something through the file "
 "manager"
@@ -1044,27 +1044,27 @@ msgstr ""
 "Membuat pintasan secara otomatis saat memasang sesuatu melalui pengelola "
 "berkas"
 
-#: faugus/launcher.py:8169
+#: faugus/launcher.py:8190
 msgid "Title Bar"
 msgstr "Bilah Judul"
 
-#: faugus/launcher.py:8172 faugus/utils.py:2233
+#: faugus/launcher.py:8193 faugus/utils.py:2233
 msgid "System"
 msgstr "Sistem"
 
-#: faugus/launcher.py:8174
+#: faugus/launcher.py:8195
 msgid "Hidden"
 msgstr "Tersembunyi"
 
-#: faugus/launcher.py:8176
+#: faugus/launcher.py:8197
 msgid "System: title bar drawn by the window manager"
 msgstr "Sistem: bilah judul ditampilkan oleh pengelola jendela"
 
-#: faugus/launcher.py:8176
+#: faugus/launcher.py:8197
 msgid "GTK: default GTK header bar"
 msgstr "GTK: bilah header GTK bawaan"
 
-#: faugus/launcher.py:8176
+#: faugus/launcher.py:8197
 msgid ""
 "Hidden: hides the title bar of the main window, keeping only the window "
 "buttons"
@@ -1072,223 +1072,227 @@ msgstr ""
 "Tersembunyi: menyembunyikan bilah judul jendela utama dan menyisakan tombol "
 "jendela"
 
-#: faugus/launcher.py:8178
+#: faugus/launcher.py:8199
 msgid "Gamepad navigation"
 msgstr "Navigasi gamepad"
 
-#: faugus/launcher.py:8179
+#: faugus/launcher.py:8200
 msgid "Allows navigation through the application using a gamepad"
 msgstr "Memungkinkan navigasi aplikasi dengan gamepad"
 
-#: faugus/launcher.py:8181 faugus/launcher.py:10032 faugus/shortcut.py:71
+#: faugus/launcher.py:8202 faugus/launcher.py:10057 faugus/shortcut.py:71
 msgid "Wayland driver"
 msgstr "Driver Wayland"
 
-#: faugus/launcher.py:8182 faugus/launcher.py:10033 faugus/shortcut.py:72
+#: faugus/launcher.py:8203 faugus/launcher.py:10058 faugus/shortcut.py:72
 msgid "Runs games using the Wine Wayland driver"
 msgstr "Menjalankan game dengan driver Wine Wayland"
 
-#: faugus/launcher.py:8185 faugus/launcher.py:10035 faugus/shortcut.py:74
+#: faugus/launcher.py:8206 faugus/launcher.py:10060 faugus/shortcut.py:74
 msgid "Runs 32-bit games using the 64-bit driver"
 msgstr "Menjalankan game 32-bit menggunakan driver 64-bit"
 
-#: faugus/launcher.py:8195 faugus/launcher.py:10022
+#: faugus/launcher.py:8208 faugus/launcher.py:10062 faugus/shortcut.py:76
+msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
+msgstr ""
+
+#: faugus/launcher.py:8218 faugus/launcher.py:10047
 msgid "Cloud Sync"
 msgstr "Sinkronisasi Cloud"
 
-#: faugus/launcher.py:8196 faugus/launcher.py:10023
+#: faugus/launcher.py:8219 faugus/launcher.py:10048
 msgid ""
 "Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"
 msgstr ""
 "Menyinkronkan data save dan waktu bermain dari Steam, GOG, dan Epic Games ke "
 "cloud"
 
-#: faugus/launcher.py:8199 faugus/launcher.py:10027 faugus/shortcut.py:66
+#: faugus/launcher.py:8222 faugus/launcher.py:10052 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
 msgstr "Dapat membantu mengatasi masalah gamepad pada beberapa game"
 
-#: faugus/launcher.py:8200 faugus/launcher.py:10028 faugus/shortcut.py:67
+#: faugus/launcher.py:8223 faugus/launcher.py:10053 faugus/shortcut.py:67
 msgid "No Sleep"
 msgstr "Cegah Mode Tidur"
 
-#: faugus/launcher.py:8201 faugus/launcher.py:10029 faugus/shortcut.py:68
+#: faugus/launcher.py:8224 faugus/launcher.py:10054 faugus/shortcut.py:68
 msgid "Prevents the system from suspending while gaming"
 msgstr "Mencegah sistem memasuki mode tidur saat bermain game"
 
-#: faugus/launcher.py:8203 faugus/launcher.py:10031 faugus/shortcut.py:70
+#: faugus/launcher.py:8226 faugus/launcher.py:10056 faugus/shortcut.py:70
 msgid "Shows the running game as your Discord activity"
 msgstr "Menampilkan game yang sedang berjalan sebagai aktivitas Discord"
 
-#: faugus/launcher.py:8205
+#: faugus/launcher.py:8228
 msgid "Support the Project"
 msgstr "Dukung Proyek ini"
 
-#: faugus/launcher.py:8223
+#: faugus/launcher.py:8246
 msgid "Global Environment Variables"
 msgstr "Variabel Lingkungan Global"
 
-#: faugus/launcher.py:8259
+#: faugus/launcher.py:8282
 msgid "Version"
 msgstr "Versi"
 
-#: faugus/launcher.py:8302
+#: faugus/launcher.py:8325
 msgid "Default Prefix Tools"
 msgstr "Alat Prefix Bawaan"
 
-#: faugus/launcher.py:8332
+#: faugus/launcher.py:8355
 msgid "A lightweight and minimalist game launcher"
 msgstr "Launcher game yang ringan dan minimalis"
 
-#: faugus/launcher.py:8341
+#: faugus/launcher.py:8364
 msgid "Report a Bug"
 msgstr "Laporkan Bug"
 
-#: faugus/launcher.py:8354 faugus/launcher.py:10092 faugus/launcher.py:10239
-#: faugus/shortcut.py:151
+#: faugus/launcher.py:8377 faugus/launcher.py:10119 faugus/launcher.py:10266
+#: faugus/shortcut.py:154
 msgid "General"
 msgstr "Umum"
 
-#: faugus/launcher.py:8355
+#: faugus/launcher.py:8378
 msgid "Defaults"
 msgstr "Bawaan"
 
-#: faugus/launcher.py:8356
+#: faugus/launcher.py:8379
 msgid "Interface"
 msgstr "Antarmuka"
 
-#: faugus/launcher.py:8357
+#: faugus/launcher.py:8380
 msgid "About"
 msgstr "Tentang"
 
-#: faugus/launcher.py:8365
+#: faugus/launcher.py:8388
 msgid "Backup"
 msgstr "Cadangkan"
 
-#: faugus/launcher.py:8365
+#: faugus/launcher.py:8388
 msgid "Restore"
 msgstr "Pulihkan"
 
-#: faugus/launcher.py:8439
+#: faugus/launcher.py:8462
 #, python-format
 msgid "Clear Logs (%s)"
 msgstr "Hapus Log (%s)"
 
-#: faugus/launcher.py:8442
+#: faugus/launcher.py:8465
 msgid "Clear Logs"
 msgstr "Hapus Log"
 
-#: faugus/launcher.py:8488
+#: faugus/launcher.py:8511
 msgid "Grid, Covers or Showcase mode"
 msgstr "Mode Kisi, Sampul, atau Showcase"
 
-#: faugus/launcher.py:8606
+#: faugus/launcher.py:8629
 msgid "Do you want to save the changes?"
 msgstr "Apakah anda ingin menyimpan perubahan?"
 
-#: faugus/launcher.py:8636
+#: faugus/launcher.py:8659
 msgid "Backup Settings"
 msgstr "Pengaturan Pencadangan"
 
-#: faugus/launcher.py:8643
+#: faugus/launcher.py:8666
 msgid "Select a backup file to restore"
 msgstr "Pilih file cadangan untuk dipulihkan"
 
-#: faugus/launcher.py:8649
+#: faugus/launcher.py:8672
 msgid "Faugus Backup files"
 msgstr "File Cadangan Faugus"
 
-#: faugus/launcher.py:8664 faugus/launcher.py:8698
+#: faugus/launcher.py:8687 faugus/launcher.py:8721
 msgid "This is not a valid Faugus backup file."
 msgstr "Ini bukan file cadangan Faugus yang valid."
 
-#: faugus/launcher.py:8742 faugus/launcher.py:11649
+#: faugus/launcher.py:8765 faugus/launcher.py:11684
 msgid "Select a prefix location"
 msgstr "Pilih lokasi prefix"
 
-#: faugus/launcher.py:8928
+#: faugus/launcher.py:8953
 #, python-format
 msgid "Duplicate %s"
 msgstr "Gandakan %s"
 
-#: faugus/launcher.py:8989
+#: faugus/launcher.py:9014
 msgid "Sign in to Steam"
 msgstr "Masuk ke Steam"
 
-#: faugus/launcher.py:9014
+#: faugus/launcher.py:9039
 msgid "Username"
 msgstr "Nama pengguna"
 
-#: faugus/launcher.py:9014
+#: faugus/launcher.py:9039
 msgid "Password"
 msgstr "Kata sandi"
 
-#: faugus/launcher.py:9070 faugus/launcher.py:9893 faugus/launcher.py:11130
+#: faugus/launcher.py:9095 faugus/launcher.py:9918 faugus/launcher.py:11164
 msgid "Sign in"
 msgstr "Masuk"
 
-#: faugus/launcher.py:9084 faugus/launcher.py:9892 faugus/launcher.py:11127
-#: faugus/launcher.py:11139
+#: faugus/launcher.py:9109 faugus/launcher.py:9917 faugus/launcher.py:11161
+#: faugus/launcher.py:11173
 msgid "Loading..."
 msgstr "Memuat..."
 
-#: faugus/launcher.py:9090
+#: faugus/launcher.py:9115
 msgid "Failed to download Aurelia"
 msgstr "Gagal mengunduh Aurelia"
 
-#: faugus/launcher.py:9142 faugus/launcher.py:9221
+#: faugus/launcher.py:9167 faugus/launcher.py:9246
 msgid "Approve this sign-in in your Steam Mobile app."
 msgstr "Setujui proses masuk ini melalui aplikasi Steam Mobile anda."
 
-#: faugus/launcher.py:9157
+#: faugus/launcher.py:9182
 msgid "QR sign-in is unavailable"
 msgstr "Masuk dengan kode QR tidak tersedia"
 
-#: faugus/launcher.py:9183 faugus/launcher.py:9194 faugus/launcher.py:9378
+#: faugus/launcher.py:9208 faugus/launcher.py:9219 faugus/launcher.py:9403
 msgid "Signing in..."
 msgstr "Sedang masuk..."
 
-#: faugus/launcher.py:9224
+#: faugus/launcher.py:9249
 msgid "Steam Guard code sent to your email"
 msgstr "Kode Steam Guard telah dikirim ke email anda"
 
-#: faugus/launcher.py:9226
+#: faugus/launcher.py:9251
 msgid "Steam Guard code from your Steam Mobile app"
 msgstr "Kode Steam Guard dari aplikasi Steam Mobile anda"
 
-#: faugus/launcher.py:9236
+#: faugus/launcher.py:9261
 msgid "Approve this sign-in in your Steam Mobile app, then sign in again."
 msgstr ""
 "Setujui proses masuk ini melalui aplikasi Steam Mobile anda, lalu coba masuk "
 "kembali."
 
-#: faugus/launcher.py:9256 faugus/utils.py:2307 faugus/utils.py:2371
+#: faugus/launcher.py:9281 faugus/utils.py:2307 faugus/utils.py:2371
 #: faugus/utils.py:2378 faugus/utils.py:2470
 msgid "Sign-in failed"
 msgstr "Gagal masuk"
 
-#: faugus/launcher.py:9277
+#: faugus/launcher.py:9302
 msgid "Sign in to Epic Games"
 msgstr "Masuk ke Epic Games"
 
-#: faugus/launcher.py:9403
+#: faugus/launcher.py:9428
 msgid "Sign in to GOG"
 msgstr "Masuk ke GOG"
 
-#: faugus/launcher.py:9422
+#: faugus/launcher.py:9447
 msgid "Sign in to Battle.net"
 msgstr "Masuk ke Battle.net"
 
-#: faugus/launcher.py:9478
+#: faugus/launcher.py:9503
 msgid "Don't show this next time"
 msgstr "Jangan tampilkan lagi"
 
-#: faugus/launcher.py:9592
+#: faugus/launcher.py:9617
 msgid "Blizzard does not allow third-party apps to connect to Battle.net."
 msgstr ""
 "Blizzard tidak mengizinkan aplikasi pihak ketiga untuk terhubung ke "
 "Battle.net."
 
-#: faugus/launcher.py:9593
+#: faugus/launcher.py:9618
 msgid ""
 "Use it at your own risk: your account could be suspended or banned.\n"
 "If you prefer a safe option, install the official Battle.net client."
@@ -1296,216 +1300,216 @@ msgstr ""
 "Gunakan dengan risiko sendiri: akun anda dapat ditangguhkan atau diblokir.\n"
 "Jika menginginkan opsi yang lebih aman, instal klien resmi Battle.net."
 
-#: faugus/launcher.py:9596 faugus/utils.py:1561
+#: faugus/launcher.py:9621 faugus/utils.py:1561
 msgid "Warning"
 msgstr "Peringatan"
 
-#: faugus/launcher.py:9597 faugus/utils.py:3992
+#: faugus/launcher.py:9622 faugus/utils.py:3993
 msgid "Continue"
 msgstr "Lanjutkan"
 
-#: faugus/launcher.py:9600
+#: faugus/launcher.py:9625
 msgid "Install Battle.net"
 msgstr "Instal Battle.net"
 
-#: faugus/launcher.py:9611
+#: faugus/launcher.py:9636
 #, python-brace-format
 msgid "Faugus {0} is available."
 msgstr "Faugus {0} tersedia."
 
-#: faugus/launcher.py:9612
+#: faugus/launcher.py:9637
 msgid "Do you want to install it?"
 msgstr "Apakah anda ingin menginstalnya?"
 
-#: faugus/launcher.py:9614
+#: faugus/launcher.py:9639
 msgid "Install"
 msgstr "Instal"
 
-#: faugus/launcher.py:9615
+#: faugus/launcher.py:9640
 msgid "Later"
 msgstr "Nanti"
 
-#: faugus/launcher.py:9617 faugus/launcher.py:9623
+#: faugus/launcher.py:9642 faugus/launcher.py:9648
 msgid "Update"
 msgstr "Pembaruan"
 
-#: faugus/launcher.py:9649
+#: faugus/launcher.py:9674
 #, python-brace-format
 msgid "Downloading Faugus {0}..."
 msgstr "Sedang mengunduh Faugus {0}..."
 
-#: faugus/launcher.py:9680
+#: faugus/launcher.py:9705
 msgid "Failed to install the update."
 msgstr "Gagal untuk menginstal pembaruan."
 
-#: faugus/launcher.py:9745
+#: faugus/launcher.py:9770
 msgid "New"
 msgstr "Baru"
 
-#: faugus/launcher.py:9817 faugus/shortcut.py:92
+#: faugus/launcher.py:9842 faugus/shortcut.py:94
 msgid "Pre-launch"
 msgstr "Pra-peluncuran"
 
-#: faugus/launcher.py:9817 faugus/shortcut.py:92
+#: faugus/launcher.py:9842 faugus/shortcut.py:94
 msgid "Command or script to run before the game"
 msgstr "Perintah atau skrip yang dijalankan sebelum game"
 
-#: faugus/launcher.py:9819 faugus/shortcut.py:94
+#: faugus/launcher.py:9844 faugus/shortcut.py:96
 msgid "Post-launch"
 msgstr "Pasca-peluncuran"
 
-#: faugus/launcher.py:9819 faugus/shortcut.py:94
+#: faugus/launcher.py:9844 faugus/shortcut.py:96
 msgid "Command or script to run after the game"
 msgstr "Perintah atau skrip yang dijalankan setelah game"
 
-#: faugus/launcher.py:9851
+#: faugus/launcher.py:9876
 msgid "Steam User"
 msgstr "Pengguna Steam"
 
-#: faugus/launcher.py:9868 faugus/launcher.py:10413 faugus/launcher.py:10415
+#: faugus/launcher.py:9893 faugus/launcher.py:10442 faugus/launcher.py:10444
 msgid "No Steam users found"
 msgstr "Pengguna Steam tidak ditemukan"
 
-#: faugus/launcher.py:9884
+#: faugus/launcher.py:9909
 msgid "User"
 msgstr "Pengguna"
 
-#: faugus/launcher.py:9910
+#: faugus/launcher.py:9935
 msgid "Account"
 msgstr "Akun"
 
-#: faugus/launcher.py:9955
+#: faugus/launcher.py:9980
 msgid "Path to the game executable"
 msgstr "Lokasi file eksekusi game"
 
-#: faugus/launcher.py:9972
+#: faugus/launcher.py:9997
 msgid "Select an executable"
 msgstr "Pilih file eksekusi"
 
-#: faugus/launcher.py:9973
+#: faugus/launcher.py:9998
 msgid "Run an installer"
 msgstr "Jalankan installer"
 
-#: faugus/launcher.py:9990
+#: faugus/launcher.py:10015
 msgid "Specific Runtime"
 msgstr "Runtime spesifik"
 
-#: faugus/launcher.py:9998
+#: faugus/launcher.py:10023
 msgid "Path to the prefix"
 msgstr "Lokasi prefix"
 
-#: faugus/launcher.py:10006
+#: faugus/launcher.py:10031
 msgid "Specific Proton"
 msgstr "Proton spesifik"
 
-#: faugus/launcher.py:10017 faugus/shortcut.py:55
+#: faugus/launcher.py:10042 faugus/shortcut.py:55
 msgid "Game Arguments"
 msgstr "Argumen Game"
 
-#: faugus/launcher.py:10045
+#: faugus/launcher.py:10072
 msgid "Shortcut"
 msgstr "Pintasan"
 
-#: faugus/launcher.py:10050
+#: faugus/launcher.py:10077
 msgid "Desktop"
 msgstr "Desktop"
 
-#: faugus/launcher.py:10051
+#: faugus/launcher.py:10078
 msgid "App Menu"
 msgstr "Menu Aplikasi"
 
-#: faugus/launcher.py:10052
+#: faugus/launcher.py:10079
 msgid "Steam"
 msgstr "Steam"
 
-#: faugus/launcher.py:10094 faugus/shortcut.py:152 faugus/utils.py:2710
+#: faugus/launcher.py:10121 faugus/shortcut.py:155 faugus/utils.py:2711
 msgid "Launch Arguments"
 msgstr "Argumen Peluncuran"
 
-#: faugus/launcher.py:10095 faugus/shortcut.py:153
+#: faugus/launcher.py:10122 faugus/shortcut.py:156
 msgid "Additional Application"
 msgstr "Aplikasi Tambahan"
 
-#: faugus/launcher.py:10219
+#: faugus/launcher.py:10246
 msgid "Refresh"
 msgstr "Muat ulang"
 
-#: faugus/launcher.py:10222
+#: faugus/launcher.py:10249
 msgid "Load from file"
 msgstr "Muat dari file"
 
-#: faugus/launcher.py:10225
+#: faugus/launcher.py:10252
 msgid "Load from URL"
 msgstr "Muat dari URL"
 
-#: faugus/launcher.py:10228 faugus/proton_manager.py:334
+#: faugus/launcher.py:10255 faugus/proton_manager.py:334
 #: faugus/proton_manager.py:361 faugus/proton_manager.py:379
 #: faugus/proton_manager.py:426 faugus/proton_manager.py:453
 #: faugus/proton_manager.py:521
 msgid "Remove"
 msgstr "Hapus"
 
-#: faugus/launcher.py:10409
+#: faugus/launcher.py:10438
 msgid "Steam not found"
 msgstr "Steam tidak ditemukan"
 
-#: faugus/launcher.py:10410
+#: faugus/launcher.py:10439
 msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgstr "Untuk menambahkan pintasan Steam, Faugus memerlukan akses ke Steam."
 
-#: faugus/launcher.py:10410
+#: faugus/launcher.py:10439
 msgid "Run the commands below in a terminal, then restart Faugus."
 msgstr "Jalankan perintah di bawah ini di terminal, lalu mulai ulang Faugus."
 
-#: faugus/launcher.py:10419 faugus/shortcut.py:169
+#: faugus/launcher.py:10448 faugus/shortcut.py:172
 msgid "Vulkan Layer not found"
 msgstr "Vulkan Layer tidak ditemukan"
 
-#: faugus/launcher.py:10570
+#: faugus/launcher.py:10599
 msgid "Select an image for the cover"
 msgstr "Pilih gambar untuk sampul"
 
-#: faugus/launcher.py:10571
+#: faugus/launcher.py:10600
 msgid "Select an image for the banner"
 msgstr "Pilih gambar untuk banner"
 
-#: faugus/launcher.py:10572
+#: faugus/launcher.py:10601
 msgid "Select an image for the icon"
 msgstr "Pilih gambar untuk ikon"
 
-#: faugus/launcher.py:10602
+#: faugus/launcher.py:10631
 msgid "Enter the image URL"
 msgstr "Masukkan URL gambar"
 
-#: faugus/launcher.py:11129
+#: faugus/launcher.py:11163
 msgid "Not logged in"
 msgstr "Belum masuk"
 
-#: faugus/launcher.py:11130
+#: faugus/launcher.py:11164
 msgid "Switch User"
 msgstr "Ganti Pengguna"
 
-#: faugus/launcher.py:11333
+#: faugus/launcher.py:11367
 msgid "Select an install location"
 msgstr "Pilih lokasi instal"
 
-#: faugus/launcher.py:11349
+#: faugus/launcher.py:11383
 msgid "Add a game"
 msgstr "Tambahkan game"
 
-#: faugus/launcher.py:11356
+#: faugus/launcher.py:11390
 msgid "Install a launcher"
 msgstr "Instal launcher"
 
-#: faugus/launcher.py:11364
+#: faugus/launcher.py:11398
 msgid "Experimental"
 msgstr "Eksperimental"
 
-#: faugus/launcher.py:11418
+#: faugus/launcher.py:11453
 msgid "Select the game installer"
 msgstr "Pilih installer game"
 
-#: faugus/launcher.py:11626
+#: faugus/launcher.py:11661
 msgid "Select the game executable"
 msgstr "Pilih file eksekusi game"
 
@@ -1545,95 +1549,95 @@ msgstr "Unduh"
 msgid "Download failed"
 msgstr "Unduhan gagal"
 
-#: faugus/runner.py:298
+#: faugus/runner.py:299
 msgid "Starting Steam game..."
 msgstr "Memulai game Steam..."
 
-#: faugus/runner.py:609 faugus/runner.py:946
+#: faugus/runner.py:610 faugus/runner.py:947
 #, python-format
 msgid "Failed to install %s"
 msgstr "Gagal menginstal %s"
 
-#: faugus/runner.py:612 faugus/runner.py:615
+#: faugus/runner.py:613 faugus/runner.py:616
 #, python-format
 msgid "Not enough space to install %s"
 msgstr "Tidak cukup ruang untuk menginstal %s"
 
-#: faugus/runner.py:613
+#: faugus/runner.py:614
 #, python-format
 msgid "It needs %s, but only %s is free."
 msgstr "Membutuhkan %s, tetapi ruang kosong hanya %s."
 
-#: faugus/runner.py:629
+#: faugus/runner.py:630
 #, python-format
 msgid "Failed to repair %s"
 msgstr "Gagal memperbaiki %s"
 
-#: faugus/runner.py:631
+#: faugus/runner.py:632
 #, python-format
 msgid "%s was repaired"
 msgstr "%s telah diperbaiki"
 
-#: faugus/runner.py:656 faugus/runner.py:795 faugus/runner.py:882
-#: faugus/runner.py:955 faugus/runner.py:1267
+#: faugus/runner.py:657 faugus/runner.py:796 faugus/runner.py:883
+#: faugus/runner.py:956 faugus/runner.py:1347
 msgid "Installing"
 msgstr "Menginstal"
 
-#: faugus/runner.py:673 faugus/runner.py:813 faugus/runner.py:900
-#: faugus/runner.py:972
+#: faugus/runner.py:674 faugus/runner.py:814 faugus/runner.py:901
+#: faugus/runner.py:974
 msgid "Installed"
 msgstr "Terinstal"
 
-#: faugus/runner.py:680 faugus/runner.py:903 faugus/runner.py:993
+#: faugus/runner.py:681 faugus/runner.py:904 faugus/runner.py:998
 msgid "Syncing saves"
 msgstr "Menyinkronkan data save"
 
-#: faugus/runner.py:697 faugus/runner.py:838 faugus/runner.py:980
+#: faugus/runner.py:698 faugus/runner.py:839 faugus/runner.py:982
 #, python-format
 msgid "Failed to launch %s"
 msgstr "Gagal menjalankan %s"
 
-#: faugus/runner.py:723
+#: faugus/runner.py:724 faugus/runner.py:1034 faugus/runner.py:1068
 msgid "Installing prerequisites"
 msgstr "Menginstal prasyarat"
 
-#: faugus/runner.py:798 faugus/runner.py:885 faugus/runner.py:958
-#: faugus/runner.py:1200 faugus/runner.py:1267
+#: faugus/runner.py:799 faugus/runner.py:886 faugus/runner.py:960
+#: faugus/runner.py:1280 faugus/runner.py:1347
 msgid "Verifying"
 msgstr "Memverifikasi"
 
-#: faugus/runner.py:1077
+#: faugus/runner.py:1157
 #, python-format
 msgid "%s was not found"
 msgstr "%s tidak ditemukan"
 
-#: faugus/runner.py:1078
+#: faugus/runner.py:1158
 msgid "Please install it or use another Proton version."
 msgstr "Silahkan instal terlebih dahulu atau gunakan versi Proton lain."
 
-#: faugus/runner.py:1236 faugus/runner.py:1273
+#: faugus/runner.py:1316 faugus/runner.py:1353
 #, python-format
 msgid "Time remaining: %s"
 msgstr "Waktu tersisa: %s"
 
-#: faugus/runner.py:1240 faugus/runner.py:1267 faugus/runner.py:1269
-#: faugus/runner.py:1271
+#: faugus/runner.py:1320 faugus/runner.py:1347 faugus/runner.py:1349
+#: faugus/runner.py:1351
 msgid "Downloading"
 msgstr "Sedang mengunduh"
 
-#: faugus/runner.py:1320 faugus/runner.py:1339
+#: faugus/runner.py:1400 faugus/runner.py:1419
 msgid "{} is up to date"
 msgstr "{} sudah diperbarui"
 
-#: faugus/runner.py:1323 faugus/runner.py:1328
+#: faugus/runner.py:1403 faugus/runner.py:1408
 msgid "Updating {}..."
 msgstr "Sedang memperbarui {}..."
 
-#: faugus/runner.py:1332
+#: faugus/runner.py:1412
 msgid "{} are up to date"
 msgstr "{} sudah diperbarui"
 
-#: faugus/runner.py:1394
+#: faugus/runner.py:1474
 msgid "The keys and values were successfully added to the registry."
 msgstr "Kunci dan nilai berhasil ditambahkan ke registri."
 
@@ -1730,139 +1734,139 @@ msgstr "Gagal menguninstal"
 msgid "Failed to download Battle.net"
 msgstr "Gagal mengunduh Battle.net"
 
-#: faugus/utils.py:2659
+#: faugus/utils.py:2660
 msgid "Select a command or script"
 msgstr "Pilih perintah atau skrip"
 
-#: faugus/utils.py:2708
+#: faugus/utils.py:2709
 msgid "Presets"
 msgstr "Preset"
 
-#: faugus/utils.py:2877 faugus/utils.py:3022
+#: faugus/utils.py:2878 faugus/utils.py:3023
 msgid "Enable"
 msgstr "Aktifkan"
 
-#: faugus/utils.py:2884
+#: faugus/utils.py:2885
 msgid "Path to the application"
 msgstr "Lokasi aplikasi"
 
-#: faugus/utils.py:2896
+#: faugus/utils.py:2897
 msgid "Select an additional application"
 msgstr "Pilih aplikasi tambahan"
 
-#: faugus/utils.py:2914
+#: faugus/utils.py:2915
 msgid "Delay (seconds)"
 msgstr "Jeda (detik)"
 
-#: faugus/utils.py:2923
+#: faugus/utils.py:2924
 msgid "Run the application first"
 msgstr "Jalankan aplikasi terlebih dahulu"
 
-#: faugus/utils.py:2979
+#: faugus/utils.py:2980
 msgid "Lossless Scaling Location"
 msgstr "Lokasi Lossless Scaling"
 
-#: faugus/utils.py:2985
+#: faugus/utils.py:2986
 msgid "Lossless.dll location"
 msgstr "Lokasi Lossless.dll"
 
-#: faugus/utils.py:2997
+#: faugus/utils.py:2998
 msgid "Select the Lossless.dll file"
 msgstr "Pilih file Lossless.dll"
 
-#: faugus/utils.py:3025
+#: faugus/utils.py:3026
 msgid "Multiplier"
 msgstr "Pengali"
 
-#: faugus/utils.py:3030
+#: faugus/utils.py:3031
 msgid "Multiply the FPS"
 msgstr "Kalikan FPS"
 
-#: faugus/utils.py:3032
+#: faugus/utils.py:3033
 msgid "Flow Scale"
 msgstr "Skala flow"
 
-#: faugus/utils.py:3041
+#: faugus/utils.py:3042
 msgid "Lower the internal motion estimation resolution"
 msgstr "Kurangi resolusi estimasi gerakan internal"
 
-#: faugus/utils.py:3043
+#: faugus/utils.py:3044
 msgid "Performance Mode"
 msgstr "Mode Performa"
 
-#: faugus/utils.py:3044
+#: faugus/utils.py:3045
 msgid "Massively improve performance at the cost of quality"
 msgstr "Meningkatkan performa secara drastis dengan mengorbankan kualitas"
 
-#: faugus/utils.py:3046
+#: faugus/utils.py:3047
 msgid "HDR Mode"
 msgstr "Mode HDR"
 
-#: faugus/utils.py:3047
+#: faugus/utils.py:3048
 msgid "Enable special HDR-only behavior"
 msgstr "Aktifkan perilaku khusus yang hanya berlaku untuk HDR"
 
-#: faugus/utils.py:3049
+#: faugus/utils.py:3050
 msgid "Present Mode (Experimental)"
 msgstr "Mode Present (Eksperimental)"
 
-#: faugus/utils.py:3053
+#: faugus/utils.py:3054
 msgid "Override the present mode"
 msgstr "Paksa mode present"
 
-#: faugus/utils.py:3464
+#: faugus/utils.py:3465
 msgid "No SteamGridDB API key configured."
 msgstr "Kunci API SteamGridDB belum dikonfigurasi."
 
-#: faugus/utils.py:3465
+#: faugus/utils.py:3466
 msgid "Add your API key in Settings first."
 msgstr "Tambahkan kunci API anda terlebih dahulu di Pengaturan."
 
-#: faugus/utils.py:3478
+#: faugus/utils.py:3479
 msgid "Choose a cover"
 msgstr "Pilih sampul"
 
-#: faugus/utils.py:3479
+#: faugus/utils.py:3480
 msgid "Choose a banner"
 msgstr "Pilih banner"
 
-#: faugus/utils.py:3480
+#: faugus/utils.py:3481
 msgid "Choose an icon"
 msgstr "Pilih ikon"
 
-#: faugus/utils.py:3614
+#: faugus/utils.py:3615
 msgid "No results found"
 msgstr "Tidak ada hasil ditemukan"
 
-#: faugus/utils.py:3972
+#: faugus/utils.py:3973
 msgid "Are you enjoying Faugus?"
 msgstr "Apakah anda senang menggunakan Faugus?"
 
-#: faugus/utils.py:3976
+#: faugus/utils.py:3977
 msgid "Please consider donating"
 msgstr "Pertimbangkan untuk berdonasi"
 
-#: faugus/utils.py:3982
+#: faugus/utils.py:3983
 msgid "Never show this message again"
 msgstr "Jangan tampilkan pesan ini lagi"
 
-#: faugus/utils.py:4024
+#: faugus/utils.py:4025
 #, python-format
 msgid "The local saves of %s are different from the cloud saves."
 msgstr "Data save lokal untuk %s berbeda dengan data save di cloud."
 
-#: faugus/utils.py:4025
+#: faugus/utils.py:4026
 msgid "Which saves do you want to keep?"
 msgstr "Data save mana yang ingin anda pertahankan?"
 
-#: faugus/utils.py:4026
+#: faugus/utils.py:4027
 msgid "Keep cloud saves"
 msgstr "Pertahankan data save cloud"
 
-#: faugus/utils.py:4027
+#: faugus/utils.py:4028
 msgid "Keep local saves"
 msgstr "Pertahankan data save lokal"
 
-#: faugus/utils.py:4029
+#: faugus/utils.py:4030
 msgid "Save conflict"
 msgstr "Konflik data save"
