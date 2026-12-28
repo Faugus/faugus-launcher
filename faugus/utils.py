@@ -1781,6 +1781,8 @@ def create_store_checkboxes(obj):
     obj.checkbox_dlcs.set_tooltip_text(_("Downloads the DLCs you own on Steam, GOG and Epic Games"))
     obj.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
     obj.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
+    obj.checkbox_update_check = Gtk.CheckButton(label=_("Check for updates"))
+    obj.checkbox_update_check.set_tooltip_text(_("Checks for a new version of the game when the application starts"))
     obj.checkbox_update_launch = Gtk.CheckButton(label=_("Update on launch"))
     obj.checkbox_update_launch.set_tooltip_text(_("Checks for and updates the game when launching it"))
 
@@ -2624,7 +2626,7 @@ GAME_FIELDS = [
     "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library", "bnet_license",
     "steam_app", "steam_library",
     "wayland", "wow64", "optiscaler", "gpu", "cloud_saves", "dlcs",
-    "update_launch",
+    "update_check", "update_launch",
 ]
 
 
@@ -2643,6 +2645,7 @@ def game_to_save_dict(game):
             "optiscaler": True if game.optiscaler else "",
             "cloud_saves": True if game.cloud_saves else "",
             "dlcs": True if game.dlcs else "",
+            "update_check": True if game.update_check else "",
             "update_launch": True if game.update_launch else "",
             "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
             "disable_umu": True if game.disable_umu else ""}
@@ -2652,7 +2655,7 @@ def prepare_game_kwargs(data):
     defaults = {f: "" for f in GAME_FIELDS}
     defaults.update({"playtime": 0, "hidden": False, "no_sleep": False,
                      "category": False, "cloud_saves": True, "dlcs": True,
-                     "update_launch": True})
+                     "update_check": True, "update_launch": True})
     return {f: data.get(f, defaults[f]) for f in GAME_FIELDS}
 
 
@@ -3241,19 +3244,20 @@ def get_effective_accent_rgb():
     return (30, 30, 34)
 
 
-def set_button_progress(button, fraction):
+def set_button_progress(button, fraction, main_control=False):
     provider = getattr(button, "progress_css_provider", None)
     if provider is None:
         provider = Gtk.CssProvider()
         button.progress_css_provider = provider
-        button.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        button.get_style_context().add_provider(
+            provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 2 if main_control else Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
     pct = max(0.0, min(1.0, fraction)) * 100
     r, g, b = get_effective_accent_rgb()
-    css = (
-        "button { background-image: linear-gradient(to right, "
-        f"rgba({r}, {g}, {b}, 0.5) {pct:.1f}%, transparent {pct:.1f}%); }}"
-    )
+    bar = f"linear-gradient(to right, rgba({r}, {g}, {b}, 0.5) {pct:.1f}%, transparent {pct:.1f}%)"
+    css = f"button {{ background-image: {bar}; }}"
+    if main_control:
+        css += f" button:hover {{ background-image: linear-gradient(alpha(currentColor, 0.07), alpha(currentColor, 0.07)), {bar}; }}"
     provider.load_from_string(css)
 
 

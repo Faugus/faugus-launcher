@@ -14,6 +14,7 @@ install_data(
   'faugus-kill-symbolic.svg',
   'faugus-linux-symbolic.svg',
   'faugus-play-symbolic.svg',
+  'faugus-queue-symbolic.svg',
   'faugus-reboot-symbolic.svg',
   'faugus-search-symbolic.svg',
   'faugus-settings-symbolic.svg',
@@ -21,6 +22,7 @@ install_data(
   'faugus-sort-symbolic.svg',
   'faugus-steam-symbolic.svg',
   'faugus-stop-symbolic.svg',
+  'faugus-update-symbolic.svg',
   'faugus-windows-symbolic.svg',
   install_dir: get_option('datadir') / 'icons' / 'hicolor' / 'scalable' / 'actions',
 )
