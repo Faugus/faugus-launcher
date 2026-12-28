@@ -4252,10 +4252,26 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             prev.grab_focus()
 
     def on_shutdown(self, widget):
-        subprocess.run(["pkexec", "shutdown", "-h", "now"])
+        self.request_power_action("PowerOff")
 
     def on_reboot(self, widget):
-        subprocess.run(["pkexec", "reboot"])
+        self.request_power_action("Reboot")
+
+    def request_power_action(self, method):
+        def on_reply(bus, result):
+            try:
+                bus.call_finish(result)
+            except GLib.Error as e:
+                print(f"{method} failed: {e}")
+
+        try:
+            bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+        except GLib.Error as e:
+            print(f"{method} failed: {e}")
+            return
+        bus.call("org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager",
+                 method, GLib.Variant("(b)", (True,)), None,
+                 Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION, GLib.MAXINT32, None, on_reply)
 
     def on_close_fullscreen(self, widget):
         if self.quit_needs_confirmation():
