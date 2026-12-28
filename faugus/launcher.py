@@ -583,6 +583,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.pull_store_playtime(self.check_game_updates)
         else:
             self.check_game_updates()
+        GLib.timeout_add_seconds(3600, self.recheck_game_updates)
 
     def pull_store_playtime(self, on_finished=None):
         if getattr(self, "_store_playtime_sync", None):
@@ -622,6 +623,11 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             GLib.idle_add(self.on_game_updates_checked, updates)
 
         run_in_background(check)
+
+    def recheck_game_updates(self):
+        if not self.running and not self.updating:
+            self.check_game_updates()
+        return True
 
     def on_game_updates_checked(self, updates):
         self._checking_updates = False

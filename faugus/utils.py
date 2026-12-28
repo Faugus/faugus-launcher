@@ -1782,7 +1782,7 @@ def create_store_checkboxes(obj):
     obj.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
     obj.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
     obj.checkbox_update_check = Gtk.CheckButton(label=_("Check for updates"))
-    obj.checkbox_update_check.set_tooltip_text(_("Checks for a new version of the game when the application starts"))
+    obj.checkbox_update_check.set_tooltip_text(_("Checks for a new version of the game when the application starts and every hour"))
     obj.checkbox_update_launch = Gtk.CheckButton(label=_("Update on launch"))
     obj.checkbox_update_launch.set_tooltip_text(_("Checks for and updates the game when launching it"))
 
