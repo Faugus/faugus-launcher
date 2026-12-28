@@ -9777,6 +9777,9 @@ class BnetLoginDialog(EpicLoginDialog):
         return (self.is_battle_net(url) or loopback) and "ST" in urllib.parse.parse_qs(url.query)
 
     def login(self, code):
+        if self.hidden:
+            print(code, flush=True)
+            return ""
         return login_bnet_account(code)
 
     def on_login_finished(self, error):
