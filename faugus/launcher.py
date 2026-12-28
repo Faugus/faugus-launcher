@@ -8219,10 +8219,7 @@ class Settings(Gtk.Box):
         self.button_winecfg_default.connect("clicked", self.on_button_winecfg_default_clicked)
         self.button_winecfg_default.set_size_request(120, -1)
 
-        self.checkbox_dlcs = Gtk.CheckButton(label="DLCs")
-        self.checkbox_dlcs.set_tooltip_text(_("Downloads the DLCs you own on Steam, GOG and Epic Games"))
-        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
-        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
+        create_store_checkboxes(self)
         create_mangohud_gamemode_checkboxes(self)
         self.checkbox_sdl = Gtk.CheckButton(label="SDL")
         self.checkbox_sdl.set_tooltip_text(_("May fix gamepad issues with some games"))
@@ -8324,6 +8321,8 @@ class Settings(Gtk.Box):
                     section_row(self.checkbox_gamemode, self.checkbox_wow64),
                     section_row(self.checkbox_discord_rpc, self.checkbox_optiscaler),
                     section_row(self.checkbox_no_sleep, self.checkbox_sdl),
+                ), spacing=4),
+                titled_section(_("Stores"), (
                     section_row(self.checkbox_cloud_saves, self.checkbox_dlcs),
                 ), spacing=4),
             ),
@@ -9859,6 +9858,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_game_arguments = build_grid(margin_bottom=False)
 
         self.grid_tools = build_grid(column_homogeneous=True)
+        self.grid_store = build_grid()
 
         add_css_once("addgame_dialog", """
         .add-game-media-button {
@@ -10055,10 +10055,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.entry_game_arguments = Gtk.Entry()
         self.entry_game_arguments.set_tooltip_text("-d3d11 -fullscreen")
 
-        self.checkbox_dlcs = Gtk.CheckButton(label="DLCs")
-        self.checkbox_dlcs.set_tooltip_text(_("Downloads the DLCs you own on Steam, GOG and Epic Games"))
-        self.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
-        self.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
+        create_store_checkboxes(self)
         self.checkbox_cloud_saves.set_visible(False)
         self.checkbox_dlcs.set_visible(False)
         create_mangohud_gamemode_checkboxes(self)
@@ -10132,12 +10129,14 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         tab_buttons = [
             ("page1", _("General")),
             ("tools", _("Tools")),
+            ("store", _("Store")),
             ("launch_arguments", _("Launch Arguments")),
             ("addapp", _("Additional Application")),
             ("lossless", "Lossless Scaling"),
         ]
         self.tab_names = [name for name, _label in tab_buttons]
         sidebar, self.tab_button_widgets = build_sidebar(self.view_stack, tab_buttons, 160)
+        self.tab_button("store").set_visible(False)
         self.sidebar_clip = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.EXTERNAL, vscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_width=True, child=sidebar)
         tab_switcher_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         tab_switcher_box.append(self.sidebar_clip)
@@ -10376,15 +10375,14 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_discord_rpc.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_no_sleep, 0, 3, 1, 1)
         self.checkbox_no_sleep.set_hexpand(True)
-        self.grid_tools.attach(self.checkbox_cloud_saves, 0, 4, 1, 1)
-        self.checkbox_cloud_saves.set_hexpand(True)
         self.grid_tools.attach(self.checkbox_wayland, 1, 0, 1, 1)
         self.grid_tools.attach(self.checkbox_wow64, 1, 1, 1, 1)
         self.grid_tools.attach(self.checkbox_optiscaler, 1, 2, 1, 1)
         self.grid_tools.attach(self.checkbox_sdl, 1, 3, 1, 1)
-        self.grid_tools.attach(self.checkbox_dlcs, 1, 4, 1, 1)
-        self.grid_tools.attach(self.button_winetricks, 0, 5, 1, 1)
-        self.grid_tools.attach(self.button_winecfg, 1, 5, 1, 1)
+        self.grid_tools.attach(self.button_winetricks, 0, 4, 1, 1)
+        self.grid_tools.attach(self.button_winecfg, 1, 4, 1, 1)
+        self.grid_store.attach(self.checkbox_cloud_saves, 0, 0, 1, 1)
+        self.grid_store.attach(self.checkbox_dlcs, 0, 1, 1, 1)
 
         box_tools = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_tools.append(self.grid_gpu)
@@ -10393,6 +10391,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         box_tools.append(self.grid_post_launch)
         box_tools.append(self.grid_tools)
         self.view_stack.add_named(box_tools, "tools")
+        self.view_stack.add_named(self.grid_store, "store")
         self.view_stack.add_named(self.launch_arguments_editor.widget, "launch_arguments")
         self.view_stack.add_named(self.addapp_panel.widget, "addapp")
         self.view_stack.add_named(self.lossless_panel.widget, "lossless")
@@ -10400,6 +10399,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         for widget in () if interface_mode not in ("Covers", "Carousel") else (
             *widget_children(page1),
             self.grid_tools,
+            self.grid_store,
             self.addapp_panel.widget,
             self.lossless_panel.widget,
             self.launch_arguments_editor.widget,
@@ -10517,9 +10517,10 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
     def tab_button(self, name):
         return self.tab_button_widgets[self.tab_names.index(name)]
 
-    def set_settings_tabs(self, visible, show_addapp=True):
+    def set_settings_tabs(self, visible, show_addapp=True, show_store=False):
         for name in self.tab_names[1:]:
-            self.tab_button(name).set_visible(visible and (show_addapp or name != "addapp"))
+            self.tab_button(name).set_visible(
+                visible and (show_addapp or name != "addapp") and (show_store or name != "store"))
         if not self.tab_button(self.view_stack.get_visible_child_name()).get_visible():
             self.tab_button("page1").set_active(True)
 
@@ -11064,7 +11065,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_no_sleep.set_visible(True)
         self.checkbox_shortcut_steam.set_visible(True)
         self.combobox_steam_shortcut_user.set_visible(True)
-        self.set_settings_tabs(True, show_addapp=active_id == "windows")
+        self.set_settings_tabs(True, show_addapp=active_id == "windows", show_store=active_id in STORES)
         self.tab_switcher.set_reveal_child(True)
         self.button_shortcut_icon.set_visible(True)
 

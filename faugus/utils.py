@@ -1776,6 +1776,13 @@ def create_mangohud_gamemode_checkboxes(obj):
     obj.checkbox_gamemode.set_tooltip_text(_("Tweaks your system to improve performance"))
 
 
+def create_store_checkboxes(obj):
+    obj.checkbox_dlcs = Gtk.CheckButton(label="DLCs")
+    obj.checkbox_dlcs.set_tooltip_text(_("Downloads the DLCs you own on Steam, GOG and Epic Games"))
+    obj.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
+    obj.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
+
+
 def choose_shortcut_icon(obj):
     filechooser = new_file_chooser(
         obj,
