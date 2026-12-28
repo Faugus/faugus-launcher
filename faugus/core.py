@@ -5,6 +5,7 @@ import re
 import shlex
 import signal
 import subprocess
+import sys
 import tempfile
 import urllib.parse
 import zlib
@@ -643,7 +644,91 @@ def version_key(v):
     return [int(p) if p.isdigit() else p for p in parts]
 
 
+GOG_BUILDS_URL = "https://content-system.gog.com/products/{}/os/windows/builds?generation=2"
+
+
+def epic_updates(app_names):
+    subprocess.run([LEGENDARY, "list-installed", "--check-updates", "--json"], capture_output=True, timeout=120, check=True)
+    assets = load_json_file(os.path.join(LEGENDARY_CONFIG, "assets.json"), {}).get("Windows") or []
+    versions = {asset["app_name"]: asset["build_version"] for asset in assets}
+
+    def outdated(app_name, version):
+        installed = epic_installed_game(app_name)
+        return bool(installed and version and installed["version"] != version)
+
+    return {app_name for app_name in app_names
+            if outdated(app_name, versions.get(app_name))
+            or any(outdated(dlc, version) for dlc, version in epic_owned_dlcs(app_name).items())}
+
+
+def gog_updates(app_names):
+    import requests
+
+    updates = set()
+    for app_name in app_names:
+        build = load_json_file(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", app_name), {}).get("buildId")
+        if not build:
+            continue
+        try:
+            items = requests.get(GOG_BUILDS_URL.format(app_name), timeout=15).json()["items"]
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"Failed to check {app_name} for updates: {e}", file=sys.stderr)
+            continue
+        latest = next((item["build_id"] for item in items if not item.get("branch")), None)
+        if latest and str(latest) != str(build):
+            updates.add(app_name)
+    return updates
+
+
+def bnet_updates(app_names):
+    updates = set()
+    for app_name in app_names:
+        result = subprocess.run([LAZYPEON, "info", app_name, "--json"], capture_output=True, text=True, timeout=60, check=True)
+        if json.loads(result.stdout)["version"] != bnet_installed_game(app_name)["version"]:
+            updates.add(app_name)
+    return updates
+
+
+def steam_updates(app_names):
+    result = subprocess.run([AURELIA, "--json", "update"], capture_output=True, text=True, timeout=120, check=True,
+                            stdin=subprocess.DEVNULL)
+    return {str(game["app_id"]) for game in json.loads(result.stdout)["updates"]}.intersection(app_names)
+
+
+def check_game_updates():
+    from faugus.steam_setup import steam_installed_game
+
+    games = load_json_file(GAMES_JSON, [])
+    checks = (
+        ("epic_app", epic_installed_game, epic_updates),
+        ("gog_app", gog_installed_game, gog_updates),
+        ("bnet_app", bnet_installed_game, bnet_updates),
+        ("steam_app", steam_installed_game, steam_updates),
+    )
+
+    def check(field, installed, find_updates):
+        app_names = {game[field] for game in games
+                     if game.get(field) and game.get("update_check", True) and installed(game[field])}
+        if not app_names:
+            return {}
+        try:
+            updates = find_updates(app_names)
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as e:
+            print(f"Failed to check for game updates: {e}", file=sys.stderr)
+            return {}
+        return {game["gameid"]: game[field] in updates for game in games if game.get(field) in app_names}
+
+    results = {}
+    with ThreadPoolExecutor(max_workers=len(checks)) as pool:
+        for result in pool.map(lambda args: check(*args), checks):
+            results.update(result)
+    return results
+
+
 if __name__ == "__main__":
+    if "--game-updates" in sys.argv:
+        print(json.dumps(check_game_updates()))
+        raise SystemExit(0)
     epic_changed = sync_epic_playtime()
     gog_changed = sync_gog_playtime()
     steam_changed = sync_steam_playtime()
