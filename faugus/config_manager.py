@@ -15,6 +15,7 @@ class ConfigManager:
             'cloud-saves': 'True',
             'dlcs': 'True',
             'game-update-check': 'True',
+            'game-auto-update': 'False',
             'game-update-launch': 'True',
             'default-runner': 'Proton-CachyOS Latest',
             'default-runtime': 'umu-steamrt4',

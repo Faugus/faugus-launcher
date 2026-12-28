@@ -1783,6 +1783,9 @@ def create_store_checkboxes(obj):
     obj.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
     obj.checkbox_update_check = Gtk.CheckButton(label=_("Check for updates"))
     obj.checkbox_update_check.set_tooltip_text(_("Checks for a new version of the game when the application starts and every hour"))
+    obj.checkbox_auto_update = Gtk.CheckButton(label=_("Auto-update"))
+    obj.checkbox_auto_update.set_tooltip_text(_("Automatically updates the game when a new version is found"))
+    obj.checkbox_update_check.bind_property("active", obj.checkbox_auto_update, "sensitive", GObject.BindingFlags.SYNC_CREATE)
     obj.checkbox_update_launch = Gtk.CheckButton(label=_("Update on launch"))
     obj.checkbox_update_launch.set_tooltip_text(_("Checks for and updates the game when launching it"))
 
@@ -2626,7 +2629,7 @@ GAME_FIELDS = [
     "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library", "bnet_license",
     "steam_app", "steam_library",
     "wayland", "wow64", "optiscaler", "gpu", "cloud_saves", "dlcs",
-    "update_check", "update_launch",
+    "update_check", "auto_update", "update_launch",
 ]
 
 
@@ -2646,6 +2649,7 @@ def game_to_save_dict(game):
             "cloud_saves": True if game.cloud_saves else "",
             "dlcs": True if game.dlcs else "",
             "update_check": True if game.update_check else "",
+            "auto_update": True if game.auto_update else "",
             "update_launch": True if game.update_launch else "",
             "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
             "disable_umu": True if game.disable_umu else ""}
