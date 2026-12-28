@@ -1384,16 +1384,15 @@ class FaugusRun:
             return False
 
         def update_ui():
-            if "Downloading" in clean_line or "Updating" in clean_line:
-                if self.splash_process is None:
-                    self.show_splash()
-
             component = next((c for c in (
                 "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Aurelia", "Legendary", "GOGDL", "Battle.net", "Epic Integration", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
                 "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
             ) if c in clean_line), None)
             if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
                 component = "Steam Runtime"
+
+            if component and self.splash_process is None and ("Downloading" in clean_line or "Updating" in clean_line):
+                self.show_splash()
 
             if component == "Steam Runtime" and (self.splash_process or self.splash_allowed):
                 if "is up to date" in clean_line or "mtree is OK" in clean_line:
