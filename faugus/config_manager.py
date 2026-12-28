@@ -13,6 +13,7 @@ class ConfigManager:
             'sdl-enabled': 'False',
             'no-sleep-enabled': 'False',
             'cloud-saves': 'True',
+            'dlcs': 'True',
             'default-runner': 'Proton-CachyOS Latest',
             'default-runtime': 'umu-steamrt4',
             'lossless-location': '',

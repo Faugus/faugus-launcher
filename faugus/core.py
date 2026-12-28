@@ -52,6 +52,19 @@ def epic_installed_game(app_name):
     return installed_game(EPIC_INSTALLED, app_name)
 
 
+def epic_owned_dlcs(app_name):
+    assets = load_json_file(os.path.join(LEGENDARY_CONFIG, "assets.json"), {}).get("Windows") or []
+
+    def metadata(name):
+        return load_json_file(os.path.join(LEGENDARY_CONFIG, "metadata", f"{name}.json"), {}).get("metadata") or {}
+
+    game_id = metadata(app_name).get("id")
+    if not game_id:
+        return {}
+    return {asset["app_name"]: asset["build_version"] for asset in assets
+            if (metadata(asset["app_name"]).get("mainGameItem") or {}).get("id") == game_id}
+
+
 def gog_installed_game(app_name):
     return installed_game(GOG_INSTALLED, app_name)
 

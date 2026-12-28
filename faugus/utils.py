@@ -2560,23 +2560,23 @@ STORES = {
     "egs": {
         "field": "epic_app", "library_field": "epic_library", "library_config": "epic-library", "ensure": ensure_legendary,
         "account": read_epic_account, "library": read_epic_library, "logout": logout_epic_account,
-        "installed": epic_installed_game, "uninstall": uninstall_epic_app, "login": "--epic-login", "cloud": True,
+        "installed": epic_installed_game, "uninstall": uninstall_epic_app, "login": "--epic-login", "cloud": True, "dlcs": True,
     },
     "gog_games": {
         "field": "gog_app", "library_field": "gog_library", "library_config": "gog-library", "ensure": ensure_gogdl,
         "account": read_gog_account, "library": read_gog_library, "logout": logout_gog_account,
-        "installed": gog_installed_game, "uninstall": uninstall_gog_game, "login": "--gog-login", "cloud": True,
+        "installed": gog_installed_game, "uninstall": uninstall_gog_game, "login": "--gog-login", "cloud": True, "dlcs": True,
     },
     "battlenet": {
         "field": "bnet_app", "library_field": "bnet_library", "library_config": "bnet-library", "ensure": ensure_bnet,
         "account": read_bnet_account, "library": read_bnet_library, "logout": logout_bnet_account,
-        "installed": bnet_installed_game, "uninstall": uninstall_bnet_game, "login": "--bnet-login", "login_warning": True, "cloud": False,
+        "installed": bnet_installed_game, "uninstall": uninstall_bnet_game, "login": "--bnet-login", "login_warning": True, "cloud": False, "dlcs": False,
         "licenses": read_bnet_licenses, "license_field": "bnet_license",
     },
     "aurelia": {
         "field": "steam_app", "library_field": "steam_library", "library_config": "steam-library", "ensure": ensure_aurelia,
         "account": read_steam_account, "library": read_steam_library, "logout": logout_steam_account,
-        "installed": steam_installed_game, "uninstall": uninstall_steam_game, "login": "--steam-login", "cloud": True,
+        "installed": steam_installed_game, "uninstall": uninstall_steam_game, "login": "--steam-login", "cloud": True, "dlcs": True,
         "libraries": read_steam_libraries,
     },
 }
@@ -2614,7 +2614,7 @@ GAME_FIELDS = [
     "steam_user", "disable_umu", "runtime", "last_played", "discord_rpc",
     "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library", "bnet_license",
     "steam_app", "steam_library",
-    "wayland", "wow64", "optiscaler", "gpu", "cloud_saves",
+    "wayland", "wow64", "optiscaler", "gpu", "cloud_saves", "dlcs",
 ]
 
 
@@ -2632,6 +2632,7 @@ def game_to_save_dict(game):
             "wow64": True if game.wow64 else "",
             "optiscaler": True if game.optiscaler else "",
             "cloud_saves": True if game.cloud_saves else "",
+            "dlcs": True if game.dlcs else "",
             "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
             "disable_umu": True if game.disable_umu else ""}
 
@@ -2639,7 +2640,7 @@ def game_to_save_dict(game):
 def prepare_game_kwargs(data):
     defaults = {f: "" for f in GAME_FIELDS}
     defaults.update({"playtime": 0, "hidden": False, "no_sleep": False,
-                     "category": False, "cloud_saves": True})
+                     "category": False, "cloud_saves": True, "dlcs": True})
     return {f: data.get(f, defaults[f]) for f in GAME_FIELDS}
 
 

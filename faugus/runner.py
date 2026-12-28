@@ -272,6 +272,8 @@ class FaugusRun:
         _env_set.discard("GOG_APP")
         self.cloud_saves = os.environ.pop("CLOUD_SAVES", "")
         _env_set.discard("CLOUD_SAVES")
+        self.dlcs = os.environ.pop("DLCS", "")
+        _env_set.discard("DLCS")
 
         gpu = next((g for g in get_gpus() if g["slot"] == os.environ.get("FAUGUS_GPU")), None)
         if gpu:
@@ -667,6 +669,18 @@ class FaugusRun:
             if not epic_installed_game(self.epic_app):
                 self.show_install_failure(error)
                 return False
+            for dlc, version in epic_owned_dlcs(self.epic_app).items():
+                installed_dlc = epic_installed_game(dlc)
+                if not installed_dlc:
+                    if self.store_repair or not self.dlcs:
+                        continue
+                elif not self.store_repair and installed_dlc["version"] == version and not installed_dlc.get("needs_verification"):
+                    continue
+                action = "repair" if self.store_repair else "install"
+                dlc_error = self.run_store_command(start_and_watch, [LEGENDARY, "-y", action, dlc, "--skip-sdl"])[1]
+                if self.store_stopped or self.clear_stop_request():
+                    return False
+                error = error or dlc_error
             if self.store_repair:
                 self.show_repair_result(error, error)
                 return False
@@ -775,7 +789,7 @@ class FaugusRun:
         folder = metadata.get("metadata", {}).get("customAttributes", {}).get("FolderName", {}).get("value") or self.epic_app
         for path in self.store_install_candidates(library, folder):
             if os.path.isdir(path):
-                self.run_store_command(start_and_watch, [LEGENDARY, "-y", "import", self.epic_app, path, "--skip-dlcs"])
+                self.run_store_command(start_and_watch, [LEGENDARY, "-y", "import", self.epic_app, path, "--with-dlcs"])
                 installed = epic_installed_game(self.epic_app)
                 if installed:
                     return installed
@@ -871,6 +885,14 @@ class FaugusRun:
                     return installed
         return None
 
+    def missing_steam_dlcs(self):
+        dlcs = (aurelia_output([AURELIA, "--json", "dlc", self.steam_app]) or {}).get("dlc") or []
+        missing = {dlc["app_id"] for dlc in dlcs if dlc.get("owned") and not dlc.get("installed")}
+        if not missing:
+            return []
+        preview = aurelia_output([AURELIA, "--json", "install", self.steam_app, "--platform", "windows", "--dry-run"]) or {}
+        return [str(dlc["app_id"]) for dlc in preview.get("dlcs") or [] if dlc["app_id"] in missing]
+
     def prepare_steam_game(self, start_and_watch, force_off):
         self.clear_stop_request()
         installed = steam_installed_game(self.steam_app)
@@ -880,6 +902,8 @@ class FaugusRun:
             library = self.store_library("steam_library")
             if library:
                 command += ["--library", library]
+            if not self.dlcs:
+                command.append("--skip-dlcs")
             self.show_store_status(_("Installing"))
         elif self.store_repair:
             command = [AURELIA, "--json", "verify", self.steam_app]
@@ -897,6 +921,10 @@ class FaugusRun:
             if not steam_installed_game(self.steam_app):
                 self.show_install_failure(error)
                 return False
+            for dlc in self.missing_steam_dlcs() if installed and self.dlcs else []:
+                self.run_store_command(start_and_watch, [AURELIA, "--json", "install", dlc])
+                if self.store_stopped or self.clear_stop_request():
+                    return False
             if not installed:
                 self.show_store_status(_("Installed"), progress=False)
 
@@ -953,6 +981,8 @@ class FaugusRun:
         if not installed:
             os.makedirs(library, exist_ok=True)
             command = gogdl + ["download", self.gog_app, "--platform", "windows", "--path", library]
+            if self.dlcs:
+                command.append("--with-dlcs")
             self.show_store_status(_("Installing"))
         elif self.store_repair or imported:
             command = gogdl + ["repair", self.gog_app, "--platform", "windows", "--path", installed["install_path"],
@@ -960,6 +990,11 @@ class FaugusRun:
             self.show_store_status(_("Verifying"), stoppable=True)
         elif not force_off:
             command = gogdl + ["update", self.gog_app, "--platform", "windows", "--path", installed["install_path"]]
+            installed_dlcs = [dlc["id"] for dlc in self.gog_manifest().get("HGLdlcs") or []]
+            if self.dlcs:
+                command.append("--with-dlcs")
+            elif installed_dlcs:
+                command += ["--with-dlcs", "--dlcs", ",".join(installed_dlcs)]
 
         if command:
             process, error = self.run_store_command(start_and_watch, command)
@@ -999,19 +1034,24 @@ class FaugusRun:
             self.sync_gog_saves("--skip-upload")
         return self.insert_game_command(exe, arguments)
 
+    def gog_manifest(self):
+        return load_json_file(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", self.gog_app), {})
+
     def setup_gog_prefix(self, start_and_watch, gogdl, path):
         prefix = os.environ.get("WINEPREFIX")
         tokens = shlex.split(self.message)
-        manifest = load_json_file(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", self.gog_app), {})
+        manifest = self.gog_manifest()
         if not prefix or UMU_RUN not in tokens or not manifest:
             return True
         marker = os.path.join(prefix, "faugus_gog_games.json")
         done = load_json_file(marker, {})
-        if done.get(self.gog_app) == path:
+        dlcs = [dlc.get("id") for dlc in manifest.get("HGLdlcs") or []]
+        setup = [path, *dlcs] if dlcs else path
+        if done.get(self.gog_app) == setup:
             return True
 
         support = os.path.join(path, "gog-support")
-        products = [self.gog_app] + [dlc.get("id") for dlc in manifest.get("HGLdlcs") or []]
+        products = [self.gog_app] + dlcs
         interpreter = os.path.join(GOG_REDIST, "__redist", "ISI", "scriptinterpreter.exe")
         product_info = manifest.get("product") or {}
         if manifest.get("version") == 1:
@@ -1071,12 +1111,12 @@ class FaugusRun:
             if self.store_stopped or self.clear_stop_request():
                 return False
         os.makedirs(prefix, exist_ok=True)
-        save_json_file({**done, self.gog_app: path}, marker)
+        save_json_file({**done, self.gog_app: setup}, marker)
         return True
 
     def gog_save_locations(self, install_path):
         prefix = os.environ.get("WINEPREFIX")
-        manifest = load_json_file(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", self.gog_app), {})
+        manifest = self.gog_manifest()
         info = load_json_file(os.path.join(install_path, f"goggame-{self.gog_app}.info"), {})
         client_id = (manifest.get("version") == 2 and manifest.get("clientId")) or info.get("clientId")
         if not prefix or not client_id:
@@ -1740,6 +1780,8 @@ def build_launch_command(game):
         command_parts.append(f"STEAM_APP={shlex.quote(steam_app)}")
     if (epic_app or gog_app or steam_app) and game.get("cloud_saves", True):
         command_parts.append("CLOUD_SAVES=1")
+    if (epic_app or gog_app or steam_app) and game.get("dlcs", True):
+        command_parts.append("DLCS=1")
     if gameid:
         command_parts.append(f"LOG_DIR='{gameid}'")
         command_parts.append(f"FAUGUSID={gameid}")
