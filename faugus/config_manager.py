@@ -14,6 +14,7 @@ class ConfigManager:
             'no-sleep-enabled': 'False',
             'cloud-saves': 'True',
             'dlcs': 'True',
+            'game-update-launch': 'True',
             'default-runner': 'Proton-CachyOS Latest',
             'default-runtime': 'umu-steamrt4',
             'lossless-location': '',

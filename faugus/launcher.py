@@ -5921,6 +5921,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         schedule_malloc_trim()
         games_data = load_json_file(GAMES_JSON, [])
 
+        outdated = [data for data in games_data if "update_launch" not in data
+                    and any(data.get(store["field"]) for store in STORES.values())]
+        if outdated:
+            automatic_updates = ConfigManager().config.get('automatic-updates', 'True') == 'True'
+            for data in outdated:
+                data["update_launch"] = True if automatic_updates else ""
+            save_json_file(games_data, GAMES_JSON)
+
         self.games.clear()
         for game_data in games_data:
             game = Game(**prepare_game_kwargs(game_data))
@@ -7017,6 +7025,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         edit_game_dialog.checkbox_no_sleep.set_active(game.no_sleep == True)
         edit_game_dialog.checkbox_cloud_saves.set_active(bool(game.cloud_saves))
         edit_game_dialog.checkbox_dlcs.set_active(bool(game.dlcs))
+        edit_game_dialog.checkbox_update_launch.set_active(bool(game.update_launch))
         edit_game_dialog.checkbox_discord_rpc.set_active(game.discord_rpc == True)
         edit_game_dialog.checkbox_wayland.set_active(game.wayland == True)
         edit_game_dialog.checkbox_wow64.set_active(game.wow64 == True)
@@ -7319,6 +7328,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
                 gpu=gpu,
                 cloud_saves=STORES.get(launcher_id, {}).get("cloud", False) and add_game_dialog.checkbox_cloud_saves.get_active(),
                 dlcs=STORES.get(launcher_id, {}).get("dlcs", False) and add_game_dialog.checkbox_dlcs.get_active(),
+                update_launch=add_game_dialog.checkbox_update_launch.get_active(),
             )
             if launcher_id in STORES:
                 setattr(game, STORES[launcher_id]["field"], add_game_dialog.store_app)
@@ -7623,6 +7633,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             game.no_sleep = edit_game_dialog.checkbox_no_sleep.get_active()
             game.cloud_saves = edit_game_dialog.checkbox_cloud_saves.get_active()
             game.dlcs = edit_game_dialog.checkbox_dlcs.get_active()
+            game.update_launch = edit_game_dialog.checkbox_update_launch.get_active()
             game.discord_rpc = edit_game_dialog.checkbox_discord_rpc.get_active()
             game.steamgriddb_id = edit_game_dialog._steamgriddb_suggestion_id or ""
 
@@ -7946,6 +7957,7 @@ class Settings(Gtk.Box):
         ("no-sleep-enabled", "checkbox_no_sleep", False),
         ("cloud-saves", "checkbox_cloud_saves", True),
         ("dlcs", "checkbox_dlcs", True),
+        ("game-update-launch", "checkbox_update_launch", True),
         ("splash-window-enabled", "checkbox_splash_window", True),
         ("automatic-updates", "checkbox_automatic_updates", True),
         ("system-tray", "checkbox_system_tray", False),
@@ -8324,6 +8336,7 @@ class Settings(Gtk.Box):
                 ), spacing=4),
                 titled_section(_("Stores"), (
                     section_row(self.checkbox_cloud_saves, self.checkbox_dlcs),
+                    self.checkbox_update_launch,
                 ), spacing=4),
             ),
             section_column(
@@ -8905,6 +8918,7 @@ class Game:
         gpu="",
         cloud_saves=True,
         dlcs=True,
+        update_launch=True,
     ):
         self.gameid = gameid
         self.title = title
@@ -8956,6 +8970,7 @@ class Game:
         self.gpu = gpu
         self.cloud_saves = cloud_saves
         self.dlcs = dlcs
+        self.update_launch = update_launch
 
 
 class DuplicateDialog(Gtk.Dialog):
@@ -10383,6 +10398,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.grid_tools.attach(self.button_winecfg, 1, 4, 1, 1)
         self.grid_store.attach(self.checkbox_cloud_saves, 0, 0, 1, 1)
         self.grid_store.attach(self.checkbox_dlcs, 0, 1, 1, 1)
+        self.grid_store.attach(self.checkbox_update_launch, 0, 2, 1, 1)
 
         box_tools = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_tools.append(self.grid_gpu)
@@ -10439,6 +10455,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
         self.checkbox_cloud_saves.set_active(self.default_cloud_saves)
         self.checkbox_dlcs.set_active(self.default_dlcs)
+        self.checkbox_update_launch.set_active(self.default_update_launch)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_sdl.set_active(self.default_sdl_enabled)
         self.checkbox_wayland.set_active(self.default_wayland)
@@ -11007,6 +11024,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.checkbox_no_sleep.set_active(self.default_no_sleep)
         self.checkbox_cloud_saves.set_active(self.default_cloud_saves)
         self.checkbox_dlcs.set_active(self.default_dlcs)
+        self.checkbox_update_launch.set_active(self.default_update_launch)
         self.checkbox_discord_rpc.set_active(self.default_discord_rpc)
         self.checkbox_wayland.set_active(self.default_wayland)
         self.checkbox_wow64.set_active(self.default_wow64)
@@ -11444,6 +11462,7 @@ class AddGame(Gtk.Box, HiDpiMixin, HookEntriesMixin, LaunchArgumentsMixin, AddAp
         self.default_sdl_enabled = cfg.config.get('sdl-enabled') == 'True'
         self.default_no_sleep = cfg.config.get('no-sleep-enabled') == 'True'
         self.default_cloud_saves = cfg.config.get('cloud-saves', 'True') == 'True'
+        self.default_update_launch = cfg.config.get('game-update-launch', 'True') == 'True'
         self.default_dlcs = cfg.config.get('dlcs', 'True') == 'True'
         self.default_discord_rpc = cfg.config.get('discord-rpc-enabled') == 'True'
         self.default_wayland = cfg.config.get('wayland') == 'True'

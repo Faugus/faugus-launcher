@@ -277,8 +277,10 @@ class FaugusRun:
         _env_set.discard("CLOUD_SAVES")
         self.dlcs = os.environ.pop("DLCS", "")
         _env_set.discard("DLCS")
+        update_launch = os.environ.pop("GAME_UPDATE", "")
+        _env_set.discard("GAME_UPDATE")
         self.skip_update = not self.store_update and bool(
-            os.environ.get("FAUGUS_DISABLE_UPDATES") or not self.automatic_updates)
+            os.environ.get("FAUGUS_DISABLE_UPDATES") or update_launch == "0" or (not update_launch and not self.automatic_updates))
 
         if self.store_update:
             self.exit_code = 1
@@ -1827,6 +1829,8 @@ def build_launch_command(game):
         command_parts.append("CLOUD_SAVES=1")
     if (epic_app or gog_app or steam_app) and game.get("dlcs", True):
         command_parts.append("DLCS=1")
+    if (epic_app or gog_app or bnet_app or steam_app) and "update_launch" in game:
+        command_parts.append(f"GAME_UPDATE={1 if game['update_launch'] else 0}")
     if gameid:
         command_parts.append(f"LOG_DIR='{gameid}'")
         command_parts.append(f"FAUGUSID={gameid}")

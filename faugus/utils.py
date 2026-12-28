@@ -1781,6 +1781,8 @@ def create_store_checkboxes(obj):
     obj.checkbox_dlcs.set_tooltip_text(_("Downloads the DLCs you own on Steam, GOG and Epic Games"))
     obj.checkbox_cloud_saves = Gtk.CheckButton(label=_("Cloud Sync"))
     obj.checkbox_cloud_saves.set_tooltip_text(_("Syncs the saves and playtime of Steam, GOG and Epic Games with the cloud"))
+    obj.checkbox_update_launch = Gtk.CheckButton(label=_("Update on launch"))
+    obj.checkbox_update_launch.set_tooltip_text(_("Checks for and updates the game when launching it"))
 
 
 def choose_shortcut_icon(obj):
@@ -2622,6 +2624,7 @@ GAME_FIELDS = [
     "epic_app", "epic_library", "gog_app", "gog_library", "bnet_app", "bnet_library", "bnet_license",
     "steam_app", "steam_library",
     "wayland", "wow64", "optiscaler", "gpu", "cloud_saves", "dlcs",
+    "update_launch",
 ]
 
 
@@ -2640,6 +2643,7 @@ def game_to_save_dict(game):
             "optiscaler": True if game.optiscaler else "",
             "cloud_saves": True if game.cloud_saves else "",
             "dlcs": True if game.dlcs else "",
+            "update_launch": True if game.update_launch else "",
             "addapp_enabled": "addapp_enabled" if game.addapp_enabled else "",
             "disable_umu": True if game.disable_umu else ""}
 
@@ -2647,7 +2651,8 @@ def game_to_save_dict(game):
 def prepare_game_kwargs(data):
     defaults = {f: "" for f in GAME_FIELDS}
     defaults.update({"playtime": 0, "hidden": False, "no_sleep": False,
-                     "category": False, "cloud_saves": True, "dlcs": True})
+                     "category": False, "cloud_saves": True, "dlcs": True,
+                     "update_launch": True})
     return {f: data.get(f, defaults[f]) for f in GAME_FIELDS}
 
 
