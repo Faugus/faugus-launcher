@@ -666,6 +666,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.read_game_updates()
 
     def restore_game_updates(self):
+        save_json_file([], CANCELLED_UPDATES)
         for game in self.games:
             if os.path.exists(os.path.join(UPDATES_DIR, game.gameid)):
                 self.updating[game.gameid] = {"active": False}
@@ -711,6 +712,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def cancel_game_update(self, gameid):
         self.cancelled_updates.add(gameid)
+        save_json_file(sorted(self.cancelled_updates), CANCELLED_UPDATES)
         del self.updating[gameid]
         stop_game_update(gameid)
         self.refresh_update_buttons(gameid)
@@ -7895,6 +7897,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             check_updates = edit_game_dialog.checkbox_update_check.get_active() and (enable_auto_update or not game.update_check)
             if enable_auto_update:
                 self.cancelled_updates.discard(game.gameid)
+                save_json_file(sorted(self.cancelled_updates), CANCELLED_UPDATES)
             game.update_check = edit_game_dialog.checkbox_update_check.get_active()
             game.auto_update = edit_game_dialog.checkbox_auto_update.get_active()
             game.update_launch = edit_game_dialog.checkbox_update_launch.get_active()

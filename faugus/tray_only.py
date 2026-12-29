@@ -112,6 +112,16 @@ def run_tray_entrypoint(launch_ui, console_mode=False):
         game_dir = os.path.dirname(os.path.expandvars(os.path.expanduser(path)))
         spawn(["faugus.runner", "--game", gameid], cwd=game_dir if os.path.isdir(game_dir) else None)
 
+    def auto_update():
+        owned = connection.call_sync(
+            "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+            "NameHasOwner", GLib.Variant("(s)", (APP_ID,)),
+            GLib.VariantType.new("(b)"), Gio.DBusCallFlags.NONE, -1, None,
+        )
+        if not owned.unpack()[0]:
+            spawn(["faugus.core", "--auto-update"])
+        return True
+
     tray = TrayIcon(mono_icon=mono_icon, on_present=on_present, on_quit=on_quit, on_launch=on_launch)
     tray.start()
 
@@ -162,6 +172,9 @@ def run_tray_entrypoint(launch_ui, console_mode=False):
 
     if launch_ui:
         spawn_ui(console_mode)
+    else:
+        auto_update()
+    GLib.timeout_add_seconds(3600, auto_update)
 
     loop.run()
 

@@ -13,7 +13,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 
-from faugus.path_manager import APPIMAGE_PATH, AURELIA, BNET_CONFIG, COMPATIBILITY_DIRS, LAZYPEON, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS, UPDATES_DIR, subprocess_env
+from faugus.path_manager import APPIMAGE_PATH, AURELIA, BNET_CONFIG, CANCELLED_UPDATES, COMPATIBILITY_DIRS, LAZYPEON, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS, RUNNING_GAMES, UPDATES_DIR, subprocess_env
 
 
 def github_api_headers(url):
@@ -765,10 +765,10 @@ def steam_updates(app_names):
     return {str(game["app_id"]) for game in json.loads(result.stdout)["updates"]}.intersection(app_names)
 
 
-def check_game_updates():
+def check_game_updates(gameids=None):
     from faugus.steam_setup import steam_installed_game
 
-    games = load_json_file(GAMES_JSON, [])
+    games = [game for game in load_json_file(GAMES_JSON, []) if gameids is None or game["gameid"] in gameids]
     checks = (
         ("epic_app", epic_installed_game, epic_updates),
         ("gog_app", gog_installed_game, gog_updates),
@@ -795,7 +795,24 @@ def check_game_updates():
     return results
 
 
+def auto_update_games():
+    if any(os.path.exists(f"/proc/{pid}") for pid in load_json_file(RUNNING_GAMES, {}).values()):
+        return
+    cancelled = load_json_file(CANCELLED_UPDATES, [])
+    gameids = {game["gameid"] for game in load_json_file(GAMES_JSON, [])
+               if game.get("auto_update") and game.get("update_check", True) and game["gameid"] not in cancelled}
+    if not gameids:
+        return
+    for gameid, available in check_game_updates(gameids).items():
+        if available:
+            queue_game_update(gameid, quiet=True)
+    run_update_queue()
+
+
 if __name__ == "__main__":
+    if "--auto-update" in sys.argv:
+        auto_update_games()
+        raise SystemExit(0)
     if "--game-updates" in sys.argv:
         print(json.dumps(check_game_updates()))
         raise SystemExit(0)
