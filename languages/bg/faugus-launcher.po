@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-27 21:25+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 12:47+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -227,17 +227,15 @@ msgstr "Виртуална клавиатура"
 
 #: faugus/launcher.py:653
 msgid "In queue"
-msgstr ""
+msgstr "В опашката"
 
 #: faugus/launcher.py:671
-#, fuzzy
-#| msgid "Updating {}..."
 msgid "Updating"
-msgstr "Обновяване на {}…"
+msgstr "Обновяване"
 
 #: faugus/launcher.py:776 faugus/launcher.py:780
 msgid "Click to cancel"
-msgstr ""
+msgstr "Щракнете за отказ"
 
 #: faugus/launcher.py:776 faugus/launcher.py:4407 faugus/launcher.py:9933
 #: faugus/launcher.py:9939
@@ -268,10 +266,8 @@ msgid "A backup is in progress."
 msgstr "В момента се създава резервно копие."
 
 #: faugus/launcher.py:1746
-#, fuzzy
-#| msgid "A backup is in progress."
 msgid "An update is in progress."
-msgstr "В момента се създава резервно копие."
+msgstr "В момента протича обновяване."
 
 #: faugus/launcher.py:1933
 msgid "Kill all running games"
@@ -645,10 +641,8 @@ msgid "Edit"
 msgstr "Редактиране"
 
 #: faugus/launcher.py:4405
-#, fuzzy
-#| msgid "Cancel backup"
 msgid "Cancel update"
-msgstr "Отказване на резервното копие"
+msgstr "Отказване на обновяването"
 
 #: faugus/launcher.py:4410
 msgid "Repair"
@@ -816,10 +810,9 @@ msgid "Settings"
 msgstr "Настройки"
 
 #: faugus/launcher.py:6961
-#, fuzzy, python-format
-#| msgid "%s is running"
+#, python-format
 msgid "%s is updating"
-msgstr "%s работи в момента"
+msgstr "%s се обновява"
 
 #: faugus/launcher.py:6970
 msgid "Steam games can't run"
@@ -1047,7 +1040,7 @@ msgstr ""
 
 #: faugus/launcher.py:8449
 msgid "Automatic updates"
-msgstr "Автоматично обновяване"
+msgstr "Автоматични обновления"
 
 #: faugus/launcher.py:8450
 msgid ""
@@ -1168,10 +1161,8 @@ msgid "Version"
 msgstr "Версия"
 
 #: faugus/launcher.py:8598
-#, fuzzy
-#| msgid "Restore"
 msgid "Stores"
-msgstr "Възстановяване"
+msgstr "Магазини"
 
 #: faugus/launcher.py:8608
 msgid "Default Prefix Tools"
@@ -1457,10 +1448,8 @@ msgid "Steam"
 msgstr "Steam"
 
 #: faugus/launcher.py:10413
-#, fuzzy
-#| msgid "Restore"
 msgid "Store"
-msgstr "Възстановяване"
+msgstr "Магазин"
 
 #: faugus/launcher.py:10414 faugus/shortcut.py:155 faugus/utils.py:2731
 msgid "Launch Arguments"
@@ -1621,10 +1610,9 @@ msgid "%s was repaired"
 msgstr "Поправката на %s завърши"
 
 #: faugus/runner.py:652
-#, fuzzy, python-format
-#| msgid "Failed to repair %s"
+#, python-format
 msgid "Failed to update %s"
-msgstr "Поправката на %s беше неуспешна"
+msgstr "Обновяването на %s беше неуспешно"
 
 #: faugus/runner.py:680 faugus/runner.py:833 faugus/runner.py:932
 #: faugus/runner.py:1013 faugus/runner.py:1434
@@ -1752,7 +1740,7 @@ msgstr "GameMode не е намерен"
 
 #: faugus/utils.py:1781
 msgid "Downloads the DLCs you own on Steam, GOG and Epic Games"
-msgstr ""
+msgstr "Сваляне на съдържания, които притежавате в Steam, GOG и Epic Games"
 
 #: faugus/utils.py:1782
 msgid "Cloud Sync"
@@ -1767,36 +1755,32 @@ msgstr ""
 
 #: faugus/utils.py:1784
 msgid "Check for updates"
-msgstr ""
+msgstr "Проверка за обновления"
 
 #: faugus/utils.py:1785
-#, fuzzy
-#| msgid "Checks for a new version of the AppImage when the application starts"
 msgid ""
 "Checks for a new version of the game when the application starts and every "
 "hour"
 msgstr ""
-"Проверява за нова версия на пакета AppImage при стартиране на приложението"
+"Проверяване за нова версия на играта при стартиране на приложението, както и "
+"на всеки час"
 
 #: faugus/utils.py:1786
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "Auto-update"
 msgstr "Автоматично обновяване"
 
 #: faugus/utils.py:1787
 msgid "Automatically updates the game when a new version is found"
-msgstr ""
+msgstr "Автоматично обновяване на играта, когато бъде намерена нова версия"
 
 #: faugus/utils.py:1789
-#, fuzzy
-#| msgid "Failed to launch %s"
 msgid "Update on launch"
-msgstr "Стартирането на %s беше неуспешно"
+msgstr "Обновяване при стартиране"
 
 #: faugus/utils.py:1790
 msgid "Checks for and updates the game when launching it"
 msgstr ""
+"Проверяване за обновления и ако има — прилагане преди стартиране на играта"
 
 #: faugus/utils.py:1796
 msgid "Select an icon for the shortcut"
