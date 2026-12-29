@@ -102,7 +102,7 @@ class ProtonDownloader(Gtk.Box):
         self.tab_switcher.connect("changed", self.on_tab_switcher_changed)
 
         self.url_entry = Gtk.Entry()
-        self.url_entry.set_placeholder_text("https://github.com/owner/repo")
+        self.url_entry.set_placeholder_text("Add custom proton's repo URL...")
         self.url_entry.set_hexpand(True)
         self.url_entry.connect("activate", self.on_add_repo_clicked)
 
