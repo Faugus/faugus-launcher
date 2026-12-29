@@ -819,7 +819,7 @@ class IdComboBox(Gtk.DropDown):
         'changed': (GObject.SignalFlags.RUN_FIRST, None, ()),
     }
 
-    def __init__(self):
+    def __init__(self, row_actions=False):
         super().__init__()
         self._ids = []
         self._separators = set()
@@ -829,6 +829,8 @@ class IdComboBox(Gtk.DropDown):
         self._suppress = False
         self._ellipsize = False
         self._max_width_chars = 20
+        self._row_actions_enabled = row_actions
+        self._row_actions = []
         self._store = Gtk.StringList()
         self.set_model(self._store)
         factory = Gtk.SignalListItemFactory()
@@ -836,15 +838,42 @@ class IdComboBox(Gtk.DropDown):
         factory.connect("bind", self._on_button_factory_bind)
         self.set_factory(factory)
         list_factory = Gtk.SignalListItemFactory()
-        list_factory.connect("setup", self._on_factory_setup)
-        list_factory.connect("bind", self._on_full_text_list_factory_bind)
+        if row_actions:
+            list_factory.connect("setup", self._on_action_list_setup)
+            list_factory.connect("bind", self._on_action_list_bind)
+            self._list_factory_bind_func = self._on_action_list_bind
+        else:
+            list_factory.connect("setup", self._on_factory_setup)
+            list_factory.connect("bind", self._on_full_text_list_factory_bind)
+            self._list_factory_bind_func = self._on_full_text_list_factory_bind
         self.set_list_factory(list_factory)
-        self._list_factory_bind_func = self._on_full_text_list_factory_bind
         self.connect("notify::selected", self._on_notify_selected)
 
     def _on_factory_setup(self, factory, list_item):
         label = Gtk.Label(xalign=0)
         list_item.set_child(label)
+
+    def _on_action_list_setup(self, factory, list_item):
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        label = Gtk.Label(xalign=0)
+        label.set_hexpand(True)
+        label.row_has_action_box = True
+        box.append(label)
+        button = Gtk.Button.new_from_icon_name("user-trash-symbolic")
+        button.add_css_class("flat")
+        button.set_valign(Gtk.Align.CENTER)
+        button.set_visible(False)
+        button.connect("clicked", self._on_row_action_clicked, list_item)
+        box.append(button)
+        list_item.set_child(box)
+        list_item._row_label = label
+        list_item._row_action = button
+        list_item._row_callback = None
+
+    def _on_row_action_clicked(self, button, list_item):
+        callback = getattr(list_item, "_row_callback", None)
+        if callback:
+            callback()
 
     def _bind_label(self, label, text):
         label.set_text(text)
@@ -868,8 +897,25 @@ class IdComboBox(Gtk.DropDown):
         self._bind_label(list_item.get_child(), item.get_string() if item else "")
         self._style_list_row(list_item)
 
+    def _on_action_list_bind(self, factory, list_item):
+        item = list_item.get_item()
+        self._bind_label(list_item._row_label, item.get_string() if item else "")
+        self._style_list_row(list_item)
+        position = list_item.get_position()
+        action = self._row_actions[position] if position < len(self._row_actions) else None
+        button = list_item._row_action
+        if action is None:
+            button.set_visible(False)
+            list_item._row_callback = None
+            return
+        icon_name, tooltip, callback = action
+        button.set_icon_name(icon_name)
+        button.set_tooltip_text(tooltip)
+        button.set_visible(True)
+        list_item._row_callback = callback
+
     def _style_list_row(self, list_item):
-        label = list_item.get_child()
+        label = getattr(list_item, "_row_label", None) or list_item.get_child()
         position = list_item.get_position()
         selectable = self.is_item_selectable(position)
         list_item.set_selectable(selectable)
@@ -888,6 +934,8 @@ class IdComboBox(Gtk.DropDown):
         if not label.get_root():
             return
         row_widget = label.get_parent()
+        if getattr(label, "row_has_action_box", False) and row_widget is not None:
+            row_widget = row_widget.get_parent()
         for css_class, active in label.row_classes:
             if active:
                 row_widget.add_css_class(css_class)
@@ -908,8 +956,9 @@ class IdComboBox(Gtk.DropDown):
                 pass
         list_factory = self.get_list_factory()
         if list_factory:
+            setup_func = self._on_action_list_setup if self._row_actions_enabled else self._on_factory_setup
             try:
-                list_factory.disconnect_by_func(self._on_factory_setup)
+                list_factory.disconnect_by_func(setup_func)
                 list_factory.disconnect_by_func(self._list_factory_bind_func)
             except TypeError:
                 pass
@@ -930,13 +979,20 @@ class IdComboBox(Gtk.DropDown):
             "row.hidden-combo-row { min-height: 0px; padding: 0px; margin: 0px; border: none; }",
         )
         list_factory = Gtk.SignalListItemFactory()
-        list_factory.connect("setup", self._on_factory_setup)
-        list_factory.connect("bind", self._on_list_factory_bind)
+        if self._row_actions_enabled:
+            list_factory.connect("setup", self._on_action_list_setup)
+            list_factory.connect("bind", self._on_action_list_bind)
+            self._list_factory_bind_func = self._on_action_list_bind
+        else:
+            list_factory.connect("setup", self._on_factory_setup)
+            list_factory.connect("bind", self._on_list_factory_bind)
+            self._list_factory_bind_func = self._on_list_factory_bind
         self.set_list_factory(list_factory)
-        self._list_factory_bind_func = self._on_list_factory_bind
 
-    def append(self, id_, text, short_text=None):
+    def append(self, id_, text, short_text=None, action_icon=None, action_tooltip=None, on_action=None):
         self._ids.append(id_)
+        action = (action_icon, action_tooltip, on_action) if action_icon and on_action else None
+        self._row_actions.append(action)
         if short_text:
             self._short_label_map[text] = short_text
         self._suppress = True
@@ -971,6 +1027,7 @@ class IdComboBox(Gtk.DropDown):
         self._ids = []
         self._separators = set()
         self._headers = set()
+        self._row_actions = []
         self._short_label_map = {}
 
     def get_active(self):

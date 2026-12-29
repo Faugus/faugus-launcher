@@ -93,20 +93,11 @@ class ProtonDownloader(Gtk.Box):
         self.view_stack.set_vexpand(True)
         self.view_stack.set_hexpand(True)
 
-        self.tab_switcher = IdComboBox()
+        self.tab_switcher = IdComboBox(row_actions=True)
         self.tab_switcher.set_hexpand(True)
         self.tab_switcher.set_margin_start(10)
         self.tab_switcher.set_margin_end(10)
         self.tab_switcher.connect("changed", self.on_tab_switcher_changed)
-
-        self.delete_repo_button = Gtk.Button.new_from_icon_name("user-trash-symbolic")
-        self.delete_repo_button.set_tooltip_text(_("Remove custom repository"))
-        self.delete_repo_button.set_visible(False)
-        self.delete_repo_button.connect("clicked", self.on_delete_repo_clicked)
-
-        tab_row = Gtk.Box(spacing=10)
-        tab_row.append(self.tab_switcher)
-        tab_row.append(self.delete_repo_button)
 
         self.url_entry = Gtk.Entry()
         self.url_entry.set_placeholder_text("https://github.com/owner/repo")
@@ -139,7 +130,7 @@ class ProtonDownloader(Gtk.Box):
         box_tabs.set_margin_start(10)
         box_tabs.set_margin_end(10)
         box_tabs.set_margin_bottom(10)
-        box_tabs.append(tab_row)
+        box_tabs.append(self.tab_switcher)
         box_tabs.append(url_row)
         box_tabs.append(self.url_error_label)
         box_tabs.append(content_scroll)
@@ -192,12 +183,24 @@ class ProtonDownloader(Gtk.Box):
         page.append(self.build_status_row(key))
 
         self.view_stack.add_titled(page, key, variant["tab_label"])
-        self.tab_switcher.append(key, variant["tab_label"])
+        self.append_source_tab(key, variant)
         self.grids[key] = grid
 
         self.add_latest_row(key)
         for path in self.find_installed(key):
             self.add_installed_row(grid, path)
+
+    def append_source_tab(self, key, variant):
+        if variant.get("custom"):
+            self.tab_switcher.append(
+                key,
+                variant["tab_label"],
+                action_icon="user-trash-symbolic",
+                action_tooltip=_("Remove custom repository"),
+                on_action=lambda: self.on_delete_repo_clicked(key),
+            )
+        else:
+            self.tab_switcher.append(key, variant["tab_label"])
 
     def cancel(self):
         self.closed_event.set()
@@ -205,15 +208,12 @@ class ProtonDownloader(Gtk.Box):
 
     def on_tab_switcher_changed(self, combo):
         key = combo.get_active_id()
-        cfg = self.configs.get(key)
-        self.delete_repo_button.set_visible(bool(cfg and cfg.get("custom")))
         if key is None:
             return
         self.view_stack.set_visible_child_name(key)
         self.ensure_releases_fetched(key)
 
-    def on_delete_repo_clicked(self, _widget):
-        key = self.tab_switcher.get_active_id()
+    def on_delete_repo_clicked(self, key):
         cfg = self.configs.get(key)
         if not cfg or not cfg.get("custom"):
             return
@@ -256,10 +256,13 @@ class ProtonDownloader(Gtk.Box):
         if page is not None:
             self.view_stack.remove(page)
 
+        current_key = self.tab_switcher.get_active_id()
         self.tab_switcher.remove_all()
         for variant_key, variant in self.variants.items():
-            self.tab_switcher.append(variant_key, variant["tab_label"])
-        if self.variants:
+            self.append_source_tab(variant_key, variant)
+        if current_key in self.variants:
+            self.tab_switcher.set_active_id(current_key)
+        elif self.variants:
             self.tab_switcher.set_active_id(next(iter(self.variants)))
         self.clear_url_error()
 

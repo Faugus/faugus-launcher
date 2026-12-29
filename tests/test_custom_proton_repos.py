@@ -281,6 +281,35 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertIn((cfg["dir"], "proton Latest"), combo.items)
 
 
+class SourceTabActionTests(unittest.TestCase):
+    def test_custom_source_tab_has_remove_action_in_list(self):
+        from faugus import proton_manager as pm
+
+        class FakeCombo:
+            def __init__(self):
+                self.calls = []
+
+            def append(self, *args, **kwargs):
+                self.calls.append((args, kwargs))
+
+        downloader = pm.ProtonDownloader.__new__(pm.ProtonDownloader)
+        downloader.tab_switcher = FakeCombo()
+        removed = []
+        downloader.on_delete_repo_clicked = removed.append
+        key = "https://github.com/owner/proton"
+
+        downloader.append_source_tab(key, {"tab_label": "proton", "custom": True})
+        downloader.append_source_tab("ge", {"tab_label": "GE-Proton"})
+
+        args, kwargs = downloader.tab_switcher.calls[0]
+        self.assertEqual(args, (key, "proton"))
+        self.assertEqual(kwargs["action_icon"], "user-trash-symbolic")
+        self.assertEqual(kwargs["action_tooltip"], "Remove custom repository")
+        kwargs["on_action"]()
+        self.assertEqual(removed, [key])
+        self.assertEqual(downloader.tab_switcher.calls[1], (("ge", "GE-Proton"), {}))
+
+
 class ManagerCallbackTests(unittest.TestCase):
     def test_late_release_callback_after_removal_is_ignored(self):
         from faugus.proton_manager import ProtonDownloader
