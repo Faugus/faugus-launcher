@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-27 12:39+0000\n"
+"PO-Revision-Date: 2026-12-29 00:44+0000\n"
 "Last-Translator: nixxo <nixxo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
@@ -226,17 +226,15 @@ msgstr "Tastiera Virtuale"
 
 #: faugus/launcher.py:653
 msgid "In queue"
-msgstr ""
+msgstr "In coda"
 
 #: faugus/launcher.py:671
-#, fuzzy
-#| msgid "Updating {}..."
 msgid "Updating"
-msgstr "Aggiornamento di {}..."
+msgstr "In aggiornamento"
 
 #: faugus/launcher.py:776 faugus/launcher.py:780
 msgid "Click to cancel"
-msgstr ""
+msgstr "Clicca per annullare"
 
 #: faugus/launcher.py:776 faugus/launcher.py:4407 faugus/launcher.py:9933
 #: faugus/launcher.py:9939
@@ -267,10 +265,8 @@ msgid "A backup is in progress."
 msgstr "Un backup è in corso."
 
 #: faugus/launcher.py:1746
-#, fuzzy
-#| msgid "A backup is in progress."
 msgid "An update is in progress."
-msgstr "Un backup è in corso."
+msgstr "È in corso un aggiornamento."
 
 #: faugus/launcher.py:1933
 msgid "Kill all running games"
@@ -644,10 +640,8 @@ msgid "Edit"
 msgstr "Modifica"
 
 #: faugus/launcher.py:4405
-#, fuzzy
-#| msgid "Cancel backup"
 msgid "Cancel update"
-msgstr "Annulla backup"
+msgstr "Annulla aggiornamento"
 
 #: faugus/launcher.py:4410
 msgid "Repair"
@@ -815,10 +809,9 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #: faugus/launcher.py:6961
-#, fuzzy, python-format
-#| msgid "%s is running"
+#, python-format
 msgid "%s is updating"
-msgstr "%s è già in esecuzione"
+msgstr "%s è in aggiornamento"
 
 #: faugus/launcher.py:6970
 msgid "Steam games can't run"
@@ -1166,10 +1159,8 @@ msgid "Version"
 msgstr "Versione"
 
 #: faugus/launcher.py:8598
-#, fuzzy
-#| msgid "Restore"
 msgid "Stores"
-msgstr "Ripristina"
+msgstr ""
 
 #: faugus/launcher.py:8608
 msgid "Default Prefix Tools"
@@ -1453,10 +1444,8 @@ msgid "Steam"
 msgstr "Steam"
 
 #: faugus/launcher.py:10413
-#, fuzzy
-#| msgid "Restore"
 msgid "Store"
-msgstr "Ripristina"
+msgstr ""
 
 #: faugus/launcher.py:10414 faugus/shortcut.py:155 faugus/utils.py:2731
 msgid "Launch Arguments"
@@ -1616,10 +1605,9 @@ msgid "%s was repaired"
 msgstr "%s è stato riparato"
 
 #: faugus/runner.py:652
-#, fuzzy, python-format
-#| msgid "Failed to repair %s"
+#, python-format
 msgid "Failed to update %s"
-msgstr "Riparazione di %s fallita"
+msgstr "Aggiornamemto di %s fallito"
 
 #: faugus/runner.py:680 faugus/runner.py:833 faugus/runner.py:932
 #: faugus/runner.py:1013 faugus/runner.py:1434
@@ -1745,7 +1733,7 @@ msgstr "GameMode non trovato"
 
 #: faugus/utils.py:1781
 msgid "Downloads the DLCs you own on Steam, GOG and Epic Games"
-msgstr ""
+msgstr "Scarica i DLC che possiedi su Steam, GOG ed Epic Games"
 
 #: faugus/utils.py:1782
 msgid "Cloud Sync"
@@ -1759,35 +1747,31 @@ msgstr ""
 
 #: faugus/utils.py:1784
 msgid "Check for updates"
-msgstr ""
+msgstr "Controlla aggiornamenti"
 
 #: faugus/utils.py:1785
-#, fuzzy
-#| msgid "Checks for a new version of the AppImage when the application starts"
 msgid ""
 "Checks for a new version of the game when the application starts and every "
 "hour"
-msgstr "Controlla la presenza di una nuova versione dell'AppImage all'avvio"
+msgstr ""
+"Controlla la presenza di una nuova versione del gioco all'avvio ed ogni 1 ora"
 
 #: faugus/utils.py:1786
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "Auto-update"
-msgstr "Aggiornamenti automatici"
+msgstr "Auto-aggiorna"
 
 #: faugus/utils.py:1787
 msgid "Automatically updates the game when a new version is found"
 msgstr ""
+"Aggiorna automaticamente il gioco alla nuova versione quando disponibile"
 
 #: faugus/utils.py:1789
-#, fuzzy
-#| msgid "Failed to launch %s"
 msgid "Update on launch"
-msgstr "Esecuzione di %s fallita"
+msgstr "Aggiorna all'avvio"
 
 #: faugus/utils.py:1790
 msgid "Checks for and updates the game when launching it"
-msgstr ""
+msgstr "Cerca aggiornamenti e installali all'avvio del gioco"
 
 #: faugus/utils.py:1796
 msgid "Select an icon for the shortcut"
