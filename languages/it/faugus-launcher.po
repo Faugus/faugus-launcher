@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 15:31+0000\n"
-"PO-Revision-Date: 2026-12-24 17:04+0000\n"
+"PO-Revision-Date: 2026-12-27 12:39+0000\n"
 "Last-Translator: nixxo <nixxo@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/it/>\n"
@@ -1097,7 +1097,7 @@ msgstr "Esegue giochi a 32 bit usando il driver a 64 bit"
 
 #: faugus/launcher.py:8208 faugus/launcher.py:10062 faugus/shortcut.py:76
 msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
-msgstr ""
+msgstr "Rimpiazza l'upscaler nei giochi che lo supportano con FSR, XeSS o DLSS"
 
 #: faugus/launcher.py:8218 faugus/launcher.py:10047
 msgid "Cloud Sync"
