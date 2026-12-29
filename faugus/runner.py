@@ -20,7 +20,7 @@ from faugus.config_manager import *
 from faugus.core import *
 from faugus.ea_fix import *
 from faugus.steam_setup import IS_STEAM_FLATPAK, aurelia_config_dir, steam_installed_game
-from faugus.proton_downloader import get_latest_downloader_args
+from faugus.proton_downloader import get_latest_downloader_args, get_proton_configs
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -91,6 +91,18 @@ STATUS_LINE = re.compile(
     "Downloading|Updating|UMU-Launcher|Aurelia|Legendary|GOGDL|Battle.net|Epic Integration|BattlEye|Easy Anti-Cheat|Proton Voice Files|"
     "GE-Proton|Proton-CachyOS|DW-Proton|Proton-Wineland|steamrt3|steamrt4|SteamLinuxRuntime"
 )
+
+
+def status_component(clean_line, custom_labels=()):
+    component = next((c for c in (
+        "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Aurelia", "Legendary", "GOGDL", "Battle.net",
+        "Epic Integration", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
+        "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
+        *custom_labels,
+    ) if c in clean_line), None)
+    if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
+        component = "Steam Runtime"
+    return component
 
 
 DISCORD_FALLBACK_CLIENT_ID = "1566097048770707516"
@@ -1461,7 +1473,8 @@ class FaugusRun:
         if "ProtonFixes[" in clean_line or "Downloading upscaler file" in clean_line:
             return False
 
-        if not clean_line.startswith("PROGRESS ") and not STATUS_LINE.search(clean_line):
+        if (not clean_line.startswith("PROGRESS ") and not STATUS_LINE.search(clean_line)
+                and "up to date" not in clean_line):
             return False
 
         if clean_line.startswith("PROGRESS "):
@@ -1475,12 +1488,8 @@ class FaugusRun:
             return False
 
         def update_ui():
-            component = next((c for c in (
-                "BattlEye and Easy Anti-Cheat", "UMU-Launcher", "Aurelia", "Legendary", "GOGDL", "Battle.net", "Epic Integration", "BattlEye", "Easy Anti-Cheat", "GE-Proton",
-                "Proton-CachyOS", "DW-Proton", "Proton-Wineland", "Proton Voice Files",
-            ) if c in clean_line), None)
-            if component is None and ("steamrt3" in clean_line or "steamrt4" in clean_line or "SteamLinuxRuntime" in clean_line):
-                component = "Steam Runtime"
+            custom_labels = [cfg["dir"] for cfg in get_proton_configs().values() if cfg.get("custom")]
+            component = status_component(clean_line, custom_labels)
 
             if component and self.splash_process is None and ("Downloading" in clean_line or "Updating" in clean_line):
                 self.show_splash()
