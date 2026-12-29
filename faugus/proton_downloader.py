@@ -2,14 +2,17 @@
 
 import json
 import platform
+import re
 import tarfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import shutil
 import argparse
+from pathlib import Path
 
-from faugus.path_manager import COMPATIBILITY_DIR
-from faugus.core import github_api_headers
+from faugus.path_manager import COMPATIBILITY_DIR, CUSTOM_PROTON_REPOS_FILE
+from faugus.core import github_api_headers, load_json_file, save_json_file
 
 CONFIGS = {
     "ge": {
@@ -37,6 +40,184 @@ CONFIGS = {
         "archive_ext": "x86_64.tar.xz",
     },
 }
+
+CUSTOM_ARCHIVE_EXTS = (".tar.gz", ".tar.xz")
+SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+BUILTIN_GITHUB_REPO_RE = re.compile(
+    r"^https://api\.github\.com/repos/([^/]+/[^/]+)/releases/latest$"
+)
+
+
+def parse_repo_url(url):
+    value = (url or "").strip()
+    try:
+        parts = urllib.parse.urlsplit(value)
+        port = parts.port
+    except ValueError:
+        raise ValueError("invalid") from None
+
+    if (
+        parts.scheme not in ("http", "https")
+        or not parts.netloc
+        or parts.query
+        or parts.fragment
+        or parts.username
+        or parts.password
+        or port is not None
+    ):
+        raise ValueError("invalid")
+
+    host = (parts.hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if host not in ("github.com", "gitlab.com"):
+        raise ValueError("invalid")
+
+    path = parts.path.strip("/")
+    if path.endswith(".git"):
+        path = path[:-4]
+    segments = path.split("/")
+    if not path or not all(SEGMENT_RE.match(segment) for segment in segments):
+        raise ValueError("invalid")
+    if host == "github.com" and len(segments) != 2:
+        raise ValueError("invalid")
+    if host == "gitlab.com" and len(segments) < 2:
+        raise ValueError("invalid")
+
+    path = "/".join(segments)
+    return {
+        "host": host,
+        "path": path,
+        "url": f"https://{host}/{path}",
+        "slug": path.replace("/", "-"),
+    }
+
+
+def url_for_repo(info):
+    result = dict(info)
+    if info["host"] == "github.com":
+        result["releases_url"] = f"https://api.github.com/repos/{info['path']}/releases"
+    else:
+        quoted = urllib.parse.quote(info["path"], safe="")
+        result["releases_url"] = f"https://gitlab.com/api/v4/projects/{quoted}/releases"
+    return result
+
+
+def load_custom_repos():
+    data = load_json_file(CUSTOM_PROTON_REPOS_FILE, [])
+    if not isinstance(data, list):
+        return []
+
+    repos = []
+    seen = set()
+    for value in data:
+        if not isinstance(value, str):
+            continue
+        try:
+            info = parse_repo_url(value)
+        except ValueError:
+            continue
+        key = info["url"].casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        repos.append(info)
+    return repos
+
+
+def _builtin_repo_urls():
+    urls = set()
+    for cfg in CONFIGS.values():
+        match = BUILTIN_GITHUB_REPO_RE.match(cfg.get("api", ""))
+        if match:
+            urls.add(f"https://github.com/{match.group(1)}".casefold())
+    return urls
+
+
+def add_custom_repo(url):
+    info = parse_repo_url(url)
+    if info["url"].casefold() in _builtin_repo_urls():
+        raise ValueError("builtin")
+
+    existing = load_custom_repos()
+    if any(repo["url"].casefold() == info["url"].casefold() for repo in existing):
+        raise ValueError("duplicate")
+    if any(repo["slug"].casefold() == info["slug"].casefold() for repo in existing):
+        raise ValueError("conflict")
+
+    save_json_file([repo["url"] for repo in existing] + [info["url"]], CUSTOM_PROTON_REPOS_FILE)
+    return info
+
+
+def remove_custom_repo(url):
+    try:
+        info = parse_repo_url(url)
+    except ValueError:
+        return False
+
+    existing = load_custom_repos()
+    remaining = [
+        repo["url"] for repo in existing
+        if repo["url"].casefold() != info["url"].casefold()
+    ]
+    if len(remaining) == len(existing):
+        return False
+
+    save_json_file(remaining, CUSTOM_PROTON_REPOS_FILE)
+    return True
+
+
+def get_proton_configs():
+    configs = {}
+    used_labels = set()
+    for key, cfg in CONFIGS.items():
+        entry = dict(cfg)
+        entry["custom"] = False
+        configs[key] = entry
+        used_labels.add(entry["label"].casefold())
+
+    for info in load_custom_repos():
+        info = url_for_repo(info)
+        label = info["path"].rsplit("/", 1)[-1]
+        if label.casefold() in used_labels:
+            label = info["path"]
+            if label.casefold() in used_labels:
+                label = f"{info['path']} ({info['host']})"
+        used_labels.add(label.casefold())
+        configs[info["url"]] = {
+            "label": label,
+            "dir": f"{info['slug']} Latest",
+            "custom": True,
+            "url": info["url"],
+            "host": info["host"],
+            "path": info["path"],
+            "slug": info["slug"],
+            "releases_url": info["releases_url"],
+            "archive_ext": CUSTOM_ARCHIVE_EXTS,
+        }
+    return configs
+
+
+def custom_install_name(cfg, tag):
+    safe_tag = re.sub(r"[^A-Za-z0-9._-]+", "-", tag or "").strip("-.")
+    if not safe_tag:
+        safe_tag = "release"
+    return f"{cfg['slug']}-{safe_tag}"
+
+
+def write_installed_tag(proton_dir, tag):
+    proton_dir = Path(proton_dir)
+    proton_dir.mkdir(parents=True, exist_ok=True)
+    (proton_dir / ".faugus-release-tag").write_text(tag + "\n", encoding="utf-8")
+
+
+def get_installed_tag(proton_dir):
+    try:
+        value = (Path(proton_dir) / ".faugus-release-tag").read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    return value or None
+
 
 FOREIGN_ARCH_TOKENS = {
     "x86_64": ("aarch64", "arm64"),
