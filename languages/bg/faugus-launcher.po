@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 15:31+0000\n"
-"PO-Revision-Date: 2026-12-24 17:04+0000\n"
-"Last-Translator: Любомир Василев "
-"<lyubomirv@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-27 21:25+0000\n"
+"Last-Translator: Любомир Василев <lyubomirv@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/bg/>\n"
 "Language: bg\n"
@@ -1100,6 +1100,7 @@ msgstr "Стартиране на 32-битовите игри чрез 64-би�
 #: faugus/launcher.py:8208 faugus/launcher.py:10062 faugus/shortcut.py:76
 msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
 msgstr ""
+"Подмяна на метода за скалиране на поддържаните игри с FSR, XeSS или DLSS"
 
 #: faugus/launcher.py:8218 faugus/launcher.py:10047
 msgid "Cloud Sync"
