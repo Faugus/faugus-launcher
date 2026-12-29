@@ -472,6 +472,8 @@ class FaugusRun:
                 self.process = process
                 GLib.child_watch_add(GLib.PRIORITY_DEFAULT, process.pid, self.on_process_exit)
                 Thread(target=self._watch_game_process, daemon=True).start()
+                if self.start_time == sys.maxsize:
+                    Thread(target=self._watch_game_start, daemon=True).start()
                 self.progress_save_source = GLib.timeout_add_seconds(30, self._save_progress_tick)
                 if self.gameid:
                     self._mark_running(True)
@@ -559,7 +561,7 @@ class FaugusRun:
                 print(f"Error running pre-launch command: {e}")
 
         game_cmd = shlex.split(self.message)
-        self.start_time = time.time()
+        self.start_time = sys.maxsize if self.steam_app or UMU_RUN in game_cmd else time.time()
 
         self.cfg_playtime_baseline = self.playtime
         self.game_playtime_baseline = 0
@@ -1545,6 +1547,24 @@ class FaugusRun:
                 GLib.idle_add(self.close_splash_window)
                 return
             time.sleep(0.5)
+
+    def _watch_game_start(self):
+        import psutil
+
+        launch_time = time.time()
+        record = Path(aurelia_config_dir()) / "running" / f"{self.steam_app}.json"
+        while self.start_time == sys.maxsize:
+            time.sleep(0.5)
+            try:
+                if self.steam_app:
+                    started = record.stat().st_mtime >= launch_time
+                else:
+                    children = psutil.Process(self.process.pid).children(recursive=True)
+                    started = any(os.getsid(child.pid) == child.pid for child in children)
+            except (OSError, psutil.Error):
+                continue
+            if started:
+                self.start_time = time.time()
 
     def write_winetricks_log(self, clean_line):
         if clean_line and not any(keyword in clean_line for keyword in ("zenity", "Gtk-WARNING", "Gtk-Message", "pixbuf")):
