@@ -29,7 +29,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Pango
 from faugus.language_config import *
 from faugus.core import github_api_headers
-from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, set_button_progress, clear_button_progress, show_message_dialog
+from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, set_button_progress, clear_button_progress, show_message_dialog, add_css_once
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -117,9 +117,20 @@ class ProtonDownloader(Gtk.Box):
         url_row.append(self.url_entry)
         url_row.append(self.add_repo_button)
 
-        self.url_error_label = Gtk.Label(xalign=0)
+        add_css_once("proton_url_error", """
+            label.url-error {
+                color: @error_color;
+                font-size: 0.85em;
+                font-style: italic;
+            }
+        """)
+        self.url_error_label = Gtk.Label()
+        self.url_error_label.add_css_class("url-error")
+        self.url_error_label.set_halign(Gtk.Align.CENTER)
+        self.url_error_label.set_justify(Gtk.Justification.CENTER)
         self.url_error_label.set_wrap(True)
         self.url_error_label.set_visible(False)
+        self._url_error_timeout = 0
 
         content_scroll = Gtk.ScrolledWindow()
         content_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
@@ -284,8 +295,19 @@ class ProtonDownloader(Gtk.Box):
     def show_url_error(self, text):
         self.url_error_label.set_label(text)
         self.url_error_label.set_visible(True)
+        if self._url_error_timeout:
+            GLib.source_remove(self._url_error_timeout)
+        self._url_error_timeout = GLib.timeout_add_seconds(5, self._clear_url_error_on_timeout)
+
+    def _clear_url_error_on_timeout(self):
+        self._url_error_timeout = 0
+        self.clear_url_error()
+        return GLib.SOURCE_REMOVE
 
     def clear_url_error(self):
+        if self._url_error_timeout:
+            GLib.source_remove(self._url_error_timeout)
+            self._url_error_timeout = 0
         self.url_error_label.set_label("")
         self.url_error_label.set_visible(False)
 
