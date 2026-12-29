@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 15:31+0000\n"
-"PO-Revision-Date: 2026-12-24 17:04+0000\n"
+"PO-Revision-Date: 2026-12-27 12:39+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -1092,7 +1092,7 @@ msgstr "Kör 32-bitars spel med 64-bitars drivrutinen"
 
 #: faugus/launcher.py:8208 faugus/launcher.py:10062 faugus/shortcut.py:76
 msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
-msgstr ""
+msgstr "Ersätter uppskalaren i spel som stöds med FSR, XeSS eller DLSS"
 
 #: faugus/launcher.py:8218 faugus/launcher.py:10047
 msgid "Cloud Sync"
