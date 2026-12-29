@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-27 12:39+0000\n"
+"PO-Revision-Date: 2026-12-29 07:15+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/faugus-launcher/"
@@ -227,17 +227,15 @@ msgstr "Virtuellt tangentbord"
 
 #: faugus/launcher.py:653
 msgid "In queue"
-msgstr ""
+msgstr "I kö"
 
 #: faugus/launcher.py:671
-#, fuzzy
-#| msgid "Updating {}..."
 msgid "Updating"
-msgstr "Uppdaterar {}..."
+msgstr "Uppdaterar"
 
 #: faugus/launcher.py:776 faugus/launcher.py:780
 msgid "Click to cancel"
-msgstr ""
+msgstr "Klicka för att avbryta"
 
 #: faugus/launcher.py:776 faugus/launcher.py:4407 faugus/launcher.py:9933
 #: faugus/launcher.py:9939
@@ -268,10 +266,8 @@ msgid "A backup is in progress."
 msgstr "En säkerhetskopiering pågår."
 
 #: faugus/launcher.py:1746
-#, fuzzy
-#| msgid "A backup is in progress."
 msgid "An update is in progress."
-msgstr "En säkerhetskopiering pågår."
+msgstr "En uppdatering pågår."
 
 #: faugus/launcher.py:1933
 msgid "Kill all running games"
@@ -645,10 +641,8 @@ msgid "Edit"
 msgstr "Redigera"
 
 #: faugus/launcher.py:4405
-#, fuzzy
-#| msgid "Cancel backup"
 msgid "Cancel update"
-msgstr "Avbryt säkerhetskopia"
+msgstr "Avbryt uppdatering"
 
 #: faugus/launcher.py:4410
 msgid "Repair"
@@ -816,10 +810,9 @@ msgid "Settings"
 msgstr "Inställningar"
 
 #: faugus/launcher.py:6961
-#, fuzzy, python-format
-#| msgid "%s is running"
+#, python-format
 msgid "%s is updating"
-msgstr "%s körs"
+msgstr "%s uppdaterar"
 
 #: faugus/launcher.py:6970
 msgid "Steam games can't run"
@@ -1160,10 +1153,8 @@ msgid "Version"
 msgstr "Version"
 
 #: faugus/launcher.py:8598
-#, fuzzy
-#| msgid "Restore"
 msgid "Stores"
-msgstr "Återställ"
+msgstr "Butiker"
 
 #: faugus/launcher.py:8608
 msgid "Default Prefix Tools"
@@ -1448,10 +1439,8 @@ msgid "Steam"
 msgstr "Steam"
 
 #: faugus/launcher.py:10413
-#, fuzzy
-#| msgid "Restore"
 msgid "Store"
-msgstr "Återställ"
+msgstr "Butik"
 
 #: faugus/launcher.py:10414 faugus/shortcut.py:155 faugus/utils.py:2731
 msgid "Launch Arguments"
@@ -1610,10 +1599,9 @@ msgid "%s was repaired"
 msgstr "%s har reparerats"
 
 #: faugus/runner.py:652
-#, fuzzy, python-format
-#| msgid "Failed to repair %s"
+#, python-format
 msgid "Failed to update %s"
-msgstr "Misslyckades med att reparera %s"
+msgstr "Misslyckades med att uppdatera %s"
 
 #: faugus/runner.py:680 faugus/runner.py:833 faugus/runner.py:932
 #: faugus/runner.py:1013 faugus/runner.py:1434
@@ -1739,7 +1727,7 @@ msgstr "GameMode hittades inte"
 
 #: faugus/utils.py:1781
 msgid "Downloads the DLCs you own on Steam, GOG and Epic Games"
-msgstr ""
+msgstr "Laddar ner de DLC:er du äger på Steam, GOG och Epic Games"
 
 #: faugus/utils.py:1782
 msgid "Cloud Sync"
@@ -1753,35 +1741,31 @@ msgstr ""
 
 #: faugus/utils.py:1784
 msgid "Check for updates"
-msgstr ""
+msgstr "Sök efter uppdateringar"
 
 #: faugus/utils.py:1785
-#, fuzzy
-#| msgid "Checks for a new version of the AppImage when the application starts"
 msgid ""
 "Checks for a new version of the game when the application starts and every "
 "hour"
-msgstr "Söker efter en ny version av AppImage när programmet startar"
+msgstr ""
+"Kontrollerar om det finns en ny version av spelet när programmet startar "
+"samt varje timme"
 
 #: faugus/utils.py:1786
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "Auto-update"
-msgstr "Automatiska uppdateringar"
+msgstr "Automatisk uppdatering"
 
 #: faugus/utils.py:1787
 msgid "Automatically updates the game when a new version is found"
-msgstr ""
+msgstr "Uppdaterar spelet automatiskt när en ny version hittas"
 
 #: faugus/utils.py:1789
-#, fuzzy
-#| msgid "Failed to launch %s"
 msgid "Update on launch"
-msgstr "Misslyckades med att starta %s"
+msgstr "Uppdatera vid uppstart"
 
 #: faugus/utils.py:1790
 msgid "Checks for and updates the game when launching it"
-msgstr ""
+msgstr "Söker efter uppdateringar och uppdaterar spelet när det startas"
 
 #: faugus/utils.py:1796
 msgid "Select an icon for the shortcut"
