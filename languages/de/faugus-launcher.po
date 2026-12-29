@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-27 04:15+0000\n"
+"PO-Revision-Date: 2026-12-29 00:44+0000\n"
 "Last-Translator: Michael Stahl <mistahl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/de/>\n"
@@ -225,17 +225,15 @@ msgstr "Virtuelle Tastatur"
 
 #: faugus/launcher.py:653
 msgid "In queue"
-msgstr ""
+msgstr "In der Warteschlange"
 
 #: faugus/launcher.py:671
-#, fuzzy
-#| msgid "Updating {}..."
 msgid "Updating"
-msgstr "Aktualisiere {}..."
+msgstr "Aktualisiere"
 
 #: faugus/launcher.py:776 faugus/launcher.py:780
 msgid "Click to cancel"
-msgstr ""
+msgstr "Klick für Abbruch"
 
 #: faugus/launcher.py:776 faugus/launcher.py:4407 faugus/launcher.py:9933
 #: faugus/launcher.py:9939
@@ -266,10 +264,8 @@ msgid "A backup is in progress."
 msgstr "Eine Datensicherung läuft."
 
 #: faugus/launcher.py:1746
-#, fuzzy
-#| msgid "A backup is in progress."
 msgid "An update is in progress."
-msgstr "Eine Datensicherung läuft."
+msgstr "Eine Aktualisierung läuft."
 
 #: faugus/launcher.py:1933
 msgid "Kill all running games"
@@ -643,10 +639,8 @@ msgid "Edit"
 msgstr "Bearbeiten"
 
 #: faugus/launcher.py:4405
-#, fuzzy
-#| msgid "Cancel backup"
 msgid "Cancel update"
-msgstr "Breche Sicherung ab"
+msgstr "Breche Aktualisierung ab"
 
 #: faugus/launcher.py:4410
 msgid "Repair"
@@ -814,10 +808,9 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: faugus/launcher.py:6961
-#, fuzzy, python-format
-#| msgid "%s is running"
+#, python-format
 msgid "%s is updating"
-msgstr "%s läuft bereits"
+msgstr "%s wird aktualisiert"
 
 #: faugus/launcher.py:6970
 msgid "Steam games can't run"
@@ -1165,10 +1158,8 @@ msgid "Version"
 msgstr "Version"
 
 #: faugus/launcher.py:8598
-#, fuzzy
-#| msgid "Restore"
 msgid "Stores"
-msgstr "Wiederherstellen"
+msgstr "Speicher"
 
 #: faugus/launcher.py:8608
 msgid "Default Prefix Tools"
@@ -1456,10 +1447,8 @@ msgid "Steam"
 msgstr "Steam"
 
 #: faugus/launcher.py:10413
-#, fuzzy
-#| msgid "Restore"
 msgid "Store"
-msgstr "Wiederherstellen"
+msgstr "Speicher"
 
 #: faugus/launcher.py:10414 faugus/shortcut.py:155 faugus/utils.py:2731
 msgid "Launch Arguments"
@@ -1620,10 +1609,9 @@ msgid "%s was repaired"
 msgstr "%s wurde repariert"
 
 #: faugus/runner.py:652
-#, fuzzy, python-format
-#| msgid "Failed to repair %s"
+#, python-format
 msgid "Failed to update %s"
-msgstr "Reparatur von %s fehlgeschlagen"
+msgstr "Aktualisierung von %s fehlgeschlagen"
 
 #: faugus/runner.py:680 faugus/runner.py:833 faugus/runner.py:932
 #: faugus/runner.py:1013 faugus/runner.py:1434
@@ -1751,7 +1739,7 @@ msgstr "GameMode nicht gefunden"
 
 #: faugus/utils.py:1781
 msgid "Downloads the DLCs you own on Steam, GOG and Epic Games"
-msgstr ""
+msgstr "Lädt DLC's herunter, welche du auf Steam, GOG and Epic Games besitzt"
 
 #: faugus/utils.py:1782
 msgid "Cloud Sync"
@@ -1766,35 +1754,31 @@ msgstr ""
 
 #: faugus/utils.py:1784
 msgid "Check for updates"
-msgstr ""
+msgstr "Prüft auf Aktualisierungen"
 
 #: faugus/utils.py:1785
-#, fuzzy
-#| msgid "Checks for a new version of the AppImage when the application starts"
 msgid ""
 "Checks for a new version of the game when the application starts and every "
 "hour"
-msgstr "Prüft bei Start der Anwendung auf eine neue AppImage-Version"
+msgstr "Prüft bei Start der Anwendung und stündlich auf eine neue Spielversion"
 
 #: faugus/utils.py:1786
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "Auto-update"
-msgstr "Automatische Aktualisierungen"
+msgstr "Automatische Aktualisierung"
 
 #: faugus/utils.py:1787
 msgid "Automatically updates the game when a new version is found"
 msgstr ""
+"Aktualisiert das Spiel automatisch, wenn eine neue Version gefunden wurde"
 
 #: faugus/utils.py:1789
-#, fuzzy
-#| msgid "Failed to launch %s"
 msgid "Update on launch"
-msgstr "Start von %s fehlgeschlagen"
+msgstr "Aktualisierung bei Start"
 
 #: faugus/utils.py:1790
 msgid "Checks for and updates the game when launching it"
 msgstr ""
+"Prüft auf Aktualisierungen und aktualisiert das Spiel bei seinem Starten"
 
 #: faugus/utils.py:1796
 msgid "Select an icon for the shortcut"
