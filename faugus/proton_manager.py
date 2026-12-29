@@ -11,9 +11,10 @@ import time
 import warnings
 
 from faugus.proton_downloader import (
-    CONFIGS, StreamProgress, select_asset, get_tar_mode, ensure_latest,
+    StreamProgress, select_asset, get_tar_mode, ensure_latest,
     get_installed_version, get_latest_tag_and_url, normalize_version,
-    ReleaseApiError, raise_for_api_status,
+    ReleaseApiError, raise_for_api_status, get_proton_configs, add_custom_repo,
+    fetch_custom_releases, get_custom_latest_tag_and_url, get_installed_tag,
 )
 
 warnings.filterwarnings('ignore', category=DeprecationWarning)
@@ -95,6 +96,24 @@ class ProtonDownloader(Gtk.Box):
         self.tab_switcher.set_margin_end(10)
         self.tab_switcher.connect("changed", self.on_tab_switcher_changed)
 
+        self.url_entry = Gtk.Entry()
+        self.url_entry.set_placeholder_text("https://github.com/owner/repo")
+        self.url_entry.set_hexpand(True)
+        self.url_entry.connect("activate", self.on_add_repo_clicked)
+
+        self.add_repo_button = Gtk.Button()
+        self.add_repo_button.set_child(Gtk.Image.new_from_icon_name("object-select-symbolic"))
+        self.add_repo_button.set_tooltip_text(_("Add repository"))
+        self.add_repo_button.connect("clicked", self.on_add_repo_clicked)
+
+        url_row = Gtk.Box(spacing=10)
+        url_row.append(self.url_entry)
+        url_row.append(self.add_repo_button)
+
+        self.url_error_label = Gtk.Label(xalign=0)
+        self.url_error_label.set_wrap(True)
+        self.url_error_label.set_visible(False)
+
         content_scroll = Gtk.ScrolledWindow()
         content_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         content_scroll.set_size_request(420, 500)
@@ -107,6 +126,8 @@ class ProtonDownloader(Gtk.Box):
         box_tabs.set_margin_end(10)
         box_tabs.set_margin_bottom(10)
         box_tabs.append(self.tab_switcher)
+        box_tabs.append(url_row)
+        box_tabs.append(self.url_error_label)
         box_tabs.append(content_scroll)
 
         self.append(box_tabs)
@@ -114,34 +135,55 @@ class ProtonDownloader(Gtk.Box):
         self.grids = {}
         self.latest_buttons = {}
         self.status_rows = {}
+        self.configs = get_proton_configs()
+        self.variants = {}
         for key, variant in VARIANTS.items():
-            grid = Gtk.Grid()
-            grid.set_hexpand(True)
-            grid.set_row_spacing(5)
-            grid.set_column_spacing(5)
+            if key in self.configs:
+                self.variants[key] = variant
+        for key, cfg in self.configs.items():
+            if cfg.get("custom"):
+                self.variants[key] = self.build_custom_variant(cfg)
 
-            page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-            page.set_valign(Gtk.Align.START)
-            page.set_margin_start(10)
-            page.set_margin_end(10)
-            page.set_margin_bottom(10)
-            page.append(grid)
-            page.append(self.build_status_row(key))
-
-            self.view_stack.add_titled(page, key, variant["tab_label"])
-
-            self.tab_switcher.append(key, variant["tab_label"])
-
-            self.grids[key] = grid
-
-        for key in self.grids:
-            self.add_latest_row(key)
-            for path in self.find_installed(key):
-                self.add_installed_row(self.grids[key], path)
+        for key, variant in self.variants.items():
+            self.add_source_page(key, self.configs[key], variant)
 
         self.tab_switcher.set_active(0)
 
         self.ensure_releases_fetched(self.tab_switcher.get_active_id())
+
+    def build_custom_variant(self, cfg):
+        return {
+            "tab_label": cfg["label"],
+            "api_url": cfg["releases_url"],
+            "tag_prefix": "",
+            "archive_ext": cfg["archive_ext"],
+            "installed_prefixes": (cfg["slug"].lower(),),
+            "tag_to_display": lambda tag: tag,
+            "custom": True,
+            "slug": cfg["slug"],
+        }
+
+    def add_source_page(self, key, cfg, variant):
+        grid = Gtk.Grid()
+        grid.set_hexpand(True)
+        grid.set_row_spacing(5)
+        grid.set_column_spacing(5)
+
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        page.set_valign(Gtk.Align.START)
+        page.set_margin_start(10)
+        page.set_margin_end(10)
+        page.set_margin_bottom(10)
+        page.append(grid)
+        page.append(self.build_status_row(key))
+
+        self.view_stack.add_titled(page, key, variant["tab_label"])
+        self.tab_switcher.append(key, variant["tab_label"])
+        self.grids[key] = grid
+
+        self.add_latest_row(key)
+        for path in self.find_installed(key):
+            self.add_installed_row(grid, path)
 
     def cancel(self):
         self.closed_event.set()
@@ -150,6 +192,39 @@ class ProtonDownloader(Gtk.Box):
     def on_tab_switcher_changed(self, combo):
         key = combo.get_active_id()
         self.view_stack.set_visible_child_name(key)
+        self.ensure_releases_fetched(key)
+
+    def show_url_error(self, text):
+        self.url_error_label.set_label(text)
+        self.url_error_label.set_visible(True)
+
+    def clear_url_error(self):
+        self.url_error_label.set_label("")
+        self.url_error_label.set_visible(False)
+
+    def on_add_repo_clicked(self, _widget):
+        text = self.url_entry.get_text().strip()
+        try:
+            info = add_custom_repo(text)
+        except ValueError as e:
+            messages = {
+                "invalid": _("Invalid GitHub or GitLab repository URL"),
+                "duplicate": _("This repository is already tracked"),
+                "builtin": _("This repository is already included"),
+                "conflict": _("Another custom repository already uses this name"),
+            }
+            self.show_url_error(messages.get(str(e), _("Could not add repository")))
+            return
+
+        self.configs = get_proton_configs()
+        key = info["url"]
+        cfg = self.configs[key]
+        variant = self.build_custom_variant(cfg)
+        self.variants[key] = variant
+        self.add_source_page(key, cfg, variant)
+        self.clear_url_error()
+        self.url_entry.set_text("")
+        self.tab_switcher.set_active_id(key)
         self.ensure_releases_fetched(key)
 
     def build_status_row(self, key):
@@ -200,12 +275,18 @@ class ProtonDownloader(Gtk.Box):
     def show_error(self, key, error, failure, source, retry=False):
         tooltip = None
         if isinstance(error, ReleaseApiError) and error.rate_limited:
+            service = getattr(error, "service", "GitHub")
             if error.reset_time:
                 reset = time.strftime("%H:%M", time.localtime(error.reset_time))
-                text = _("GitHub rate limit reached until %s") % reset
+                if service == "GitLab":
+                    text = _("GitLab rate limit reached until %s") % reset
+                else:
+                    text = _("GitHub rate limit reached until %s") % reset
+            elif service == "GitLab":
+                text = _("GitLab rate limit reached")
             else:
                 text = _("GitHub rate limit reached")
-            if not os.environ.get("GITHUB_TOKEN", "").strip():
+            if service == "GitHub" and not os.environ.get("GITHUB_TOKEN", "").strip():
                 tooltip = _("Set the GITHUB_TOKEN environment variable to raise the limit")
         elif isinstance(error, (requests.ConnectionError, requests.Timeout)):
             text = _("Could not reach the server")
@@ -223,29 +304,38 @@ class ProtonDownloader(Gtk.Box):
         self.fetching_variants.add(key)
         self.show_status(key, "", "list", loading=True)
         run_in_background(self.fetch_releases_worker, key, self.closed_event)
-        if (COMPATIBILITY_DIR / CONFIGS[key]["dir"]).exists():
+        if (COMPATIBILITY_DIR / self.configs[key]["dir"]).exists():
             run_in_background(self.check_latest_worker, key, self.closed_event)
 
     def check_latest_worker(self, kind, closed_event):
-        cfg = CONFIGS[kind]
+        cfg = self.configs[kind]
         try:
-            latest_tag = get_latest_tag_and_url(cfg["api"], cfg["archive_ext"])[0]
-            installed = get_installed_version(COMPATIBILITY_DIR / cfg["dir"])
-        except (ReleaseApiError, OSError) as e:
+            if cfg.get("custom"):
+                latest_tag = get_custom_latest_tag_and_url(cfg)[0]
+                installed = get_installed_tag(COMPATIBILITY_DIR / cfg["dir"])
+                has_update = installed != latest_tag
+            else:
+                latest_tag = get_latest_tag_and_url(cfg["api"], cfg["archive_ext"])[0]
+                installed = get_installed_version(COMPATIBILITY_DIR / cfg["dir"])
+                has_update = normalize_version(installed) != normalize_version(latest_tag)
+        except (ReleaseApiError, requests.RequestException, OSError) as e:
             print(f"Could not check {cfg['label']} for updates: {e}")
             return
-        if normalize_version(installed) != normalize_version(latest_tag):
+        if has_update:
             idle_add_while_open(closed_event, self.show_latest_update, kind, installed, latest_tag)
 
     def show_latest_update(self, kind, installed, latest_tag):
         button, update_button = self.latest_buttons[kind]
-        if button.download_cancel_event is None and (COMPATIBILITY_DIR / CONFIGS[kind]["dir"]).exists():
+        if button.download_cancel_event is None and (COMPATIBILITY_DIR / self.configs[kind]["dir"]).exists():
             update_button.set_tooltip_text(" → ".join(filter(None, (installed, latest_tag))))
             update_button.set_visible(True)
 
     def fetch_releases_worker(self, key, closed_event):
         try:
-            releases = self.fetch_releases_from_url(VARIANTS[key], closed_event)
+            if self.configs[key].get("custom"):
+                releases = fetch_custom_releases(self.configs[key])
+            else:
+                releases = self.fetch_releases_from_url(VARIANTS[key], closed_event)
         except (ReleaseApiError, requests.RequestException) as e:
             idle_add_while_open(closed_event, self.on_releases_failed, key, e)
         else:
@@ -260,7 +350,7 @@ class ProtonDownloader(Gtk.Box):
         self.fetched_variants.add(key)
 
         grid = self.grids[key]
-        variant = VARIANTS[key]
+        variant = self.variants[key]
 
         # Drop the rows shown while loading, keeping the Latest row.
         while len(widget_children(grid)) > 2:
@@ -325,8 +415,8 @@ class ProtonDownloader(Gtk.Box):
         return releases
 
     def find_installed(self, key):
-        prefixes = VARIANTS[key]["installed_prefixes"]
-        latest_dirs = {cfg["dir"] for cfg in CONFIGS.values()}
+        prefixes = self.variants[key]["installed_prefixes"]
+        latest_dirs = {cfg["dir"] for cfg in self.configs.values()}
 
         found = []
         for compat_dir in COMPATIBILITY_DIRS:
@@ -386,7 +476,7 @@ class ProtonDownloader(Gtk.Box):
         grid.attach(button, 1, row_index, 1, 1)
 
     def add_latest_row(self, kind):
-        cfg = CONFIGS[kind]
+        cfg = self.configs[kind]
         grid = self.grids[kind]
         proton_dir = COMPATIBILITY_DIR / cfg["dir"]
 
@@ -418,7 +508,7 @@ class ProtonDownloader(Gtk.Box):
             button.download_cancel_event.set()
             return
 
-        proton_dir = COMPATIBILITY_DIR / CONFIGS[kind]["dir"]
+        proton_dir = COMPATIBILITY_DIR / self.configs[kind]["dir"]
         if proton_dir.exists():
             shutil.rmtree(proton_dir, ignore_errors=True)
             self.set_button_label(button, _("Download"))
@@ -431,7 +521,7 @@ class ProtonDownloader(Gtk.Box):
         button, update_button = self.latest_buttons[kind]
         update_button.set_visible(False)
 
-        proton_dir = COMPATIBILITY_DIR / CONFIGS[kind]["dir"]
+        proton_dir = COMPATIBILITY_DIR / self.configs[kind]["dir"]
         closed_event = self.closed_event
         cancel_event = threading.Event()
         button.download_cancel_event = cancel_event
