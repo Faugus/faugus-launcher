@@ -73,7 +73,7 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.7.3" date="2026-12-29">
+    <release version="2.7.4" date="2026-12-29">
       <description>
         <ul>
           <li>Separated the store options from Tools.</li>
@@ -85,6 +85,7 @@
           <li>Faster Battle.net (Experimental) login on launch.</li>
           <li>Playtime is now counted only after the game starts.</li>
           <li>Fixed the splash window reopening over running games.</li>
+          <li>Fixed GOG games imported from Heroic being downloaded again.</li>
           <li>Fixed thin lines around covers and kept them at an exact 2:3 ratio at every zoom level.</li>
           <li>Updated translations.</li>
         </ul>
