@@ -5,6 +5,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 import faugus.proton_downloader as pd
+from faugus.language_config import setup_gettext
+
+setup_gettext("faugus-launcher")
 
 
 class ParseRepoUrlTests(unittest.TestCase):
@@ -226,3 +229,48 @@ class EnsureLatestCustomTests(unittest.TestCase):
             pd.main()
         ensure.assert_called_once()
         self.assertEqual(ensure.call_args.args[0], self.url)
+
+
+class RunnerIntegrationTests(unittest.TestCase):
+    def test_builtin_and_custom_latest_args(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(pd, "CUSTOM_PROTON_REPOS_FILE", str(Path(tmp) / "repos.json")):
+                url = pd.add_custom_repo("https://github.com/owner/proton")["url"]
+                self.assertEqual(pd.get_latest_downloader_args("Proton-GE Latest"), ["--ge"])
+                self.assertEqual(pd.get_latest_downloader_args("owner-proton Latest"),
+                                 ["--custom", url])
+                self.assertIsNone(pd.get_latest_downloader_args("Other"))
+
+    def test_runner_dropdown_lists_custom_latest_once(self):
+        from faugus import utils
+
+        class FakeCombo:
+            def __init__(self):
+                self.items = []
+                self.active = None
+            def append(self, id_, label, short_text=None):
+                self.items.append((id_, label))
+            def set_active(self, index):
+                self.active = index
+            def configure_ellipsize(self, _width):
+                pass
+
+        cfg = {
+            "url": "https://github.com/owner/proton",
+            "label": "proton",
+            "dir": "owner-proton Latest",
+            "custom": True,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            compat = Path(tmp)
+            (compat / cfg["dir"]).mkdir()
+            (compat / "some-version").mkdir()
+            combo = FakeCombo()
+            with patch.object(utils, "get_proton_configs", return_value={cfg["url"]: cfg}), \
+                    patch.object(utils, "COMPATIBILITY_DIRS", [compat]), \
+                    patch.object(utils, "PROTON_CACHYOS", str(compat / "missing")):
+                utils.populate_combobox_with_runners(combo)
+        ids = [item_id for item_id, _label in combo.items]
+        self.assertEqual(ids.count(cfg["dir"]), 1)
+        self.assertIn("some-version", ids)
+        self.assertIn((cfg["dir"], "proton Latest"), combo.items)

@@ -482,6 +482,21 @@ def ensure_latest(kind, progress=None):
         write_installed_tag(proton_dir, latest_tag)
 
 
+def get_latest_downloader_args(runner_name):
+    flags = {
+        "Proton-GE Latest": "--ge",
+        "Proton-CachyOS Latest": "--cachyos",
+        "DW-Proton Latest": "--dw",
+        "Proton-Wineland Latest": "--wineland",
+    }
+    if runner_name in flags:
+        return [flags[runner_name]]
+    for cfg in get_proton_configs().values():
+        if cfg.get("custom") and cfg["dir"] == runner_name:
+            return ["--custom", cfg["url"]]
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)

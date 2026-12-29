@@ -20,6 +20,7 @@ from faugus.config_manager import *
 from faugus.core import *
 from faugus.ea_fix import *
 from faugus.steam_setup import IS_STEAM_FLATPAK, aurelia_config_dir, steam_installed_game
+from faugus.proton_downloader import get_latest_downloader_args
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -351,7 +352,8 @@ class FaugusRun:
                 set_env("PROTONPATH", f"{resolve_protonpath(self.default_runner)}")
 
         protonpath = os.environ.get("PROTONPATH")
-        if protonpath and protonpath not in ["Proton-GE Latest", "Proton-CachyOS Latest", "DW-Proton Latest", "Proton-Wineland Latest", "umu-steamrt4", "umu-sniper", "umu-soldier", "umu-scout", "umu-host"]:
+        latest_args = get_latest_downloader_args(protonpath) if protonpath else None
+        if protonpath and protonpath not in ["umu-steamrt4", "umu-sniper", "umu-soldier", "umu-scout", "umu-host"] and not latest_args:
             if protonpath == "Proton-CachyOS (System)" and not os.path.exists(PROTON_CACHYOS):
                 self.close_splash_window()
                 self.show_error_dialog(protonpath)
@@ -364,19 +366,13 @@ class FaugusRun:
                 if protonpath_path is None:
                     self.close_splash_window()
                     self.show_error_dialog(protonpath)
-        latest_flags = {
-            "Proton-GE Latest": "--ge",
-            "Proton-CachyOS Latest": "--cachyos",
-            "DW-Proton Latest": "--dw",
-            "Proton-Wineland Latest": "--wineland",
-        }
-        if protonpath in latest_flags:
-            self.proton_latest = latest_flags[protonpath]
+        if latest_args:
+            self.proton_latest = latest_args
             self.proton_exists = find_compatibilitytool(protonpath) is not None
 
         if protonpath:
             protonpath_path = find_compatibilitytool(protonpath)
-            if protonpath in latest_flags:
+            if latest_args:
                 protonpath_path = protonpath_path or COMPATIBILITY_DIR / protonpath
             if protonpath_path:
                 set_env("PROTONPATH", str(protonpath_path))
@@ -537,7 +533,7 @@ class FaugusRun:
         if not is_sniper and not self.store_update:
             if force_off: set_env("UMU_RUNTIME_UPDATE", "0")
             if self.proton_latest and (not force_off or not self.proton_exists):
-                cmds_to_run.append([sys.executable, "-m", "faugus.proton_downloader", self.proton_latest])
+                cmds_to_run.append([sys.executable, "-m", "faugus.proton_downloader", *self.proton_latest])
 
         for cmd in cmds_to_run:
             start_and_watch(cmd)

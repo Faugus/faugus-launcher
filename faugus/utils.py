@@ -18,6 +18,7 @@ from faugus.path_manager import FAUGUS_PNG_RASTER, AURELIA, STEAM_LIBRARIES, LAZ
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango, GObject, Adw
 from faugus.steam_setup import aurelia_config_dir, steam_installed_game, steam_installed_mtime
 from faugus.core import BNET_INSTALLED, EPIC_INSTALLED, GOG_INSTALLED, GOG_AUTH, bnet_installed_game, epic_error, epic_installed_game, gog_installed_game, set_gog_installed, installed_mtime, game_wm_class, stop_request_path, kill_by_faugusid, ensure_parent_dir, load_json_file, save_json_file, build_lossless_env, expand_path, resolve_protonpath, resolve_game_runner, get_gpus, get_steamgriddb_session, fetch_steamgriddb_candidates, load_json_file_or_none, version_key
+from faugus.proton_downloader import get_proton_configs
 
 os.environ.setdefault("VK_LOADER_LAYERS_DISABLE", "VK_LAYER_LSFGVK_frame_generation")
 
@@ -2243,6 +2244,10 @@ def populate_combobox_with_runners(combobox):
     combobox.append("DW-Proton Latest", "DW-Proton {}".format(_("Latest")))
     combobox.append("Proton-Wineland Latest", "Proton-Wineland {}".format(_("Latest")))
 
+    custom_configs = [cfg for cfg in get_proton_configs().values() if cfg.get("custom")]
+    for cfg in custom_configs:
+        combobox.append(cfg["dir"], "{} {}".format(cfg["label"], _("Latest")))
+
     if os.path.exists(PROTON_CACHYOS):
         combobox.append("Proton-CachyOS (System)", "Proton-CachyOS ({})".format(_("System")))
 
@@ -2251,6 +2256,7 @@ def populate_combobox_with_runners(combobox):
         "Proton-GE Latest",
         "DW-Proton Latest", "Proton-CachyOS Latest",
         "Proton-Wineland Latest",
+        *(cfg["dir"] for cfg in custom_configs),
     )
 
     try:
