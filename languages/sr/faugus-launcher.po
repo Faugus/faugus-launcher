@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 15:31+0000\n"
-"PO-Revision-Date: 2026-12-26 04:21+0000\n"
+"PO-Revision-Date: 2026-12-26 21:40+0000\n"
 "Last-Translator: Lop14 <lop14@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/sr/>\n"
@@ -1094,7 +1094,7 @@ msgstr "Pokreće 32-bitne igre koristeći 64-bitni drajver"
 
 #: faugus/launcher.py:8208 faugus/launcher.py:10062 faugus/shortcut.py:76
 msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
-msgstr ""
+msgstr "Zameni upscaler podržanih igara sa FSR, XeSS ili DLSS"
 
 #: faugus/launcher.py:8218 faugus/launcher.py:10047
 msgid "Cloud Sync"
@@ -1740,9 +1740,8 @@ msgid "Select a command or script"
 msgstr "Izaberite komandu ili skriptu"
 
 #: faugus/utils.py:2709
-#, fuzzy
 msgid "Presets"
-msgstr "Predefinisana podešavanja"
+msgstr "Predefinisane postavke"
 
 #: faugus/utils.py:2878 faugus/utils.py:3023
 msgid "Enable"
@@ -1789,9 +1788,8 @@ msgid "Flow Scale"
 msgstr "Flow Scale"
 
 #: faugus/utils.py:3042
-#, fuzzy
 msgid "Lower the internal motion estimation resolution"
-msgstr "Smanjite internu rezoluciju procene kretanja"
+msgstr "Spušta rezoluciju interne estimacije pokreta"
 
 #: faugus/utils.py:3044
 msgid "Performance Mode"
@@ -1814,9 +1812,8 @@ msgid "Present Mode (Experimental)"
 msgstr "Režim prikaza (Eksperimentalno)"
 
 #: faugus/utils.py:3054
-#, fuzzy
 msgid "Override the present mode"
-msgstr "Nadjačaj režim prikaza"
+msgstr "Nadjačava režim prikaza"
 
 #: faugus/utils.py:3465
 msgid "No SteamGridDB API key configured."
