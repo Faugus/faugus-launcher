@@ -145,6 +145,8 @@ def add_custom_repo(url):
         raise ValueError("duplicate")
     if any(repo["slug"].casefold() == info["slug"].casefold() for repo in existing):
         raise ValueError("conflict")
+    if any(f"{info['slug']} Latest".casefold() == cfg["dir"].casefold() for cfg in CONFIGS.values()):
+        raise ValueError("conflict")
 
     save_json_file([repo["url"] for repo in existing] + [info["url"]], CUSTOM_PROTON_REPOS_FILE)
     return info

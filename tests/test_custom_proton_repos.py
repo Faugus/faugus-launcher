@@ -71,6 +71,11 @@ class RegistryTests(unittest.TestCase):
         self.assertFalse(pd.remove_custom_repo(url))
         self.assertEqual(json.loads(Path(pd.CUSTOM_PROTON_REPOS_FILE).read_text()), [])
 
+    def test_rejects_slug_colliding_with_builtin_latest_dir(self):
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            pd.add_custom_repo("https://github.com/Proton/GE")
+        self.assertFalse(Path(pd.CUSTOM_PROTON_REPOS_FILE).exists())
+
     def test_configs_labels_collisions_and_fields(self):
         pd.add_custom_repo("https://github.com/owner/GE-Proton")
         pd.add_custom_repo("https://github.com/owner1/Same")
@@ -286,3 +291,62 @@ class ManagerCallbackTests(unittest.TestCase):
         downloader.on_releases_fetched("https://github.com/owner/proton", [])
         self.assertEqual(downloader.fetching_variants, set())
         self.assertEqual(downloader.fetched_variants, set())
+
+
+class ExtractionSafetyTests(unittest.TestCase):
+    def test_custom_download_rejects_path_traversal_archive(self):
+        import io
+        import tarfile
+        import threading
+        from types import SimpleNamespace
+        from faugus import proton_manager as pm
+
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+            data = b"bad"
+            info = tarfile.TarInfo("../escape.txt")
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+        archive = buf.getvalue()
+
+        class FakeResponse:
+            headers = {"content-length": str(len(archive))}
+
+            def __init__(self):
+                self.raw = io.BytesIO(archive)
+
+            def raise_for_status(self):
+                pass
+
+        class FakeButton:
+            download_cancel_event = None
+
+            def set_label(self, _label):
+                pass
+
+            def add_css_class(self, _css):
+                pass
+
+            def remove_css_class(self, _css):
+                pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            compat = Path(tmp) / "compat"
+            compat.mkdir()
+            downloader = pm.ProtonDownloader.__new__(pm.ProtonDownloader)
+            downloader.closed_event = threading.Event()
+            downloader.set_button_label = lambda _button, _label: None
+            variant = {"custom": True, "slug": "owner-proton"}
+
+            with patch.object(pm, "COMPATIBILITY_DIR", compat), \
+                    patch.object(pm.requests, "get", return_value=FakeResponse()), \
+                    patch.object(pm, "run_in_background", side_effect=lambda fn, *a, **kw: fn(*a, **kw)), \
+                    patch.object(pm, "idle_add_while_open", side_effect=lambda _closed, fn, *a: fn(*a)), \
+                    patch.object(pm, "set_button_progress"), \
+                    patch.object(pm, "clear_button_progress"):
+                downloader.download_and_extract(
+                    "https://example.com/a.tar.gz", "a.tar.gz", "v1", FakeButton(), variant
+                )
+
+            self.assertFalse((compat / "escape.txt").exists())
+            self.assertFalse((compat / "owner-proton-v1").exists())

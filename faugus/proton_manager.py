@@ -745,7 +745,7 @@ class ProtonDownloader(Gtk.Box):
                 with tarfile.open(fileobj=stream, mode=get_tar_mode(filename)) as tar:
                     if variant.get("custom"):
                         tmp_dir = Path(tempfile.mkdtemp(prefix="__proton_tmp__", dir=COMPATIBILITY_DIR))
-                        tar.extractall(path=tmp_dir, filter="fully_trusted")
+                        tar.extractall(path=tmp_dir, filter="tar")
                         extracted = next(tmp_dir.iterdir())
                         target = COMPATIBILITY_DIR / custom_install_name({"slug": variant["slug"]}, tag_name)
                         if target.exists():
