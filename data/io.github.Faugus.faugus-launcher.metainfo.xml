@@ -73,19 +73,19 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.7.2" date="2026-12-24">
+    <release version="2.7.3" date="2026-12-29">
       <description>
         <ul>
-          <li>Added a default Runtime option and a per-game Specific Runtime.</li>
-          <li>Redesigned the app icon.</li>
-          <li>Steam games now run on the host from Flatpak.</li>
-          <li>Fixed .lnk target paths being truncated with some non-Latin characters.</li>
-          <li>Fixed missing Pillow dependencies in the AppImage.</li>
-          <li>Fixed Steam not being detected when which is not installed.</li>
-          <li>Fixed the settings page resizing the window in a loop across monitors.</li>
-          <li>Fixed the missing gap below the top bar in Covers mode.</li>
-          <li>Fixed GOG games that need prerequisites.</li>
-          <li>Restored the UMU_USE_STEAM environment variable.</li>
+          <li>Separated the store options from Tools.</li>
+          <li>Added update options for Steam, GOG, Epic Games and Battle.net games.</li>
+          <li>Added a DLCs option for Steam, GOG and Epic Games.</li>
+          <li>Added an OptiScaler option.</li>
+          <li>Added an Update button for the Latest Protons in Proton Manager.</li>
+          <li>Now the Power Menu uses logind to shut down and reboot and works with Flatpak as well.</li>
+          <li>Faster Battle.net (Experimental) login on launch.</li>
+          <li>Playtime is now counted only after the game starts.</li>
+          <li>Fixed the splash window reopening over running games.</li>
+          <li>Fixed thin lines around covers and kept them at an exact 2:3 ratio at every zoom level.</li>
           <li>Updated translations.</li>
         </ul>
       </description>
