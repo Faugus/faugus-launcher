@@ -119,6 +119,8 @@ class ProtonDownloader(Gtk.Box):
         self.add_repo_button.connect("clicked", self.on_add_repo_clicked)
 
         url_row = Gtk.Box(spacing=10)
+        url_row.set_size_request(400, -1)
+        url_row.set_halign(Gtk.Align.CENTER)
         url_row.append(self.url_entry)
         url_row.append(self.add_repo_button)
 
