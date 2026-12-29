@@ -100,3 +100,129 @@ class RegistryTests(unittest.TestCase):
         self.assertIsNone(pd.get_installed_tag(proton_dir))
         pd.write_installed_tag(proton_dir, "v1.0")
         self.assertEqual(pd.get_installed_tag(proton_dir), "v1.0")
+
+
+class FakeResponse:
+    def __init__(self, data, status=200, headers=None, links=None):
+        self._data = data
+        self.status_code = status
+        self.headers = headers or {}
+        self.links = links or {}
+
+    def json(self):
+        return self._data
+
+
+class ReleaseFetchTests(unittest.TestCase):
+    def github_cfg(self):
+        return {
+            "host": "github.com",
+            "path": "owner/repo",
+            "releases_url": "https://api.github.com/repos/owner/repo/releases",
+            "archive_ext": (".tar.gz", ".tar.xz"),
+        }
+
+    def test_github_filters_assets_and_paginates(self):
+        page1 = FakeResponse(
+            [
+                {
+                    "tag_name": "v2",
+                    "assets": [
+                        {"name": "P-arm64.tar.gz", "browser_download_url": "https://x/arm"},
+                        {"name": "P-x86_64.tar.gz", "browser_download_url": "https://x/x86"},
+                        {"name": "P.zip", "browser_download_url": "https://x/zip"},
+                    ],
+                },
+                {"tag_name": "v1", "assets": [{"name": "P-arm64.tar.gz", "browser_download_url": "https://x/a"}]},
+            ],
+            links={"next": {"url": "https://api.github.com/repos/owner/repo/releases?page=2"}},
+        )
+        page2 = FakeResponse(
+            [{"tag_name": "v0", "assets": [{"name": "P.tar.xz", "browser_download_url": "https://x/xz"}]}]
+        )
+        with patch("faugus.proton_downloader.platform.machine", return_value="x86_64"), \
+                patch("faugus.proton_downloader.requests.get", side_effect=[page1, page2]) as get:
+            releases = pd.fetch_custom_releases(self.github_cfg())
+        self.assertEqual([r["tag_name"] for r in releases], ["v2", "v0"])
+        self.assertEqual(get.call_args_list[0].args[0], "https://api.github.com/repos/owner/repo/releases")
+        self.assertEqual(get.call_args_list[1].args[0], "https://api.github.com/repos/owner/repo/releases?page=2")
+
+    def test_gitlab_normalizes_links_and_encodes_project_path(self):
+        response = FakeResponse(
+            [
+                {
+                    "tag_name": "v1",
+                    "assets": {
+                        "links": [
+                            {
+                                "name": "Proton.tar.gz",
+                                "url": "https://gitlab.com/group/sub/proj/-/releases/v1/downloads/Proton.tar.gz",
+                                "direct_asset_url": "https://gitlab.com/group/sub/proj/-/releases/v1/downloads/direct.tar.gz",
+                            }
+                        ]
+                    },
+                }
+            ]
+        )
+        cfg = {
+            "host": "gitlab.com",
+            "path": "group/sub/proj",
+            "releases_url": "https://gitlab.com/api/v4/projects/group%2Fsub%2Fproj/releases",
+            "archive_ext": (".tar.gz", ".tar.xz"),
+        }
+        with patch("faugus.proton_downloader.platform.machine", return_value="x86_64"), \
+                patch("faugus.proton_downloader.requests.get", return_value=response) as get:
+            releases = pd.fetch_custom_releases(cfg)
+        self.assertEqual(get.call_args.args[0], cfg["releases_url"])
+        self.assertEqual(get.call_args.kwargs["params"], {"per_page": 100})
+        self.assertEqual(releases[0]["assets"][0]["browser_download_url"],
+                         "https://gitlab.com/group/sub/proj/-/releases/v1/downloads/direct.tar.gz")
+
+    def test_gitlab_rate_limit_has_service(self):
+        with self.assertRaises(pd.ReleaseApiError) as ctx:
+            pd.raise_for_api_status(429, {}, service="GitLab")
+        self.assertTrue(ctx.exception.rate_limited)
+        self.assertEqual(ctx.exception.service, "GitLab")
+
+    def test_latest_lookup_returns_first_valid_release(self):
+        cfg = self.github_cfg()
+        releases = [{"tag_name": "v2", "assets": [
+            {"name": "P-x86_64.tar.gz", "browser_download_url": "https://x/x86"}
+        ]}]
+        with patch("faugus.proton_downloader.platform.machine", return_value="x86_64"), \
+                patch("faugus.proton_downloader.fetch_custom_releases", return_value=releases):
+            self.assertEqual(pd.get_custom_latest_tag_and_url(cfg),
+                             ("v2", "https://x/x86", "P-x86_64.tar.gz"))
+
+
+class EnsureLatestCustomTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.compat = Path(self.tmp.name) / "compat"
+        self.compat.mkdir()
+        p1 = patch.object(pd, "CUSTOM_PROTON_REPOS_FILE", str(Path(self.tmp.name) / "repos.json"))
+        p2 = patch.object(pd, "COMPATIBILITY_DIR", self.compat)
+        p1.start(); p2.start()
+        self.addCleanup(p1.stop); self.addCleanup(p2.stop)
+        self.url = pd.add_custom_repo("https://github.com/owner/proton")["url"]
+
+    def test_custom_latest_writes_tag_marker_and_skips_second_download(self):
+        def fake_install(proton_dir, url, asset_name, label, progress=None):
+            proton_dir.mkdir(parents=True)
+
+        with patch("faugus.proton_downloader.get_custom_latest_tag_and_url",
+                   return_value=("v2", "https://x/p.tar.gz", "p.tar.gz")), \
+                patch("faugus.proton_downloader.install_proton_latest", side_effect=fake_install) as install, \
+                patch("faugus.proton_downloader.rewrite_compatibilitytool_vdf"):
+            pd.ensure_latest(self.url)
+            self.assertEqual(pd.get_installed_tag(self.compat / "owner-proton Latest"), "v2")
+            pd.ensure_latest(self.url)
+        self.assertEqual(install.call_count, 1)
+
+    def test_cli_accepts_custom_url(self):
+        argv = ["proton_downloader", "--custom", self.url]
+        with patch("sys.argv", argv), patch("faugus.proton_downloader.ensure_latest") as ensure:
+            pd.main()
+        ensure.assert_called_once()
+        self.assertEqual(ensure.call_args.args[0], self.url)

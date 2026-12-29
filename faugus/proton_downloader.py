@@ -10,6 +10,7 @@ import urllib.request
 import shutil
 import argparse
 from pathlib import Path
+import requests
 
 from faugus.path_manager import COMPATIBILITY_DIR, CUSTOM_PROTON_REPOS_FILE
 from faugus.core import github_api_headers, load_json_file, save_json_file
@@ -282,22 +283,24 @@ class StreamProgress:
 
 
 class ReleaseApiError(Exception):
-    def __init__(self, message, rate_limited=False, reset_time=None):
+    def __init__(self, message, rate_limited=False, reset_time=None, service="GitHub"):
         super().__init__(message)
         self.rate_limited = rate_limited
         # Unix time at which an exhausted GitHub rate limit resets, if known.
         self.reset_time = reset_time
+        self.service = service
 
 
-def raise_for_api_status(status, headers):
+def raise_for_api_status(status, headers, service="GitHub"):
     if status == 200:
         return
-    if status in (403, 429) and headers.get("X-RateLimit-Remaining") == "0":
+    if status == 429 or (status == 403 and headers.get("X-RateLimit-Remaining") == "0"):
         reset = headers.get("X-RateLimit-Reset", "")
         raise ReleaseApiError(
             "API rate limit exceeded",
             rate_limited=True,
             reset_time=int(reset) if reset.isdigit() else None,
+            service=service,
         )
     raise ReleaseApiError(f"HTTP {status}")
 
@@ -318,6 +321,57 @@ def get_latest_tag_and_url(api, archive_ext):
         raise ReleaseApiError("the latest release has no matching archive")
 
     return data["tag_name"], asset["browser_download_url"], asset["name"]
+
+
+def fetch_custom_releases(cfg):
+    service = "GitLab" if cfg["host"] == "gitlab.com" else "GitHub"
+    url = cfg["releases_url"]
+    params = {"per_page": 100}
+    releases = []
+
+    while url:
+        response = requests.get(url, params=params, headers=github_api_headers(url), timeout=30)
+        raise_for_api_status(response.status_code, response.headers, service)
+        try:
+            data = response.json()
+        except ValueError as e:
+            raise ReleaseApiError(str(e)) from e
+
+        for release in data:
+            tag_name = release.get("tag_name")
+            if not tag_name:
+                continue
+            if cfg["host"] == "gitlab.com":
+                links = release.get("assets", {}).get("links", [])
+                assets = [
+                    {
+                        "name": link.get("name") or link.get("url", "").rsplit("/", 1)[-1],
+                        "browser_download_url": link.get("direct_asset_url") or link.get("url"),
+                    }
+                    for link in links
+                ]
+            else:
+                assets = release.get("assets", [])
+
+            if select_asset(assets, cfg["archive_ext"]):
+                releases.append({"tag_name": tag_name, "assets": assets})
+
+        url = response.links.get("next", {}).get("url")
+        params = None
+
+    return releases
+
+
+def get_custom_latest_tag_and_url(cfg):
+    releases = fetch_custom_releases(cfg)
+    if not releases:
+        raise ReleaseApiError("no release with a matching archive")
+
+    release = releases[0]
+    asset = select_asset(release["assets"], cfg["archive_ext"])
+    if not asset:
+        raise ReleaseApiError("the latest release has no matching archive")
+    return release["tag_name"], asset["browser_download_url"], asset["name"]
 
 
 def get_installed_version(proton_dir):
@@ -397,25 +451,35 @@ def install_proton_latest(proton_dir, url, asset_name, label, progress=None):
 
 
 def ensure_latest(kind, progress=None):
-    cfg = CONFIGS[kind]
+    cfg = get_proton_configs()[kind]
 
     proton_dir = COMPATIBILITY_DIR / cfg["dir"]
     proton_dir.parent.mkdir(parents=True, exist_ok=True)
 
     try:
-        latest_tag, url, asset_name = get_latest_tag_and_url(cfg["api"], cfg["archive_ext"])
+        if cfg.get("custom"):
+            latest_tag, url, asset_name = get_custom_latest_tag_and_url(cfg)
+        else:
+            latest_tag, url, asset_name = get_latest_tag_and_url(cfg["api"], cfg["archive_ext"])
     except ReleaseApiError:
         print(f"Could not determine the latest {cfg['label']} release.", flush=True)
         raise
 
-    installed = get_installed_version(proton_dir)
+    if cfg.get("custom"):
+        installed = get_installed_tag(proton_dir)
+        up_to_date = installed == latest_tag
+    else:
+        installed = get_installed_version(proton_dir)
+        up_to_date = bool(installed) and normalize_version(installed) == normalize_version(latest_tag)
 
-    if installed and normalize_version(installed) == normalize_version(latest_tag):
+    if up_to_date:
         print(f"{cfg['label']} is up to date.", flush=True)
         return
 
     install_proton_latest(proton_dir, url, asset_name, cfg["label"], progress)
     rewrite_compatibilitytool_vdf(proton_dir, cfg["dir"])
+    if cfg.get("custom"):
+        write_installed_tag(proton_dir, latest_tag)
 
 
 def main():
@@ -423,7 +487,15 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     for kind in CONFIGS:
         group.add_argument(f"--{kind}", action="store_true")
+    group.add_argument("--custom", metavar="URL")
     args = parser.parse_args()
+
+    if args.custom:
+        try:
+            ensure_latest(parse_repo_url(args.custom)["url"], ProgressPrinter())
+        except Exception:
+            pass
+        return
 
     for key in vars(args):
         if getattr(args, key):
