@@ -831,6 +831,15 @@ class IdComboBox(Gtk.DropDown):
         self._max_width_chars = 20
         self._row_actions_enabled = row_actions
         self._row_actions = []
+        if row_actions:
+            add_css_once("combo_row_action", """
+                button.combo-row-action {
+                    min-height: 0;
+                    min-width: 0;
+                    padding: 0;
+                    margin: 0;
+                }
+            """)
         self._store = Gtk.StringList()
         self.set_model(self._store)
         factory = Gtk.SignalListItemFactory()
@@ -861,6 +870,7 @@ class IdComboBox(Gtk.DropDown):
         box.append(label)
         button = Gtk.Button.new_from_icon_name("user-trash-symbolic")
         button.add_css_class("flat")
+        button.add_css_class("combo-row-action")
         button.set_valign(Gtk.Align.CENTER)
         button.set_visible(False)
         button.connect("clicked", self._on_row_action_clicked, list_item)
