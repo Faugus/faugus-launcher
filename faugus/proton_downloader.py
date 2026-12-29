@@ -47,6 +47,7 @@ SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 BUILTIN_GITHUB_REPO_RE = re.compile(
     r"^https://api\.github\.com/repos/([^/]+/[^/]+)/releases/latest$"
 )
+VERSION_SUFFIX_RE = re.compile(r"[ ._-]*v?\d+(?:[._-]\d+)*$", re.IGNORECASE)
 
 
 def parse_repo_url(url):
@@ -86,11 +87,13 @@ def parse_repo_url(url):
         raise ValueError("invalid")
 
     path = "/".join(segments)
+    name = segments[-1]
+    slug = name[:1].upper() + name[1:]
     return {
         "host": host,
         "path": path,
         "url": f"https://{host}/{path}",
-        "slug": path.replace("/", "-"),
+        "slug": slug,
     }
 
 
@@ -112,18 +115,55 @@ def load_custom_repos():
     repos = []
     seen = set()
     for value in data:
-        if not isinstance(value, str):
+        if isinstance(value, str):
+            url, latest_release = value, None
+        elif isinstance(value, dict):
+            url, latest_release = value.get("url"), value.get("latest_release")
+        else:
+            continue
+        if not isinstance(url, str):
             continue
         try:
-            info = parse_repo_url(value)
+            info = parse_repo_url(url)
         except ValueError:
             continue
         key = info["url"].casefold()
         if key in seen:
             continue
         seen.add(key)
+        if isinstance(latest_release, str) and latest_release.strip():
+            info["latest_release"] = latest_release.strip()
         repos.append(info)
     return repos
+
+
+def _save_custom_repos(repos):
+    data = []
+    for info in repos:
+        if info.get("latest_release"):
+            data.append({"url": info["url"], "latest_release": info["latest_release"]})
+        else:
+            data.append(info["url"])
+    save_json_file(data, CUSTOM_PROTON_REPOS_FILE)
+
+
+def remember_custom_release(url, release_name):
+    if not url or not release_name:
+        return False
+    try:
+        info = parse_repo_url(url)
+    except ValueError:
+        return False
+    release_name = custom_release_name(release_name)
+    repos = load_custom_repos()
+    for repo in repos:
+        if repo["url"].casefold() == info["url"].casefold():
+            if repo.get("latest_release") == release_name:
+                return False
+            repo["latest_release"] = release_name
+            _save_custom_repos(repos)
+            return True
+    return False
 
 
 def _builtin_repo_urls():
@@ -148,7 +188,7 @@ def add_custom_repo(url):
     if any(f"{info['slug']} Latest".casefold() == cfg["dir"].casefold() for cfg in CONFIGS.values()):
         raise ValueError("conflict")
 
-    save_json_file([repo["url"] for repo in existing] + [info["url"]], CUSTOM_PROTON_REPOS_FILE)
+    _save_custom_repos(existing + [info])
     return info
 
 
@@ -160,41 +200,56 @@ def remove_custom_repo(url):
 
     existing = load_custom_repos()
     remaining = [
-        repo["url"] for repo in existing
+        repo for repo in existing
         if repo["url"].casefold() != info["url"].casefold()
     ]
     if len(remaining) == len(existing):
         return False
 
-    save_json_file(remaining, CUSTOM_PROTON_REPOS_FILE)
+    _save_custom_repos(remaining)
     return True
+
+
+def custom_release_name(value):
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "-", value or "").strip("-.")
+    if not safe:
+        safe = "release"
+    return safe[:1].upper() + safe[1:]
+
+
+def custom_latest_name(release_name):
+    name = custom_release_name(release_name)
+    base = VERSION_SUFFIX_RE.sub("", name).strip("-._ ")
+    if not base:
+        base = name
+    return f"{base[:1].upper() + base[1:]} Latest"
 
 
 def get_proton_configs():
     configs = {}
-    used_labels = set()
     for key, cfg in CONFIGS.items():
         entry = dict(cfg)
         entry["custom"] = False
         configs[key] = entry
-        used_labels.add(entry["label"].casefold())
 
     for info in load_custom_repos():
         info = url_for_repo(info)
-        label = info["path"].rsplit("/", 1)[-1]
-        if label.casefold() in used_labels:
-            label = info["path"]
-            if label.casefold() in used_labels:
-                label = f"{info['path']} ({info['host']})"
-        used_labels.add(label.casefold())
+        latest_release = info.get("latest_release")
+        if latest_release:
+            latest = custom_latest_name(latest_release)
+            family = latest.removesuffix(" Latest")
+        else:
+            family = info["slug"]
+            latest = f"{family} Latest"
         configs[info["url"]] = {
-            "label": label,
-            "dir": f"{info['slug']} Latest",
+            "label": family,
+            "dir": latest,
             "custom": True,
             "url": info["url"],
             "host": info["host"],
             "path": info["path"],
             "slug": info["slug"],
+            "latest_release": latest_release,
             "releases_url": info["releases_url"],
             "archive_ext": CUSTOM_ARCHIVE_EXTS,
         }
@@ -202,10 +257,7 @@ def get_proton_configs():
 
 
 def custom_install_name(cfg, tag):
-    safe_tag = re.sub(r"[^A-Za-z0-9._-]+", "-", tag or "").strip("-.")
-    if not safe_tag:
-        safe_tag = "release"
-    return f"{cfg['slug']}-{safe_tag}"
+    return custom_release_name(tag)
 
 
 def write_installed_tag(proton_dir, tag):
@@ -222,24 +274,45 @@ def get_installed_tag(proton_dir):
     return value or None
 
 
-FOREIGN_ARCH_TOKENS = {
-    "x86_64": ("aarch64", "arm64"),
-    "aarch64": ("x86_64", "amd64"),
-    "arm64": ("x86_64", "amd64"),
+ARCH_ALIASES = {
+    "x86_64": "x86_64",
+    "amd64": "x86_64",
+    "x64": "x86_64",
+    "aarch64": "arm64",
+    "arm64": "arm64",
+    "armv8l": "arm64",
+    "armv7l": "armv7",
+    "armv7": "armv7",
+    "armhf": "armv7",
+    "i386": "x86",
+    "i686": "x86",
+    "x86": "x86",
 }
+ASSET_ARCH_RE = re.compile(
+    r"(?<![a-z0-9])(x86_64|x86-64|amd64|aarch64|arm64|armv[0-9a-z]*|armhf|armel|x64|x86|i[3-6]86|ppc64le|riscv64)(?![a-z0-9])",
+    re.IGNORECASE,
+)
 
 
 def select_asset(assets, archive_exts):
-    foreign_tokens = FOREIGN_ARCH_TOKENS.get(platform.machine(), ())
+    target = ARCH_ALIASES.get(platform.machine().lower())
+    best, best_score = None, -1
 
-    return next(
-        (
-            a for a in assets
-            if a["name"].endswith(archive_exts)
-            and not any(token in a["name"] for token in foreign_tokens)
-        ),
-        None,
-    )
+    for asset in assets:
+        name = asset["name"]
+        if not name.endswith(archive_exts):
+            continue
+        arches = {ARCH_ALIASES.get(match.lower(), match.lower())
+                  for match in ASSET_ARCH_RE.findall(name)}
+        if target and arches and target not in arches:
+            continue
+        score = 2 if target and target in arches else 1 if not arches else 0
+        if score > best_score:
+            best, best_score = asset, score
+            if score == 2:
+                break
+
+    return best
 
 
 def get_tar_mode(name):
@@ -373,6 +446,7 @@ def get_custom_latest_tag_and_url(cfg):
     asset = select_asset(release["assets"], cfg["archive_ext"])
     if not asset:
         raise ReleaseApiError("the latest release has no matching archive")
+    remember_custom_release(cfg.get("url"), release["tag_name"])
     return release["tag_name"], asset["browser_download_url"], asset["name"]
 
 
@@ -381,11 +455,25 @@ def get_installed_version(proton_dir):
     if not version_file.exists():
         return None
 
-    parts = version_file.read_text().strip().split(maxsplit=1)
+    try:
+        parts = version_file.read_text().strip().split(maxsplit=1)
+    except OSError:
+        return None
     if len(parts) != 2:
         return None
 
     return parts[1]
+
+
+def get_custom_installed_version(proton_dir):
+    return get_installed_version(proton_dir) or get_installed_tag(proton_dir)
+
+
+def custom_version_matches(proton_dir, latest_tag):
+    installed = get_custom_installed_version(proton_dir)
+    if not installed:
+        return False
+    return normalize_version(installed) == normalize_version(latest_tag)
 
 
 def normalize_version(v):
@@ -452,11 +540,22 @@ def install_proton_latest(proton_dir, url, asset_name, label, progress=None):
     shutil.rmtree(tmp)
 
 
+def migrate_custom_latest_dir(old_dir, new_dir):
+    old_path = COMPATIBILITY_DIR / old_dir
+    new_path = COMPATIBILITY_DIR / new_dir
+    if old_dir != new_dir and old_path.exists() and not new_path.exists():
+        try:
+            old_path.rename(new_path)
+        except OSError:
+            pass
+    if new_path.exists():
+        rewrite_compatibilitytool_vdf(new_path, new_dir)
+    return new_path
+
+
 def ensure_latest(kind, progress=None):
     cfg = get_proton_configs()[kind]
-
-    proton_dir = COMPATIBILITY_DIR / cfg["dir"]
-    proton_dir.parent.mkdir(parents=True, exist_ok=True)
+    old_dir = COMPATIBILITY_DIR / cfg["dir"]
 
     try:
         if cfg.get("custom"):
@@ -468,17 +567,26 @@ def ensure_latest(kind, progress=None):
         raise
 
     if cfg.get("custom"):
-        installed = get_installed_tag(proton_dir)
-        up_to_date = installed == latest_tag
+        old_name = cfg["dir"]
+        cfg = get_proton_configs()[kind]
+        proton_dir = migrate_custom_latest_dir(old_name, cfg["dir"])
+    else:
+        proton_dir = old_dir
+    proton_dir.parent.mkdir(parents=True, exist_ok=True)
+
+    if cfg.get("custom"):
+        up_to_date = custom_version_matches(proton_dir, latest_tag)
+        status_label = cfg["dir"]
     else:
         installed = get_installed_version(proton_dir)
         up_to_date = bool(installed) and normalize_version(installed) == normalize_version(latest_tag)
+        status_label = cfg["label"]
 
     if up_to_date:
-        print(f"{cfg['label']} is up to date.", flush=True)
+        print(f"{status_label} is up to date.", flush=True)
         return
 
-    install_proton_latest(proton_dir, url, asset_name, cfg["label"], progress)
+    install_proton_latest(proton_dir, url, asset_name, status_label, progress)
     rewrite_compatibilitytool_vdf(proton_dir, cfg["dir"])
     if cfg.get("custom"):
         write_installed_tag(proton_dir, latest_tag)

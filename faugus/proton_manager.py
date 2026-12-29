@@ -16,8 +16,10 @@ from faugus.proton_downloader import (
     StreamProgress, select_asset, get_tar_mode, ensure_latest,
     get_installed_version, get_latest_tag_and_url, normalize_version,
     ReleaseApiError, raise_for_api_status, get_proton_configs, add_custom_repo,
-    fetch_custom_releases, get_custom_latest_tag_and_url, get_installed_tag,
-    custom_install_name, rewrite_compatibilitytool_vdf, remove_custom_repo,
+    fetch_custom_releases, get_custom_latest_tag_and_url,
+    get_custom_installed_version, custom_version_matches, remember_custom_release,
+    custom_install_name, custom_release_name, rewrite_compatibilitytool_vdf,
+    remove_custom_repo, migrate_custom_latest_dir,
 )
 
 warnings.filterwarnings('ignore', category=DeprecationWarning)
@@ -139,6 +141,7 @@ class ProtonDownloader(Gtk.Box):
 
         self.grids = {}
         self.latest_buttons = {}
+        self.latest_labels = {}
         self.status_rows = {}
         self.configs = get_proton_configs()
         self.variants = {}
@@ -162,10 +165,11 @@ class ProtonDownloader(Gtk.Box):
             "api_url": cfg["releases_url"],
             "tag_prefix": "",
             "archive_ext": cfg["archive_ext"],
-            "installed_prefixes": (cfg["slug"].lower(),),
-            "tag_to_display": lambda tag: tag,
+            "installed_prefixes": (cfg["label"].lower(),),
+            "tag_to_display": lambda tag: custom_release_name(tag),
             "custom": True,
             "slug": cfg["slug"],
+            "url": cfg["url"],
         }
 
     def add_source_page(self, key, cfg, variant):
@@ -249,6 +253,7 @@ class ProtonDownloader(Gtk.Box):
         self.grids.pop(key, None)
         self.status_rows.pop(key, None)
         self.latest_buttons.pop(key, None)
+        self.latest_labels.pop(key, None)
         self.fetched_variants.discard(key)
         self.fetching_variants.discard(key)
 
@@ -257,14 +262,24 @@ class ProtonDownloader(Gtk.Box):
             self.view_stack.remove(page)
 
         current_key = self.tab_switcher.get_active_id()
+        self.refresh_source_tabs(current_key, emit_changed=True)
+        self.clear_url_error()
+
+    def refresh_source_tabs(self, current_key=None, emit_changed=False):
         self.tab_switcher.remove_all()
         for variant_key, variant in self.variants.items():
             self.append_source_tab(variant_key, variant)
         if current_key in self.variants:
-            self.tab_switcher.set_active_id(current_key)
+            if emit_changed:
+                self.tab_switcher.set_active_id(current_key)
+            else:
+                self.tab_switcher.set_active_id_silent(current_key)
         elif self.variants:
-            self.tab_switcher.set_active_id(next(iter(self.variants)))
-        self.clear_url_error()
+            target = next(iter(self.variants))
+            if emit_changed:
+                self.tab_switcher.set_active_id(target)
+            else:
+                self.tab_switcher.set_active_id_silent(target)
 
     def show_url_error(self, text):
         self.url_error_label.set_label(text)
@@ -391,9 +406,14 @@ class ProtonDownloader(Gtk.Box):
             return
         try:
             if cfg.get("custom"):
+                old_dir = cfg["dir"]
                 latest_tag = get_custom_latest_tag_and_url(cfg)[0]
-                installed = get_installed_tag(COMPATIBILITY_DIR / cfg["dir"])
-                has_update = installed != latest_tag
+                new_cfg = get_proton_configs().get(kind)
+                proton_dir = COMPATIBILITY_DIR / cfg["dir"]
+                if new_cfg:
+                    proton_dir = migrate_custom_latest_dir(old_dir, new_cfg["dir"])
+                installed = get_custom_installed_version(proton_dir)
+                has_update = not custom_version_matches(proton_dir, latest_tag)
             else:
                 latest_tag = get_latest_tag_and_url(cfg["api"], cfg["archive_ext"])[0]
                 installed = get_installed_version(COMPATIBILITY_DIR / cfg["dir"])
@@ -436,6 +456,27 @@ class ProtonDownloader(Gtk.Box):
         if key not in self.grids:
             return
         self.fetched_variants.add(key)
+
+        if self.configs[key].get("custom") and releases:
+            old_dir = self.configs[key]["dir"]
+            if remember_custom_release(key, releases[0]["tag_name"]):
+                self.configs = get_proton_configs()
+                cfg = self.configs.get(key)
+                if cfg:
+                    migrate_custom_latest_dir(old_dir, cfg["dir"])
+                    self.variants[key] = self.build_custom_variant(cfg)
+                    label = self.latest_labels.get(key)
+                    if label is not None:
+                        label.set_label(f"{cfg['label']} Latest")
+                    self.refresh_source_tabs(self.tab_switcher.get_active_id())
+                    buttons = self.latest_buttons.get(key)
+                    if buttons:
+                        button, _update_button = buttons
+                        if getattr(button, "download_cancel_event", None) is None:
+                            proton_dir = COMPATIBILITY_DIR / cfg["dir"]
+                            self.set_button_label(button, _("Remove") if proton_dir.exists() else _("Download"))
+                            if proton_dir.exists():
+                                run_in_background(self.check_latest_worker, key, self.closed_event)
 
         grid = self.grids[key]
         variant = self.variants[key]
@@ -581,6 +622,7 @@ class ProtonDownloader(Gtk.Box):
         box.append(label)
         box.append(update_button)
         grid.attach(box, 0, 0, 1, 1)
+        self.latest_labels[kind] = label
 
         button = Gtk.Button()
         self.set_button_label(button, _("Remove") if proton_dir.exists() else _("Download"))
