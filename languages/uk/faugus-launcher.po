@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 15:31+0000\n"
-"PO-Revision-Date: 2026-12-23 19:21+0000\n"
+"PO-Revision-Date: 2026-12-27 15:39+0000\n"
 "Last-Translator: Михайло Щетінін "
 "<karnemorkon@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/faugus-"
@@ -1098,6 +1098,8 @@ msgstr "Запускає 32-бітні ігри за допомогою 64-бі�
 #: faugus/launcher.py:8208 faugus/launcher.py:10062 faugus/shortcut.py:76
 msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
 msgstr ""
+"Замінює механізм підвищення роздільної здатності у підтримуваних іграх на "
+"FSR, XeSS або DLSS"
 
 #: faugus/launcher.py:8218 faugus/launcher.py:10047
 msgid "Cloud Sync"
@@ -1391,10 +1393,8 @@ msgid "Run an installer"
 msgstr "Запустіть інсталятор"
 
 #: faugus/launcher.py:10015
-#, fuzzy
-#| msgid "Specific Proton"
 msgid "Specific Runtime"
-msgstr "Обрати Proton"
+msgstr "Конкретний час виконання"
 
 #: faugus/launcher.py:10023
 msgid "Path to the prefix"
