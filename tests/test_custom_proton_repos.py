@@ -274,3 +274,15 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertEqual(ids.count(cfg["dir"]), 1)
         self.assertIn("some-version", ids)
         self.assertIn((cfg["dir"], "proton Latest"), combo.items)
+
+
+class ManagerCallbackTests(unittest.TestCase):
+    def test_late_release_callback_after_removal_is_ignored(self):
+        from faugus.proton_manager import ProtonDownloader
+        downloader = ProtonDownloader.__new__(ProtonDownloader)
+        downloader.fetching_variants = {"https://github.com/owner/proton"}
+        downloader.fetched_variants = set()
+        downloader.grids = {}
+        downloader.on_releases_fetched("https://github.com/owner/proton", [])
+        self.assertEqual(downloader.fetching_variants, set())
+        self.assertEqual(downloader.fetched_variants, set())

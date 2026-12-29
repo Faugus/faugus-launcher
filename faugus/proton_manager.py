@@ -17,7 +17,7 @@ from faugus.proton_downloader import (
     get_installed_version, get_latest_tag_and_url, normalize_version,
     ReleaseApiError, raise_for_api_status, get_proton_configs, add_custom_repo,
     fetch_custom_releases, get_custom_latest_tag_and_url, get_installed_tag,
-    custom_install_name, rewrite_compatibilitytool_vdf,
+    custom_install_name, rewrite_compatibilitytool_vdf, remove_custom_repo,
 )
 
 warnings.filterwarnings('ignore', category=DeprecationWarning)
@@ -27,7 +27,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, GLib, Pango
 from faugus.language_config import *
 from faugus.core import github_api_headers
-from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, set_button_progress, clear_button_progress
+from faugus.utils import widget_children, run_in_background, idle_add_while_open, IdComboBox, set_button_progress, clear_button_progress, show_message_dialog
 
 GLib.set_prgname("io.github.Faugus.faugus-launcher")
 
@@ -99,6 +99,15 @@ class ProtonDownloader(Gtk.Box):
         self.tab_switcher.set_margin_end(10)
         self.tab_switcher.connect("changed", self.on_tab_switcher_changed)
 
+        self.delete_repo_button = Gtk.Button.new_from_icon_name("user-trash-symbolic")
+        self.delete_repo_button.set_tooltip_text(_("Remove custom repository"))
+        self.delete_repo_button.set_visible(False)
+        self.delete_repo_button.connect("clicked", self.on_delete_repo_clicked)
+
+        tab_row = Gtk.Box(spacing=10)
+        tab_row.append(self.tab_switcher)
+        tab_row.append(self.delete_repo_button)
+
         self.url_entry = Gtk.Entry()
         self.url_entry.set_placeholder_text("https://github.com/owner/repo")
         self.url_entry.set_hexpand(True)
@@ -128,7 +137,7 @@ class ProtonDownloader(Gtk.Box):
         box_tabs.set_margin_start(10)
         box_tabs.set_margin_end(10)
         box_tabs.set_margin_bottom(10)
-        box_tabs.append(self.tab_switcher)
+        box_tabs.append(tab_row)
         box_tabs.append(url_row)
         box_tabs.append(self.url_error_label)
         box_tabs.append(content_scroll)
@@ -194,8 +203,63 @@ class ProtonDownloader(Gtk.Box):
 
     def on_tab_switcher_changed(self, combo):
         key = combo.get_active_id()
+        cfg = self.configs.get(key)
+        self.delete_repo_button.set_visible(bool(cfg and cfg.get("custom")))
+        if key is None:
+            return
         self.view_stack.set_visible_child_name(key)
         self.ensure_releases_fetched(key)
+
+    def on_delete_repo_clicked(self, _widget):
+        key = self.tab_switcher.get_active_id()
+        cfg = self.configs.get(key)
+        if not cfg or not cfg.get("custom"):
+            return
+        show_message_dialog(
+            _("Remove custom repository?"),
+            _("Its Proton installations will not be deleted."),
+            title=cfg["label"],
+            parent=self,
+            confirm_label=_("Remove"),
+            cancel_label=_("Cancel"),
+            callback=lambda confirmed: self.remove_custom_source(key) if confirmed else None,
+        )
+
+    def remove_custom_source(self, key):
+        cfg = self.configs.get(key)
+        if not cfg or not cfg.get("custom"):
+            return
+
+        grid = self.grids.get(key)
+        if grid is not None:
+            for child in widget_children(grid):
+                event = getattr(child, "download_cancel_event", None)
+                if event is not None:
+                    event.set()
+        for button in self.latest_buttons.get(key, ()):
+            event = getattr(button, "download_cancel_event", None)
+            if event is not None:
+                event.set()
+
+        remove_custom_repo(key)
+        self.configs.pop(key, None)
+        self.variants.pop(key, None)
+        self.grids.pop(key, None)
+        self.status_rows.pop(key, None)
+        self.latest_buttons.pop(key, None)
+        self.fetched_variants.discard(key)
+        self.fetching_variants.discard(key)
+
+        page = self.view_stack.get_child_by_name(key)
+        if page is not None:
+            self.view_stack.remove(page)
+
+        self.tab_switcher.remove_all()
+        for variant_key, variant in self.variants.items():
+            self.tab_switcher.append(variant_key, variant["tab_label"])
+        if self.variants:
+            self.tab_switcher.set_active_id(next(iter(self.variants)))
+        self.clear_url_error()
 
     def show_url_error(self, text):
         self.url_error_label.set_label(text)
@@ -258,6 +322,8 @@ class ProtonDownloader(Gtk.Box):
         return row
 
     def show_status(self, key, text, source, loading=False, retry=False, tooltip=None):
+        if key not in self.status_rows:
+            return
         row = self.status_rows[key]
         row.source = source
         row.label.set_label(text)
@@ -269,6 +335,8 @@ class ProtonDownloader(Gtk.Box):
         row.set_visible(True)
 
     def hide_status(self, key, source):
+        if key not in self.status_rows:
+            return
         row = self.status_rows[key]
         if row.source == source:
             row.spinner.set_spinning(False)
@@ -304,6 +372,8 @@ class ProtonDownloader(Gtk.Box):
         self.fetch_releases(key)
 
     def fetch_releases(self, key):
+        if key not in self.configs:
+            return
         self.fetching_variants.add(key)
         self.show_status(key, "", "list", loading=True)
         run_in_background(self.fetch_releases_worker, key, self.closed_event)
@@ -311,7 +381,9 @@ class ProtonDownloader(Gtk.Box):
             run_in_background(self.check_latest_worker, key, self.closed_event)
 
     def check_latest_worker(self, kind, closed_event):
-        cfg = self.configs[kind]
+        cfg = self.configs.get(kind)
+        if not cfg:
+            return
         try:
             if cfg.get("custom"):
                 latest_tag = get_custom_latest_tag_and_url(cfg)[0]
@@ -328,12 +400,16 @@ class ProtonDownloader(Gtk.Box):
             idle_add_while_open(closed_event, self.show_latest_update, kind, installed, latest_tag)
 
     def show_latest_update(self, kind, installed, latest_tag):
+        if kind not in self.latest_buttons or kind not in self.configs:
+            return
         button, update_button = self.latest_buttons[kind]
         if button.download_cancel_event is None and (COMPATIBILITY_DIR / self.configs[kind]["dir"]).exists():
             update_button.set_tooltip_text(" → ".join(filter(None, (installed, latest_tag))))
             update_button.set_visible(True)
 
     def fetch_releases_worker(self, key, closed_event):
+        if key not in self.configs:
+            return
         try:
             if self.configs[key].get("custom"):
                 releases = fetch_custom_releases(self.configs[key])
@@ -346,10 +422,14 @@ class ProtonDownloader(Gtk.Box):
 
     def on_releases_failed(self, key, error):
         self.fetching_variants.discard(key)
+        if key not in self.grids:
+            return
         self.show_error(key, error, _("Could not load releases"), "list", retry=True)
 
     def on_releases_fetched(self, key, releases):
         self.fetching_variants.discard(key)
+        if key not in self.grids:
+            return
         self.fetched_variants.add(key)
 
         grid = self.grids[key]
@@ -534,6 +614,8 @@ class ProtonDownloader(Gtk.Box):
         set_button_progress(button, 0)
 
         def finish(updated):
+            if kind not in self.latest_buttons:
+                return
             clear_button_progress(button)
             button.download_cancel_event = None
             self.set_button_label(button, _("Remove") if proton_dir.exists() else _("Download"))
