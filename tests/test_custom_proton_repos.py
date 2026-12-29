@@ -415,6 +415,62 @@ class ManagerCallbackTests(unittest.TestCase):
         self.assertEqual(downloader.fetched_variants, set())
 
 
+class RemoveSourceTests(unittest.TestCase):
+    def make_downloader(self, compat, url):
+        from types import SimpleNamespace
+        from faugus import proton_manager as pm
+
+        downloader = pm.ProtonDownloader.__new__(pm.ProtonDownloader)
+        downloader.configs = {url: {"label": "Anime-Proton", "dir": "Anime-Proton Latest", "custom": True}}
+        downloader.variants = {url: {"installed_prefixes": ("anime-proton",)}}
+        downloader.grids = {}
+        downloader.status_rows = {}
+        downloader.latest_buttons = {}
+        downloader.latest_labels = {}
+        downloader.fetched_variants = set()
+        downloader.fetching_variants = set()
+        downloader.view_stack = SimpleNamespace(get_child_by_name=lambda _key: None)
+        downloader.tab_switcher = SimpleNamespace(get_active_id=lambda: None)
+        downloader.refresh_source_tabs = lambda *args, **kwargs: None
+        downloader.clear_url_error = lambda: None
+        return downloader
+
+    def test_remove_source_without_delete_keeps_proton_folders(self):
+        from faugus import proton_manager as pm
+
+        url = "https://github.com/MrLGamer/proton-anime"
+        with tempfile.TemporaryDirectory() as tmp:
+            compat = Path(tmp)
+            (compat / "Anime-Proton Latest").mkdir()
+            (compat / "Anime-Proton11-9").mkdir()
+            downloader = self.make_downloader(compat, url)
+            with patch.object(pm, "COMPATIBILITY_DIR", compat), \
+                    patch.object(pm, "COMPATIBILITY_DIRS", [compat]), \
+                    patch.object(pm, "remove_custom_repo"):
+                downloader.remove_custom_source(url)
+            self.assertTrue((compat / "Anime-Proton Latest").exists())
+            self.assertTrue((compat / "Anime-Proton11-9").exists())
+
+    def test_remove_source_with_delete_deletes_all_tracked_proton_folders(self):
+        from faugus import proton_manager as pm
+
+        url = "https://github.com/MrLGamer/proton-anime"
+        with tempfile.TemporaryDirectory() as tmp:
+            compat = Path(tmp)
+            (compat / "Anime-Proton Latest").mkdir()
+            (compat / "Anime-Proton11-9").mkdir()
+            (compat / "Other-Proton1-0").mkdir()
+            downloader = self.make_downloader(compat, url)
+            with patch.object(pm, "COMPATIBILITY_DIR", compat), \
+                    patch.object(pm, "COMPATIBILITY_DIRS", [compat]), \
+                    patch.object(pm, "remove_custom_repo") as remove_repo:
+                downloader.remove_custom_source(url, delete_proton=True)
+            remove_repo.assert_called_once_with(url)
+            self.assertFalse((compat / "Anime-Proton Latest").exists())
+            self.assertFalse((compat / "Anime-Proton11-9").exists())
+            self.assertTrue((compat / "Other-Proton1-0").exists())
+
+
 class ExtractionSafetyTests(unittest.TestCase):
     def test_custom_download_rejects_path_traversal_archive(self):
         import io

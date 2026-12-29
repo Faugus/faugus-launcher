@@ -1625,7 +1625,7 @@ def is_valid_image(file_path):
 
 
 def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel_label=None, callback=None, title=None, commands=None,
-                        extra_label=None, extra_callback=None):
+                        extra_label=None, extra_callback=None, checkbox_label=None):
     dialog = Gtk.Dialog(title=title or (_("Confirmation") if cancel_label else _("Warning")), transient_for=as_window(parent))
     apply_titlebar_preference(dialog)
     hide_dialog_action_area(dialog)
@@ -1652,6 +1652,12 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
         label2 = Gtk.Label(label=text2)
         label2.set_halign(Gtk.Align.CENTER)
         box_top.append(label2)
+
+    checkbox = None
+    if checkbox_label:
+        checkbox = Gtk.CheckButton(label=checkbox_label)
+        checkbox.set_halign(Gtk.Align.CENTER)
+        box_top.append(checkbox)
 
     if commands:
         label2.set_justify(Gtk.Justification.CENTER)
@@ -1699,11 +1705,16 @@ def show_message_dialog(text1, text2="", parent=None, confirm_label=None, cancel
 
     def on_response(d, response_id):
         confirmed = response_id == Gtk.ResponseType.OK
+        checked = checkbox.get_active() if checkbox is not None else None
         destroy_and_release(d)
         if response_id == Gtk.ResponseType.APPLY and extra_callback:
             extra_callback()
         elif callback:
-            callback(confirmed)
+            # Callers that add a checkbox receive its state as a second argument.
+            if checkbox is not None:
+                callback(confirmed, checked)
+            else:
+                callback(confirmed)
 
     dialog.connect("response", on_response)
     present_dialog(dialog)

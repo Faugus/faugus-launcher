@@ -234,15 +234,18 @@ class ProtonDownloader(Gtk.Box):
             return
         show_message_dialog(
             _("Remove custom repository?"),
-            _("Its Proton installations will not be deleted."),
+            _("You can also delete the downloaded Proton folders."),
             title=cfg["label"],
             parent=self,
             confirm_label=_("Remove"),
             cancel_label=_("Cancel"),
-            callback=lambda confirmed: self.remove_custom_source(key) if confirmed else None,
+            checkbox_label=_("Also deletes downloaded Proton"),
+            callback=lambda confirmed, delete_proton=False: (
+                self.remove_custom_source(key, delete_proton) if confirmed else None
+            ),
         )
 
-    def remove_custom_source(self, key):
+    def remove_custom_source(self, key, delete_proton=False):
         cfg = self.configs.get(key)
         if not cfg or not cfg.get("custom"):
             return
@@ -257,6 +260,12 @@ class ProtonDownloader(Gtk.Box):
             event = getattr(button, "download_cancel_event", None)
             if event is not None:
                 event.set()
+
+        if delete_proton:
+            folders = set(self.find_installed(key))
+            folders.add(COMPATIBILITY_DIR / cfg["dir"])
+            for folder in folders:
+                shutil.rmtree(folder, ignore_errors=True)
 
         remove_custom_repo(key)
         self.configs.pop(key, None)
