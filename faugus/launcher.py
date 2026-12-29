@@ -27,7 +27,7 @@ from faugus.config_manager import *
 from faugus.utils import *
 from faugus.steam_setup import *
 from faugus.ea_fix import *
-from faugus.core import github_api_headers, queue_game_update, read_game_update, run_update_queue, runner_command, stop_game_update, update_games_json, version_key
+from faugus.core import github_api_headers, queue_game_update, read_game_update, run_update_queue, runner_command, save_available_updates, stop_game_update, update_games_json, version_key
 from faugus.main_screen_nav import adjust_widget_value, carousel_move_coalesced, focus_bottom_bar_by_column, focus_flowbox_child, focus_top_bar, navigate_focus
 from faugus.tray_only import spawn as tray_only_spawn
 
@@ -261,7 +261,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.manual_backup = None
         self.manual_backup_progress = 0.0
         self.play_sessions = {}
-        self.game_updates = set()
+        self.game_updates = set(load_json_file(AVAILABLE_UPDATES, []))
         self.updating = {}
         self._updates_poll = 0
         self.cancelled_updates = set()
@@ -7346,6 +7346,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.update_icon()
 
         self.game_updates.discard(gameid)
+        save_available_updates({gameid: False})
         if gameid in self.updating:
             self.cancel_game_update(gameid)
 

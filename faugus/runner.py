@@ -658,8 +658,10 @@ class FaugusRun:
             if not self.update_quiet:
                 subprocess.Popen([sys.executable, "-m", "faugus.runner", "--dialog", _("Failed to update %s") % self.title,
                                   "--dialog-detail", error], env=child_env(), start_new_session=True)
-        elif os.fstat(self.update_fd).st_nlink:
-            os.remove(os.path.join(UPDATES_DIR, self.gameid))
+        else:
+            save_available_updates({self.gameid: False})
+            if os.fstat(self.update_fd).st_nlink:
+                os.remove(os.path.join(UPDATES_DIR, self.gameid))
         return False
 
     def insert_game_command(self, exe, arguments, wrapper=None):

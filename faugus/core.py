@@ -13,7 +13,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 
-from faugus.path_manager import APPIMAGE_PATH, AURELIA, BNET_CONFIG, CANCELLED_UPDATES, COMPATIBILITY_DIRS, LAZYPEON, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS, RUNNING_GAMES, UPDATES_DIR, subprocess_env
+from faugus.path_manager import APPIMAGE_PATH, AURELIA, AVAILABLE_UPDATES, BNET_CONFIG, CANCELLED_UPDATES, COMPATIBILITY_DIRS, LAZYPEON, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS, RUNNING_GAMES, UPDATES_DIR, subprocess_env
 
 
 def github_api_headers(url):
@@ -772,6 +772,13 @@ def steam_updates(app_names):
     return {str(game["app_id"]) for game in json.loads(result.stdout)["updates"]}.intersection(app_names)
 
 
+def save_available_updates(results):
+    available = set(load_json_file(AVAILABLE_UPDATES, []))
+    updated = {gameid for gameid in available if results.get(gameid, True)} | {gameid for gameid in results if results[gameid]}
+    if updated != available:
+        save_json_file(sorted(updated), AVAILABLE_UPDATES)
+
+
 def check_game_updates(gameids=None):
     from faugus.steam_setup import steam_installed_game
 
@@ -799,6 +806,7 @@ def check_game_updates(gameids=None):
     with ThreadPoolExecutor(max_workers=len(checks)) as pool:
         for result in pool.map(lambda args: check(*args), checks):
             results.update(result)
+    save_available_updates(results)
     return results
 
 
