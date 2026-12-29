@@ -352,6 +352,13 @@ def read_game_update(gameid):
     return state if not state.get("failed") and update_queue_busy() else None
 
 
+def running_game_updates():
+    try:
+        return [gameid for gameid in os.listdir(UPDATES_DIR) if not gameid.startswith(".") and read_game_update(gameid) is not None]
+    except FileNotFoundError:
+        return []
+
+
 def stop_game_update(gameid):
     try:
         os.remove(os.path.join(UPDATES_DIR, gameid))

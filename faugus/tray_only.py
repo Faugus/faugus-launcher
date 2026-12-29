@@ -7,8 +7,10 @@ import sys
 import gi
 from gi.repository import Gio, GLib
 
-from faugus.path_manager import APP_ID, CONFIG_FILE_DIR, RUNNING_GAMES, TRAY_BUS_NAME, TRAY_INTERFACE, TRAY_OBJECT_PATH, subprocess_env
+from faugus.path_manager import APP_ID, CONFIG_FILE_DIR, RUNNING_GAMES, TRAY_BUS_NAME, TRAY_INTERFACE, TRAY_OBJECT_PATH, UPDATES_DIR, subprocess_env
 from faugus.tray_sni import TrayIcon
+
+QUIT_DECLINED = 3
 
 TRAY_CONTROL_XML = f"""
 <node>
@@ -96,7 +98,25 @@ def run_tray_entrypoint(launch_ui, console_mode=False):
     def on_present():
         spawn_ui(console_mode)
 
+    quit_dialog = False
+
     def on_quit():
+        nonlocal quit_dialog
+        if quit_dialog:
+            return
+        if os.path.isdir(UPDATES_DIR) and any(not name.startswith(".") for name in os.listdir(UPDATES_DIR)):
+            quit_dialog = True
+            spawn(["faugus.runner", "--confirm-quit"], on_exit=on_quit_answered)
+            return
+        quit_tray()
+
+    def on_quit_answered(status):
+        nonlocal quit_dialog
+        quit_dialog = False
+        if os.waitstatus_to_exitcode(status) != QUIT_DECLINED:
+            quit_tray()
+
+    def quit_tray():
         tray_connection = tray.connection
         if tray_connection:
             try:

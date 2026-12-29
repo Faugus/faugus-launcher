@@ -1998,7 +1998,7 @@ def is_apple_silicon():
 def run_window(name, *args):
     from faugus import utils
     utils.suppress_adwaita_theme_warning()
-    getattr(utils, name)(*args).run()
+    return getattr(utils, name)(*args).run()
 
 
 def main():
@@ -2026,6 +2026,7 @@ def main():
     parser.add_argument("--dialog")
     parser.add_argument("--dialog-detail", default="")
     parser.add_argument("--save-conflict")
+    parser.add_argument("--confirm-quit", action="store_true")
 
     args = parser.parse_args()
 
@@ -2037,6 +2038,12 @@ def main():
         run_window("FaugusMessage", args.dialog, args.dialog_detail)
     elif args.save_conflict:
         run_window("FaugusSaveConflict", args.save_conflict)
+    elif args.confirm_quit:
+        if running_game_updates() and not run_window("FaugusConfirmQuit"):
+            from faugus.tray_only import QUIT_DECLINED
+            sys.exit(QUIT_DECLINED)
+        for gameid in running_game_updates():
+            stop_game_update(gameid)
     elif args.game:
         game = load_game_from_json(args.game)
         if not game:

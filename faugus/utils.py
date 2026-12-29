@@ -4060,6 +4060,29 @@ class FaugusSaveConflict:
         self.loop.run()
 
 
+class FaugusConfirmQuit:
+    def __init__(self):
+        apply_runner_theme(_load_config())
+        load_frame_css()
+        self.loop = GLib.MainLoop()
+        self.confirmed = False
+        show_message_dialog(
+            _("An update is in progress."),
+            _("Are you sure you want to quit?"),
+            confirm_label=_("Yes"),
+            cancel_label=_("No"),
+            callback=self.on_response,
+        )
+
+    def on_response(self, confirmed):
+        self.confirmed = confirmed
+        self.loop.quit()
+
+    def run(self):
+        self.loop.run()
+        return self.confirmed
+
+
 class FaugusMessage:
     def __init__(self, text1, text2=""):
         apply_runner_theme(_load_config())
