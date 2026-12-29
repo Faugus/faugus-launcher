@@ -6,15 +6,18 @@ import requests
 import gi
 import tarfile
 import shutil
+import tempfile
 import threading
 import time
 import warnings
+from pathlib import Path
 
 from faugus.proton_downloader import (
     StreamProgress, select_asset, get_tar_mode, ensure_latest,
     get_installed_version, get_latest_tag_and_url, normalize_version,
     ReleaseApiError, raise_for_api_status, get_proton_configs, add_custom_repo,
     fetch_custom_releases, get_custom_latest_tag_and_url, get_installed_tag,
+    custom_install_name, rewrite_compatibilitytool_vdf,
 )
 
 warnings.filterwarnings('ignore', category=DeprecationWarning)
@@ -560,6 +563,14 @@ class ProtonDownloader(Gtk.Box):
         run_in_background(worker)
 
     def get_installed_path(self, tag_name, variant):
+        if variant.get("custom"):
+            name = custom_install_name({"slug": variant["slug"]}, tag_name)
+            for compat_dir in COMPATIBILITY_DIRS:
+                p = compat_dir / name
+                if p.exists():
+                    return p
+            return COMPATIBILITY_DIR / name
+
         display_name = variant["tag_to_display"](tag_name)
 
         for compat_dir in COMPATIBILITY_DIRS:
@@ -628,6 +639,8 @@ class ProtonDownloader(Gtk.Box):
             self.set_button_label(button, new_label)
 
         def worker():
+            tmp_dir = None
+            target = None
             try:
                 COMPATIBILITY_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -648,17 +661,39 @@ class ProtonDownloader(Gtk.Box):
                 stream = StreamProgress(response.raw, total_size, _progress)
 
                 with tarfile.open(fileobj=stream, mode=get_tar_mode(filename)) as tar:
-                    tar.extractall(path=COMPATIBILITY_DIR, filter="fully_trusted")
+                    if variant.get("custom"):
+                        tmp_dir = Path(tempfile.mkdtemp(prefix="__proton_tmp__", dir=COMPATIBILITY_DIR))
+                        tar.extractall(path=tmp_dir, filter="fully_trusted")
+                        extracted = next(tmp_dir.iterdir())
+                        target = COMPATIBILITY_DIR / custom_install_name({"slug": variant["slug"]}, tag_name)
+                        if target.exists():
+                            shutil.rmtree(target)
+                        extracted.rename(target)
+                        shutil.rmtree(tmp_dir, ignore_errors=True)
+                        tmp_dir = None
+                        rewrite_compatibilitytool_vdf(target, target.name)
+                    else:
+                        tar.extractall(path=COMPATIBILITY_DIR, filter="fully_trusted")
 
                 idle_add_while_open(closed_event, finish, _("Remove"))
 
             except _DownloadCancelled:
-                version_path = self.get_installed_path(tag_name, variant)
-                if version_path.exists():
-                    shutil.rmtree(version_path, ignore_errors=True)
+                if tmp_dir and tmp_dir.exists():
+                    shutil.rmtree(tmp_dir, ignore_errors=True)
+                if variant.get("custom"):
+                    if target and target.exists():
+                        shutil.rmtree(target, ignore_errors=True)
+                else:
+                    version_path = self.get_installed_path(tag_name, variant)
+                    if version_path.exists():
+                        shutil.rmtree(version_path, ignore_errors=True)
                 idle_add_while_open(closed_event, finish, _("Download"))
 
             except Exception as e:
+                if tmp_dir and tmp_dir.exists():
+                    shutil.rmtree(tmp_dir, ignore_errors=True)
+                if variant.get("custom") and target and target.exists():
+                    shutil.rmtree(target, ignore_errors=True)
                 print(f"Error during download/extraction: {e}")
                 idle_add_while_open(closed_event, finish, _("Download"))
 
