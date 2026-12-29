@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-26 21:40+0000\n"
+"PO-Revision-Date: 2026-12-29 07:15+0000\n"
 "Last-Translator: Lop14 <lop14@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/sr/>\n"
@@ -226,17 +226,15 @@ msgstr "Virtuelna Tastatura"
 
 #: faugus/launcher.py:653
 msgid "In queue"
-msgstr ""
+msgstr "U redu za čekanje"
 
 #: faugus/launcher.py:671
-#, fuzzy
-#| msgid "Updating {}..."
 msgid "Updating"
-msgstr "Ažuriranje {}..."
+msgstr "Ažuriranje"
 
 #: faugus/launcher.py:776 faugus/launcher.py:780
 msgid "Click to cancel"
-msgstr ""
+msgstr "Kliknite da otkažete"
 
 #: faugus/launcher.py:776 faugus/launcher.py:4407 faugus/launcher.py:9933
 #: faugus/launcher.py:9939
@@ -267,10 +265,8 @@ msgid "A backup is in progress."
 msgstr "Pravljenje rezervne kopije je u toku."
 
 #: faugus/launcher.py:1746
-#, fuzzy
-#| msgid "A backup is in progress."
 msgid "An update is in progress."
-msgstr "Pravljenje rezervne kopije je u toku."
+msgstr "Ažuriranje je u toku."
 
 #: faugus/launcher.py:1933
 msgid "Kill all running games"
@@ -644,10 +640,8 @@ msgid "Edit"
 msgstr "Izmeni"
 
 #: faugus/launcher.py:4405
-#, fuzzy
-#| msgid "Cancel backup"
 msgid "Cancel update"
-msgstr "Otkaži pravljenje rezervne kopije"
+msgstr "Otkaži ažuriranje"
 
 #: faugus/launcher.py:4410
 msgid "Repair"
@@ -815,10 +809,9 @@ msgid "Settings"
 msgstr "Podešavanja"
 
 #: faugus/launcher.py:6961
-#, fuzzy, python-format
-#| msgid "%s is running"
+#, python-format
 msgid "%s is updating"
-msgstr "%s je već pokrenut"
+msgstr "%s se ažurira"
 
 #: faugus/launcher.py:6970
 msgid "Steam games can't run"
@@ -1165,7 +1158,7 @@ msgstr "Verzija"
 #, fuzzy
 #| msgid "Restore"
 msgid "Stores"
-msgstr "Vraćanje"
+msgstr "Prodavnice"
 
 #: faugus/launcher.py:8608
 msgid "Default Prefix Tools"
@@ -1453,9 +1446,8 @@ msgstr "Steam"
 
 #: faugus/launcher.py:10413
 #, fuzzy
-#| msgid "Restore"
 msgid "Store"
-msgstr "Vraćanje"
+msgstr "Prodavnica"
 
 #: faugus/launcher.py:10414 faugus/shortcut.py:155 faugus/utils.py:2731
 msgid "Launch Arguments"
@@ -1615,10 +1607,9 @@ msgid "%s was repaired"
 msgstr "%s je popravljen"
 
 #: faugus/runner.py:652
-#, fuzzy, python-format
-#| msgid "Failed to repair %s"
+#, python-format
 msgid "Failed to update %s"
-msgstr "Neuspešna popravka %s"
+msgstr "Neuspešno ažuriranje %s"
 
 #: faugus/runner.py:680 faugus/runner.py:833 faugus/runner.py:932
 #: faugus/runner.py:1013 faugus/runner.py:1434
@@ -1744,7 +1735,7 @@ msgstr "GameMode nije pronađen"
 
 #: faugus/utils.py:1781
 msgid "Downloads the DLCs you own on Steam, GOG and Epic Games"
-msgstr ""
+msgstr "Preuzmi DLCs koje posedujete na Steam, GOG i Epic Games"
 
 #: faugus/utils.py:1782
 msgid "Cloud Sync"
@@ -1758,35 +1749,31 @@ msgstr ""
 
 #: faugus/utils.py:1784
 msgid "Check for updates"
-msgstr ""
+msgstr "Proveri ažuriranja"
 
 #: faugus/utils.py:1785
-#, fuzzy
-#| msgid "Checks for a new version of the AppImage when the application starts"
 msgid ""
 "Checks for a new version of the game when the application starts and every "
 "hour"
-msgstr "Provera postojanja nove verzije AppImage, kada se aplikacija pokrene"
+msgstr ""
+"Provera postojanja nove verzije igre, kada se aplikacija pokrene i na svakih "
+"sat vremena"
 
 #: faugus/utils.py:1786
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "Auto-update"
-msgstr "Automatska ažuriranja"
+msgstr "Automatska ažuriranje"
 
 #: faugus/utils.py:1787
 msgid "Automatically updates the game when a new version is found"
-msgstr ""
+msgstr "Automatski ažuriraj igru kada je nova verzija pronađena"
 
 #: faugus/utils.py:1789
-#, fuzzy
-#| msgid "Failed to launch %s"
 msgid "Update on launch"
-msgstr "Neuspešno pokretanje %s"
+msgstr "Ažuriraj na pokretanju"
 
 #: faugus/utils.py:1790
 msgid "Checks for and updates the game when launching it"
-msgstr ""
+msgstr "Proveri da li postoje ažuriranja za igru kada se pokrene"
 
 #: faugus/utils.py:1796
 msgid "Select an icon for the shortcut"
