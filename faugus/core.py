@@ -295,7 +295,7 @@ def sync_steam_playtime():
         return False
     try:
         result = subprocess.run([AURELIA, "--json", "list"], capture_output=True, text=True, timeout=120,
-                                stdin=subprocess.DEVNULL)
+                                stdin=subprocess.DEVNULL, env={**os.environ, "AURELIA_NO_DAEMON": "1"})
         totals = {str(item["app_id"]): int(item.get("playtime_forever_minutes") or 0) * 60
                   for item in json.loads(result.stdout) if isinstance(item, dict) and item.get("app_id")}
     except (OSError, subprocess.TimeoutExpired, ValueError, TypeError, KeyError):
@@ -768,7 +768,7 @@ def bnet_updates(app_names):
 
 def steam_updates(app_names):
     result = subprocess.run([AURELIA, "--json", "update"], capture_output=True, text=True, timeout=120, check=True,
-                            stdin=subprocess.DEVNULL)
+                            stdin=subprocess.DEVNULL, env={**os.environ, "AURELIA_NO_DAEMON": "1"})
     return {str(game["app_id"]) for game in json.loads(result.stdout)["updates"]}.intersection(app_names)
 
 
