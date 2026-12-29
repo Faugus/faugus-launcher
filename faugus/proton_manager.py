@@ -12,6 +12,7 @@ import warnings
 
 from faugus.proton_downloader import (
     CONFIGS, StreamProgress, select_asset, get_tar_mode, ensure_latest,
+    get_installed_version, get_latest_tag_and_url, normalize_version,
     ReleaseApiError, raise_for_api_status,
 )
 
@@ -111,12 +112,13 @@ class ProtonDownloader(Gtk.Box):
         self.append(box_tabs)
 
         self.grids = {}
+        self.latest_buttons = {}
         self.status_rows = {}
         for key, variant in VARIANTS.items():
             grid = Gtk.Grid()
             grid.set_hexpand(True)
             grid.set_row_spacing(5)
-            grid.set_column_spacing(20)
+            grid.set_column_spacing(5)
 
             page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
             page.set_valign(Gtk.Align.START)
@@ -221,6 +223,25 @@ class ProtonDownloader(Gtk.Box):
         self.fetching_variants.add(key)
         self.show_status(key, "", "list", loading=True)
         run_in_background(self.fetch_releases_worker, key, self.closed_event)
+        if (COMPATIBILITY_DIR / CONFIGS[key]["dir"]).exists():
+            run_in_background(self.check_latest_worker, key, self.closed_event)
+
+    def check_latest_worker(self, kind, closed_event):
+        cfg = CONFIGS[kind]
+        try:
+            latest_tag = get_latest_tag_and_url(cfg["api"], cfg["archive_ext"])[0]
+            installed = get_installed_version(COMPATIBILITY_DIR / cfg["dir"])
+        except (ReleaseApiError, OSError) as e:
+            print(f"Could not check {cfg['label']} for updates: {e}")
+            return
+        if normalize_version(installed) != normalize_version(latest_tag):
+            idle_add_while_open(closed_event, self.show_latest_update, kind, installed, latest_tag)
+
+    def show_latest_update(self, kind, installed, latest_tag):
+        button, update_button = self.latest_buttons[kind]
+        if button.download_cancel_event is None and (COMPATIBILITY_DIR / CONFIGS[kind]["dir"]).exists():
+            update_button.set_tooltip_text(" → ".join(filter(None, (installed, latest_tag))))
+            update_button.set_visible(True)
 
     def fetch_releases_worker(self, key, closed_event):
         try:
@@ -373,7 +394,15 @@ class ProtonDownloader(Gtk.Box):
         label.set_halign(Gtk.Align.START)
         label.set_hexpand(True)
         label.set_ellipsize(Pango.EllipsizeMode.END)
-        grid.attach(label, 0, 0, 1, 1)
+
+        update_button = Gtk.Button(label=_("Update"))
+        update_button.connect("clicked", lambda _button: self.download_latest(kind))
+        update_button.set_visible(False)
+
+        box = Gtk.Box(spacing=10)
+        box.append(label)
+        box.append(update_button)
+        grid.attach(box, 0, 0, 1, 1)
 
         button = Gtk.Button()
         self.set_button_label(button, _("Remove") if proton_dir.exists() else _("Download"))
@@ -381,6 +410,8 @@ class ProtonDownloader(Gtk.Box):
         button.set_size_request(120, -1)
         button.download_cancel_event = None
         grid.attach(button, 1, 0, 1, 1)
+
+        self.latest_buttons[kind] = (button, update_button)
 
     def on_latest_clicked(self, button, kind):
         if button.download_cancel_event is not None:
@@ -391,8 +422,16 @@ class ProtonDownloader(Gtk.Box):
         if proton_dir.exists():
             shutil.rmtree(proton_dir, ignore_errors=True)
             self.set_button_label(button, _("Download"))
+            self.latest_buttons[kind][1].set_visible(False)
             return
 
+        self.download_latest(kind)
+
+    def download_latest(self, kind):
+        button, update_button = self.latest_buttons[kind]
+        update_button.set_visible(False)
+
+        proton_dir = COMPATIBILITY_DIR / CONFIGS[kind]["dir"]
         closed_event = self.closed_event
         cancel_event = threading.Event()
         button.download_cancel_event = cancel_event
@@ -401,12 +440,14 @@ class ProtonDownloader(Gtk.Box):
         self.set_button_label(button, _("Cancel"))
         set_button_progress(button, 0)
 
-        def finish(new_label):
+        def finish(updated):
             clear_button_progress(button)
             button.download_cancel_event = None
-            self.set_button_label(button, new_label)
+            self.set_button_label(button, _("Remove") if proton_dir.exists() else _("Download"))
+            update_button.set_visible(not updated and proton_dir.exists())
 
         def worker():
+            updated = False
             last_pct = [-1]
 
             def _progress(frac):
@@ -419,11 +460,12 @@ class ProtonDownloader(Gtk.Box):
 
             try:
                 ensure_latest(kind, _progress)
+                updated = True
             except _DownloadCancelled:
                 pass
             except Exception as e:
                 idle_add_while_open(closed_event, self.show_error, kind, e, _("Download failed"), "latest")
-            idle_add_while_open(closed_event, finish, _("Remove") if proton_dir.exists() else _("Download"))
+            idle_add_while_open(closed_event, finish, updated)
 
         run_in_background(worker)
 
