@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-26 21:40+0000\n"
-"Last-Translator: orange-seele <orange-"
-"seele@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 00:44+0000\n"
+"Last-Translator: orange-seele <orange-seele@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/faugus-launcher/faugus-launcher/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -228,10 +228,8 @@ msgid "In queue"
 msgstr ""
 
 #: faugus/launcher.py:671
-#, fuzzy
-#| msgid "Updating {}..."
 msgid "Updating"
-msgstr "正在更新 {}..."
+msgstr "更新中"
 
 #: faugus/launcher.py:776 faugus/launcher.py:780
 msgid "Click to cancel"
