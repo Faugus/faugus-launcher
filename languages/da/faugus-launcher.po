@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26 15:31+0000\n"
-"PO-Revision-Date: 2026-12-24 04:43+0000\n"
-"Last-Translator: Jakob2803 <jakob2803@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-28 20:33+0000\n"
+"Last-Translator: Jakob2803 <jakob2803@proton.me>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/da/>\n"
 "Language: da\n"
@@ -247,7 +247,7 @@ msgstr "En backup er i gang."
 
 #: faugus/launcher.py:1724
 msgid "Kill all running games"
-msgstr "Afslut alle kørende spil"
+msgstr "Afslut alle kørende spil/apps"
 
 #: faugus/launcher.py:1730
 msgid "Filter..."
@@ -504,7 +504,7 @@ msgstr "Viser et ur"
 
 #: faugus/launcher.py:3349
 msgid "Sort"
-msgstr "Sorter"
+msgstr "Sortering"
 
 #: faugus/launcher.py:3349
 msgid "Displays a button to change the game sorting order"
@@ -516,7 +516,7 @@ msgstr "Afslut"
 
 #: faugus/launcher.py:3350
 msgid "Displays a button to kill all running games"
-msgstr "Viser en knap til afslutte alle kørende spil"
+msgstr "Viser en knap til afslutte alle kørende spil/apps"
 
 #: faugus/launcher.py:3356
 msgid "Display"
@@ -605,7 +605,7 @@ msgstr "Stop"
 
 #: faugus/launcher.py:4130
 msgid "Play with logs"
-msgstr "Spil med logfiler"
+msgstr "Spil med logning"
 
 #: faugus/launcher.py:4132
 msgid "Play"
@@ -1088,7 +1088,7 @@ msgstr "Kører 32-bit spil med 64-bit-driveren"
 
 #: faugus/launcher.py:8208 faugus/launcher.py:10062 faugus/shortcut.py:76
 msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
-msgstr ""
+msgstr "Erstatter upscaler i understøttede spil med FSR, XeSS eller DLSS"
 
 #: faugus/launcher.py:8218 faugus/launcher.py:10047
 msgid "Cloud Sync"
