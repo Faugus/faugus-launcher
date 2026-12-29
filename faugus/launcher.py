@@ -27,7 +27,7 @@ from faugus.config_manager import *
 from faugus.utils import *
 from faugus.steam_setup import *
 from faugus.ea_fix import *
-from faugus.core import github_api_headers, update_games_json, version_key
+from faugus.core import github_api_headers, queue_game_update, read_game_update, run_update_queue, runner_command, stop_game_update, update_games_json, version_key
 from faugus.main_screen_nav import adjust_widget_value, carousel_move_coalesced, focus_bottom_bar_by_column, focus_flowbox_child, focus_top_bar, navigate_focus
 from faugus.tray_only import spawn as tray_only_spawn
 
@@ -263,6 +263,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.play_sessions = {}
         self.game_updates = set()
         self.updating = {}
+        self._updates_poll = 0
         self.cancelled_updates = set()
 
         if not os.path.exists(RUNNING_GAMES):
@@ -580,6 +581,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.file_monitors.append(monitor)
         GLib.timeout_add(1000, self.check_running)
 
+        self.restore_game_updates()
         if any((game.epic_app or game.gog_app or game.steam_app) and game.cloud_saves for game in self.games):
             self.pull_store_playtime(self.check_game_updates)
         else:
@@ -647,11 +649,56 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         for game in self.games:
             if (game.auto_update and game.gameid not in self.updating and game.gameid not in self.cancelled_updates
                     and self.game_update_available(game)):
-                self.queue_game_update(game.gameid)
+                self.queue_game_update(game.gameid, quiet=True)
 
-    def queue_game_update(self, gameid):
-        self.updating[gameid] = {"process": None, "status": _("In queue"), "detail": "", "fraction": None}
-        self.run_next_update()
+    def queue_game_update(self, gameid, quiet=False):
+        queue_game_update(gameid, quiet)
+        self.updating[gameid] = {"active": False}
+        self.run_update_queue()
+        self.watch_game_updates()
+
+    def run_update_queue(self):
+        process = run_update_queue(command=self.runner_command)
+        if process:
+            GLib.child_watch_add(GLib.PRIORITY_DEFAULT, process.pid, self.on_game_update_exited, process)
+
+    def on_game_update_exited(self, pid, status, process):
+        self.read_game_updates()
+
+    def restore_game_updates(self):
+        for game in self.games:
+            if os.path.exists(os.path.join(UPDATES_DIR, game.gameid)):
+                self.updating[game.gameid] = {"active": False}
+        self.read_game_updates()
+        self.watch_game_updates()
+
+    def watch_game_updates(self):
+        if self.updating and not self._updates_poll:
+            self._updates_poll = GLib.timeout_add(1000, self.poll_game_updates)
+
+    def poll_game_updates(self):
+        self.read_game_updates()
+        if self.updating:
+            return True
+        self._updates_poll = 0
+        return False
+
+    def read_game_updates(self):
+        if self.updating:
+            self.run_update_queue()
+        for gameid, previous in list(self.updating.items()):
+            update = read_game_update(gameid)
+            if update is None:
+                del self.updating[gameid]
+                try:
+                    os.remove(os.path.join(UPDATES_DIR, gameid))
+                except FileNotFoundError:
+                    self.game_updates.discard(gameid)
+            elif update and update != previous:
+                self.updating[gameid] = update
+            else:
+                continue
+            self.refresh_update_buttons(gameid)
 
     def toggle_game_update(self, game):
         if self.edit_mode_visible():
@@ -662,60 +709,10 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         self.queue_game_update(game.gameid)
         self.refresh_update_buttons(game.gameid)
 
-    def run_next_update(self):
-        gameid = next(iter(self.updating), None)
-        if gameid is None or self.updating[gameid]["process"]:
-            return
-        cmd, run_env = self.runner_command(gameid)
-        process = subprocess.Popen(cmd + ["--update"], env=run_env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
-        self.updating[gameid].update(process=process, status=_("Updating"))
-
-        def read_output():
-            for line in process.stdout:
-                if line.startswith("UPDATE "):
-                    GLib.idle_add(self.on_game_update_progress, gameid, line[len("UPDATE "):].rstrip("\n"))
-                else:
-                    print(line, end="")
-            GLib.idle_add(self.on_game_update_finished, gameid, process.wait())
-
-        run_in_background(read_output)
-
-    def on_game_update_progress(self, gameid, command):
-        update = self.updating.get(gameid)
-        if update is None:
-            return False
-        name, _sep, value = command.partition(" ")
-        if name == "LABEL":
-            update["status"] = value.split("\\n")[0]
-        elif name == "DETAIL":
-            update["detail"] = value.replace("\\n", "\n")
-        elif name in ("FRACTION", "PULSE"):
-            update["fraction"] = float(value) if name == "FRACTION" else None
-            now = GLib.get_monotonic_time()
-            if now - update.get("refreshed", 0) >= 1_000_000:
-                update["refreshed"] = now
-                self.refresh_update_buttons(gameid)
-        return False
-
-    def on_game_update_finished(self, gameid, returncode):
-        self.updating.pop(gameid, None)
-        if returncode == 0:
-            self.game_updates.discard(gameid)
-        self.refresh_update_buttons(gameid)
-        self.run_next_update()
-        next_gameid = next(iter(self.updating), None)
-        if next_gameid:
-            self.refresh_update_buttons(next_gameid)
-        return False
-
     def cancel_game_update(self, gameid):
         self.cancelled_updates.add(gameid)
-        process = self.updating[gameid]["process"]
-        if process is None:
-            del self.updating[gameid]
-        else:
-            process.stdin.close()
-            self.updating[gameid]["stopping"] = True
+        del self.updating[gameid]
+        stop_game_update(gameid)
         self.refresh_update_buttons(gameid)
 
     def new_update_button(self):
@@ -762,7 +759,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         button.set_visible(visible)
         if not visible:
             return
-        active = update is not None and update["process"] is not None
+        active = update is not None and update["active"]
         self.size_update_button(button)
         fraction = update["fraction"] if active else None
         if fraction is not None:
@@ -770,10 +767,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         else:
             child = button.queue_icon if update and not active else button.icon
         button.set_child(child)
-        button.set_sensitive(not (update and update.get("stopping")))
         if not active:
             clear_button_progress(button)
-            button.set_tooltip_text(update["status"] + "\n" + _("Click to cancel") if update else _("Update"))
+            button.set_tooltip_text(_("In queue") + "\n" + _("Click to cancel") if update else _("Update"))
             return
         set_button_progress(button, fraction or 0, main_control=True)
         button.label.set_text(f"{fraction or 0:.0%}")
@@ -1719,7 +1715,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         config.save_config()
 
     def quit_needs_confirmation(self):
-        return self.launcher_install is not None or self.manual_backup_running() or bool(self.updating)
+        return self.launcher_install is not None or self.manual_backup_running() or bool(self.updating and not self.system_tray)
 
     def manual_backup_running(self):
         return self.manual_backup is not None and not self.manual_backup.done()
@@ -1741,8 +1737,7 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
         if self.manual_backup_running():
             self.confirm_quit(_("A backup is in progress."), self.on_quit_during_backup_confirmed)
             return True
-
-        if self.updating:
+        if self.updating and not self.system_tray:
             self.confirm_quit(_("An update is in progress."), self.on_quit_during_update_confirmed)
             return True
 
@@ -1772,10 +1767,9 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
 
     def on_quit_during_update_confirmed(self, confirmed):
         if confirmed:
-            process = next((update["process"] for update in self.updating.values() if update["process"]), None)
+            for gameid in self.updating:
+                stop_game_update(gameid)
             self.updating.clear()
-            if process:
-                process.stdin.close()
             self.close()
 
     def cancel_launcher_install(self):
@@ -7023,16 +7017,14 @@ class Main(Gtk.ApplicationWindow, HiDpiMixin):
             self.save_running()
             self.update_overview_panel()
 
-        if self.auto_close_on_launch and not self.updating:
+        if self.auto_close_on_launch and (self.system_tray or not self.updating):
             sys.exit()
 
         self.update_icon()
         self.refresh_update_buttons(gameid)
 
     def runner_command(self, gameid):
-        if APPIMAGE_PATH:
-            return [APPIMAGE_PATH, "--game", gameid], {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-        return [sys.executable, "-m", "faugus.runner", "--game", gameid], subprocess_env()
+        return runner_command(gameid)
 
     def show_store_login(self, game, with_logs, store_id):
         if self._store_login_open:

@@ -1,3 +1,4 @@
+import fcntl
 import functools
 import json
 import os
@@ -12,7 +13,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 
-from faugus.path_manager import AURELIA, BNET_CONFIG, COMPATIBILITY_DIRS, LAZYPEON, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS
+from faugus.path_manager import APPIMAGE_PATH, AURELIA, BNET_CONFIG, COMPATIBILITY_DIRS, LAZYPEON, COVERS_DIR, FAUGUS_LAUNCHER_STATE_DIR, GAMES_JSON, GOG_CONFIG, GOGDL, ICONS_DIR, LEGENDARY, LEGENDARY_CONFIG, PROTON_CACHYOS, UPDATES_DIR, subprocess_env
 
 
 def github_api_headers(url):
@@ -327,6 +328,75 @@ def game_wm_class(game):
 
 def stop_request_path(gameid):
     return os.path.join(FAUGUS_LAUNCHER_STATE_DIR, f"stop-{gameid}")
+
+
+def update_queue_busy():
+    try:
+        with open(os.path.join(UPDATES_DIR, ".queue")) as queue:
+            fcntl.flock(queue, fcntl.LOCK_SH | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return True
+    except FileNotFoundError:
+        pass
+    return False
+
+
+def read_game_update(gameid):
+    try:
+        with open(os.path.join(UPDATES_DIR, gameid)) as f:
+            state = json.load(f)
+    except FileNotFoundError:
+        return None
+    except ValueError:
+        state = {}
+    return state if not state.get("failed") and update_queue_busy() else None
+
+
+def stop_game_update(gameid):
+    try:
+        os.remove(os.path.join(UPDATES_DIR, gameid))
+    except FileNotFoundError:
+        pass
+
+
+def runner_command(gameid):
+    if APPIMAGE_PATH:
+        return [APPIMAGE_PATH, "--game", gameid], {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    return [sys.executable, "-m", "faugus.runner", "--game", gameid], subprocess_env()
+
+
+def next_game_update():
+    queued = []
+    for entry in os.scandir(UPDATES_DIR):
+        if not entry.name.startswith(".") and load_json_file(entry.path, {}).get("active") is False:
+            queued.append((entry.stat().st_mtime_ns, entry.name))
+    return min(queued)[1] if queued else None
+
+
+def run_update_queue(queue=None, command=runner_command):
+    os.makedirs(UPDATES_DIR, exist_ok=True)
+    gameid = next_game_update()
+    if not gameid:
+        return None
+    if queue is None:
+        with open(os.path.join(UPDATES_DIR, ".queue"), "w") as queue:
+            try:
+                fcntl.flock(queue, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return None
+            return run_update_queue(queue, command)
+    cmd, env = command(gameid)
+    return subprocess.Popen(cmd + ["--update"], env=env, stdin=queue, start_new_session=True)
+
+
+def queue_game_update(gameid, quiet=False):
+    if read_game_update(gameid) is not None:
+        return
+    os.makedirs(UPDATES_DIR, exist_ok=True)
+    temp = os.path.join(UPDATES_DIR, f".{gameid}")
+    with open(temp, "w") as f:
+        json.dump({"active": False, "quiet": quiet}, f)
+    os.replace(temp, os.path.join(UPDATES_DIR, gameid))
 
 
 def kill_by_faugusid(gameid):

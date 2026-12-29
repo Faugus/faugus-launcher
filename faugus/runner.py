@@ -1,6 +1,7 @@
 import sys
 import subprocess
 import argparse
+import fcntl
 import re
 import time
 import shlex
@@ -226,7 +227,9 @@ class FaugusRun:
         self.store_repair = False
         self.store_update = False
         self.components = []
-        self.exit_code = 0
+        self.update_fd = None
+        self.update_state = {"active": True, "status": _("Updating"), "detail": "", "fraction": None}
+        self.update_saved = 0
         self.gog_saves = []
         self.epic_save = ""
 
@@ -245,7 +248,9 @@ class FaugusRun:
         self.loop.run()
 
         self.process_thread.join()
-        sys.exit(self.exit_code)
+        if self.store_update:
+            self.finish_update_turn()
+        sys.exit(0)
 
     def start_process(self):
         if self.show_donate and not self.store_update:
@@ -283,8 +288,6 @@ class FaugusRun:
             os.environ.get("FAUGUS_DISABLE_UPDATES") or update_launch == "0" or (not update_launch and not self.automatic_updates))
 
         if self.store_update:
-            self.exit_code = 1
-            Thread(target=self.watch_update_stop, daemon=True).start()
             self.load_env_from_file()
             self.execute_final_command()
             return
@@ -651,9 +654,12 @@ class FaugusRun:
 
     def finish_store_update(self, failed, error):
         if failed:
-            self.show_message(_("Failed to update %s") % self.title, error)
-        else:
-            self.exit_code = 0
+            print(f"Failed to update {self.title}: {error}", file=sys.stderr)
+            if not self.update_quiet:
+                subprocess.Popen([sys.executable, "-m", "faugus.runner", "--dialog", _("Failed to update %s") % self.title,
+                                  "--dialog-detail", error], env=child_env(), start_new_session=True)
+        elif os.fstat(self.update_fd).st_nlink:
+            os.remove(os.path.join(UPDATES_DIR, self.gameid))
         return False
 
     def insert_game_command(self, exe, arguments, wrapper=None):
@@ -1311,9 +1317,49 @@ class FaugusRun:
             except ProcessLookupError:
                 pass
 
+    def start_update_turn(self):
+        self.update_queue = os.dup(0)
+        with open(os.devnull) as devnull:
+            os.dup2(devnull.fileno(), 0)
+        self.update_env = dict(os.environ)
+        path = os.path.join(UPDATES_DIR, self.gameid)
+        self.update_quiet = load_json_file(path, {}).get("quiet", False)
+        try:
+            self.update_fd = os.open(path, os.O_RDWR)
+        except FileNotFoundError:
+            self.finish_update_turn()
+            sys.exit(0)
+        self.save_update_state()
+        Thread(target=self.watch_update_stop, daemon=True).start()
+
+    def finish_update_turn(self):
+        if self.update_fd is not None and os.fstat(self.update_fd).st_nlink:
+            self.update_state["failed"] = True
+            self.save_update_state()
+        run_update_queue(self.update_queue, lambda gameid: (runner_command(gameid)[0], self.update_env))
+
+    def save_update_state(self):
+        data = json.dumps(self.update_state).encode()
+        os.pwrite(self.update_fd, data, 0)
+        os.ftruncate(self.update_fd, len(data))
+        self.update_saved = time.monotonic()
+
+    def set_update_state(self, command):
+        name, _sep, value = command.partition(" ")
+        previous = self.update_state["status"]
+        if name == "LABEL":
+            self.update_state["status"] = value.split("\\n")[0]
+        elif name == "DETAIL":
+            self.update_state["detail"] = value.replace("\\n", "\n")
+        elif name in ("FRACTION", "PULSE"):
+            self.update_state["fraction"] = float(value) if name == "FRACTION" else None
+        if self.update_state["status"] != previous or (
+                name in ("FRACTION", "PULSE") and time.monotonic() - self.update_saved >= 1):
+            self.save_update_state()
+
     def watch_update_stop(self):
-        while os.read(0, 1024):
-            pass
+        while os.fstat(self.update_fd).st_nlink:
+            time.sleep(0.5)
         self.store_stopped = True
         while True:
             self.stop_store_process()
@@ -1336,10 +1382,7 @@ class FaugusRun:
 
     def splash_send(self, command):
         if self.store_update:
-            try:
-                print("UPDATE " + command, flush=True)
-            except OSError:
-                pass
+            self.set_update_state(command)
             return
         self.pipe_send(self.splash_process, command)
 
@@ -1997,12 +2040,21 @@ def main():
     elif args.game:
         game = load_game_from_json(args.game)
         if not game:
+            if args.update:
+                stop_game_update(args.game)
+                run_update_queue(sys.stdin)
+            return
+
+        if not args.update and read_game_update(args.game) is not None:
+            run_window("FaugusMessage", _("%s is updating") % game.get("title", ""), "")
             return
 
         launch_options = build_launch_command(game)
         runner = FaugusRun(launch_options, None, game.get("pre_launch", ""), game.get("post_launch", ""), args.game, with_logs=args.logs, title=game.get("title", ""), exe=game.get("path", ""))
         runner.store_repair = args.repair
         runner.store_update = args.update
+        if args.update:
+            runner.start_update_turn()
         runner.run()
     else:
         FaugusRun(args.message, args.command, args.pre_launch, args.post_launch, with_logs=args.logs, title=args.title, exe=args.exe).run()
