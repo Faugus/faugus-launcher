@@ -11,6 +11,7 @@ import socket
 import struct
 import json
 import uuid
+import zlib
 from datetime import datetime
 
 warnings.filterwarnings('ignore', category=DeprecationWarning)
@@ -1007,7 +1008,6 @@ class FaugusRun:
         installed = gog_installed_game(self.gog_app)
         if installed and not self.installed_in_library(installed, library):
             installed = set_gog_installed(self.gog_app)
-        imported = False
         folder = ""
         if not installed:
             result = subprocess.run(gogdl + ["info", self.gog_app, "--platform", "windows"],
@@ -1018,8 +1018,9 @@ class FaugusRun:
                 self.show_message(_("Failed to install %s") % self.title, epic_error(result.stderr))
                 return False
             installed = self.import_gog_game(library, folder)
-            imported = installed is not None
 
+        missing_manifest = bool(installed) and not self.gog_manifest()
+        restored = missing_manifest and self.restore_gog_manifest(gogdl, installed["install_path"])
         command = None
         if not installed:
             os.makedirs(library, exist_ok=True)
@@ -1027,11 +1028,11 @@ class FaugusRun:
             if self.dlcs:
                 command.append("--with-dlcs")
             self.show_store_status(_("Installing"))
-        elif self.store_repair or imported:
+        elif self.store_repair or restored:
             command = gogdl + ["repair", self.gog_app, "--platform", "windows", "--path", installed["install_path"],
                                "--support", os.path.join(installed["install_path"], "gog-support")]
             self.show_store_status(_("Verifying"), stoppable=True)
-        elif not self.skip_update:
+        elif self.store_update or not (self.skip_update or missing_manifest):
             command = gogdl + ["update", self.gog_app, "--platform", "windows", "--path", installed["install_path"]]
             installed_dlcs = [dlc["id"] for dlc in self.gog_manifest().get("HGLdlcs") or []]
             if self.dlcs:
@@ -1041,7 +1042,10 @@ class FaugusRun:
 
         if command:
             process, error = self.run_store_command(start_and_watch, command)
-            if self.store_stopped or self.clear_stop_request():
+            stopped = self.store_stopped or self.clear_stop_request()
+            if restored and (stopped or process.returncode != 0):
+                os.remove(self.gog_manifest_path())
+            if stopped:
                 return False
             if not installed:
                 path = os.path.join(library, folder)
@@ -1079,8 +1083,33 @@ class FaugusRun:
             self.sync_gog_saves("--skip-upload")
         return self.insert_game_command(exe, arguments)
 
+    def gog_manifest_path(self):
+        return os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", self.gog_app)
+
     def gog_manifest(self):
-        return load_json_file(os.path.join(GOG_CONFIG, "heroic_gogdl", "manifests", self.gog_app), {})
+        return load_json_file(self.gog_manifest_path(), {})
+
+    def restore_gog_manifest(self, gogdl, path):
+        try:
+            import requests
+            result = subprocess.run(gogdl + ["import", path], capture_output=True, text=True, env=child_env())
+            info = json.loads(result.stdout)
+            builds = requests.get(GOG_BUILDS_URL.format(self.gog_app), timeout=15).json()["items"]
+            build = next((item for item in builds if item["build_id"] == info["buildId"]), None) \
+                or next(item for item in builds if not item.get("branch"))
+            response = requests.get(build["link"], timeout=30)
+            response.raise_for_status()
+            data = response.content
+            manifest = json.loads(zlib.decompress(data) if build["generation"] == 2 else data)
+        except Exception as e:
+            print(f"Failed to restore the GOG manifest of {self.title}: {e}", file=sys.stderr)
+            return False
+        manifest["HGLPlatform"] = "windows"
+        manifest["HGLInstallLanguage"] = info["installedLanguage"]
+        manifest["HGLdlcs"] = [{"id": dlc} for dlc in info["dlcs"]]
+        os.makedirs(os.path.dirname(self.gog_manifest_path()), exist_ok=True)
+        save_json_file(manifest, self.gog_manifest_path())
+        return True
 
     def setup_gog_prefix(self, start_and_watch, gogdl, path):
         prefix = os.environ.get("WINEPREFIX")
