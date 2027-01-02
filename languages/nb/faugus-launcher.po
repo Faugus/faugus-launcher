@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-22 11:33+0000\n"
+"PO-Revision-Date: 2026-12-31 10:41+0000\n"
 "Last-Translator: mag-san <mag-san@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/faugus-"
 "launcher/faugus-launcher/nb/>\n"
@@ -226,17 +226,15 @@ msgstr "Virtuelt tastatur"
 
 #: faugus/launcher.py:653
 msgid "In queue"
-msgstr ""
+msgstr "I kø"
 
 #: faugus/launcher.py:671
-#, fuzzy
-#| msgid "Updating {}..."
 msgid "Updating"
-msgstr "Oppdaterer {}..."
+msgstr "Oppdaterer"
 
 #: faugus/launcher.py:776 faugus/launcher.py:780
 msgid "Click to cancel"
-msgstr ""
+msgstr "Klikk for å kansellere"
 
 #: faugus/launcher.py:776 faugus/launcher.py:4407 faugus/launcher.py:9933
 #: faugus/launcher.py:9939
@@ -267,10 +265,8 @@ msgid "A backup is in progress."
 msgstr "En sikkerhetskopiering pågår."
 
 #: faugus/launcher.py:1746
-#, fuzzy
-#| msgid "A backup is in progress."
 msgid "An update is in progress."
-msgstr "En sikkerhetskopiering pågår."
+msgstr "En oppdatering pågår."
 
 #: faugus/launcher.py:1933
 msgid "Kill all running games"
@@ -643,10 +639,8 @@ msgid "Edit"
 msgstr "Rediger"
 
 #: faugus/launcher.py:4405
-#, fuzzy
-#| msgid "Cancel backup"
 msgid "Cancel update"
-msgstr "Kanseller sikkerhetskopiering"
+msgstr "Kanseller oppdatering"
 
 #: faugus/launcher.py:4410
 msgid "Repair"
@@ -814,22 +808,17 @@ msgid "Settings"
 msgstr "Konfigurasjon"
 
 #: faugus/launcher.py:6961
-#, fuzzy, python-format
-#| msgid "%s is running"
+#, python-format
 msgid "%s is updating"
-msgstr "%s kjører allerede"
+msgstr "%s oppdaterer"
 
 #: faugus/launcher.py:6970
-#, fuzzy
-#| msgid "Steam not found"
 msgid "Steam games can't run"
-msgstr "Steam ikke funnet"
+msgstr "Steamspill kan ikke kjøre"
 
 #: faugus/launcher.py:6971
-#, fuzzy
-#| msgid "To add Steam shortcuts, Faugus needs access to Steam."
 msgid "To run Steam games, Faugus needs access to the host system."
-msgstr "For å legge til Steam-snarveier trenger Faugus tilgang til Steam."
+msgstr "For å kjøre Steamspill trenger Faugus tilgang til vertssystemet."
 
 #: faugus/launcher.py:6971 faugus/utils.py:1754
 msgid "Run the command below in a terminal, then restart Faugus."
@@ -1133,7 +1122,7 @@ msgstr "Kjører 32-bitsspill med 64-bitsdriveren"
 
 #: faugus/launcher.py:8485 faugus/launcher.py:10354 faugus/shortcut.py:76
 msgid "Replaces the upscaler of supported games with FSR, XeSS or DLSS"
-msgstr ""
+msgstr "Erstatter oppskalereren til støttede spill med FSR, XeSS eller DLSS"
 
 #: faugus/launcher.py:8498 faugus/launcher.py:10344 faugus/shortcut.py:66
 msgid "May fix gamepad issues with some games"
@@ -1164,10 +1153,8 @@ msgid "Version"
 msgstr "Versjon"
 
 #: faugus/launcher.py:8598
-#, fuzzy
-#| msgid "Restore"
 msgid "Stores"
-msgstr "Gjenopprett"
+msgstr "Butikker"
 
 #: faugus/launcher.py:8608
 msgid "Default Prefix Tools"
@@ -1420,10 +1407,8 @@ msgid "Run an installer"
 msgstr "Kjør et installasjonsprogram"
 
 #: faugus/launcher.py:10307
-#, fuzzy
-#| msgid "Specific Proton"
 msgid "Specific Runtime"
-msgstr "Spesifikk Proton"
+msgstr "Spesifikk kjøretid"
 
 #: faugus/launcher.py:10315
 msgid "Path to the prefix"
@@ -1454,10 +1439,8 @@ msgid "Steam"
 msgstr "Steam"
 
 #: faugus/launcher.py:10413
-#, fuzzy
-#| msgid "Restore"
 msgid "Store"
-msgstr "Gjenopprett"
+msgstr "Butikk"
 
 #: faugus/launcher.py:10414 faugus/shortcut.py:155 faugus/utils.py:2731
 msgid "Launch Arguments"
@@ -1616,10 +1599,9 @@ msgid "%s was repaired"
 msgstr "%s ble reparert"
 
 #: faugus/runner.py:652
-#, fuzzy, python-format
-#| msgid "Failed to repair %s"
+#, python-format
 msgid "Failed to update %s"
-msgstr "Reparering av %s mislyktes"
+msgstr "Oppdatering av %s mislyktes"
 
 #: faugus/runner.py:680 faugus/runner.py:833 faugus/runner.py:932
 #: faugus/runner.py:1013 faugus/runner.py:1434
@@ -1743,7 +1725,7 @@ msgstr "SpillModus ikke funnet"
 
 #: faugus/utils.py:1781
 msgid "Downloads the DLCs you own on Steam, GOG and Epic Games"
-msgstr ""
+msgstr "Laster ned nedlastbart innhold du eier på Steam, GOG, og Epic Games"
 
 #: faugus/utils.py:1782
 msgid "Cloud Sync"
@@ -1758,35 +1740,30 @@ msgstr ""
 
 #: faugus/utils.py:1784
 msgid "Check for updates"
-msgstr ""
+msgstr "Se etter oppdateringer"
 
 #: faugus/utils.py:1785
-#, fuzzy
-#| msgid "Checks for a new version of the AppImage when the application starts"
 msgid ""
 "Checks for a new version of the game when the application starts and every "
 "hour"
-msgstr "Ser etter en ny versjon av Appimaget når applikasjonen starter"
+msgstr ""
+"Ser etter en ny versjon av spillet når applikasjonen starter, og hver time"
 
 #: faugus/utils.py:1786
-#, fuzzy
-#| msgid "Automatic updates"
 msgid "Auto-update"
-msgstr "Automatiske oppdateringer"
+msgstr "Oppdater automatisk"
 
 #: faugus/utils.py:1787
 msgid "Automatically updates the game when a new version is found"
-msgstr ""
+msgstr "Oppdaterer spillet automatisk når en ny versjon er funnet"
 
 #: faugus/utils.py:1789
-#, fuzzy
-#| msgid "Failed to launch %s"
 msgid "Update on launch"
-msgstr "Kjøring av %s mislyktes"
+msgstr "Oppdater ved kjøring"
 
 #: faugus/utils.py:1790
 msgid "Checks for and updates the game when launching it"
-msgstr ""
+msgstr "Sjekker og oppdaterer spillet når det kjøres"
 
 #: faugus/utils.py:1796
 msgid "Select an icon for the shortcut"
