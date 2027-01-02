@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-27 12:39+0000\n"
-"Last-Translator: skyhighcaterpie "
-"<skyhighcaterpie@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2027-01-02 17:15+0000\n"
+"Last-Translator: miyako kanaguri <miyako@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/ja/>\n"
 "Language: ja\n"
@@ -1777,7 +1776,7 @@ msgstr "自動更新"
 
 #: faugus/utils.py:1787
 msgid "Automatically updates the game when a new version is found"
-msgstr ""
+msgstr "新しいバージョンが見つかった際にゲームを自動的にアップデートする"
 
 #: faugus/utils.py:1789
 #, fuzzy
