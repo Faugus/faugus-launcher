@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: faugus-launcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 21:27+0000\n"
-"PO-Revision-Date: 2026-12-29 07:15+0000\n"
+"PO-Revision-Date: 2027-01-02 01:29+0000\n"
 "Last-Translator: Lop14 <lop14@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/faugus-launcher/"
 "faugus-launcher/sr/>\n"
@@ -1155,8 +1155,6 @@ msgid "Version"
 msgstr "Verzija"
 
 #: faugus/launcher.py:8598
-#, fuzzy
-#| msgid "Restore"
 msgid "Stores"
 msgstr "Prodavnice"
 
@@ -1445,7 +1443,6 @@ msgid "Steam"
 msgstr "Steam"
 
 #: faugus/launcher.py:10413
-#, fuzzy
 msgid "Store"
 msgstr "Prodavnica"
 
@@ -1871,7 +1868,7 @@ msgstr "Režim performansi"
 
 #: faugus/utils.py:3065
 msgid "Massively improve performance at the cost of quality"
-msgstr "Značajno poboljšava performanse na račun kvaliteta"
+msgstr "Značajno poboljšava performanse na račun kvaliteta slike"
 
 #: faugus/utils.py:3067
 msgid "HDR Mode"
